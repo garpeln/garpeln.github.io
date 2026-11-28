@@ -22,10 +22,13 @@ var excludedClasses = [
 window.addEventListener('load', (event) => {
     document.body.addEventListener('click', function(e) {
         let target = e.target;
+        console.log("------------("+target+")");
+        console.log("------------("+target.nodeName+")");
+        console.log("------------("+target.href+")");
         while (target && target.nodeName !== 'A') {
             target = target.parentNode;
         }
-        if (target && target.nodeName === 'A' &&
+        if (target && target.nodeName === '' &&
             !checkParent(target, excludedClasses) &&
             !target.href.includes('gorpeln.top') &&
             !target.href.includes('apps.apple.com') &&

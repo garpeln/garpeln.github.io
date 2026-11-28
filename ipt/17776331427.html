@@ -1,0 +1,3008 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+    <title>信息处理技术员 - gorpeln's Blog</title>
+    <meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享,软考,技术,考试,Word,Excel,PowerPoint" />
+    <meta name="description" content="概述  考试时间：每年5月和11月  考试科目：          基础知识，客观题、选择题、机试、90分钟      应用技术，办公软件操作题、机试、90分钟        考核标准：两科都需要达到45分 (满分75分）  章节内容：          ① 信息处理技术基础知识 （17分）      ② 信息安全与法律法规 （5分）      ③ 计算机系统基础知识 （10分）      ...">
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="canonical" href="/ipt/17776331427">
+    <link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="/feed.xml" />
+    <!-- Open Graph -->
+    <meta name="author" content="gorpeln">
+    <meta property="og:title" content="信息处理技术员 | gorpeln's Blog">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="/ipt/17776331427">
+    <meta property="og:description" content="概述  考试时间：每年5月和11月  考试科目：          基础知识，客观题、选择题、机试、90分钟      应用技术，办公软件操作题、机试、90分钟        考核标准：两科都需要达到45分 (满分75分）  章节内容：          ① 信息处理技术基础知识 （17分）      ② 信息安全与法律法规 （5分）      ③ 计算机系统基础知识 （10分）      ...">
+    <meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+    <meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/js/prettify/prettify.css">
+    <link rel="stylesheet" href="/assets/fontawesome-pro/css/all.css">
+    <link rel="stylesheet" href="/assets/css/warning.min.css">
+    <link rel="stylesheet" href="/assets/css/cb-search.css">
+    <link rel="stylesheet" href="/assets/css/waline.css">
+    <link rel="stylesheet" href="/assets/css/deng.css">
+
+    <!-- 站点验证 -->
+    <!-- <meta name="baidu-site-verification" content="codeva-ecAQzAyzAH" /> -->
+    <meta name="google-site-verification" content="NHkkNJPy6eQF4_7HqhTiaf9rttREYHhSZ73TbHQtCSQ" />
+    <meta name="bytedance-verification-code" content="jggixz6LOxpGdFP9NnX2" />
+    <meta name="shenma-site-verification" content="53874434c2c9ca0abf46059648dd5bc8_1768723034">
+
+    <!-- 分析追踪 -->
+    <script async src="https://umami.202090.xyz/4080547E-5575-D430-4F85-93518B7BFD1A" data-website-id="f8a549ac-991b-4c33-a0e3-509dc7fe1c2b"></script>
+    
+</head>
+<body>
+    <div id="percentageCounter" class="percentageCounter"></div>
+
+    <script>
+          (function () {
+            var darkMode = localStorage.getItem("darkMode");
+            if (darkMode === "enabled") {
+              document.body.classList.add("dark-mode");
+            }
+          })();
+    </script>
+
+    <div class="content">
+      <div class="container">
+        <div class="row">
+          <!-- 左侧栏 -->
+          <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+            <!-- 个人信息 -->
+            <div class="profile box-shadow center">
+              <div class="overlay"></div>
+              <div class="center gavatar">
+                <a href="/" class="profile_gavatar">
+                  <img class="circle" src="/assets/img/logo.png" />
+                  <div class="light-sweep"></div>
+                </a>
+              </div>
+              <div class="nickname">风未止</div>
+              <div class="center profile_desc">趁年轻，做自己想做的！</div>
+              <div class="center profile_subdesc">
+                There is no best, only better!
+                <br />
+              </div>
+              <div class="site-state">
+                <div class="site-state-item site-state-posts">
+                  <a href="/archives" target="_blank">
+                    <span class="site-state-item-count">272</span>
+                    <span class="site-state-item-name">归档</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories" target="_blank">
+                    <span class="site-state-item-count">10</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags" target="_blank">
+                    <span class="site-state-item-count">723</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              </div>
+              <div class="rss-subscribe">
+                <a target="_blank" href="/feed.xml">
+                    <i class="fas fa-rss" style="padding-right: 5px"></i>RSS
+                </a>
+              </div>
+            </div>
+            <!-- 博客公告 -->
+            <div class="siteNav" style="display: none">
+              <div class="noticeTitle">
+                <i class="fas fa-bullhorn fa-shake"></i> 公告
+              </div>
+              <div class="noticeDetail">
+                欢迎访问 gorpeln's Blog ，如有任何问题可以随时联系我！
+              </div>
+            </div>
+            <!-- 博客导航 -->
+            <div class="siteNav">
+              <div class="navTitle">博客导航</div>
+              <ul>
+                <li onclick="pushNew('/')">
+                  <a><i class="fas fa-home fa-fw"></i>首页</a>
+                </li>
+                <li onclick="pushNew('/nav')">
+                  <a><i class="fas fa-globe-asia fa-fw"></i>导航</a>
+                </li>
+                <li onclick="pushNew('/works')">
+                  <a><i class="fab fa-git-square fa-fw"></i>项目</a>
+                  <span class="articleCount">4 </span>
+                </li>
+                
+                <li onclick="pushNew('/links')">
+                  <a><i class="fas fa-comment-dots fa-fw"></i>友链</a>
+                  <span class="articleCount">28 </span>
+                </li>
+                <li onclick="pushNew('/about')">
+                  <a><i class="fas fa-user fa-fw"></i>关于</a>
+                </li>
+                <li onclick="pushNew('/resume')">
+                  <a><i class="fas fa-envelope-open-text fa-fw"></i>简历</a>
+                  <span class="articleCount">※</span>
+                </li>
+                <li onclick="pushRandom()">
+                  <a><i class="fas fa-random fa-fw"></i>随机</a>
+                </li>
+                <li id="cb-search-btn">
+                  <a class="search-btn"><i class="fas fa-search fa-fw"></i>搜索</a>
+                  <span class="search-tip">双击 control </span>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章分类 -->
+            <div class="categoryNav">
+              <div class="categoryNavTitle">文章分类</div>
+              <div>
+                <ul>
+                  
+                                    
+                  <li onclick="pushNew('/categories#开发笔记')" class="categoryList">
+                    <a name="开发笔记" class="default-categoryNav-name">开发笔记</a>
+                    <a name="开发笔记" class="articleCount">73</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#产品设计')" class="categoryList">
+                    <a name="产品设计" class="default-categoryNav-name">产品设计</a>
+                    <a name="产品设计" class="articleCount">16</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#程序人生')" class="categoryList">
+                    <a name="程序人生" class="default-categoryNav-name">程序人生</a>
+                    <a name="程序人生" class="articleCount">21</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#个人博客')" class="categoryList">
+                    <a name="个人博客" class="default-categoryNav-name">个人博客</a>
+                    <a name="个人博客" class="articleCount">37</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#工具教程')" class="categoryList">
+                    <a name="工具教程" class="default-categoryNav-name">工具教程</a>
+                    <a name="工具教程" class="articleCount">29</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#生活随笔')" class="categoryList">
+                    <a name="生活随笔" class="default-categoryNav-name">生活随笔</a>
+                    <a name="生活随笔" class="articleCount">5</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#学习备考')" class="categoryList">
+                    <a name="学习备考" class="default-categoryNav-name">学习备考</a>
+                    <a name="学习备考" class="articleCount">25</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#未分类')" class="categoryList">
+                    <a name="未分类" class="default-categoryNav-name">未分类</a>
+                    <a name="未分类" class="articleCount">4</a>
+                  </li>
+                  
+                </ul>
+              </div>
+            </div>
+            <!-- 个人档案 -->
+            <div class="contactNav">
+              <div class="contactNavTitle">个人档案</div>
+              <div class="contact-container">
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/qqLogo.png" />
+                  <span class="contact-name">contact via email</span>
+                </a>
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/gmailLogo.png" />
+                  <span class="contact-name">help@gor*eln.top</span>
+                </a>
+                <a class="contact-item" href="https://gorpeln.blog.csdn.net" target="_blank">
+                  <img src="/assets/img/csdnLogo.png" />
+                  <span class="contact-name">gorpeln.blog.csdn.net</span>
+                </a>
+                <a class="contact-item" href="/about" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="contact-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 友情链接 -->
+            <div class="friendlinkNav" id="friendlinkNav">
+              <div class="friendlinkNavTitle">友情链接</div>
+              <div class="friend-container">
+                
+                    
+                        <a class="friend-item" href="https://www.foreverblog.cn/blog/577.html" target="_blank">
+                          <img src="https://www.foreverblog.cn/favicon.ico" />
+                          <span class="friend-name">十年之约</span>
+                        </a>
+                    
+                
+                    
+                        <a class="friend-item" href="https://www.travellings.cn/go.html" target="_blank">
+                          <img src="https://list.travellings.cn/favicon.ico" />
+                          <span class="friend-name">开往-友链接力</span>
+                        </a>
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                <a class="friend-item" href="/links" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="friend-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 日历 -->
+            <div class="calendarNav" id="card-calendar">
+              <div class="calendar-inner">
+                <div id="calendar-area-left">
+                  <div id="calendar-week">-</div>
+                  <div id="calendar-date">-</div>
+                  <div id="calendar-solar">-</div>
+                  <div id="calendar-lunar">-</div>
+                </div>
+
+                <div id="calendar-area-right">
+                  <div id="calendar-main"></div>
+                </div>
+              </div>
+            </div>
+            <!-- 节日提醒 -->
+            <div class="countdownNav" id="countdownNav">
+              <div class="card-widget card-countdown">
+                <div class="item-content">
+                  <div class="cd-count-left">
+                    <span class="cd-text">距离</span>
+                    <span class="cd-name" id="eventName">节日</span>
+                    <span class="cd-time" id="daysUntil">00</span>
+                    <span class="cd-date" id="eventDate">
+                      
+                      1970-01-01
+                    </span>
+                  </div>
+                  <div id="countRight" class="cd-count-right">
+                    <div id="countRight" class="cd-count-right">
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">今日</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本周</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本月</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本年</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 网站资讯 -->
+            <div class="siteInfoNav" id="siteInfoNav">
+              <div class="navTitle">网站资讯</div>
+              <ul>
+                <li>
+                  <p>文章数目</p>
+                  <p>272</p>
+                </li>
+                <li>
+                  <p>本站总字数</p>
+                  <p>139.8k</p>
+                </li>
+                <li>
+                  <p>已运行时间</p>
+                  <p id="runtime">加载中...</p>
+                </li>
+                <li>
+                  <p>最近更新时间</p>
+                  <p id="current-date" data-value="2026-11-28 16:13:09 +0800">
+                    2026/11/28
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章目录 -->
+            <div id="toc" class="customCatalog"></div>
+          </div>
+          <!-- 页面详情 -->
+          <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 box-shadow aside2" onclick="hiddenQRCode()">
+            <div class="page-content" id="pjax"><div class="post">
+    <header class="post-header">
+        <h1 class="post-title">信息处理技术员</h1>
+        <div class="info">
+            时间：
+            <text style="padding-top: 0;margin-right:2em;">2026-05-01</text>
+            分类：
+            <a class="item-date tags-a" href="/categories.html#学习备考" target="_blank">
+                学习备考
+            </a>
+            <text style="margin-right:2em;"></text>
+            标签：
+            
+            <span class="index-post-tag">
+                
+                
+                <a class="pjaxlink" href="/tags#软考" target="_blank">软考</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#技术" target="_blank">技术</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#考试" target="_blank">考试</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#Word" target="_blank">Word</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#Excel" target="_blank">Excel</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#PowerPoint" target="_blank">PowerPoint</a>
+                
+                
+            </span>
+            
+        </div>
+    </header>
+    <article class="post-content">
+        <h3 id="概述">概述</h3>
+<ul>
+  <li>考试时间：每年5月和11月</li>
+  <li>考试科目：
+    <ul>
+      <li>基础知识，<em class="color-gray">客观题、选择题、机试、90分钟</em></li>
+      <li>应用技术，<em class="color-gray">办公软件操作题、机试、90分钟</em></li>
+    </ul>
+  </li>
+  <li>考核标准：两科都需要达到45分 <em class="color-gray">(满分75分）</em></li>
+  <li>章节内容：
+    <ul>
+      <li>① 信息处理技术基础知识 <em class="color-gray">（17分）</em></li>
+      <li>② 信息安全与法律法规 <em class="color-gray">（5分）</em></li>
+      <li>③ 计算机系统基础知识 <em class="color-gray">（10分）</em></li>
+      <li>④ 计算机网络与互联网 <em class="color-gray">（5分）</em></li>
+      <li>⑤ 操作系统 <em class="color-gray">（5分）</em></li>
+      <li>⑥ 文字处理 <em class="color-gray">（Word、12分、30分）</em></li>
+      <li>⑦ 电子表格处理 <em class="color-gray">（Excel、10分、30分）</em></li>
+      <li>⑧ 演示文稿基础知识 <em class="color-gray">（PPT、3分、15分）</em></li>
+      <li>⑨ 数据库应用基础知识 <em class="color-gray">（3分）</em></li>
+      <li>⑩ 专业英语 <em class="color-gray">（5分）</em></li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="文字处理word">文字处理（Word）</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">新建文档</code>：就是新建了一个文档。<em class="color-gray">如 文档1.docx，文档2.docx</em></li>
+  <li><code class="language-plaintext highlighter-rouge">新建窗口</code>：就是同一个文档开了两个窗口，内容完全一样，编辑一个窗口内容，另一个也会跟着改变。长报告时，开两个窗口可以在一个窗口编辑文档，在另一个窗口查看之前的内容，如目录，不用来回滚动查看前文。<em class="color-gray">如 文档1:1.docx，文档1:2.docx</em></li>
+  <li><code class="language-plaintext highlighter-rouge">打印范围</code>：逗号表示不连续的页面，短横线表示连续的页面。<em class="color-gray">如 1,3,5-7 表示打印第1、3、5、6、7页</em></li>
+  <li><code class="language-plaintext highlighter-rouge">关闭</code>：在word中，左上角的word图标，双击，可以关闭整个文档</li>
+  <li><code class="language-plaintext highlighter-rouge">保存</code>：新建的文档，编辑内容后，保存时名字默认是文档的第一个逗号之前的内容，如果太长了的话，会自动截取一部分。</li>
+  <li>可以将编辑完成的文档内容直接<code class="language-plaintext highlighter-rouge">发布到博客</code>中，这句话不正确，老版本 <em class="color-gray">(如 2007–2013）</em>支持“发布到博客”，但新版已逐渐移除该功能。</li>
+  <li><code class="language-plaintext highlighter-rouge">文档保护</code>：是Word中保障文档安全的一系列功能的统称，包含用密码加密 <em class="color-gray">(打开密码）</em>、编辑限制、标记为最终状态、添加数字签名等多种手段
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">密码加密</code>：文档打开需要密码</li>
+      <li><code class="language-plaintext highlighter-rouge">限制编辑</code>：可以限制用户复制、编辑文本，也可以限制用户打印文本</li>
+      <li><code class="language-plaintext highlighter-rouge">标记为最终状态</code>：文档被设置为只读状态，并且有提醒</li>
+      <li>Word 支持添加<code class="language-plaintext highlighter-rouge">数字签名</code> <em class="color-gray">(可见或不可见）</em>，用于确定文档来源的真实、内容完整未被篡改、签署人的不可抵赖。这是 Office 的安全功能之一</li>
+    </ul>
+  </li>
+  <li>在Word中，两段文字<code class="language-plaintext highlighter-rouge">删除中间的段落标识</code>后，前后两段文字会合并为一种段落。其中，两段文字的字体字号均保持与合并前一致，不发生变化；段落格式会保持第一段的格式。</li>
+  <li>“保留”、“保存”、“存储” 等表述通常同义，均指向 Word 的 “Save” 功能，无需额外区分；而 “<code class="language-plaintext highlighter-rouge">另存为</code>” 会明确标注 “另存为” 或 “保存为”，避免混淆</li>
+  <li>功能<code class="language-plaintext highlighter-rouge">选项卡</code>
+    <ul>
+      <li>开始：字体、段落、查找替换</li>
+      <li>插入：图片、表格、艺术字、页眉页脚、文本框、首字下沉</li>
+      <li>页面布局：页面设置 <em class="color-gray">(纸张方向、分栏、文档网格）</em>、页面背景</li>
+      <li>引用：目录、脚注</li>
+      <li>邮件：工资条、邀请函</li>
+      <li>审阅：检查、校对、批注、保护</li>
+      <li>视图：视图、导航窗格
+        <ul>
+          <li>视图类型：
+            <ul>
+              <li>页面视图 <em class="color-gray">(默认）</em></li>
+              <li>草稿视图 <em class="color-gray">(仅显示标题和正文，2003版本之前叫普通视图）</em></li>
+              <li>Web 版式视图 <em class="color-gray">(网页显示样式）</em>，是唯一一个按照窗口大小进行显示的视图方式</li>
+              <li>大纲视图 <em class="color-gray">(显示目录，可以折叠内容）</em></li>
+              <li>阅读版式视图 <em class="color-gray">(像书本一样，分左右两页）</em></li>
+            </ul>
+          </li>
+          <li>标尺显示：
+            <ul>
+              <li>页面视图：可以显示水平、垂直标尺</li>
+              <li>草稿、web视图：仅可显示水平标尺，无法显示垂直标尺</li>
+              <li>阅读、大纲视图：水平、垂直标尺都不显示</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><a href="https://img.gorpeln.top/rk/ipt/ipt_1_005.png">功能选项卡 图片</a></li>
+    </ul>
+  </li>
+  <li>段落<code class="language-plaintext highlighter-rouge">缩进</code>：
+    <ul>
+      <li>左缩进：整个段落左边整体缩进</li>
+      <li>右缩进：整个段落右边整体缩进</li>
+      <li>首行缩进：整个段落只有第一行缩进</li>
+      <li>悬挂缩进：整个段落除了第一行都缩进</li>
+    </ul>
+  </li>
+  <li>段落<code class="language-plaintext highlighter-rouge">边框和底纹</code>：边框包括<strong>字体边框</strong>、<strong>段落边框</strong>、<strong>页面边框</strong>，字体边框设置应用于字体，段落边框设置应用于段落即可。</li>
+  <li>Word<code class="language-plaintext highlighter-rouge">查找替换</code>常用通配符
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">^#</code>：匹配0~9的任意单个数字</li>
+      <li><code class="language-plaintext highlighter-rouge">^$</code>：匹配任意单个英文字母 <em class="color-gray">(含大小写）</em></li>
+      <li><code class="language-plaintext highlighter-rouge">^@</code>：匹配任意单个汉字</li>
+      <li><code class="language-plaintext highlighter-rouge">^?</code>：匹配任意单个字符 <em class="color-gray">(数字、字母、符号、汉字等）</em></li>
+      <li><code class="language-plaintext highlighter-rouge">*</code>：匹配任意长度的字符 <em class="color-gray">(0个及以上，官方标准写法）</em></li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">分栏</code>：均匀分栏需要在段落后面多加一个回车，但不选中这个换行，然后点击<code class="language-plaintext highlighter-rouge">页面布局 - 分栏</code>。</li>
+  <li>通过<code class="language-plaintext highlighter-rouge">页面布局 - 文档网格</code>，可以对设定好纸张大小的文档进行每页行数和每行字数进行调整。</li>
+  <li>边框、分栏、首字下沉
+    <ul>
+      <li><em class="color-gray">考试中，要先看看题目整体中有没有要设置<code class="language-plaintext highlighter-rouge">边框、分栏、首字下沉</code>等冲突的内容，没有就正常设置，如果有就要按照冲突的解决方式解决。有首字下沉，首字下沉就要最后做，有分栏，就没办法设置边框，需要手动插入文本框或形状设置边框。</em></li>
+      <li>如果同时要设置<code class="language-plaintext highlighter-rouge">首字下沉 和 边框</code>，要先设置边框，最后设置首字下沉，如果先设置首字下沉再设置边框，下沉字体也会出现边框的。</li>
+      <li>如果同时要设置<code class="language-plaintext highlighter-rouge">分栏 和 边框</code>，需要在设置好分栏后，插入<code class="language-plaintext highlighter-rouge">文本框</code>或 形状，设置插入的文本框或形状的颜色和边框后，选择 <code class="language-plaintext highlighter-rouge">形状格式</code> - <code class="language-plaintext highlighter-rouge">自动换行 - 衬于文字下方</code>，和 <code class="language-plaintext highlighter-rouge">形状格式</code> - <code class="language-plaintext highlighter-rouge">后移一层 - 置于底层</code>，通过移动实现边框效果。</li>
+    </ul>
+  </li>
+  <li>在word文档中输入<code class="language-plaintext highlighter-rouge">=rand()</code>可以在word中插入随机文本段落，方便练习操作</li>
+  <li>通过<code class="language-plaintext highlighter-rouge">Shift + F1</code>可以显示某段文字设置的格式</li>
+  <li>word操作题中没有要求<code class="language-plaintext highlighter-rouge">首行缩进</code>2个字符的，也要设置，不设置会扣分的。</li>
+  <li>打开某个文档然后进行编辑，如果不保存的话原文档不会发生变化。如果选择“另存为”命令，则修改后的文件将以新的名称保存，原文档不会发生任何变化。</li>
+  <li>在Word中选中某个完整表格后按Delete键，表格中的内容被删除，表格没有变化；按Backspace键，会删除整个表格；点击表格菜单中的“删除行”命令，会删除整个表格。</li>
+  <li>新建的Word文档第一次存盘时，系统会弹出另存为操作。</li>
+</ul>
+
+<details class="toggle">
+  <summary class="toggle-button">例题</summary>
+  <div class="box-detail">
+    
+    <img src="https://img.gorpeln.top/rk/ipt/ipt_1_003.png" alt="" title="选择C" />        
+    <img src="https://img.gorpeln.top/rk/ipt/ipt_1_004.png" alt="" title="选择D" />        
+    <img src="https://img.gorpeln.top/rk/ipt/ipt_1_006.png" alt="" title="选择C" />        
+
+  </div>
+</details>
+
+<h3 id="表格处理excel">表格处理（Excel）</h3>
+<ul>
+  <li>Excel的 文件<code class="language-plaintext highlighter-rouge">扩展名</code>为<code class="language-plaintext highlighter-rouge">.xls</code>或<code class="language-plaintext highlighter-rouge">.xlsx</code></li>
+  <li>Excel的 行号是1、2、3…，列号是A、B、C…AA、AB、AC…</li>
+  <li>Excel<code class="language-plaintext highlighter-rouge">合并</code>单元格后，只保留第1个单元格中的内容，word中的表格合并单元格后，会保留所有单位格的内容</li>
+  <li>Excel中点击<code class="language-plaintext highlighter-rouge">Enter</code>向下跳转，按<code class="language-plaintext highlighter-rouge">Tab</code>向右跳转，加Shift向相反方向跳转</li>
+  <li>在行号和列号上调整宽度行高和列宽，<code class="language-plaintext highlighter-rouge">双击</code>可以自适应宽度和高度</li>
+  <li>功能<code class="language-plaintext highlighter-rouge">选项卡</code>
+    <ul>
+      <li>开始：字体、对齐方式 <em class="color-gray">(水平、垂直、自动换行、合并）</em>、数字 <em class="color-gray">(常规、数字、时间、文本）</em>、样式 <em class="color-gray">(条件格式）</em>、编辑 <em class="color-gray">(排序和筛选、查找和选择、填充）</em></li>
+      <li>插入：图片、表格、艺术字、页眉页脚、文本框</li>
+      <li>页面布局：页面设置 <em class="color-gray">(纸张方向、打印标题、网格线）</em></li>
+      <li>公式：函数库</li>
+      <li>数据：排序和筛选、数据有效性、分列</li>
+      <li>审阅：检查、校对、批注、保护</li>
+      <li>视图：视图 <em class="color-gray">(普通、分页预览、页面布局）</em>、比例、冻结窗口</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">数据输入</code>：
+    <ul>
+      <li>文本：默认左对齐</li>
+      <li>逻辑值：默认居中 <em class="color-gray">(TRUE、FALSE）</em></li>
+      <li>数字、日期：默认右对齐
+        <ul>
+          <li>长数字显示成文本：① 直接设置单元格格式，<code class="language-plaintext highlighter-rouge">要先设置单元格格式为文本，再输入内容</code> ② 数字前先输入英文的单引号<code class="language-plaintext highlighter-rouge">'</code></li>
+          <li>分数：① 直接设置单元格格式 ② 分数前加一个0加空格 <code class="language-plaintext highlighter-rouge">0 </code></li>
+          <li>负数：① 直接设置单元格格式 ② 直接加一个减号 ③ 正数上一个括号</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">数据填充</code>：开始 - 编辑 - 填充 - 系列 - 等差、等比、日期</li>
+  <li><code class="language-plaintext highlighter-rouge">数据错误类型</code>：
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">###</code>：文本<code class="language-plaintext highlighter-rouge">过长</code>不能显示所有内容，一般为数字格式会显示###，文本格式的会被截取遮盖掉</li>
+      <li><code class="language-plaintext highlighter-rouge">#DIV/0!</code>：输入的公式中存在<code class="language-plaintext highlighter-rouge">除0</code>的错误</li>
+      <li><code class="language-plaintext highlighter-rouge">#NAME?</code>：输入的公式中存在<code class="language-plaintext highlighter-rouge">函数名</code>或者其他名称错误</li>
+      <li><code class="language-plaintext highlighter-rouge">#VALUE!</code>：输入的公式中存在<code class="language-plaintext highlighter-rouge">数据类型</code>的错误</li>
+      <li><code class="language-plaintext highlighter-rouge">#N/A</code>：<code class="language-plaintext highlighter-rouge">数据缺失</code>或者引用的数据不存在</li>
+      <li><code class="language-plaintext highlighter-rouge">#REF!</code>：<code class="language-plaintext highlighter-rouge">引用错误</code>，引用位置不存在</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">数据有效性</code>：数据 - 数据有效性 - 序列 <em class="color-gray">(固定值的用序列，如选择男女）</em> - 男女中间用英文逗号隔开</li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">运算符</code></p>
+
+    <ul>
+      <li>
+        <table>
+          <thead>
+            <tr>
+              <th>优先级</th>
+              <th>运算符类别</th>
+              <th>包含运算符（按优先级从高到低）</th>
+              <th>核心规则</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>引用运算符</td>
+              <td><code class="language-plaintext highlighter-rouge">:</code> <em class="color-gray">(区域）</em>、<code class="language-plaintext highlighter-rouge">,</code> <em class="color-gray">(联合）</em>、<code class="language-plaintext highlighter-rouge">空格</code> <em class="color-gray">(交叉）</em></td>
+              <td>先确定参与运算的单元格区域</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>算术运算符</td>
+              <td><code class="language-plaintext highlighter-rouge">^</code> <em class="color-gray">(乘方）</em>、<code class="language-plaintext highlighter-rouge">%</code> <em class="color-gray">(百分比）</em>、<code class="language-plaintext highlighter-rouge">*/</code>、<code class="language-plaintext highlighter-rouge">+-</code></td>
+              <td>优先级<code class="language-plaintext highlighter-rouge">^%</code> &gt; <code class="language-plaintext highlighter-rouge">*/</code> &gt; <code class="language-plaintext highlighter-rouge">+-</code></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>文本运算符</td>
+              <td><code class="language-plaintext highlighter-rouge">&amp;</code> <em class="color-gray">(连接）</em></td>
+              <td>仅1个，拼接文本/数值</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>比较运算符</td>
+              <td><code class="language-plaintext highlighter-rouge">=</code>、<code class="language-plaintext highlighter-rouge">&lt;&gt;</code>、<code class="language-plaintext highlighter-rouge">&lt;</code>、<code class="language-plaintext highlighter-rouge">&gt;</code>、<code class="language-plaintext highlighter-rouge">&lt;=</code>、<code class="language-plaintext highlighter-rouge">&gt;=</code></td>
+              <td>同优先级从左到右，返回逻辑值</td>
+            </tr>
+          </tbody>
+        </table>
+      </li>
+      <li></li>
+      <li>Excel 中不同类型运算符的优先级：
+        <ul>
+          <li>引用运算符（:）&gt; 算术运算符（%）&gt; 文本运算符（&amp;）&gt; 比较运算符（&lt;&gt;）。</li>
+          <li><em class="color-gray">如 =A1:B2% &amp; C1&lt;&gt;D1 表示 ① 先执行引用运算 A1:B2（确定单元格区域）；② 再执行算术运算 %（对区域内数值取百分比）；③  接着执行文本运算 &amp;（连接区域结果与 C1 的值）；④ 最后执行比较运算 &lt;&gt;（判断连接后的文本与 D1 是否不等）</em></li>
+          <li>算术运算符中的优先级为 <code class="language-plaintext highlighter-rouge">^%</code> &gt; <code class="language-plaintext highlighter-rouge">*/</code> &gt; <code class="language-plaintext highlighter-rouge">+-</code>，其中 ^ 和 % 优先级一样</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">单元格的引用</code>
+    <ul>
+      <li>
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align: center">类型</th>
+              <th style="text-align: center">书写规则</th>
+              <th style="text-align: center">特点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align: center">相对引用</td>
+              <td style="text-align: center"><code class="language-plaintext highlighter-rouge">C1=A1+B1</code></td>
+              <td style="text-align: center">全部变化，如求C2时，C2=A2+B2</td>
+            </tr>
+            <tr>
+              <td style="text-align: center">绝对引用</td>
+              <td style="text-align: center"><code class="language-plaintext highlighter-rouge">C1=$A$1+$B$1</code></td>
+              <td style="text-align: center">全部不变，如求C2时，C2=<code class="language-plaintext highlighter-rouge">$A$1+$B$1</code></td>
+            </tr>
+            <tr>
+              <td style="text-align: center">混合引用</td>
+              <td style="text-align: center"><code class="language-plaintext highlighter-rouge">C1=$A1+B$1 </code></td>
+              <td style="text-align: center">部分变化，如求C2时，C2=<code class="language-plaintext highlighter-rouge">$A2+B$1</code></td>
+            </tr>
+            <tr>
+              <td style="text-align: center">三维引用</td>
+              <td style="text-align: center"><code class="language-plaintext highlighter-rouge">C1=Sheet1!A1+[工作簿1]Sheet1!B1</code></td>
+              <td style="text-align: center">跨工作簿，当前工作簿中的Sheet1工作表中的A1单元格和<strong>工作簿1.xlsx</strong>工作簿中Sheet1工作表中的B1单元格相加</td>
+            </tr>
+          </tbody>
+        </table>
+      </li>
+      <li>直接选中A1后按<code class="language-plaintext highlighter-rouge">F4</code>可以快速切换不同的引用类型</li>
+    </ul>
+  </li>
+  <li><a href="/ipt/17779880627" target="_blank">Excel 中高频考查函数汇总</a></li>
+</ul>
+
+<details class="toggle">
+  <summary class="toggle-button">例题</summary>
+  <div class="box-detail">
+    
+    <img src="https://img.gorpeln.top/rk/ipt/ipt_1_008.png" alt="" title="选择A" />        
+    <img src="https://img.gorpeln.top/rk/ipt/ipt_1_009.png" alt="" title="选择C" />              
+    <img src="https://img.gorpeln.top/rk/ipt/ipt_1_010.png" alt="" title="选择B" />              
+
+  </div>
+</details>
+
+<h3 id="演示文稿ppt">演示文稿（PPT）</h3>
+<ul>
+  <li>演示文稿另存为类型
+    <ul>
+      <li>PowerPoint <code class="language-plaintext highlighter-rouge">演示文稿</code> (.pptx)</li>
+      <li>PowerPoint <code class="language-plaintext highlighter-rouge">放映文稿</code> (.ppsx)：只读的放映文件</li>
+      <li>PowerPoint <code class="language-plaintext highlighter-rouge">图片演示文稿</code> (.pptx)：内容固化为图片的 PPTX 文件</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">基本构成</code>：演示文稿 - 幻灯片 - 对象</li>
+  <li>功能<code class="language-plaintext highlighter-rouge">选项卡</code>
+    <ul>
+      <li>开始：字体、段落、查找替换</li>
+      <li>插入：图片、表格、艺术字、页眉页脚、文本框、音频、视频、超链接、动作、日期和时间、幻灯片编号</li>
+      <li>设计：整体风格；页面设置、幻灯片大小 <em class="color-gray">(4:3 16:9）</em></li>
+      <li>切换：换页风格；</li>
+      <li>动画：对象动效；</li>
+      <li>幻灯片放映：放映 <em class="color-gray">(从头、当前页、演示者）</em>、放映到主要显示器</li>
+      <li>审阅：检查、校对、批注、保护</li>
+      <li>视图：视图 <em class="color-gray">(普通、幻灯片浏览、阅读视图、放映视图、备注页）</em>、母版 <em class="color-gray">(幻灯片、讲义、备注）</em>
+        <ul>
+          <li><em class="color-gray">幻灯片浏览视图：可以在一个界面上显示多个幻灯片的缩略图</em></li>
+          <li><em class="color-gray">备注页视图：用于输入和编辑作者的备注信息</em></li>
+          <li><em class="color-gray">阅读视图：适应窗口大小预览幻灯片动态播放效果</em></li>
+          <li><em class="color-gray">母版视图：不显示幻灯片内容，只显示幻灯片格式结构</em></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>在演示文稿中，插入<code class="language-plaintext highlighter-rouge">超链接</code>时，所链接的目的可以是：
+    <ul>
+      <li>① 演示文稿内的某页幻灯片。不能链接到某张幻灯片中的某个对象</li>
+      <li>② 外部文件 <em class="color-gray">(如Word 、Excel、图片等）</em></li>
+      <li>③ 网址、邮件</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">PPT打印</code>：
+    <ul>
+      <li>打印版式 <em class="color-gray">(整页幻灯片、备注页、大纲：只有文字、讲义：一张纸上多页幻灯片）</em></li>
+      <li>讲义：讲义打印形式常用于观众参考PPT文件 <em class="color-gray">(1张幻灯片、2张幻灯片、3张幻灯片）</em></li>
+    </ul>
+  </li>
+  <li>模板、母版、版式
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">模板</code>：是预先设计好的演示文稿框架，包含配色方案、母版、字体样式等内容，能帮助用户快速生成风格统一的演示文稿。<em class="color-gray">是别人做好的一整套PPT，可以直接拿来用</em></li>
+      <li><code class="language-plaintext highlighter-rouge">母版</code>：是控制整个演示文稿统一风格的“总控制台”，包含了字体样式、配色方案、背景、页眉页脚等全局设置。<em class="color-gray">改一次，所有页面都会改变</em>；幻灯片母版、讲义模板、备注母版</li>
+      <li><code class="language-plaintext highlighter-rouge">版式</code>：母版中单页的布局结构。<em class="color-gray">ppt中单张页面是幻灯片，不是版式，母版中的单页布局方案才是版式</em></li>
+    </ul>
+  </li>
+  <li>使用模板新建文件时，主要有<code class="language-plaintext highlighter-rouge">最近使用的模板</code>、<code class="language-plaintext highlighter-rouge">模板类别</code>与office.com模板三种。</li>
+  <li>空白幻灯片中，可以直接插入图片、表格、文本框，不能直接插入文字，要插入文字必须先插入一个文本框</li>
+</ul>
+
+<h3 id="数据库管理系统access">数据库管理系统（Access）</h3>
+<ul>
+  <li>关系：就是表，是二维表格结构，包含行和列</li>
+  <li>元组：就是行，是表中一行数据，代表一个具体的记录</li>
+  <li>属性：就是列，是表中一列数据，代表数据的一个特征</li>
+  <li>关系模式：是表的结构定义，定义了表有哪些属性，每个属性的数据类型等</li>
+  <li>主键：用来唯一标识元组的属性</li>
+  <li>外键：用来建立两个表之间关联的属性</li>
+  <li>元组域：是属性的取值范围，比如年龄的域是0-120</li>
+  <li>关系中不能出现相同的记录和字段（列名），关系中的行、列次序可以任意交换</li>
+  <li>数据模型
+    <ul>
+      <li>层次模型：用树型结构表示实体及其之间的关系</li>
+      <li>网络模型：用网络结构表示实体及其之间的关系</li>
+      <li>关系模型：用二维表结构来表示实体及其之间的关系</li>
+      <li>面向对象数据模型：用对象、类型、继承和方法等基本面向对象技术构造的实体及其之间的联系。</li>
+    </ul>
+  </li>
+  <li>Access数据库
+    <ul>
+      <li>表：存放原始数据</li>
+      <li>查询：就是查询，筛选统计数据，视图定义就是查询语句。在access中叫查询，在其他数据库叫视图</li>
+      <li>窗体：可视化录入改数据</li>
+      <li>报表：排版打印输出数据</li>
+    </ul>
+  </li>
+  <li>单个用户使用的数据视图的描述属于外模式，全局是概念模式，底层存储是内模式</li>
+</ul>
+
+<h3 id="计算机系统基础知识">计算机系统基础知识</h3>
+<ul>
+  <li>计算机的<code class="language-plaintext highlighter-rouge">诞生</code>
+    <ul>
+      <li>1946年，在美国宾夕法尼亚大学，诞生了世界上第一台现代电子数字计算机<code class="language-plaintext highlighter-rouge">ENIAC</code>。</li>
+    </ul>
+  </li>
+  <li>计算机的<code class="language-plaintext highlighter-rouge">发展历程</code>
+    <ul>
+      <li>第一代：<code class="language-plaintext highlighter-rouge">电子管</code>，无存储结构，机器语言 / 汇编语言，用于科学计算</li>
+      <li>第二代：<code class="language-plaintext highlighter-rouge">晶体管</code>，出现操作系统概念，高级语言</li>
+      <li>第三代：<code class="language-plaintext highlighter-rouge">集成电路</code>，结构化、通用化，运算速度大幅提升</li>
+      <li>第四代：<code class="language-plaintext highlighter-rouge">大规模、超大规模集成电路</code>（半导体），微型化、网络化、智能化，个人计算机普及</li>
+      <li>第五代：人工智能计算机，智能化、自然语言交互，面向未来</li>
+    </ul>
+  </li>
+  <li>计算机的基本工作原理
+    <ul>
+      <li>指令与指令系统
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">指令</code>：计算机硬件可直接识别和执行的二进制代码，是操作命令；主要包括操作码和地址码</li>
+          <li><code class="language-plaintext highlighter-rouge">数据</code>：是计算机执行指令时的操作对象</li>
+          <li><code class="language-plaintext highlighter-rouge">指令和数据</code>：二者均以二进制形式存储，存于同一存储器（主存）的不同地址单元，CPU/计算机运行是取指周期 - 执行周期 - 取指周期 - 执行周期 循环的，在取指周期内取到的是指令，执行周期取到的是数据</li>
+          <li><code class="language-plaintext highlighter-rouge">指令系统</code>：一台计算机能识别的全部指令集合</li>
+          <li>指令系统分类：
+            <ul>
+              <li><code class="language-plaintext highlighter-rouge">RISC</code>：精简指令集计算机</li>
+              <li><code class="language-plaintext highlighter-rouge">CISC</code>：复杂指令集计算机</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><code class="language-plaintext highlighter-rouge">进制</code>转换
+        <ul>
+          <li>十进制转 R 进制：短除法</li>
+          <li>不同进制大小比较：统一转十进制</li>
+          <li>B：二进制；O/Q：八进制；D：十进制；H：十六进制</li>
+          <li>BCD 是一种编码方式：用 4 位二进制数来表示 1 位十进制数（0-9），四位二进制数最大不能是1111 最大只能是1001，大于1001的被称为非法码或禁用码。<em class="color-gray">如 (10010101)BCD = 95</em></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>计算机的应用领域
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">科学计算</code>：最早的应用领域	，<strong>科研</strong> <em class="color-gray">如：气象预报、地震探测、导弹轨迹、原子物理计算</em></li>
+      <li><code class="language-plaintext highlighter-rouge">过程控制</code>：实时监控、调节生产，<strong>流水线、调度</strong> <em class="color-gray">如：生产流水线控制、运输行李调度、工业自动化</em></li>
+      <li><code class="language-plaintext highlighter-rouge">数据处理</code>：应用比例最大，<strong>应用系统</strong> <em class="color-gray">如：银行账务、人事管理、文字编辑系统、办公自动化</em></li>
+      <li><code class="language-plaintext highlighter-rouge">网络应用</code>：互联网服务 <em class="color-gray">如：电子商务、远程办公、信息浏览</em></li>
+      <li><code class="language-plaintext highlighter-rouge">人工智能</code> (AI)：模拟人类智能 <em class="color-gray">如：指纹识别、人脸识别、专家系统、人机对弈、机器人</em></li>
+      <li><code class="language-plaintext highlighter-rouge">辅助系统</code>：人机交互工具 <em class="color-gray">如：CAD（辅助设计）、CAM（辅助制造）、CAI（辅助教学）、CIMS（集成制造）</em></li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="计算机网络基础">计算机网络基础</h3>
+<ul>
+  <li>ARPANET是世界上最早的计算机网络</li>
+  <li>网络的<code class="language-plaintext highlighter-rouge">功能</code>：数据通信、资源共享、提高可靠性、分布式处理、负载均衡。</li>
+  <li>网络的<code class="language-plaintext highlighter-rouge">组成</code> <em class="color-gray">(三要素）</em>：
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">资源子网</code>：是计算机网络中面向用户的部分，由用户的主机和终端组成 <em class="color-gray">代表：手机、电脑、服务器。</em></li>
+      <li><code class="language-plaintext highlighter-rouge">通信子网</code>：是计算机网络中负责数据通信传输的部分，由通信设备、通信线路等组成 <em class="color-gray">代表：路由器、交换机、光纤、双绞线、无线信号。</em></li>
+      <li><code class="language-plaintext highlighter-rouge">网络协议</code>：数据交换过程中需要遵守的规则或约定 <em class="color-gray">代表：TCP/IP 协议族、HTTP 协议。</em>，包括语法语义和时序</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">传输介质</code>特性：
+    <ul>
+      <li>有线：
+        <ul>
+          <li>同轴电缆：传输电信号，多用于有线电视网</li>
+          <li>双绞线：传输电信号，分 STP（屏蔽）/UTP（非屏蔽），最常用。</li>
+          <li>光纤：传输光信号，速率高、抗干扰强、安全。</li>
+        </ul>
+      </li>
+      <li>无线：
+        <ul>
+          <li>无线电：广播、导航。</li>
+          <li>微波：卫星通信。</li>
+          <li>红外线 ：传输距离有限，易受环境干扰，不允许有障碍物</li>
+          <li>激光：射线污染，多用于特殊环境，不能传输模拟信号</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>常用<code class="language-plaintext highlighter-rouge">通信设备</code>对比
+    <ul>
+      <li>网卡 <em class="color-gray">(网络适配器）</em>：主机与网络之间的接口设备（上网必备）。</li>
+      <li>中继器/集线器Hub：工作在物理层，再生放大信号，扩展距离。<em class="color-gray">中继器和集线器的主要功能都是放大网络信号，延长传输距离，中继器是一对一，集线器是一对多</em></li>
+      <li>网桥/交换机 Switch：工作在数据链路层，依据MAC地址转发数据（局域网内）。<em class="color-gray">交换机功能和网桥几乎一样，只是网桥是两个端口，而交换机是多端口的</em></li>
+      <li>路由器 Router：工作在网络层，依据IP地址转发数据包（连接不同网络）。</li>
+      <li><em class="color-gray">中继器/集线器 可以连接所有设备形成一个局域网，所有设备在同一网段（看子网掩码，如果子网掩码是255.255.255.0，说明IP地址前三位一致的就是同一个网段），只有一个冲突域（也就是同一时间只能有一个设备通信）；网桥/交换机 可以使同一网段设备分成多个冲突域，实现过程是不同设备不再广播式通信，而是统一传递给交换机，交换机从中调度；路由器主要是可以连接不同局域网。</em></li>
+    </ul>
+  </li>
+  <li>开放式系统互联七层模型（<code class="language-plaintext highlighter-rouge">OSI七层模型</code>） <em class="color-gray">(从上到下）</em>
+    <ul>
+      <li>应用层 Application ：用户操作、软件交互（微信/浏览器/文件传输） <em class="color-gray">所有应用软件协议：HTTP、HTTPS、FTP、SMTP、DNS</em></li>
+      <li>表示层 Presentation ：翻译、加密、解密、压缩、格式转换</li>
+      <li>会话层 Session ：管理通信过程，建立/维持/断开通信会话</li>
+      <li>传输层 Transport ：提供两个端系统之间的可靠通信，TCP、UDP <em class="color-gray">TCP：可靠、连接、三次握手；UDP：快速、无连接、直播/语音</em></li>
+      <li>网络层 Network ：IP 地址、路由器<code class="language-plaintext highlighter-rouge">IP、ICMP、IGMP、IPX、ARP</code></li>
+      <li>数据链路层 Data Link ：MAC 地址、网桥、交换机、网卡。</li>
+      <li>物理层 Physical ：网线、光纤、中继器、集线器。</li>
+      <li><img src="https://img.gorpeln.top/rk/ipt/ipt_1_013.jpg" alt="OSI 七层模型" /></li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">TCP/IP模型</code>将网络划分为应用层、传输层、网络层、主机网络层（网络接口层）</li>
+  <li>计算机<code class="language-plaintext highlighter-rouge">网络的分类</code>
+    <ul>
+      <li>按 覆盖范围/<code class="language-plaintext highlighter-rouge">距离</code>/网络结点分布 划分
+        <ul>
+          <li>局域网 LAN <em class="color-gray">(Local Area Network）</em>：范围小（通常几百米内），覆盖 1 座大楼、校园，如 WLAN（无线局域网），传输速率高</li>
+          <li>城域网 MAN <em class="color-gray">(Metropolitan Area Network）</em>：覆盖 1 个城市、地区，是 LAN 的延伸</li>
+          <li>广域网 WAN <em class="color-gray">(Wide Area Network）</em>：远距离连接，跨城市 / 国家，互连不同的 LAN 和 MAN，如互联网</li>
+          <li>个域网 PAN <em class="color-gray">(Personal Area Network）</em>：个人设备无线互联，范围约10m 左右，如蓝牙、NFC</li>
+        </ul>
+      </li>
+      <li>按 <code class="language-plaintext highlighter-rouge">拓扑结构</code> 划分
+        <ul>
+          <li>总线型：所有节点挂在一条总线上，结构简单、建网容易、成本低，总线故障会导致所有节点异常，节点和总线是并联关系。</li>
+          <li>环形：节点首尾相连成闭合环，使用令牌传递，无冲突、传输稳定，但其中一个节点故障，会导致整个环路异常，节点和环路是串联的。</li>
+          <li>星形：所有节点连到中心交换机（核心节点），结构简单、易维护、易扩容，但是中心节点要求高</li>
+          <li>树形：星形的扩展，分层级的树状结构，易于扩展、故障隔离容易，根节点性能要求高</li>
+          <li>网状：节点两两互连（分布式），可靠性极高、冗余多、资源共享方便，结构复杂、成本高、维护难</li>
+          <li>复合型：多种拓扑混合（如星形 + 网状），兼顾可靠性与扩展性，设计复杂</li>
+          <li><a href="https://img.gorpeln.top/rk/ipt/ipt_1_011.png">拓扑结构图</a></li>
+        </ul>
+      </li>
+      <li>按<code class="language-plaintext highlighter-rouge">交换方式</code>划分
+        <ul>
+          <li>电路交换：通信前建立物理链路，通信后释放；独占链路，实时好，<em class="color-gray">如 电话网、早期语音通信</em></li>
+          <li>报文交换：是一种数字化网络，整个报文完整存储 - 转发，逐节点传递；完整转发，延迟大，<em class="color-gray">如 早期电报、非实时数据传输</em></li>
+          <li>分组交换：报文拆成小分组，存储 - 转发，独立路由；拆包转发，效率高，<em class="color-gray">如 互联网、现在主流数据通信</em></li>
+        </ul>
+      </li>
+      <li>其他划分方式
+        <ul>
+          <li>按<code class="language-plaintext highlighter-rouge">通信方式</code>划分
+            <ul>
+              <li>点对点传输网络：一对一通信，需路由选择，如网状网、广域网。</li>
+              <li>广播式传输网络：一对多通信，一个节点发送，所有节点接收，如总线型、WLAN。</li>
+            </ul>
+          </li>
+          <li>按<code class="language-plaintext highlighter-rouge">服务方式</code>划分
+            <ul>
+              <li>C/S 模式（Client/Server）：客户端 - 服务器，客户端主动请求，服务器响应，如 QQ、游戏客户端。</li>
+              <li>B/S 模式（Browser/Server）：浏览器 - 服务器，无需安装客户端，通过浏览器访问，如网页、OA 系统。</li>
+              <li>对等网（P2P，Peer-to-Peer）：节点地位平等，既是客户端也是服务器，如 BT 下载、区块链。</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><code class="language-plaintext highlighter-rouge">IP地址</code>分四节，通过第一节的大小判断这个ip是A、B、C、D中的那一类
+        <ul>
+          <li>A类：要以0开头，即最大为01111111，十进制为127，127开头的是回环地址不算它，也就是第一节要在0-126之间，如 11.22.0.34 就是A类IP地址。</li>
+          <li>B类：要以10开头，最大为10111111，也就是128-191</li>
+          <li>C类：要以110开头，最大11011111，也就是192-223</li>
+          <li>D类：要以1110开头，最大11101111，也就是224-239</li>
+          <li>E类：240-255，为保留</li>
+          <li>A类B类C类，三类都包括网络地址和主机地址，在全球进行分配；D类为组播地址，不分网络地址和主机地址，一般用于一对多的场景，E类为保留地址</li>
+        </ul>
+      </li>
+      <li>物联网的结构分为感知层、网络层、应用层三个层次。</li>
+      <li>云计算服务模式
+        <ul>
+          <li>基础设施即服务（IaaS）：就像租了一个空的机房/服务器，可以部署任意软件，如 阿里云ECS</li>
+          <li>平台即服务（PaaS）：就像租了一个现成的开发/运行平台，可以部署一类软件，如 阿里云弹性Web托管</li>
+          <li>软件即服务（SaaS）：直接用一个现成的在线软件，只是一个软件，如 钉钉</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="信息安全与法律法规">信息安全与法律法规</h3>
+<ul>
+  <li>信息安全<code class="language-plaintext highlighter-rouge">基本内容</code>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">实体安全</code>：主要侧重保护硬件设备不受自然或人为破坏。终端设备、网络设备、机房环境（防火、防水、防静电）</li>
+      <li><code class="language-plaintext highlighter-rouge">运行安全</code>：侧重系统运行过程中的稳定性、可用性。如防病毒、防攻击、备份和恢复等。</li>
+      <li><code class="language-plaintext highlighter-rouge">信息资产安全</code>：确保信息系统资源和信息资源不受自然、人为有害因素的威胁与危害。数据、文档、软件、配置等核心资产；</li>
+      <li><code class="language-plaintext highlighter-rouge">人员安全</code>：侧重对人员的管理、安全意识等。用户权限、操作规范、防内部泄露（软考核心考点：<strong>人是最薄弱环节</strong>）</li>
+    </ul>
+  </li>
+  <li>信息安全<code class="language-plaintext highlighter-rouge">基本要素</code>
+    <ul>
+      <li>发送方身份：<code class="language-plaintext highlighter-rouge">真实性</code>（是指信息内容真实可靠，能对信息的来源进行判断）</li>
+      <li>发送方服务信息：<code class="language-plaintext highlighter-rouge">机密性</code>（信息不泄露给非授权用户、实体）、<code class="language-plaintext highlighter-rouge">完整性</code>（要求数据未经授权不能进行改变，存储或传递过程中不能被修改或者破坏）、<code class="language-plaintext highlighter-rouge">可用性</code>（要求可被授权的实体访问并按需求使用）</li>
+      <li>维权保护：<code class="language-plaintext highlighter-rouge">不可抵赖性</code>（是指通过技术和责任机制，防止用户否认其行为）、<code class="language-plaintext highlighter-rouge">可控性</code>（要求对内容及传播具有控制能力，比如设置访问控制）、<code class="language-plaintext highlighter-rouge">可审查性</code>（要求能为出现网络安全问题提供调查依据和手段）</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">秘密等级</code>
+    <ul>
+      <li>绝密是最重要的国家秘密，泄露会使国家的安全和利益遭受特别严重的损害。</li>
+      <li>机密是重要的国家秘密，泄露会使国家的安全和利益遭受严重的损害。</li>
+      <li>秘密是一般的国家秘密，泄露会使国家的安全和利益遭受损害。</li>
+    </ul>
+  </li>
+  <li>信息系统的<code class="language-plaintext highlighter-rouge">安全等级</code>分为五个等级：依次对应日常的等保1-5级
+    <ul>
+      <li>用户自主保护级：自己管</li>
+      <li>系统审计保护级：有系统日志，可以追踪所有操作</li>
+      <li>安全标记保护级：分等级，不同权限访问不同内容</li>
+      <li>结构化保护级：有防护，能自动发现异常，4级保证系统不被攻击</li>
+      <li>访问验证保护级：多重防护，被攻击也能自动恢复，5级就算被攻击也能保证系统正常运行，完全不受影响</li>
+    </ul>
+  </li>
+  <li>计算机病毒<code class="language-plaintext highlighter-rouge">特性</code>：传播性、隐蔽性、潜伏性、可激发性、破坏性</li>
+  <li>计算机<code class="language-plaintext highlighter-rouge">病毒的分类</code>
+    <ul>
+      <li>连接对象
+        <ul>
+          <li>源码型病毒：攻击高级语言的源程序代码，在编译前插入病毒代码</li>
+          <li>入侵型病毒：用自身代码替换正常程序中的部分模块，寄生在宿主程序内</li>
+          <li>操作系统型病毒：攻击操作系统核心，替换的系统模块</li>
+          <li>外壳型病毒：寄生在宿主程序“外壳”（开头或结尾），不替换内部模块，易被查杀</li>
+        </ul>
+      </li>
+      <li>传染方式
+        <ul>
+          <li>引导区病毒：感染磁盘引导扇区，开机系统启动时加载</li>
+          <li>文件型病毒：感染可执行文件（.com、.exe），程序运行时启动</li>
+          <li>混合型病毒：兼具引导区和文件型</li>
+          <li>宏病毒：感染office文档</li>
+        </ul>
+      </li>
+      <li>寄生方式/行为特征
+        <ul>
+          <li>病毒：通过自身复制到其他程序中传染其他程序，破坏目标程序，必须寄生宿主程序</li>
+          <li>蠕虫：以消耗系统资源为主，一般不需要宿主程序</li>
+          <li>木马：与外界沟通，常见于盗号、远程控制，一般伪装成正常程序</li>
+          <li>逻辑炸弹：当满足指定的条件是就会引发恶意功能，一般不具有传染性</li>
+          <li>其他：垃圾邮件、广告、僵尸、洪流</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="信息处理技术基础知识">信息处理技术基础知识</h3>
+<ul>
+  <li>信息和数据
+    <ul>
+      <li>数据是信息的载体，信息是数据的内涵</li>
+      <li>信息是客观世界各种事物变化和特征的反应</li>
+      <li>信息、物质、能量、智能是四大资源</li>
+      <li>信息必须依附于某种载体进行传输</li>
+      <li>信息就是通过数据所提炼出的有价值的内容</li>
+    </ul>
+  </li>
+  <li>信息的<code class="language-plaintext highlighter-rouge">特征</code>
+    <ul>
+      <li>普遍性：只要有事物存在，就必然存在信息。</li>
+      <li>客观性：信息是客观现实的反应，不随人的主观意识而改变。</li>
+      <li>识别性：信息可以通过人的感官、仪器、设备等感知、识别、分辨出来。</li>
+      <li>动态性：事物在不断变化，对应的信息也随时发生变化，不是静止不变的。</li>
+      <li>时效性：信息的价值随时间推移逐渐降低甚至消失，只有在有效时间内使用才有价值。</li>
+      <li>传递性：信息可以脱离原事物，通过各种媒介在人与人、人与物、物与物之间传播、输送。</li>
+      <li>共享性：同一信息可以在同一时间被多个主体公有，不会因为共享而损耗。</li>
+      <li>价值性：信息是一种可利用的无形资源，能为决策、生产、学习、研究带来实用价值和经济价值。</li>
+      <li>不完全性：人们获取的信息往往只是局部、片面的，很难一次性掌握事物全部完整信息。</li>
+      <li><img src="https://img.gorpeln.top/rk/ipt/ipt_1_012.jpg" alt="信息的主要特征" /></li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">信息技术</code>的五大特征
+    <ul>
+      <li>数字化：信息处理的基础，所有信息转化为二进制</li>
+      <li>高速和大容量化：处理速度更快，存储容量更大</li>
+      <li>智能化：模拟或扩展人类智能</li>
+      <li>综合化与网络化：多技术融合，全球信息网络形成</li>
+      <li>柔性化：系统能灵活适应不同的处理需求和环境变化</li>
+    </ul>
+  </li>
+  <li>信息技术主要有四类：感测与识别技术、信息传递技术、信息处理和再生技术、信息施用技术</li>
+  <li>信息化的层次分为：产品信息化、企业信息化、产业信息化、国民经济信息化、社会生活信息化</li>
+  <li>信息化社会建设的基础是信息技术，核心是信息资源，支柱是信息产业</li>
+  <li>信息系统的基本功能包括：输入、存储、处理、输出、控制</li>
+  <li>常见的<code class="language-plaintext highlighter-rouge">信息系统</code>
+    <ul>
+      <li>CRM：客户关系管理，管客户，保留存</li>
+      <li>SCM：供应链管理，管供应链，提效率</li>
+      <li>ERP：企业资源计划，管企业全资源，统流程</li>
+      <li>CAM：计算机辅助制造，用计算辅助制造，提精度</li>
+    </ul>
+  </li>
+  <li>信息处理
+    <ul>
+      <li>定义：信息处理是人们对已有信息进行分类、加工、提取、分析和思考的过程。</li>
+      <li>要求：信息处理的要求包括及时、准确、适用、经济、安全。<em class="color-gray">适用性要求既不能纳入过多的无关的数据，也不要缺失关键数据；既不要过于简化，也不要过于繁琐</em></li>
+    </ul>
+  </li>
+  <li>信息处理的基本过程
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">信息需求分析</code>：明确分析目的与框架，确定分析的问题，以及需要得出的结论。</li>
+      <li><code class="language-plaintext highlighter-rouge">信息收集</code>：数据收集是信息处理全过程中最耗时、成本最高的阶段。<em class="color-gray">全过程里最耗时：数据收集</em>，数据收集：原始数据和二手数据都应该被收集的
+        <ul>
+          <li>信息收集流程：制定收集计划 - 设计提纲和表格 - 明确数据源和收集方法 - 实施收集 - 整理成果</li>
+          <li>信息收集的原则：全面性原则、准确性原则、时效性原则、尊重提供者原则</li>
+        </ul>
+      </li>
+      <li><code class="language-plaintext highlighter-rouge">信息加工</code>：指将收集到的信息按照一定的顺序和方法进行分类、编码、存储、处理和传送的过程。
+        <ul>
+          <li>数据<code class="language-plaintext highlighter-rouge">清洗与整理</code>（<code class="language-plaintext highlighter-rouge">数据整顿</code>）：数据整顿是数据处理阶段内最耗时的核心工作。<em class="color-gray">处理阶段内部最耗时：数据整理（清洗）。</em>
+            <ul>
+              <li>筛选和判别：客观选取，不主观</li>
+              <li>分类和排序：方便检索、查找</li>
+              <li>转换与补缺：统一格式、去重、纠错、补全</li>
+            </ul>
+          </li>
+          <li>数据<code class="language-plaintext highlighter-rouge">分析与研究</code>：发现问题、提出解决方案；技术含量高，需要用到各种分析工具</li>
+        </ul>
+      </li>
+      <li>信息加工完成后，分两个并列方向：
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">信息存储</code>：不影响数据本身价值
+            <ul>
+              <li>数据检索：基于内容/关键字的检索，不考虑具体存储位置</li>
+            </ul>
+          </li>
+          <li><code class="language-plaintext highlighter-rouge">信息传递</code>：三要素，信源、信宿、信道</li>
+        </ul>
+      </li>
+      <li><code class="language-plaintext highlighter-rouge">信息输出与应用</code>（<code class="language-plaintext highlighter-rouge">数据呈现</code>）：数据可视化和撰写数据分析报告</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="操作系统">操作系统</h3>
+<ul>
+  <li>操作系统
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">分时</code>操作系统：将CPU的时间划分成若干片段，称为时间片。用户交互地向系统提出命令请求，接受每个用户的命令，采取时间片轮转方式处理服务请求，并通过交互方式在终端向用户显示结果。可以有效的提高资源利用率。unix、linux</li>
+      <li><code class="language-plaintext highlighter-rouge">实时</code>操作系统：能够在严格时间内完成对外部事件的响应和处理，系统的正确性不仅取决于计算的逻辑结果，还取决于产生结果的时间，具有高可靠性和及时性的操作系统。</li>
+      <li><code class="language-plaintext highlighter-rouge">网络</code>操作系统：基于计算机网络，在各种计算机操作系统之上，按照网络体系结构协议标准开发的系统软件，用于管理网络资源、提供网络服务、实现网络通信和资源共享。一般指服务器，个人电脑联网不属于网络操作系统。</li>
+      <li><code class="language-plaintext highlighter-rouge">批处理</code>操作系统：是指用户将一批作业提交给操作系统后就不再干预，由操作系统按照一定的规则自动、顺序的执行这批作业，以提高系统资源利用率和作业处理效率的操作系统。主要特征是用户脱机使用计算机。</li>
+      <li><code class="language-plaintext highlighter-rouge">分布式</code>操作系统：它将多台通过网络连接的独立计算机组织起来，对外呈现为一个统一的、透明的计算机系统，用户无需感知多台机器的存在，可像使用单机一样使用整个系统。它保持了网络操作系统的全部功能，而且还具有透明性、可靠性和高性能性。最大的区别是网络操作系统知道确切的网址，而分布式操作系统则不知道计算机的确切地址。</li>
+      <li><code class="language-plaintext highlighter-rouge">嵌入式</code>操作系统：通常包括与硬件相关的底层驱动软件、系统内核、设备驱动接口、通信协议、图形界面、标准化浏览器等。嵌入式操作系统负责嵌入式系统的全部软、硬件资源的分配，任务调度，控制、协调并发活动。特点是系统内核小、专用性强、多任务、高实时性、系统精简、需要开发工具和环境。</li>
+    </ul>
+  </li>
+  <li>win7控制面板中，管理工具包含为系统管理员提供的多种工具，包括安全、性能和服务配置。性能信息和工具用于查看系统的一些关键信息，并可进行调整视觉效果、调整索引选项、调整电源设置及打开磁盘清理等操作。</li>
+  <li>win系统中的磁盘碎片整理，是使每个文件或文件夹占用卷上连续的磁盘空间，合并卷上可用的空间使其成为连续的空闲区域，这样系统可以更有效的访问文件或文件夹，同时减少新文件出现碎片的可能性。</li>
+  <li>DOS是单用户、单任务的操作系统</li>
+  <li>Windows是单用户、多任务的操作系统</li>
+  <li>Unix和Linux是多用户、多任务的操作系统</li>
+  <li>win文件名要求
+    <ul>
+      <li>最长不能超过255个字符，中文、英文、数字都算1个</li>
+      <li>显示区分大小写，使用不区分大小写</li>
+      <li>不能以空格开头或结尾</li>
+      <li>不能出现<code class="language-plaintext highlighter-rouge">:/\&lt;&gt;*?|"</code></li>
+    </ul>
+  </li>
+  <li>win7系统中的图标主要包括：文件或文件夹、系统功能、快捷方式</li>
+</ul>
+
+<h3 id="其他">其他</h3>
+<ul>
+  <li>
+    <table>
+      <thead>
+        <tr>
+          <th>打印机类型</th>
+          <th>速度</th>
+          <th>噪音</th>
+          <th style="text-align: left">功能</th>
+          <th style="text-align: left">其他</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>针式打印机</td>
+          <td>最慢</td>
+          <td>最大</td>
+          <td style="text-align: left">发票、多联单</td>
+          <td style="text-align: left">色带</td>
+        </tr>
+        <tr>
+          <td>喷墨打印机</td>
+          <td>中等</td>
+          <td>最小</td>
+          <td style="text-align: left">大量文档、办公</td>
+          <td style="text-align: left">墨盒</td>
+        </tr>
+        <tr>
+          <td>激光打印机</td>
+          <td>最快</td>
+          <td>中等</td>
+          <td style="text-align: left">彩色、照片</td>
+          <td style="text-align: left">硒鼓/粉盒</td>
+        </tr>
+      </tbody>
+    </table>
+  </li>
+  <li>Windows <code class="language-plaintext highlighter-rouge">回收站</code>只管本地硬盘，U 盘、移动硬盘、网络盘里删除的文件不进回收站，是直接删除。</li>
+  <li>Word的<code class="language-plaintext highlighter-rouge">查找和替代</code>功能可以提高编辑效率，区分大小写、可以按照字体字号查找、不能以“公式”作为查找范围</li>
+  <li><code class="language-plaintext highlighter-rouge">筛选</code>（自动筛选）：不用排序，直接用，简单条件；<code class="language-plaintext highlighter-rouge">高级筛选</code>：要先写条件区域，复杂多条件，也不用先排序</li>
+  <li>信息技术处理员的<code class="language-plaintext highlighter-rouge">职责</code>是分析数据、提供建议，是没有权利决策的，管理者才能决策</li>
+  <li>英语单词
+    <ul>
+      <li>compress <em class="blur">压缩</em></li>
+      <li>cursor <em class="blur">光标</em></li>
+      <li>document <em class="blur">文档</em></li>
+      <li>e-commerce <em class="blur">电子商务</em></li>
+      <li>embedding <em class="blur">嵌入</em></li>
+      <li>graphic <em class="blur">图像</em></li>
+      <li>typical <em class="blur">典型</em></li>
+      <li>virus <em class="blur">病毒</em></li>
+      <li>pixel <em class="blur">像素</em></li>
+      <li>primary <em class="blur">主要</em></li>
+      <li>process <em class="blur">处理</em></li>
+      <li>shortcut <em class="blur">快捷方式</em></li>
+      <li>template <em class="blur">模版</em></li>
+      <li>virtual <em class="blur">虚拟的</em></li>
+      <li>virus <em class="blur">病毒</em></li>
+      <li>wireless <em class="blur">无线</em></li>
+    </ul>
+  </li>
+  <li>内存
+    <ul>
+      <li>RAM（随机存取存储器）：断电后内容会消失；随机存储器允许任意顺序访问器存储单元
+        <ul>
+          <li>SRAM（静态存储器）：集成度低，功耗高，一般用于cache缓存，访问速度快</li>
+          <li>DRAM（动态存储器）：集成度高，功耗低，一般用于主存</li>
+        </ul>
+      </li>
+      <li>ROM（只读存储器）：断电内容不会消失，一般用来存储BIOS设置等信息</li>
+    </ul>
+  </li>
+  <li>LCD属于液晶显示器，OLED有机发光显示器，led是灯的一种</li>
+  <li>word中出现红色波浪线表示可能存在拼写错误，出现绿色波浪线表示可能出现语法错误。</li>
+  <li>键盘Shift+↑ 可以向上选定一行。</li>
+  <li>在选定栏中（页面左边空白处）单击可以选中整行文字，双击可以选中整段文字。</li>
+  <li>按住Ctrl键不放，单击可以选中一个句子。</li>
+  <li>对齐方式有：左对齐、居中对齐、右对齐、两端对齐、分散对齐。</li>
+  <li>Word中，若想看文档导航窗口，则需要从视图按钮进入。</li>
+  <li>如果题目要求设置底纹，但是没有要求底纹颜色等信息，直接使用开始菜单中底纹按钮就行了，不用使用边框和底纹操作。操作路径： 选中文字 → 点击【开始】选项卡 → 在“字体”组中点击 “字符底纹” 按钮（图标通常是一个带方框的A）。</li>
+  <li>在软考 Excel 题目里，只要是 “占比、比重、比例”，一律要用百分比格式</li>
+  <li>PageUp 下移一屏 Ctrl + PageUp 上移一页</li>
+  <li>多媒体的特征
+    <ul>
+      <li>多样性：不再局限于文本、数值，还包括声音、图像、视频等</li>
+      <li>集成性：一是多媒体信息集成，二是多媒体设备的集成</li>
+      <li>交互性：用户可以参与、控制信息的处理和播放过程</li>
+      <li>实时性：音频、视频同步传播</li>
+      <li>非线性：改变了传统的读写模式，把内容以更灵活的方式呈现</li>
+    </ul>
+  </li>
+  <li>电脑开机后，主机箱喇叭长鸣，99%就是内存条异常。主机箱喇叭是独立设备，主要负责硬件自检时候发出声音，是无法播放其他声音的。</li>
+  <li>媒体
+    <ul>
+      <li>感觉媒体：如 引起听觉和视觉反应的声音和图像等</li>
+      <li>表示媒体：如 图像编码、文本编码、声音编码</li>
+      <li>表现媒体：
+        <ul>
+          <li>信息输入媒体：如鼠标、键盘</li>
+          <li>信心输出媒体：显示器、打印机</li>
+        </ul>
+      </li>
+      <li>存储媒体：如硬盘、光盘等</li>
+      <li>传输媒体：电话线、网线、光纤、红外线</li>
+    </ul>
+  </li>
+  <li>使用高级语言编写的程序是源程序，源程序编译后是目标程序，目标程序链接后是可执行程序。</li>
+  <li>Alt + Tab 快速切换不同程序</li>
+  <li>CPU包括控制器和运算器，控制器主要负责从内存中取指令和执行指令，算术逻辑单元是运算器的核心；</li>
+  <li>CPU关键性指标包括主频、字长、cache容量</li>
+  <li>内存关键性指标包括存储容量、存储周期、工作频率</li>
+  <li>硬盘关键性指标包括转速、容量、接口、缓存</li>
+  <li>国际标准：ISO 国家强制标准：GB 国家推荐标准：GB/T 行业标准：如农业NY 交通JT 企业标准：Q</li>
+  <li><strong>计算机硬件</strong>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">PS/2接口</code>：圆形 6 针设计，分为紫色（键盘专用）和绿色（鼠标专用），如今已逐渐被 USB 接口替代</li>
+      <li>视频传输接口：
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">VGA</code> 接口：老旧型；模拟视频接口，仅传输模拟视频信号，无音频传输功能，画质受线材和距离影响大</li>
+          <li><code class="language-plaintext highlighter-rouge">DVI</code> 接口：过渡型，渐淘汰；数字视频接口，仅传输数字视频信号，无音频传输功能，音频必须另外走线</li>
+          <li><code class="language-plaintext highlighter-rouge">HDMI</code> 接口：主流型；数字音视频传输接口，支持音视频同步传输</li>
+        </ul>
+      </li>
+      <li><code class="language-plaintext highlighter-rouge">RJ-45</code>接口：有线网络接口</li>
+      <li><img src="https://img.gorpeln.top/rk/ipt/ipt_1_001.png" alt="接口图片" /></li>
+    </ul>
+  </li>
+  <li><strong>软件操作</strong>
+    <ul>
+      <li>Ctrl + 空格 ：中英文切换，搜狗输入法直接按Shift就行了</li>
+      <li>Ctrl + Shift ：切换不同输入法</li>
+      <li>Shift + 空格 ：切换全角、半角</li>
+    </ul>
+  </li>
+</ul>
+<details class="toggle">
+  <summary class="toggle-button">例题</summary>
+  <div class="box-detail">
+    
+    <img src="https://img.gorpeln.top/rk/ipt/ipt_1_002.png" alt="鼠标的功能" title="选择D" />        
+
+  </div>
+</details>
+
+
+        
+    </article>
+</div>
+<div class="copyright">
+    
+    <div class="custom-font">最后编辑于：2026-11-17</div>
+    
+    <div class="custom-font">本文链接：<a href="/ipt/17776331427" class='articleLink'>https://gorpeln.top/ipt/17776331427</a></div>
+    <div class="custom-font">如有任何知识产权、版权问题或理论错误，还请指正。转载请附上原文出处链接。</div>
+</div>
+</div>
+<div class="prevandnext">
+    
+    <div>
+        <span class="custom-font">上一篇 ：</span><a href="/article/17754788856" title="免费搭建网页归档库 Web Archive" class="custom-font" target="_blank">免费搭建网页归档库 Web Archive</a>
+    </div>
+    
+    
+    <div>
+        <span class="custom-font">下一篇 ：</span><a href="/ipt/17779880627" title="Excel 中高频考查函数汇总" class="custom-font" target="_blank">Excel 中高频考查函数汇总</a>
+    </div>
+    
+</div>
+<div class="livere waline-box">
+    <div id="waline"></div>
+</div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右边栏 二维码、主题、返回顶部 -->
+    <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+      <div class="themeModel" id="themeModel"></div>
+      <div class="qrcode" id="qrcodeBtn" onclick="createQrcode('/ipt/17776331427')"></div>
+      <div class="qrcodeImg" id="qrcode"></div>
+      <div id="backtotop"><a href="#"><div class="bttbg"></div></a></div>
+    </div>
+
+    <!-- search  搜索 -->
+    <div class="cb-search-tool" id="cb-close-btn">
+        <input type="text" class="form-control cb-search-content" id="cb-search-content" style="position: fixed; top: 6em" placeholder="文章标题 日期 标签" />
+    </div>
+    <!-- 手机菜单 mune -->
+     <header class="site-header-menu">
+  <ul class="menuNav">
+    <li class="menuBtn" style="border-top: 0 solid #aaa">
+      <i class="fas fa-stream fa-fw" style="color: white; font-size: 14px; font-weight: 400"></i>
+      <ul class="sub-nav">
+        <li style="border-radius: 8px 8px 0 0"><a href="/"><i class="fas fa-home fa-fw"></i>首页</a></li>
+        <li><a href="/archives"><i class="fas fa-archive fa-fw"></i>归档</a></li>
+        <li><a href="/nav"><i class="fas fa-globe-asia fa-fw"></i>导航</a></li>
+        <li><a href="/links"><i class="fas fa-comment-dots fa-fw"></i>友链</a></li>
+        <li><a href="/about"><i class="fas fa-user fa-fw"></i>关于</a></li>
+        <li><div id="themeModelOfmobile"><i class="fas fa-moon fa-fw"></i>黑夜</div></li>
+        <li><a href="https://www.travellings.cn/go.html" class="safe-item-auto-load"><i class="fas fa-subway fa-fw"></i>开往</a></li>
+        <li style="border-radius: 0 0 8px 8px"><a id="cb-search-btn-two" class="safe-item-auto-load"><i class="fas fa-search fa-fw"></i>搜索</a></li>
+      </ul>
+    </li>
+  </ul>
+</header>
+ 
+    <!-- footer -->
+    <footer class="site-footer">
+
+    <div class="img-container">
+        <img src="https://img.gorpeln.top/p/footer_girl.png" class="girlImg" alt="底部图片">
+    </div>
+    <div id="htmer_time" class="runTime" onmouseover="over(this)" onmouseout="out(this)" onclick="clickHandler(this)">隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本</div>
+    <div class="footerDes">
+        <div class="post-margin">
+            ©2015 - <text id="currentYear"></text> gorpeln 版权所有 ·
+            <a href="http://beian.miit.gov.cn/" class="footer-item">
+                <img src="/assets/img/footer_beian.png" style="height: 16px" class="footerImg" />京ICP备2021024484号-2
+            </a>
+            ·
+            <a target=" _blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202004694" class="footer-item">
+                <img src="/assets/img/footer_gonganbeian.png" style="height: 16px" class="footerImg" />京公网安备11011202004694号
+            </a>
+            ·
+            <a target="_blank" href="https://icp.gov.moe/?keyword=20240031" class="footer-item">
+                萌ICP备20240031号
+            </a>
+            ·
+            <a target="_blank" href="/record" class="footer-item">V4.11.74</a>
+        </div>
+    </div>
+</footer>
+    
+    
+</body>
+
+<!-- js_include -->
+<script type="text/javascript" src="/assets/js/jquery.js"></script>
+<script type="text/javascript" src="/assets/js/bootstrap.js"></script>
+<script type="text/javascript" src="/assets/js/jquery.pjax.js"></script>
+<script type="text/javascript" src="/assets/js/prettify/prettify.js"></script>
+<script type="text/javascript" src="/assets/js/stickUp.min.js"></script>
+<script type="text/javascript" src="/assets/js/main.js"></script>
+<script type="text/javascript" src="/assets/js/search/bootstrap3-typeahead.min.js"></script>
+<!-- 目录 -->
+<script type="text/javascript" src="/assets/js/toc.js"></script>
+<!-- 安全跳转页面 -->
+<script type="text/javascript" src="/assets/js/safe.js"></script>
+<!--  樱花背景 -->
+<!-- <script type="text/javascript" src="/assets/js/sakura.js"></script> -->
+<!--  丝带背景 -->
+<script size="150" alpha="0.3" zindex="-2" src="/assets/js/ribbon.min.js"></script>
+<!-- search 搜索 -->
+<script type="text/javascript" src="/assets/js/search/cb-search.js"></script>
+
+
+<!-- 农历库，必须在calendar.js前面！ -->
+<script src="/assets/js/lunar.min.js"></script>
+<script src="/assets/js/calendar.js"></script>
+
+
+
+
+<!-- 动态显示网站运行时间 -->
+<script>
+    document.getElementById('currentYear') && (document.getElementById('currentYear').textContent = new Date().getFullYear());
+
+    function siteTime(startDateStr) {
+        const now = new Date();
+
+        // 解析起始时间
+        const start = new Date(startDateStr);
+
+        // 检查是否是合法的时间格式
+        if (isNaN(start.getTime())) {
+            console.error("Invalid start date:", startDateStr);
+            document.getElementById('htmer_time').innerHTML = "时间计算出错，请检查配置。";
+            return;
+        }
+
+        // 计算年份差
+        let diffYears = now.getFullYear() - start.getFullYear();
+
+        // 构造今年对应的纪念日时间点（精确到小时/分/秒）
+        const anniversaryThisYear = new Date(start);
+        anniversaryThisYear.setFullYear(now.getFullYear());
+
+        // 如果还没到今年的纪念日时间点，则减去一年
+        if (now < anniversaryThisYear) {
+            diffYears--;
+        }
+
+        // 根据年份差确定要比较的起始周年时间
+        const anniversaryTargetYear = new Date(start);
+        anniversaryTargetYear.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+        // 计算周年之后的时间差（毫秒）
+        const timeDiff = now - anniversaryTargetYear;
+
+        // 时间单位（毫秒）
+        const daysInMs = 1000 * 60 * 60 * 24;
+        const hoursInMs = 1000 * 60 * 60;
+        const minutesInMs = 1000 * 60;
+
+        // 计算天、小时、分、秒
+        const diffDays = Math.floor(timeDiff / daysInMs);
+        const diffHours = Math.floor((timeDiff % daysInMs) / hoursInMs);
+        const diffMinutes = Math.floor((timeDiff % hoursInMs) / minutesInMs);
+        const diffSeconds = Math.floor((timeDiff % minutesInMs) / 1000);
+
+        // 更新页面内容
+        document.getElementById('htmer_time').innerHTML =
+            `本站已安全运行：${diffYears} 年 ${diffDays} 天 ${diffHours} 时 ${diffMinutes} 分 ${diffSeconds} 秒&nbsp;&nbsp;`;
+
+        // 每秒更新一次
+        setTimeout(() => siteTime(startDateStr), 1000);
+    }   
+
+    const startDate = "2015-08-23 09:00:00 +0800"; 
+    siteTime(startDate);
+</script>
+<!-- 网站运行时间事件 -->
+<script>
+    function over(obj) {
+        obj.innerHTML ="隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本";
+    }
+
+    function out(obj) {}
+
+    function clickHandler() {
+        // 跳转到指定的URL
+        window.location.href = "/article/17265361548";
+    }
+</script>
+<!-- 控制台输出 -->
+<script>
+    var HoldLog = console.log;
+    console.log = function() {};
+    let nowDate = new Date();
+    queueMicrotask(() => {
+        const Log = function() {
+            HoldLog.apply(console, arguments);
+        };
+        console.log = Log;
+
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客名称%c gorpeln的个人博客 - gorpeln",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客链接%c https://gorpeln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c联系方式%c help@gor*eln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博主寄语%c 趁年轻，做自己想做的！",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c版本号 %c V4.11.74",
+                "",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+
+        const loadTime = Math.round(performance.now() * 100) / 100 / 1000;
+        const formattedLoadTime = loadTime.toFixed(2) + "s";
+        setTimeout(
+            Log.bind(
+                console,
+                `%c页面加载消耗了: %c${formattedLoadTime}`,
+                "",
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+            ),
+        );
+
+        const hitKey = "hit";
+        let hitCount = localStorage.getItem(hitKey) ?
+            parseInt(localStorage.getItem(hitKey)) :
+            0;
+        hitCount++;
+        localStorage.setItem(hitKey, hitCount);
+        setTimeout(
+            Log.bind(
+                console,
+                `这是你第 %c${hitCount}%c 次在本站打开控制台，你想知道什么秘密吗 ～_～`,
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+                "",
+            ),
+        );
+        setTimeout(
+            console.warn.bind(
+                console,
+                "%c NCC2-036 %c 调用前置摄像头拍照成功，你现在正处于监控中...",
+                "color:white; background-color:#d9534f;border-radius: 2px;line-height:16px;",
+                "",
+            ),
+        );
+    });
+</script>
+<!-- 自定义快捷键 -->
+<script>
+    const SCROLL_OFFSET = 500;          // 定义滚动距离底部的偏移量
+    const SCROLL_DURATION = 500;        // 定义滚动动画的持续时间
+    const DOUBLE_CLICK_THRESHOLD = 300; // 定义双击的时间阈值（毫秒）
+
+    // 创建一个映射，用于存储按键与目标操作之间的关系
+    const keyToActionMap = {
+        p: () => window.open("/p", "_blank"),                   // 双击p在新标签页打开p页面
+        t: () => window.open("/tool", "_blank"),                // 双击t在新标签页打开tool页面
+        f: () => window.open("/article/14402966023", "_blank"), // 双击打开 Hello World 格式 页面
+        h: () => window.open("/", "_blank"),                    // 双击打开 首页
+        ArrowDown: scrollToBottom,                              // 双击向下箭头滑动页面最底部
+        ArrowUp: scrollToTop,                                   // 双击向上箭头滑动页面最顶部部
+    };
+
+    // 存储上一次按键的时间戳和按键标识符
+    let lastKeyPress = {};
+
+    document.addEventListener("keydown", function(event) {
+        const keyPressed = event.key;
+        const lowerCaseKey = keyPressed.toLowerCase();
+        const currentKey = keyToActionMap.hasOwnProperty(keyPressed) ?
+            keyPressed :
+            lowerCaseKey;
+
+        if (keyToActionMap.hasOwnProperty(currentKey)) {
+            const now = Date.now();
+            const previousTime = lastKeyPress[currentKey] || 0;
+            const timeDifference = now - previousTime;
+
+            if (timeDifference < DOUBLE_CLICK_THRESHOLD && timeDifference > 0) {
+                keyToActionMap[currentKey]();
+                lastKeyPress[currentKey] = 0;
+            } else {
+                lastKeyPress[currentKey] = now;
+            }
+        }
+    });
+
+    // 定义滚动到页面底部的函数
+    function scrollToBottom() {
+        const start = window.scrollY;
+        const end = document.body.scrollHeight - SCROLL_OFFSET;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+
+    // 定义滚动到页面顶部的函数
+    function scrollToTop() {
+        const start = window.scrollY;
+        const end = 0;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+</script>
+<!-- 渲染数学公式 -->
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [
+                ['$', '$'],
+                ['\\(', '\\)']
+            ],
+            displayMath: [
+                ['$$', '$$'],
+                ['\\[', '\\]']
+            ]
+        }
+    };
+</script>
+<script type="text/javascript" src="/assets/js/mathjax/tex-mml-chtml.js"></script>
+<!-- 网站分析 -->
+<!-- 百度统计 -->
+<script>
+// 先拦截卸载事件绑定，再加载百度统计
+(function () {
+  const originAddEvt = window.addEventListener;
+  window.addEventListener = function (type) {
+    if (type === 'beforeunload' || type === 'unload') return;
+    return originAddEvt.apply(this, arguments);
+  };
+  Object.defineProperty(window, 'onbeforeunload', { set: () => {} });
+})();
+
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f6f6caffb2365e545b75821d5d116c62";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+<!-- 百度自动收录 -->
+<script>
+  (function(){
+      var bp = document.createElement('script');
+      var curProtocol = window.location.protocol.split(':')[0];
+      if (curProtocol === 'https') {
+          bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      }
+      else {
+          bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+      }
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(bp, s);
+  })();
+</script>
+
+<!-- 头条自动收录 -->
+<script>
+  (function(){
+  var el = document.createElement("script");
+  el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?1e00c552c856203cd30ebe459d7b7f2f0fbac7661d05e8193da5880b90f3b4d119d1c501ebd3301f5e2290626f5b53d078c8250527fa0dfd9783a026ff3cf719";
+  el.id = "ttzz";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(el, s);
+  })(window)
+</script>
+<!-- 防镜像 -->
+
+<script>
+   function _0x17aa(){var _0x39ef1b=['left','removeChild','9999','alert-message','flexWrap','port','center','div','appendChild','200FeByLO','className','YmxvZy4yMDIwOTAueHl6','30px','569272slRPwH','parentNode','393071MMVoWd','overflow','add','replace','includes','0.1','警告：你当前浏览的页面非官方页面，可能存在有害信息！将在5秒后为你跳转至官方页面进行浏览！','alignItems','width','transform','whiteSpace','hostname','height','margin','567541SsolIH','YmxvZy5nb3JwZWxuLnRvcA==','location','fontSize','background','position','top','30MixXDM','80px','100%','aHR0cHM6Ly9nb3JwZWxuLnRvcA==','hidden','style','zIndex','classList','d3d3LmdvcnBlbG4udG9w','flex','808318iwlhfR','none','Z29ycGVsbi50b3A=','110%','body','25mwMKir','2799NfnTJp','justifyContent','color','opacity','753306DnApFK','MTI3LjAuMC4xOjQwMDA=','fade-out','3352TvwIlh','-5%','nowrap','248372ThEblC'];_0x17aa=function(){return _0x39ef1b;};return _0x17aa();}function _0x50c9(_0x3af4d2,_0x112676){var _0x17aa91=_0x17aa();return _0x50c9=function(_0x50c9ec,_0x458073){_0x50c9ec=_0x50c9ec-0x159;var _0x43c326=_0x17aa91[_0x50c9ec];return _0x43c326;},_0x50c9(_0x3af4d2,_0x112676);}(function(_0xda0fba,_0x406113){var _0x2fc09c=_0x50c9,_0x4fbebc=_0xda0fba();while(!![]){try{var _0x472f1b=parseInt(_0x2fc09c(0x161))/0x1+parseInt(_0x2fc09c(0x172))/0x2+parseInt(_0x2fc09c(0x17c))/0x3+parseInt(_0x2fc09c(0x182))/0x4*(parseInt(_0x2fc09c(0x177))/0x5)+-parseInt(_0x2fc09c(0x168))/0x6*(parseInt(_0x2fc09c(0x192))/0x7)+-parseInt(_0x2fc09c(0x17f))/0x8*(-parseInt(_0x2fc09c(0x178))/0x9)+-parseInt(_0x2fc09c(0x18c))/0xa*(parseInt(_0x2fc09c(0x190))/0xb);if(_0x472f1b===_0x406113)break;else _0x4fbebc['push'](_0x4fbebc['shift']());}catch(_0x88247d){_0x4fbebc['push'](_0x4fbebc['shift']());}}}(_0x17aa,0x54e7b),(function(){var _0x12b93b=_0x50c9,_0x190ee1=[_0x12b93b(0x174),_0x12b93b(0x170),_0x12b93b(0x17d),_0x12b93b(0x18e),_0x12b93b(0x162)],_0x5561ac=_0x12b93b(0x16b),_0x409513=document[_0x12b93b(0x163)][_0x12b93b(0x15e)]+(document[_0x12b93b(0x163)][_0x12b93b(0x188)]?':'+document[_0x12b93b(0x163)][_0x12b93b(0x188)]:'');function _0x17249e(_0x557012){var _0x38371b=_0x12b93b,_0x3f8aba=document['createElement'](_0x38371b(0x18a));_0x3f8aba[_0x38371b(0x16d)]['pointerEvents']=_0x38371b(0x173),_0x3f8aba['style'][_0x38371b(0x166)]='fixed',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x167)]='0',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x183)]=_0x38371b(0x180),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15b)]=_0x38371b(0x175),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15f)]=_0x38371b(0x16a),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x16e)]=_0x38371b(0x185),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x17b)]=_0x38371b(0x197),_0x3f8aba['style'][_0x38371b(0x165)]='transparent',_0x3f8aba['style'][_0x38371b(0x193)]=_0x38371b(0x16c),_0x3f8aba['style']['display']=_0x38371b(0x171),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x179)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15a)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x187)]='wrap';var _0x4bfe75=document['createElement']('div');_0x4bfe75['innerText']=_0x557012,_0x4bfe75['style'][_0x38371b(0x17a)]='black',_0x4bfe75['style'][_0x38371b(0x164)]=_0x38371b(0x18f),_0x4bfe75[_0x38371b(0x16d)][_0x38371b(0x15c)]='rotate(-30deg)',_0x4bfe75['style'][_0x38371b(0x15d)]=_0x38371b(0x181),_0x4bfe75['style'][_0x38371b(0x160)]=_0x38371b(0x169);for(var _0x3bc1f2=0x0;_0x3bc1f2<0x64;_0x3bc1f2++){_0x3f8aba[_0x38371b(0x18b)](_0x4bfe75['cloneNode'](!![]));}document[_0x38371b(0x176)][_0x38371b(0x18b)](_0x3f8aba);}function _0x51aeaf(_0x136cd9){var _0x294086=_0x12b93b,_0xdf4b20=document['createElement']('div');_0xdf4b20[_0x294086(0x18d)]=_0x294086(0x186),_0xdf4b20['innerText']=_0x136cd9,document['body']['appendChild'](_0xdf4b20),setTimeout(function(){var _0x103619=_0x294086;_0xdf4b20[_0x103619(0x16f)][_0x103619(0x194)](_0x103619(0x17e)),setTimeout(function(){var _0x307e39=_0x103619;_0xdf4b20[_0x307e39(0x191)]&&_0xdf4b20['parentNode'][_0x307e39(0x184)](_0xdf4b20);},0xc8);},0xbb8),setTimeout(function(){var _0x4bbde4=_0x294086;window[_0x4bbde4(0x163)][_0x4bbde4(0x195)](atob(_0x5561ac));},0x1388);}!_0x190ee1[_0x12b93b(0x196)](btoa(_0x409513))&&(_0x17249e(atob(_0x190ee1[0x0])),_0x51aeaf(_0x12b93b(0x159)));}()));
+</script>
+<!-- 移动端 菜单 menu -->
+<script>
+    $(function () {
+      // 点击菜单项时显示/隐藏子菜单
+      $(".menuNav>li").click(function () {
+        var submenu = $(this).children("ul");
+        submenu.slideToggle(300);
+      });
+
+      // 点击页面其他区域时隐藏子菜单
+      $(document).click(function (event) {
+        var target = $(event.target);
+        if (!target.closest(".menuNav").length) {
+          $(".menuNav ul").slideUp(300);
+        }
+      });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 定义滚动动画的持续时间
+      const SCROLL_DURATION = 500;
+
+      function scrollToPosition(end) {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+          const currentScroll = start + (end - start) * progress;
+          window.scrollTo(0, currentScroll);
+
+          if (progress < 1) {
+            window.requestAnimationFrame(scrollStep);
+          }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+      }
+
+      const menuNav = document.querySelector(".menuNav");
+      let startY = 0;
+
+      if (menuNav) {
+        menuNav.addEventListener("touchstart", function (event) {
+          startY = event.touches[0].clientY;
+        });
+
+        menuNav.addEventListener("touchend", function (event) {
+          const endY = event.changedTouches[0].clientY;
+          const deltaY = endY - startY;
+
+          if (deltaY < 0) {
+            // 向上滑动
+            scrollToPosition(0);
+          } else if (deltaY > 0) {
+            // 向下滑动
+            scrollToPosition(document.body.scrollHeight);
+          }
+        });
+      }
+    });
+</script>
+
+
+  <!-- waline 评论 -->
+  <!-- post、works、links、about、record -->
+  <script type="module">
+    // 中文默认
+        const locale = {
+          placeholder: '快来评论吧~',
+          sofa: '评论区空空如也~喵呜呜呜~',
+          more: '加载更多...',
+          preview: '预览',
+          emoji: '表情',
+          uploadImage: '上传图片',
+          seconds: '秒前',
+          minutes: '分钟前',
+          hours: '小时前',
+          days: '天前',
+          now: '刚刚',
+          uploading: '正在上传',
+          login: '登录(可选)',
+          logout: '退出',
+          admin: '博主',
+          sticky: '置顶',
+          word: '字',
+          wordHint: '评论字数应在 $0 到 $1 字之间！\n当前字数：$2',
+          anonymous: '匿名',
+          level0: '潜水',
+          level1: '冒泡',
+          level2: '吐槽',
+          level3: '活跃',
+          level4: '话痨',
+          level5: '传说',
+          gif: '表情包',
+          gifSearchPlaceholder: '搜索表情包',
+          profile: '个人资料',
+          approved: '通过',
+          waiting: '待审核',
+          spam: '垃圾',
+          unsticky: '取消置顶',
+          oldest: '按倒序',
+          latest: '按正序',
+          hottest: '按热度',
+          reactionTitle: '你认为这篇文章怎么样？',
+        };
+
+        // import { init } from '/assets/js/waline.js';
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+
+       init({
+            el: '#waline',
+            serverURL: 'https://waline.202090.xyz', //https://waline.202090.xyz
+            lang: 'zh-CN',
+            pageview: true, // 浏览量统计
+            comment: true, // 评论数统计
+            meta: ['nick', 'mail', 'link'],     // 评论者相关属性，默认['nick', 'mail', 'link'],
+            requiredMeta: ['nick', 'mail'],     // 设置评论者属性必填项，默认[]（即匿名）
+            pageSize: 10,
+            copyright: true, // 是否显示页脚版权信息
+            login: 'enable',  // 登录模式状态，默认值enable，force可以强制登录
+            // locale,
+            reaction: true,// 文章评分
+            devtool: false, // 禁用 Source Map
+            avatar: 'gravatar',
+            avatarCDN: 'https://www.gravatar.com/avatar',
+            mathjax: false, //关闭 LaTeX 公式解析
+            noRss: true,
+            imageUploader: (file) => {
+                const formData = new FormData();
+                formData.append('smfile', file);
+                return fetch('https://api.sm.ms/v2/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'd85fb434-fee6-517c-e317-55a4185854f7' // 需要在 sm.ms 后台获取
+                    },
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if (res.code === 'success') return res.data.url;
+                    throw new Error(res.messages);
+                });
+            } // 测试中，还没有配置好
+        });
+
+
+      window.onload = function() {
+        var nick_input = document.getElementById("wl-nick");
+        if (nick_input) {
+          nick_input.placeholder = "昵称/QQ号（必填）";
+        }
+
+        var mail_input = document.getElementById("wl-mail");
+        if (mail_input) {
+          mail_input.placeholder = "邮箱（必填）";
+        }
+
+        var link_input = document.getElementById("wl-link");
+        if (link_input) {
+          link_input.placeholder = "网址（可选）";
+        }
+
+      };
+</script>
+
+
+
+
+
+<!-- 页面跳转 -->
+<script>
+  function pushNew(path) {
+      if (path == '/') {
+          window.location.href = path;
+      } else {
+          window.open(path);
+      }
+  }
+
+  const postUrls = [
+       
+        
+          "/article/17923219777",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+        
+          "/ipt/17776331427",
+         
+       
+        
+          "/article/17754788856",
+         
+       
+        
+          "/article/17728808438",
+         
+       
+        
+          "/article/17711167178",
+         
+       
+        
+          "/article/17687280368",
+         
+       
+        
+          "/article/17657167928",
+         
+       
+        
+          "/article/17644183553",
+         
+       
+        
+          "/article/17594958674",
+         
+       
+        
+          "/article/17592227011",
+         
+       
+        
+          "/article/17577220915",
+         
+       
+        
+          "/article/17559116027",
+         
+       
+        
+          "/article/17529840977",
+         
+       
+        
+          "/article/17529840360",
+         
+       
+        
+          "/article/17499800077",
+         
+       
+        
+          "/article/17491980488",
+         
+       
+        
+          "/article/17486910472",
+         
+       
+         
+       
+        
+          "/article/17460739947",
+         
+       
+        
+          "/article/17456663587",
+         
+       
+        
+          "/article/17426995265",
+         
+       
+        
+          "/article/17384679236",
+         
+       
+        
+          "/article/17372028582",
+         
+       
+        
+          "/article/17347677826",
+         
+       
+        
+          "/article/17347663476",
+         
+       
+        
+          "/article/17347655378",
+         
+       
+        
+          "/article/17310530239",
+         
+       
+         
+       
+        
+          "/article/17280983368",
+         
+       
+        
+          "/article/17265361548",
+         
+       
+        
+          "/article/17245056864",
+         
+       
+        
+          "/article/17202356559",
+         
+       
+        
+          "/article/17196724432",
+         
+       
+        
+          "/article/17146497169",
+         
+       
+        
+          "/article/17123887436",
+         
+       
+        
+          "/article/17113627324",
+         
+       
+        
+          "/article/17094338798",
+         
+       
+        
+          "/article/17087779433",
+         
+       
+        
+          "/article/17049566482",
+         
+       
+        
+          "/article/17040105944",
+         
+       
+        
+          "/article/17016025546",
+         
+       
+        
+          "/article/16990919984",
+         
+       
+        
+          "/article/16962230954",
+         
+       
+        
+          "/article/16959932733",
+         
+       
+        
+          "/article/16927632006",
+         
+       
+        
+          "/article/16895899334",
+         
+       
+        
+          "/article/16874238349",
+         
+       
+        
+          "/article/16829158558",
+         
+       
+        
+          "/article/16827504397",
+         
+       
+        
+          "/article/16786112870",
+         
+       
+        
+          "/article/16755875711",
+         
+       
+        
+          "/article/16726547033",
+         
+       
+        
+          "/article/16718726252",
+         
+       
+        
+          "/article/16682372627",
+         
+       
+        
+          "/article/16651247353",
+         
+       
+        
+          "/article/16621400624",
+         
+       
+        
+          "/article/16610720911",
+         
+       
+        
+          "/article/16577323953",
+         
+       
+        
+          "/article/16542416251",
+         
+       
+        
+          "/article/16516610954",
+         
+       
+        
+          "/article/16514594954",
+         
+       
+        
+          "/article/16491590954",
+         
+       
+        
+          "/article/16489862954",
+         
+       
+        
+          "/article/16489790954",
+         
+       
+        
+          "/article/16489168044",
+         
+       
+        
+          "/article/16440529320",
+         
+       
+        
+          "/article/16410066714",
+         
+       
+        
+          "/article/16235525192",
+         
+       
+        
+          "/article/16202019892",
+         
+       
+        
+          "/article/16199142732",
+         
+       
+        
+          "/article/16175510629",
+         
+       
+        
+          "/article/16168523139",
+         
+       
+        
+          "/article/16132790510",
+         
+       
+        
+          "/article/16131808742",
+         
+       
+        
+          "/article/16096373020",
+         
+       
+        
+          "/article/16088892195",
+         
+       
+        
+          "/article/16043955947",
+         
+       
+        
+          "/article/16017022152",
+         
+       
+        
+          "/article/16005868715",
+         
+       
+        
+          "/article/15987505965",
+         
+       
+        
+          "/article/15981552003",
+         
+       
+         
+       
+         
+       
+        
+          "/article/15937625033",
+         
+       
+        
+          "/article/15932337513",
+         
+       
+        
+          "/article/15931534585",
+         
+       
+        
+          "/article/15884027619",
+         
+       
+        
+          "/article/15862323579",
+         
+       
+        
+          "/article/15861494710",
+         
+       
+        
+          "/article/15860813363",
+         
+       
+        
+          "/article/15854795957",
+         
+       
+        
+          "/article/15846874151",
+         
+       
+        
+          "/article/15821713417",
+         
+       
+        
+          "/article/15805392787",
+         
+       
+        
+          "/article/15788283058",
+         
+       
+        
+          "/article/15786589400",
+         
+       
+        
+          "/article/15778684175",
+         
+       
+        
+          "/article/15776115840",
+         
+       
+        
+          "/article/15733745781",
+         
+       
+        
+          "/article/15713829999",
+         
+       
+        
+          "/article/15713825459",
+         
+       
+        
+          "/article/15700906142",
+         
+       
+        
+          "/article/15692409843",
+         
+       
+        
+          "/article/15664680297",
+         
+       
+        
+          "/article/15662012632",
+         
+       
+        
+          "/article/15632033519",
+         
+       
+        
+          "/article/15623480718",
+         
+       
+        
+          "/article/15618778699",
+         
+       
+        
+          "/article/15612663893",
+         
+       
+        
+          "/article/15611722666",
+         
+       
+        
+          "/article/15605697133",
+         
+       
+        
+          "/article/15599710733",
+         
+       
+        
+          "/article/15589479418",
+         
+       
+        
+          "/article/15583474979",
+         
+       
+        
+          "/article/15575387722",
+         
+       
+        
+          "/article/15573877312",
+         
+       
+        
+          "/article/15549830140",
+         
+       
+        
+          "/article/15547100706",
+         
+       
+        
+          "/article/15526269575",
+         
+       
+        
+          "/article/15524857215",
+         
+       
+        
+          "/article/15515973239",
+         
+       
+        
+          "/article/15501213244",
+         
+       
+        
+          "/article/15500354146",
+         
+       
+        
+          "/article/15495225362",
+         
+       
+        
+          "/article/15493658365",
+         
+       
+        
+          "/article/15474431442",
+         
+       
+        
+          "/article/15462756619",
+         
+       
+        
+          "/article/15438182232",
+         
+       
+        
+          "/article/15429884147",
+         
+       
+        
+          "/article/15421638259",
+         
+       
+        
+          "/article/15419058710",
+         
+       
+        
+          "/article/15405204060",
+         
+       
+        
+          "/article/15394160033",
+         
+       
+        
+          "/article/15393512853",
+         
+       
+        
+          "/article/15389885669",
+         
+       
+        
+          "/article/15385436862",
+         
+       
+        
+          "/article/15368306590",
+         
+       
+        
+          "/article/15361983047",
+         
+       
+        
+          "/article/15359479766",
+         
+       
+        
+          "/article/15334663054",
+         
+       
+        
+          "/article/15326844122",
+         
+       
+        
+          "/article/15326844120",
+         
+       
+        
+          "/article/15324985037",
+         
+       
+        
+          "/article/15288656748",
+         
+       
+        
+          "/article/15288536422",
+         
+       
+        
+          "/article/15261978139",
+         
+       
+        
+          "/article/15228363519",
+         
+       
+        
+          "/article/15226027614",
+         
+       
+        
+          "/article/15215990385",
+         
+       
+        
+          "/article/15209452183",
+         
+       
+        
+          "/article/15204862561",
+         
+       
+        
+          "/article/15178011950",
+         
+       
+        
+          "/article/15166860457",
+         
+       
+        
+          "/article/15153005416",
+         
+       
+        
+          "/article/15136989613",
+         
+       
+        
+          "/article/15119562214",
+         
+       
+        
+          "/article/15115957926",
+         
+       
+        
+          "/article/15090326823",
+         
+       
+        
+          "/article/15077042074",
+         
+       
+        
+          "/article/15076490854",
+         
+       
+        
+          "/article/15064370822",
+         
+       
+        
+          "/article/15034734259",
+         
+       
+        
+          "/article/15006512926",
+         
+       
+        
+          "/article/14985344961",
+         
+       
+        
+          "/article/14973389134",
+         
+       
+        
+          "/article/14970863549",
+         
+       
+        
+          "/article/14968977690",
+         
+       
+        
+          "/article/14957851016",
+         
+       
+        
+          "/article/14922464812",
+         
+       
+        
+          "/article/14906012630",
+         
+       
+        
+          "/article/14903507538",
+         
+       
+        
+          "/article/14896376367",
+         
+       
+        
+          "/article/14882587810",
+         
+       
+        
+          "/article/14875801742",
+         
+       
+        
+          "/article/14873067700",
+         
+       
+        
+          "/article/14872573275",
+         
+       
+        
+          "/article/14863391315",
+         
+       
+        
+          "/article/14861973259",
+         
+       
+        
+          "/article/14776665877",
+         
+       
+        
+          "/article/14743559444",
+         
+       
+        
+          "/article/14696000759",
+         
+       
+        
+          "/article/14669248561",
+         
+       
+        
+          "/article/14457584631",
+         
+       
+        
+          "/article/14439563950",
+         
+       
+        
+          "/article/14427478333",
+         
+       
+        
+          "/article/14411221175",
+         
+       
+        
+          "/article/14404771043",
+         
+       
+        
+          "/article/14402966023",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+      
+  ];
+
+  function pushRandom() {
+      const randomIndex = Math.floor(Math.random() * postUrls.length);
+      const randomUrl = postUrls[randomIndex];
+      window.open(randomUrl);
+  }
+</script>
+<!-- 目录 -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+      const toc = document.getElementById('toc');
+      const siteInfoNav = document.getElementById('siteInfoNav');
+      const aside1 = document.querySelector('.col-md-3.col-lg-3.hidden-xs.hidden-sm.aside1');
+
+      function updateTocWidth() {
+          const aside1Width = aside1.offsetWidth;
+          const style = window.getComputedStyle(aside1);
+          const paddingLeft = parseInt(style.paddingLeft, 10);
+          const paddingRight = parseInt(style.paddingRight, 10);
+          const actualWidth = aside1Width - paddingLeft - paddingRight;
+          toc.style.width = actualWidth + 'px';
+      }
+
+      // 初始设置 toc 宽度
+      updateTocWidth();
+
+      // 监听页面滚动事件
+      window.addEventListener('scroll', function () {
+          const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+          const siteInfoNavStyle = window.getComputedStyle(siteInfoNav);
+          const marginTop = parseInt(siteInfoNavStyle.marginTop, 10);
+          const tocTop = siteInfoNav.offsetTop + siteInfoNav.offsetHeight;
+
+          if (scrollTop >= tocTop + marginTop*2 ) {
+              toc.classList.add('fixed');
+          } else {
+              toc.classList.remove('fixed');
+          }
+      });
+
+      // 监听窗口 resize 事件，更新 toc 宽度
+      window.addEventListener('resize', function () {
+          updateTocWidth();
+      });
+  });
+</script>
+<script>
+  $(document).ready(function() {
+      $("#toc").toc({
+          noBackToTopLinks: true,
+          title: "",
+          minimumHeaders: 3,
+          headers: "h1, h2, h3, h4, h5, h6",
+          listType: "ul", // values: [ol|ul]
+          showEffect: "fadeIn", // values: [show|slideDown|fadeIn|none]
+          showSpeed: "0", // set to 0 to deactivate effect  | slow
+          classes: {
+              list: "",
+              item: "",
+          },
+          highlightOnScroll: true,
+          highlightOffset: 100,
+      });
+  });
+  // $("#toc").css("display", "block");
+</script>
+<!-- 二维码 -->
+<script type="text/javascript" src="/assets/js/qrcode.js"></script>
+<script>
+  // 生成二维码
+  var qrcode = new QRCode(document.getElementById("qrcode"), {
+      width: 150,
+      height: 150
+  });
+
+  function createQrcode(url) {
+
+      qrcode.makeCode('https://gorpeln.top' + url);
+
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      } else {
+          qrcodeImg.style.display = 'block';
+      }
+  }
+
+  // 隐藏二维码
+  function hiddenQRCode() {
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      }
+  }
+</script>
+<!-- 博客更新时间 左边栏 -->
+<script>
+  var value = document
+      .getElementById("current-date")
+      .getAttribute("data-value");
+  console.log(value); // 输出：hello
+  // 创建一个表示给定日期和时间的 Date 对象
+  var givenDate = new Date(value);
+
+  // 获取当前时间的 Date 对象
+  var currentDate = new Date();
+
+  // 获取前一天的时间
+  var previousDate = new Date(currentDate);
+  previousDate.setDate(currentDate.getDate() - 7);
+
+  // 获取年、月、日
+  var year = currentDate.getFullYear();
+  var month = currentDate.getMonth() + 1; // 月份从 0 开始，需要加 1
+  var day = previousDate.getDate();
+
+  // 比较给定日期和当前日期
+  if (givenDate < previousDate) {
+      // 将日期显示在页面上
+      var dateElement = document.getElementById("current-date");
+      dateElement.textContent = year + "/" + month + "/" + day;
+  }
+</script>
+<!-- rss 添加声音 -->
+<script>
+  $(document).ready(function() {
+      $(".rss-subscribe").click(function(event) {
+          // 阻止事件冒泡，防止点击div时触发a标签的点击事件
+          event.stopPropagation();
+
+          // 播放音频
+          var audio = new Audio("https://img.gorpeln.top/media/cat.mp3");
+          audio.play();
+      });
+  });
+</script>
+<!-- 博客运行时间 左边栏 -->
+<script>
+  const startDateStr = "2015-08-23 09:00:00 +0800";
+
+  // 获取显示元素
+  const runtimeElement = document.getElementById("runtime");
+
+  function updateRuntime() {
+      const now = new Date();
+      const start = new Date(startDateStr);
+
+      if (isNaN(start.getTime())) {
+          runtimeElement.textContent = "Error";
+          return;
+      }
+
+      let fullYears = now.getFullYear() - start.getFullYear();
+
+      // 构造当前年的纪念日时间点
+      const anniversaryThisYear = new Date(start);
+      anniversaryThisYear.setFullYear(now.getFullYear());
+
+      if (now < anniversaryThisYear) {
+          fullYears--; // 如果还没到今年的纪念时间点，则减一年
+      }
+
+      // 构建实际应比较的起始时间
+      const targetAnniversary = new Date(start);
+      targetAnniversary.setFullYear(
+          now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1)
+      );
+
+      // 计算从 targetAnniversary 到 now 的毫秒差，并转成天数
+      const diffMs = now - targetAnniversary;
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      // 更新页面内容
+      runtimeElement.textContent = `${fullYears}年${days}天`;
+  }
+
+  // 初始化一次
+  updateRuntime();
+
+  // 每 24 小时更新一次（可选）
+  setTimeout(() => {
+      updateRuntime();
+      setInterval(updateRuntime, 24 * 60 * 60 * 1000); // 每天更新一次
+  }, getNextMidnight() - new Date());
+
+  // 辅助函数：获取今天午夜的时间戳
+  function getNextMidnight() {
+      const now = new Date();
+      const nextMidnight = new Date(now);
+      nextMidnight.setHours(24, 0, 0, 0);
+      return nextMidnight;
+  }
+</script>
+<!-- 主题切换 -->
+<script src="/assets/js/themeToggle.js"></script>
+<!-- 节假日 左边栏 -->
+<script src="/assets/js/countdown.js"></script>
+
+
+</html>

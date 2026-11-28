@@ -1,0 +1,2671 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+    <title>第5章 - 软件工程 - gorpeln's Blog</title>
+    <meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享,软考,技术,考试,五大过程组,十大管理,49过程" />
+    <meta name="description" content="5.1 软件工程定义">
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="canonical" href="/sipme/17873792627">
+    <link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="/feed.xml" />
+    <!-- Open Graph -->
+    <meta name="author" content="gorpeln">
+    <meta property="og:title" content="第5章 - 软件工程 | gorpeln's Blog">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="/sipme/17873792627">
+    <meta property="og:description" content="5.1 软件工程定义">
+    <meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+    <meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/js/prettify/prettify.css">
+    <link rel="stylesheet" href="/assets/fontawesome-pro/css/all.css">
+    <link rel="stylesheet" href="/assets/css/warning.min.css">
+    <link rel="stylesheet" href="/assets/css/cb-search.css">
+    <link rel="stylesheet" href="/assets/css/waline.css">
+    <link rel="stylesheet" href="/assets/css/deng.css">
+
+    <!-- 站点验证 -->
+    <!-- <meta name="baidu-site-verification" content="codeva-ecAQzAyzAH" /> -->
+    <meta name="google-site-verification" content="NHkkNJPy6eQF4_7HqhTiaf9rttREYHhSZ73TbHQtCSQ" />
+    <meta name="bytedance-verification-code" content="jggixz6LOxpGdFP9NnX2" />
+    <meta name="shenma-site-verification" content="53874434c2c9ca0abf46059648dd5bc8_1768723034">
+
+    <!-- 分析追踪 -->
+    <script async src="https://umami.202090.xyz/4080547E-5575-D430-4F85-93518B7BFD1A" data-website-id="f8a549ac-991b-4c33-a0e3-509dc7fe1c2b"></script>
+    
+</head>
+<body>
+    <div id="percentageCounter" class="percentageCounter"></div>
+
+    <script>
+          (function () {
+            var darkMode = localStorage.getItem("darkMode");
+            if (darkMode === "enabled") {
+              document.body.classList.add("dark-mode");
+            }
+          })();
+    </script>
+
+    <div class="content">
+      <div class="container">
+        <div class="row">
+          <!-- 左侧栏 -->
+          <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+            <!-- 个人信息 -->
+            <div class="profile box-shadow center">
+              <div class="overlay"></div>
+              <div class="center gavatar">
+                <a href="/" class="profile_gavatar">
+                  <img class="circle" src="/assets/img/logo.png" />
+                  <div class="light-sweep"></div>
+                </a>
+              </div>
+              <div class="nickname">风未止</div>
+              <div class="center profile_desc">趁年轻，做自己想做的！</div>
+              <div class="center profile_subdesc">
+                There is no best, only better!
+                <br />
+              </div>
+              <div class="site-state">
+                <div class="site-state-item site-state-posts">
+                  <a href="/archives" target="_blank">
+                    <span class="site-state-item-count">272</span>
+                    <span class="site-state-item-name">归档</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories" target="_blank">
+                    <span class="site-state-item-count">10</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags" target="_blank">
+                    <span class="site-state-item-count">723</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              </div>
+              <div class="rss-subscribe">
+                <a target="_blank" href="/feed.xml">
+                    <i class="fas fa-rss" style="padding-right: 5px"></i>RSS
+                </a>
+              </div>
+            </div>
+            <!-- 博客公告 -->
+            <div class="siteNav" style="display: none">
+              <div class="noticeTitle">
+                <i class="fas fa-bullhorn fa-shake"></i> 公告
+              </div>
+              <div class="noticeDetail">
+                欢迎访问 gorpeln's Blog ，如有任何问题可以随时联系我！
+              </div>
+            </div>
+            <!-- 博客导航 -->
+            <div class="siteNav">
+              <div class="navTitle">博客导航</div>
+              <ul>
+                <li onclick="pushNew('/')">
+                  <a><i class="fas fa-home fa-fw"></i>首页</a>
+                </li>
+                <li onclick="pushNew('/nav')">
+                  <a><i class="fas fa-globe-asia fa-fw"></i>导航</a>
+                </li>
+                <li onclick="pushNew('/works')">
+                  <a><i class="fab fa-git-square fa-fw"></i>项目</a>
+                  <span class="articleCount">4 </span>
+                </li>
+                
+                <li onclick="pushNew('/links')">
+                  <a><i class="fas fa-comment-dots fa-fw"></i>友链</a>
+                  <span class="articleCount">28 </span>
+                </li>
+                <li onclick="pushNew('/about')">
+                  <a><i class="fas fa-user fa-fw"></i>关于</a>
+                </li>
+                <li onclick="pushNew('/resume')">
+                  <a><i class="fas fa-envelope-open-text fa-fw"></i>简历</a>
+                  <span class="articleCount">※</span>
+                </li>
+                <li onclick="pushRandom()">
+                  <a><i class="fas fa-random fa-fw"></i>随机</a>
+                </li>
+                <li id="cb-search-btn">
+                  <a class="search-btn"><i class="fas fa-search fa-fw"></i>搜索</a>
+                  <span class="search-tip">双击 control </span>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章分类 -->
+            <div class="categoryNav">
+              <div class="categoryNavTitle">文章分类</div>
+              <div>
+                <ul>
+                  
+                                    
+                  <li onclick="pushNew('/categories#开发笔记')" class="categoryList">
+                    <a name="开发笔记" class="default-categoryNav-name">开发笔记</a>
+                    <a name="开发笔记" class="articleCount">73</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#产品设计')" class="categoryList">
+                    <a name="产品设计" class="default-categoryNav-name">产品设计</a>
+                    <a name="产品设计" class="articleCount">16</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#程序人生')" class="categoryList">
+                    <a name="程序人生" class="default-categoryNav-name">程序人生</a>
+                    <a name="程序人生" class="articleCount">21</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#个人博客')" class="categoryList">
+                    <a name="个人博客" class="default-categoryNav-name">个人博客</a>
+                    <a name="个人博客" class="articleCount">37</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#工具教程')" class="categoryList">
+                    <a name="工具教程" class="default-categoryNav-name">工具教程</a>
+                    <a name="工具教程" class="articleCount">29</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#生活随笔')" class="categoryList">
+                    <a name="生活随笔" class="default-categoryNav-name">生活随笔</a>
+                    <a name="生活随笔" class="articleCount">5</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#学习备考')" class="categoryList">
+                    <a name="学习备考" class="default-categoryNav-name">学习备考</a>
+                    <a name="学习备考" class="articleCount">25</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#未分类')" class="categoryList">
+                    <a name="未分类" class="default-categoryNav-name">未分类</a>
+                    <a name="未分类" class="articleCount">4</a>
+                  </li>
+                  
+                </ul>
+              </div>
+            </div>
+            <!-- 个人档案 -->
+            <div class="contactNav">
+              <div class="contactNavTitle">个人档案</div>
+              <div class="contact-container">
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/qqLogo.png" />
+                  <span class="contact-name">contact via email</span>
+                </a>
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/gmailLogo.png" />
+                  <span class="contact-name">help@gor*eln.top</span>
+                </a>
+                <a class="contact-item" href="https://gorpeln.blog.csdn.net" target="_blank">
+                  <img src="/assets/img/csdnLogo.png" />
+                  <span class="contact-name">gorpeln.blog.csdn.net</span>
+                </a>
+                <a class="contact-item" href="/about" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="contact-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 友情链接 -->
+            <div class="friendlinkNav" id="friendlinkNav">
+              <div class="friendlinkNavTitle">友情链接</div>
+              <div class="friend-container">
+                
+                    
+                        <a class="friend-item" href="https://www.foreverblog.cn/blog/577.html" target="_blank">
+                          <img src="https://www.foreverblog.cn/favicon.ico" />
+                          <span class="friend-name">十年之约</span>
+                        </a>
+                    
+                
+                    
+                        <a class="friend-item" href="https://www.travellings.cn/go.html" target="_blank">
+                          <img src="https://list.travellings.cn/favicon.ico" />
+                          <span class="friend-name">开往-友链接力</span>
+                        </a>
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                <a class="friend-item" href="/links" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="friend-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 日历 -->
+            <div class="calendarNav" id="card-calendar">
+              <div class="calendar-inner">
+                <div id="calendar-area-left">
+                  <div id="calendar-week">-</div>
+                  <div id="calendar-date">-</div>
+                  <div id="calendar-solar">-</div>
+                  <div id="calendar-lunar">-</div>
+                </div>
+
+                <div id="calendar-area-right">
+                  <div id="calendar-main"></div>
+                </div>
+              </div>
+            </div>
+            <!-- 节日提醒 -->
+            <div class="countdownNav" id="countdownNav">
+              <div class="card-widget card-countdown">
+                <div class="item-content">
+                  <div class="cd-count-left">
+                    <span class="cd-text">距离</span>
+                    <span class="cd-name" id="eventName">节日</span>
+                    <span class="cd-time" id="daysUntil">00</span>
+                    <span class="cd-date" id="eventDate">
+                      
+                      1970-01-01
+                    </span>
+                  </div>
+                  <div id="countRight" class="cd-count-right">
+                    <div id="countRight" class="cd-count-right">
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">今日</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本周</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本月</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本年</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 网站资讯 -->
+            <div class="siteInfoNav" id="siteInfoNav">
+              <div class="navTitle">网站资讯</div>
+              <ul>
+                <li>
+                  <p>文章数目</p>
+                  <p>272</p>
+                </li>
+                <li>
+                  <p>本站总字数</p>
+                  <p>139.8k</p>
+                </li>
+                <li>
+                  <p>已运行时间</p>
+                  <p id="runtime">加载中...</p>
+                </li>
+                <li>
+                  <p>最近更新时间</p>
+                  <p id="current-date" data-value="2026-11-28 16:13:09 +0800">
+                    2026/11/28
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章目录 -->
+            <div id="toc" class="customCatalog"></div>
+          </div>
+          <!-- 页面详情 -->
+          <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 box-shadow aside2" onclick="hiddenQRCode()">
+            <div class="page-content" id="pjax"><div class="post">
+    <header class="post-header">
+        <h1 class="post-title">第5章 - 软件工程</h1>
+        <div class="info">
+            时间：
+            <text style="padding-top: 0;margin-right:2em;">2026-08-22</text>
+            分类：
+            <a class="item-date tags-a" href="/categories.html#学习备考" target="_blank">
+                学习备考
+            </a>
+            <text style="margin-right:2em;"></text>
+            标签：
+            
+            <span class="index-post-tag">
+                
+                
+                <a class="pjaxlink" href="/tags#软考" target="_blank">软考</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#技术" target="_blank">技术</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#考试" target="_blank">考试</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#五大过程组" target="_blank">五大过程组</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#十大管理" target="_blank">十大管理</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#49过程" target="_blank">49过程</a>
+                
+                
+            </span>
+            
+        </div>
+    </header>
+    <article class="post-content">
+        <h3 id="51-软件工程定义">5.1 软件工程定义</h3>
+
+<p>软件工程是指应用计算机科学、数学及管理科学等原理，以工程化的原则和方法来解决软件问题的工程，其目的是提高软件生产率、提高软件质量、降低软件成本。</p>
+
+<ul>
+  <li>软件工程组成
+    <ul>
+      <li>方法：是完成软件项目的技术手段，它支持整个软件生命周期</li>
+      <li>工具：是人们在开发软件的活动中智力和体力的扩展与延伸，它自动或半自动地支持软件的开发和管理，支持各种软件文档的生成</li>
+      <li>过程：过程贯穿于软件开发的各个环节，是指为获得软件产品，在软件工具的支持下由软件工程师完成的一系列软件工程活动。管理人员在软件工程过程中，要对软件开发的质量、进度、成本进行评估、管理和控制，包括人员组织、计划跟踪与控制、成本估算、质量保证</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="52-软件需求">5.2 软件需求</h3>
+
+<p>软件需求是指用户对系统在<code class="language-plaintext highlighter-rouge">功能</code>、<code class="language-plaintext highlighter-rouge">行为</code>、<code class="language-plaintext highlighter-rouge">性能</code>、<code class="language-plaintext highlighter-rouge">设计约束</code>等方面的期望。根据 IEEE 的软件工程标准词汇表，软件需求是指用户解决问题或达到目标所需的条件或能力，是系统或系统部件要满足合同、标准、规范或其他正式规定文档所需具有的条件或能力，以及反映这些条件或能力的文档说明。</p>
+<ul>
+  <li>功能：登录注册、浏览购买、支付分享等</li>
+  <li>行为：登录行为验证用户的账户密码</li>
+  <li>性能：1秒内完成搜索、并发请求</li>
+  <li>设计约束：支持多端运行、密码加密</li>
+</ul>
+
+<h4 id="521-需求的层次">5.2.1 需求的层次</h4>
+
+<p>软件需求就是系统必须完成的事和必须具备的品质。需求是多层次的，包括业务需求、用户需求和系统需求，这 3 个不同层次从目标到具体，从整体到局部，从概念到细节。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">业务需求</code>：指反映<code class="language-plaintext highlighter-rouge">组织机构或用户对系统、产品高层次的目标要求</code>，从总体上描述了为什么要达到某种效应，组织希望达到什么目标。通常来自项目投资人、购买产品的客户、客户单位的管理人员、市场营销部门或产品策划部门等。<strong>如 用户要开发一个 购物商城</strong></li>
+  <li><code class="language-plaintext highlighter-rouge">用户需求</code>：描述的是<code class="language-plaintext highlighter-rouge">用户的具体目标</code>，或用户要求系统必须能完成的任务和想要达到的结果，这构成了用户原始需求文档的内容。<strong>如 购物商城要包括 商品浏览、购买、分享等</strong></li>
+  <li><code class="language-plaintext highlighter-rouge">系统需求</code>：是<code class="language-plaintext highlighter-rouge">从系统的角度来说明软件的需求</code>，包括功能需求、非功能需求和约束等。
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">功能需求</code>（行为需求）：规定开发人员必须在系统中实现的软件功能，用户利用这些功能完成业务任务；一组逻辑相关的功能需求称为特性。<strong>如 商品的增删改查</strong></li>
+      <li><code class="language-plaintext highlighter-rouge">非功能需求</code>：系统必须具备的属性 / 品质，分为软件质量属性（易用性、可维护性、效率等）、其他非功能需求，包含产品需遵从的标准、规范、合约。<code class="language-plaintext highlighter-rouge">性能方面的要求</code> <strong>如1秒内查询出结果 多语言等</strong></li>
+      <li><code class="language-plaintext highlighter-rouge">约束</code>：对软件设计、开发的限制，分为设计约束、过程约束；<strong>如 必须使用国产数据库、运行在开源操作系统</strong>。</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="522-质量功能部署-qfd">5.2.2 质量功能部署 QFD</h4>
+<p>质量功能部署（Quality Function Deployment, QFD）：将用户要求转化成软件需求的技术，最大化提升用户满意度，将需求分为 3 类：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">常规需求</code>：<code class="language-plaintext highlighter-rouge">用户默认系统该有的功能</code>，实现越多满意度越高。</li>
+  <li><code class="language-plaintext highlighter-rouge">期望需求</code>：<code class="language-plaintext highlighter-rouge">用户默认必备、但无法清晰描述的需求</code>；未实现会严重降低满意度。</li>
+  <li><code class="language-plaintext highlighter-rouge">意外需求</code>（兴奋需求）：<code class="language-plaintext highlighter-rouge">超出用户预期的功能</code>，实现用户会惊喜，不实现不影响购买决策。</li>
+</ul>
+
+<h4 id="523-需求获取">5.2.3 需求获取</h4>
+<p>需求获取：确定、理解各干系人对系统的需求与约束的过程。<br />
+常用方法：<code class="language-plaintext highlighter-rouge">用户访谈</code>、<code class="language-plaintext highlighter-rouge">问卷调查</code>、<code class="language-plaintext highlighter-rouge">采样</code>、<code class="language-plaintext highlighter-rouge">情节串联板</code>、<code class="language-plaintext highlighter-rouge">联合需求计划</code>。</p>
+
+<h4 id="524-需求分析">5.2.4 需求分析</h4>
+<p>需求分析：把杂乱的用户诉求转化为规范、清晰的用户需求。<br />
+合格需求特性：<code class="language-plaintext highlighter-rouge">必要性</code>、<code class="language-plaintext highlighter-rouge">完整性</code>、<code class="language-plaintext highlighter-rouge">确定性</code>、<code class="language-plaintext highlighter-rouge">正确性</code>、<code class="language-plaintext highlighter-rouge">一致性</code>、<code class="language-plaintext highlighter-rouge">无二义性</code>、<code class="language-plaintext highlighter-rouge">可跟踪性</code>、<code class="language-plaintext highlighter-rouge">可测试性</code>。</p>
+
+<p><strong>一、结构化分析 SA</strong><br />
+结构化分析 (StructuredAnalysis,SA)方法给出一组帮助系统分析人员产生功能规约的原理与技术，其<code class="language-plaintext highlighter-rouge">建立模型的核心是数据字典</code>。围绕这个核心，有3个层次的模型，分别是数据模型、功能模型和行为模型 (也称方状态模型)。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">数据模型</code>：E-R 图（实体关系图），描述实体、属性、实体间关系</li>
+  <li><code class="language-plaintext highlighter-rouge">功能模型</code>：DFD 数据流图，从数据传递、加工角度，逐层拆解系统功能</li>
+  <li><code class="language-plaintext highlighter-rouge">行为模型</code>：STD 状态转换图，通过状态、触发事件描述系统运行行为</li>
+</ul>
+
+<p>1）结构化分析步骤</p>
+<ol>
+  <li>分析业务，绘制当前<code class="language-plaintext highlighter-rouge">物理模型 DFD</code></li>
+  <li>推导等价<code class="language-plaintext highlighter-rouge">逻辑模型 DFD</code></li>
+  <li>设计新逻辑系统，<code class="language-plaintext highlighter-rouge">生成数据字典、基元描述</code></li>
+  <li>搭建人机接口，<code class="language-plaintext highlighter-rouge">输出多套目标系统物理 DFD 方案</code></li>
+  <li><code class="language-plaintext highlighter-rouge">评估各方案成本、风险等级</code></li>
+  <li><code class="language-plaintext highlighter-rouge">选定最优方案</code></li>
+  <li><code class="language-plaintext highlighter-rouge">编制完整需求规约</code></li>
+</ol>
+
+<p>2）DFD 数据流图建模：又称过程/功能建模，核心是<code class="language-plaintext highlighter-rouge">数据流</code>，图形化描述业务数据处理流程。 <br />
+四大基础元素：<code class="language-plaintext highlighter-rouge">数据流</code>、<code class="language-plaintext highlighter-rouge">处理/加工</code>、<code class="language-plaintext highlighter-rouge">数据存储</code>、<code class="language-plaintext highlighter-rouge">外部项</code>。 <br />
+建立DFD图的<code class="language-plaintext highlighter-rouge">目的是描述系统的功能需求</code>。  <br />
+建模步骤：</p>
+<ol>
+  <li>明确项目目标，划定系统边界</li>
+  <li>绘制顶层 DFD</li>
+  <li>分解绘制第一层 DFD</li>
+  <li>搭建分层 DFD 结构图</li>
+  <li>校验、确认 DFD 图</li>
+</ol>
+
+<p>3）数据字典：记录系统元数据的查询目录，<code class="language-plaintext highlighter-rouge">为 DFD 所有元素提供标准化定义</code>，是需求分析核心工具。
+数据字典包含 5 类内容：</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">数据项</code>：最小数据单元定义（如学号、姓名）</li>
+  <li><code class="language-plaintext highlighter-rouge">数据结构</code>：多个数据项组合结构</li>
+  <li><code class="language-plaintext highlighter-rouge">数据流</code>：DFD 中流动数据说明</li>
+  <li><code class="language-plaintext highlighter-rouge">数据存储</code>：持久化存储的数据集合说明</li>
+  <li><code class="language-plaintext highlighter-rouge">处理过程</code>：DFD 加工模块逻辑说明</li>
+</ol>
+
+<p><strong>二、面向对象分析 OOA</strong><br />
+核心思路：<code class="language-plaintext highlighter-rouge">基于调研素材归类整理对象</code>，<code class="language-plaintext highlighter-rouge">而非梳理业务流程现状</code>。</p>
+<ol>
+  <li>五层模型：主题层、对象类层、结构层、属性层、服务层</li>
+  <li>两类对象结构
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">分类结构</code>：一般类 ↔ 特殊类（继承关系）</li>
+      <li><code class="language-plaintext highlighter-rouge">组装结构</code>：整体 ↔ 部分（聚合 / 组合）</li>
+    </ul>
+  </li>
+</ol>
+
+<p>1）OOA 九大基本原则</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">抽象</code>：抽取事物共同本质特征</li>
+  <li><code class="language-plaintext highlighter-rouge">封装</code>：隐藏对象内部实现细节，仅对外暴露接口</li>
+  <li><code class="language-plaintext highlighter-rouge">继承</code>：特殊类复用一般类全部属性与服务</li>
+  <li><code class="language-plaintext highlighter-rouge">分类</code>：相同属性、服务的对象归为同一类</li>
+  <li><code class="language-plaintext highlighter-rouge">聚合</code>（组装）：复杂对象由多个简单对象组成</li>
+  <li><code class="language-plaintext highlighter-rouge">关联</code>：对象之间存在业务联系</li>
+  <li><code class="language-plaintext highlighter-rouge">消息通信</code>：对象仅通过消息交互，禁止直接访问内部属性</li>
+  <li><code class="language-plaintext highlighter-rouge">粒度控制</code>：分层次关注细节，暂时忽略无关内容</li>
+  <li><code class="language-plaintext highlighter-rouge">行为分析</code>：梳理对象之间相互依赖的行为逻辑</li>
+</ol>
+
+<p>2）OOA 五大步骤</p>
+<ol>
+  <li>识别对象与类</li>
+  <li>识别类之间结构</li>
+  <li>定义业务主题</li>
+  <li>定义类属性</li>
+  <li>定义类方法（服务）</li>
+</ol>
+
+<h4 id="525-需求规格说明书-srs">5.2.5 需求规格说明书 SRS</h4>
+<p>软件需求规格说明书（Software Requirement Specification, SRS） 是在<code class="language-plaintext highlighter-rouge">需求分析阶段需要完成的文档，是软件需求分析的最终结果</code>，是确保每个要求得以满足所使用的方法。SRS是软件开发过程中最重要的文档之一，<code class="language-plaintext highlighter-rouge">任何规模和性质的软件项目都不应该缺少</code>。<br />
+SRS应该包括范围、引用文件、需求、合格性规定、需求可追踪性、尚未解决的问题、注解和附录。<br />
+一般通过<code class="language-plaintext highlighter-rouge">需求评审</code>和<code class="language-plaintext highlighter-rouge">需求测试</code>工作来对需求进行验证。</p>
+
+<h4 id="526-需求变更">5.2.6 需求变更</h4>
+<p>变更产生原因：需求获取遗漏、需求理解偏差、业务流程发生变化。</p>
+
+<p>1) 变更完整管理流程</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">问题分析与变更描述</code>：梳理变更诉求，形成标准化变更申请</li>
+  <li><code class="language-plaintext highlighter-rouge">变更分析与成本计算</code>：评估变更影响范围、全流程改动成本，决策是否批准变更</li>
+  <li><code class="language-plaintext highlighter-rouge">变更实现</code>：获批后按开发模型落地修改
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">计划驱动模型</code>：回溯至需求阶段，重新走需求→设计→编码→测试</li>
+      <li><code class="language-plaintext highlighter-rouge">敏捷模型</code>：变更纳入下一轮迭代开发</li>
+    </ul>
+  </li>
+</ol>
+
+<p>2) <code class="language-plaintext highlighter-rouge">通用变更策略</code></p>
+<ol>
+  <li>所有变更必须走标准化变更控制流程</li>
+  <li>未审批变更，禁止开展设计、编码工作</li>
+  <li>变更由 CCB（变更控制委员会）决策是否落地</li>
+  <li>项目所有干系人有权知晓变更内容</li>
+  <li>原始变更申请文档不可删除、修改</li>
+  <li>每一条落地变更，必须可追溯至已审批变更请求</li>
+</ol>
+
+<p>3) CCB 变更控制委员会</p>
+<ul>
+  <li>定位：项目<code class="language-plaintext highlighter-rouge">决策机构，</code>不负责编写变更方案，仅评审裁定变更</li>
+  <li>组成：甲方客户、产品、项目、开发、测试、质量、运维、配置管理等多方代表</li>
+  <li>核心工作：
+    <ol>
+      <li>制定决策：规定参会人数、投票 / 一致通过等决策规则、主席否决权限</li>
+      <li>交流情况：审批结果同步全部相关人员，更新变更申请状态</li>
+      <li>重新协商约定：变更落地协商调整工期、人力、优先级、质量标准</li>
+    </ol>
+  </li>
+</ul>
+
+<h4 id="527-需求跟踪">5.2.7 需求跟踪</h4>
+
+<p>需求跟踪：建立 需求-设计-代码-测试 全链路对应关系，保障交付成果匹配用户需求。 <br />
+两种跟踪方式：</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">正向跟踪</code>：校验 SRS 每条需求，在后序设计/代码/测试中存在对应实现 <strong>根据文档核对软件功能</strong></li>
+  <li><code class="language-plaintext highlighter-rouge">逆向跟踪</code>：校验设计/代码/测试用例，都能溯源到原始需求 <strong>根据软件功能核对是否和文档匹配</strong></li>
+</ol>
+
+<p>不论采用何种跟踪方式，都要建立与维护<code class="language-plaintext highlighter-rouge">需求跟踪矩阵</code>（表格）。需求跟踪矩阵保存了需求与后继工作成果的对应关系。<br />
+需求跟踪是一个要求<code class="language-plaintext highlighter-rouge">手工操作且劳动强度很大的任务</code>，需要组织提供支持。在实际项目中，往往采用专门的配置管理工具来实现需求跟踪。</p>
+
+<h3 id="53-软件设计">5.3 软件设计</h3>
+<p>需求阶段解决「<code class="language-plaintext highlighter-rouge">做什么</code>」；<br />
+软件设计阶段解决「<code class="language-plaintext highlighter-rouge">怎么做</code>」。分为<code class="language-plaintext highlighter-rouge">结构化设计</code>、<code class="language-plaintext highlighter-rouge">面向对象设计</code>两大体系。</p>
+
+<h4 id="531-结构化设计-sd">5.3.1 结构化设计 SD</h4>
+<p><code class="language-plaintext highlighter-rouge">面向数据流的设计方法</code>，以 需求规划说明书SRS、数据流图DFD、数据字典为输入，自顶向下逐层分解、模块化。<br />
+分为两大阶段：</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">概要设计</code>（总体结构设计）：划分系统模块，定义模块功能、接口、调用关系，输出系统结构图 SC</li>
+  <li><code class="language-plaintext highlighter-rouge">详细设计</code>：定义每个模块内部实现细节，包含 IO、流程、存储、界面、安全设计等</li>
+</ol>
+
+<p>1） 模块结构</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">信息隐藏与抽象</code>：模块内部实现细节封装隐藏，外部仅能调用接口，模块为「黑盒」</li>
+  <li><code class="language-plaintext highlighter-rouge">模块化</code>：模块是系统最小功能单元，三大属性；设计先定义外部接口，再实现内部逻辑
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">功能</code>（做什么）</li>
+      <li><code class="language-plaintext highlighter-rouge">逻辑</code>（怎么做）</li>
+      <li><code class="language-plaintext highlighter-rouge">状态</code>（该模块使用的环境和条件）</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">耦合</code>（<code class="language-plaintext highlighter-rouge">模块间</code>关联强度）：耦合度越低越好，从低到高排序：
+    <ul>
+      <li>非直接耦合 ：两个模块之间没有直接关系，它们之间的联系完全是通过上级模块的控制和调用来实现的</li>
+      <li>数据耦合 ：-组模块借助参数表传递简单数据</li>
+      <li>标记耦合 ：一组模块通过参数表传递记录等复杂信息（数据结构）</li>
+      <li>控制耦合 ：模块之间传递的信息中包含用于控制模块内部逻辑的信息</li>
+      <li>通信耦合 ：一组模块共用了一组输入信息，或者它们的输出需要整合，以形成完整数据，即共享了输入或输出</li>
+      <li>公共耦合 ：多个模块都访问同一个公共数据环境，公共的数据环境可以是全局数据结构、共享的通信区、内存的公共覆盖区等</li>
+      <li>内容耦合 ：个模块直接访问另一个模块的内部数据；一个模块不通过正常入口转到另一个模块的内部；两个模块有一部分程序代码重叠；一个模块有多个入口等</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">内聚</code>（<code class="language-plaintext highlighter-rouge">模块内部</code>关联性）：内聚度越高越好，从高到低排序：
+    <ul>
+      <li>功能内聚 ：完成一个单一功能，各个部分协同工作，缺一不可</li>
+      <li>顺序内聚 ：处理元素相关，而且必须顺序执行</li>
+      <li>通信内聚 ：所有处理元素集中在一个数据结构的区域上</li>
+      <li>过程内聚 ：处理元素相关，而且必须按特定的次序执行</li>
+      <li>时间内聚 ：所包含的任务必须在同一时间间隔内执行</li>
+      <li>逻辑内聚 ：完成逻辑上相关的一组任务</li>
+      <li>偶然内聚 ：完成一组没有关系或松散关系的任务</li>
+    </ul>
+  </li>
+</ol>
+
+<p>2） 系统结构图 SC<br />
+系统结构图（Structure Chart），SC 又称为模块结构图，它是软件<code class="language-plaintext highlighter-rouge">概要设计阶段</code>的工具，反映系统的功能实现和模块之间的联系与通信，包括各模块之间的层次结构，即反映了系统的总体结构。</p>
+
+<p>详细设计的主要任务是<code class="language-plaintext highlighter-rouge">设计每个模块的实现算法、所需的局部数据结构</code>。<br />
+详细设计的目标有两个：<code class="language-plaintext highlighter-rouge">实现模块功能的算法要逻辑上正确</code>；<code class="language-plaintext highlighter-rouge">算法描述要简明易懂</code>。<br />
+详细设计必须遵循概要设计来进行。详细设计方案的更改，不得影响到概要设计方案；如果需要更改概要设计，必须经过项目经理的同意。<code class="language-plaintext highlighter-rouge">详细设计应该完成详细设计文档，主要是模块的详细设计方案说明</code>。</p>
+
+<p>3） 详细设计表达工具</p>
+<ul>
+  <li>图形工具
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">业务流程图</code>：是一种描述管理系统内各单位、人员之间的业务关系、作业顺序和管理信息流向的图表。业务流程图的绘制是按照业务的实际处理步骤和过程进行的，它用一些规定的符号及连线表示某个具体业务的处理过程，帮助分析人员找出业务流中的不合理流向。</li>
+      <li><code class="language-plaintext highlighter-rouge">程序流程图</code>（框图）：又称为程序框图，是使用最广泛的一种描述程序逻辑结构的工具。它用方框表示一个处理步骤，用菱形表示一个逻辑条件，用箭头表示控制流向。其优点是结构清晰，易于理解，易于修改； 缺点是只能描述执行过程而不能描述有关的数据。</li>
+      <li><code class="language-plaintext highlighter-rouge">NS 流程图</code>（盒图）：也称为盒图或方框图，是一种强制使用结构化构造的图示工具。其具有以下特点：功能域明确，不可能任意转移控制，很容易确定局部和全局数据的作用域，很容易表示嵌套关系及模板的层次关系。</li>
+      <li><code class="language-plaintext highlighter-rouge">PAD 图</code>（问题分析图）：是一种改进的图形描述方式，可以用来取代程序流程图，比程序流程图更直观，结构更清晰。最大的优点是能够反映和描述自顶向下的历史和过程。PAD提供了5种基本控制结构的图示，并允许递归使用。</li>
+      <li><img src="https://img.gorpeln.top/rk/sipm/sipm_5_001.png" alt="系统结构图" /></li>
+    </ul>
+  </li>
+  <li>表格工具：判定表，描述多条件组合对应操作</li>
+  <li>语言工具：PDL <code class="language-plaintext highlighter-rouge">过程设计语言</code>（伪代码）
+    <ul>
+      <li>优点：可嵌入源代码注释、文本工具编辑、可自动生成代码</li>
+      <li>缺点：直观性弱，复杂条件逻辑不如判定树清晰</li>
+      <li><img src="https://img.gorpeln.top/rk/sipm/sipm_5_002.png" alt="过程设计语言" /></li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="532-面向对象设计-ood">5.3.2 面向对象设计 OOD</h4>
+<p>面向对象设计OOD其<code class="language-plaintext highlighter-rouge">基本思想</code>包括<code class="language-plaintext highlighter-rouge">抽象</code>、<code class="language-plaintext highlighter-rouge">封装</code>、<code class="language-plaintext highlighter-rouge">可扩展性</code>，其中可扩展性主要是通过<code class="language-plaintext highlighter-rouge">继承和多态</code>来实现。 <br />
+OOD的主要任务是对<code class="language-plaintext highlighter-rouge">类和对象</code>进行设计，这是OOD中最重要的组成部分，也是最复杂和最耗时的部分。其主要包括类的属性、方法，以及类与类之间的关系。<br />
+常用的面向对象设计原则包括：</p>
+<ul>
+  <li>单职原则：一个类应该有且仅有一个引起它变化的原因，否则类应该被拆分。</li>
+  <li>开闭原则：对扩展开放，对修改封闭。</li>
+  <li>里氏替换原则：子类可以替换父类，即子类可以扩展父类的功能，但不能改变父类原有的功能。</li>
+  <li>依赖倒置原则：要依赖于抽象，而不是具体实现；要针对接口编程，不要针对实现编程。</li>
+  <li>接口隔离原则：使用多个专门的接口比使用单一的总接口要好。</li>
+  <li>组合重用原则：要尽量使用组合，而不是继承关系达到重用目的。</li>
+  <li>迪米特原则（最少知识法则）：一个对象应当对其他对象有尽可能少的了解。其目的是降低类之间的耦合度，提高模块的相对独立性。</li>
+</ul>
+
+<p><strong>三类核心类</strong></p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">实体类</code>：映射业务实体，持久化存储数据（学员、订单、商品）</li>
+  <li><code class="language-plaintext highlighter-rouge">控制类</code>：管控用例业务流程，动宾结构命名（登录校验器、订单处理器）</li>
+  <li><code class="language-plaintext highlighter-rouge">边界类</code>：系统与外部交互接口，包含页面、报表、硬件外设、第三方系统对接接口</li>
+</ol>
+
+<h4 id="533-统一建模语言-uml">5.3.3 统一建模语言 UML</h4>
+<p>UML 是<code class="language-plaintext highlighter-rouge">统一建模语言</code>，非编程语言，用于<code class="language-plaintext highlighter-rouge">可视化软件系统模型</code>。<br />
+三大组成：构造块、规则、公共机制。</p>
+
+<p>1） UML 四类事物（建模元素）</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">结构事物</code>（静态）：类、接口、协作、用例、活动类、构件、节点（7 种）</li>
+  <li><code class="language-plaintext highlighter-rouge">行为事物</code>（动态）：交互（对象消息交互）、状态机（对象状态流转）</li>
+  <li><code class="language-plaintext highlighter-rouge">分组事物</code>：包，用于归类组织模型元素</li>
+  <li><code class="language-plaintext highlighter-rouge">注释事物</code>：模型文字说明、备注</li>
+</ol>
+
+<p>2） UML 四大关系</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">依赖</code>：一方变化影响另一方</li>
+  <li><code class="language-plaintext highlighter-rouge">关联</code>：对象之间长期业务联系</li>
+  <li><code class="language-plaintext highlighter-rouge">泛化</code>：一般类与特殊类（继承）</li>
+  <li><code class="language-plaintext highlighter-rouge">实现</code>：类实现接口约定的契约</li>
+</ol>
+
+<p>3） UML的14种标准图</p>
+<ul>
+  <li>静态结构图
+    <ul>
+      <li>类图：类图<code class="language-plaintext highlighter-rouge">描述一组类、接口</code>、协作、和它们之间的关系，类图给出系统静态设计视图，活动类的类图给出了系统的静态进程视图。</li>
+      <li>对象图：对象图<code class="language-plaintext highlighter-rouge">描述一组对象</code>及他们之间的关系。</li>
+      <li>构件图：构件图<code class="language-plaintext highlighter-rouge">描述一个封装的类和它的接口</code>、端口、以及由内嵌的构件和连接件构成的内部结构。</li>
+      <li>组合结构图：组合结构图<code class="language-plaintext highlighter-rouge">描述结构化类的内部结构</code>（例如，构件或类），包括结构化类与系统其余部分的交互点。</li>
+      <li>制品图：制品图<code class="language-plaintext highlighter-rouge">描述</code>计算机中一个系统的<code class="language-plaintext highlighter-rouge">物理结构</code>，制品包括文件、数据库和类似的物理比特集合。制品图通常与部署图在一起使用。制品也给出了他们的实现的类和构件。</li>
+      <li>部署图：部署图<code class="language-plaintext highlighter-rouge">描述</code>对运行时的处理节点及在其中生存的<code class="language-plaintext highlighter-rouge">构件配置</code>。部署图给出了架构的静态部署视图，通常一个节点包含一个或多个部署图。</li>
+      <li>包图：包图<code class="language-plaintext highlighter-rouge">描述</code>由模型本身<code class="language-plaintext highlighter-rouge">分解而成的组织单元</code>，以及它们之间的依赖关系。</li>
+    </ul>
+  </li>
+  <li>需求图
+    <ul>
+      <li>用例图：用例图<code class="language-plaintext highlighter-rouge">描述一组用例、参与者</code>及它们之间的关系。</li>
+    </ul>
+  </li>
+  <li>交互图（动态）
+    <ul>
+      <li>顺序图：顺序图是一种交互图，交互图展示了一种交互，它由一组对象或参与者以及它们之间可能发送的消息构成。交互图关注于系统的动态视图。顺序图是<code class="language-plaintext highlighter-rouge">强调消息的时间次序</code>的交互图。</li>
+      <li>通信图：通信图也是一种交互图，它强调收发消息的对象或参与者的结构组织。顺序图强调的时序，通信图<code class="language-plaintext highlighter-rouge">强调的对象之间的组织机构</code>关系。</li>
+      <li>定时图：定时图也是一种交互图，他<code class="language-plaintext highlighter-rouge">强调消息跨越不同对象或参与者的实际时间</code>，而不仅仅只是关心消息的相对顺序。</li>
+      <li>交互概览图：交互概览图是<code class="language-plaintext highlighter-rouge">活动图和顺序图的混合物</code>。</li>
+    </ul>
+  </li>
+  <li>行为图
+    <ul>
+      <li>状态图：状态图<code class="language-plaintext highlighter-rouge">描述一个状态机</code>，它由状态、转移、事件和活动组成，状态图给出了对象的动态视图。</li>
+      <li>活动图：活动图将进程或其他计算机结构展示为计算内部一步步的控制流和数据流。活动图专注于系统的动态视图，它<code class="language-plaintext highlighter-rouge">强调对象间的控制流程</code>。</li>
+    </ul>
+  </li>
+</ul>
+
+<p>4） UML 五大视图</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">逻辑视图</code>（设计视图）：类、子系统、业务架构</li>
+  <li><code class="language-plaintext highlighter-rouge">进程视图</code>：并发线程、同步机制</li>
+  <li><code class="language-plaintext highlighter-rouge">实现视图</code>：代码文件、软件构件</li>
+  <li><code class="language-plaintext highlighter-rouge">部署视图</code>：软件到硬件服务器的物理映射</li>
+  <li><code class="language-plaintext highlighter-rouge">用例视图</code>：需求分析核心视图</li>
+</ol>
+
+<h4 id="534-设计模式">5.3.4 设计模式</h4>
+<p>沉淀复用的成熟软件设计方案，分为两类划分维度：</p>
+<ol>
+  <li>按范围：<code class="language-plaintext highlighter-rouge">类模式</code>、<code class="language-plaintext highlighter-rouge">对象模式</code></li>
+  <li>按用途三大类：
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">创建型模式</code>：负责对象创建（工厂、抽象工厂、单例、原型、建造者）<code class="language-plaintext highlighter-rouge">单例、工厂、建造者</code></li>
+      <li><code class="language-plaintext highlighter-rouge">结构型模式</code>：类/对象组合组装（适配器、桥接、组合、装饰、外观、享元、代理）<code class="language-plaintext highlighter-rouge">组合、代理、适配器</code></li>
+      <li><code class="language-plaintext highlighter-rouge">行为型模式</code>：对象交互、职责分配（责任链、命令、解释器、迭代器、中介、备忘录、观察者、状态、策略、模板方法、访问者）<code class="language-plaintext highlighter-rouge">策略、状态、观察者</code></li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="54-软件实现">5.4 软件实现</h3>
+<h4 id="541-软件配置管理-scm">5.4.1 软件配置管理 SCM</h4>
+<p>软件配置管理是一种<code class="language-plaintext highlighter-rouge">标识、组织、控制修改的技术</code>，贯穿全生命周期；解决变更带来的开发混乱。<br />
+<code class="language-plaintext highlighter-rouge">核心目标</code>：标识变更、控制变更、保障变更正确落地、同步变更信息。<br />
+两大核心：版本控制、变更控制。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">版本控制</code>：追踪程序代码、配置文件及说明文档全生命周期修改记录，记录修改人、修改时间、修改内容。</li>
+  <li><code class="language-plaintext highlighter-rouge">变更控制</code>：不禁止变更，规范变更流程，保障变更有序落地。</li>
+  <li><code class="language-plaintext highlighter-rouge">SCM全套活动</code>：<code class="language-plaintext highlighter-rouge">配置管理计划、配置标识、配置控制、配置状态记录、配置审计、发布交付管理</code>。</li>
+</ul>
+
+<h4 id="542-软件编码">5.4.2 软件编码</h4>
+<p>软件编码：使用编程语言实现设计方案，代码质量根源取决于<code class="language-plaintext highlighter-rouge">软件设计质量</code>。</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">程序设计语言</code>：根据业务场景、性能、生态选择语言 C、C++、Java</li>
+  <li><code class="language-plaintext highlighter-rouge">程序设计风格</code>：源程序文档化、数据说明、语句结构、输入/输出方法</li>
+  <li><code class="language-plaintext highlighter-rouge">程序复杂性度量</code>：量化代码复杂度，预估缺陷数量、开发工作量，作为模块规模上限</li>
+  <li><code class="language-plaintext highlighter-rouge">四大效率指标</code>
+    <ul>
+      <li>程序效率：执行速度、内存占用</li>
+      <li>算法效率：运算耗时、存储开销</li>
+      <li>存储效率：简化程序降低内存占用</li>
+      <li>IO 效率：区分人机交互 IO、硬件设备 IO 优化</li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="543-软件测试">5.4.3 软件测试</h4>
+<p><strong>1） 测试方法</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">静态测试</code>：程序不运行，人工/工具分析代码、文档；无执行过程。
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">文档测试</code>：检查单评审需求、设计文档</li>
+      <li><code class="language-plaintext highlighter-rouge">代码测试</code>：桌前检查、代码走查、代码审查（同行评审）</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">动态测试</code>：运行程序执行测试用例，分为白盒、黑盒：
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">白盒测试</code>（结构测试）：透明查看代码内部逻辑，多用于<code class="language-plaintext highlighter-rouge">单元测试</code>；白盒测试方法主要有<code class="language-plaintext highlighter-rouge">控制流测试、数据流测试和程序变异测试</code>等。核心技术：<code class="language-plaintext highlighter-rouge">逻辑覆盖</code>（语句、判定、条件、判定条件、条件组合、修正判定条件、路径覆盖）</li>
+      <li><code class="language-plaintext highlighter-rouge">黑盒测试</code>（功能测试）：不关注内部代码，仅校验输入输出；用于集成测试、确认测试、系统测试；方法：等价类、边界值、判定表、因果图、场景法、随机测试、错误推测</li>
+    </ul>
+  </li>
+</ul>
+
+<p><strong>2） 测试类型</strong></p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">单元测试</code>：针对单个模块，依据详细设计文档，白盒为主</li>
+  <li><code class="language-plaintext highlighter-rouge">集成测试</code>：模块组装测试，校验接口交互问题；黑白盒结合，所有单元测试通过后开展</li>
+  <li><code class="language-plaintext highlighter-rouge">确认测试</code>：确认测试主要用于验证软件的功能、性能和其他特性是否与用户需求一致</li>
+  <li><code class="language-plaintext highlighter-rouge">配置项测试</code>：独立软件配置项完整测试，依据 SRS，前置单元 + 集成测试</li>
+  <li><code class="language-plaintext highlighter-rouge">系统测试</code>：完整软件在真实硬件环境整体测试，功能、性能、安全、可靠性等全维度校验</li>
+  <li><code class="language-plaintext highlighter-rouge">回归测试</code>：代码变更后，重测原有功能，保证修改不破坏原有业务逻辑</li>
+</ol>
+
+<p><strong>3） 面向对象测试</strong><br />
+测试核心从「模块」转为「类」，覆盖分析、设计模型；重点针对封装、继承、多态三大特性设计用例。</p>
+
+<p><strong>4） 软件调试</strong><br />
+测试发现缺陷后，定位、修复错误；三大调试策略：<code class="language-plaintext highlighter-rouge">蛮力法、回溯法、原因排除法</code>。</p>
+
+<h3 id="55-部署交付">5.5 部署交付</h3>
+<h4 id="551-软件部署">5.5.1 软件部署</h4>
+<p>软件生命周期后期环节，通过<code class="language-plaintext highlighter-rouge">配置</code>、<code class="language-plaintext highlighter-rouge">安装</code>、<code class="language-plaintext highlighter-rouge">激活</code>保障软件稳定运行；<code class="language-plaintext highlighter-rouge">配置错误</code>是部署故障主要来源。</p>
+
+<h4 id="552-软件交付">5.5.2 软件交付</h4>
+<p>传统的软件交付过程是指在编程序改代码之后，直到将软件发布给用户使用之前的一系列活动，如<code class="language-plaintext highlighter-rouge">提交、集成、构建、部署、测试</code>等。</p>
+
+<h4 id="553-持续交付">5.5.3 持续交付</h4>
+<p>持续交付是一系列开发实践方法，用来确保代码能够快速、安全地部署到生产环境中。持续交付<code class="language-plaintext highlighter-rouge">是一个完全自动化的过程，当业务开发完成的时候，可以做到一键部署</code>。<br />
+持续交付提供了一套更完善的解决传统软件开发流程的方案，主要体现在：</p>
+<ul>
+  <li>在需求阶段，抛弃了传统的需求文档的方式，使用便于开发人员理解的用户故事；</li>
+  <li>在开发测试阶段，做到持续集成，让测试人员尽早进入项目开始测试；</li>
+  <li>在运维阶段，打通开发和运维之间的通路，保持开发环境和运维环境的统</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">核心优势：</code></p>
+<ol>
+  <li>缩短代码提交至生产上线周期，降低发布风险</li>
+  <li>自动化快速反馈缺陷，提前修复</li>
+  <li>软件随时处于可发布状态</li>
+  <li>部署流程标准化，版本清晰</li>
+  <li>交付全过程可视化、可预期</li>
+</ol>
+
+<h4 id="554-持续部署">5.5.4 持续部署</h4>
+<p><strong>1） 持续部署方案</strong><br />
+<code class="language-plaintext highlighter-rouge">容器技术</code>目前是部署中最流行的技术，常用的持续部署方案有 Kubernetes+Docker 和 Matrix 系统两种。</p>
+
+<p><strong>2） 部署原则</strong></p>
+<ul>
+  <li>部署包全部来自<code class="language-plaintext highlighter-rouge">统一的存储库</code>；</li>
+  <li>所有的环境使用<code class="language-plaintext highlighter-rouge">相同的部署方式</code>；</li>
+  <li>所有的环境使用<code class="language-plaintext highlighter-rouge">相同的部署脚本</code>；</li>
+  <li>部署流程<code class="language-plaintext highlighter-rouge">编排阶梯式晋级</code>，即在部署过程中需要设置多个检查点，一旦发生问题可以有序地进行回滚操作；</li>
+  <li>整体部署由<code class="language-plaintext highlighter-rouge">运维人员执行</code>；</li>
+  <li>仅通过流水线改变生产环境，<code class="language-plaintext highlighter-rouge">防止配置漂移</code>；</li>
+  <li><code class="language-plaintext highlighter-rouge">不可变服务器</code>；</li>
+  <li>部署方式采用<code class="language-plaintext highlighter-rouge">蓝绿部署或金丝雀部署</code>。</li>
+</ul>
+
+<p><strong>3） 部署层次</strong>
+首先要明确部署的目的并不是部署一个可工作的软件，而是<code class="language-plaintext highlighter-rouge">部署一套可正常运行的环境</code>。<br />
+完整的镜像部署包括三个环节：<code class="language-plaintext highlighter-rouge">Build—Ship—Run</code>。</p>
+<ul>
+  <li>Build：跟传统的编译类似，将软件编译形成RPM包或者Jar包；</li>
+  <li>Ship：则是将所需的第三方依赖和第三方插件安装到环境中；</li>
+  <li>Run：就是在不同的地方启动整套环境。</li>
+</ul>
+
+<p><strong>4） 不可变服务器</strong> <br />
+现阶段使用容器部署不但继承和优化了虚拟机部署的优点，而且很好地解决了第三方依赖库的重构问题，容器部署就像一个集装箱，直接把所有需要的内容全部打包进行复制和部署。</p>
+
+<p><strong>5） 蓝绿部署和金丝雀部署</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">蓝绿部署</code>是指在部署的时候<code class="language-plaintext highlighter-rouge">准备新旧两个部署版本</code>，通过域名解析切换的方式将用户使用环境切换到新版本中，当出现问题的时候，可以快速地将用户环境切回I日版本，并对新版本进行修复和调整。</li>
+  <li><code class="language-plaintext highlighter-rouge">金丝雀部署</code>是指当有新版本发布的时候，<code class="language-plaintext highlighter-rouge">先让少量用户使用新版本</code>，并且观察新版本是否存在问题。如果出现问题，就及时处理并重新发布；如果一切正常，就稳步地将新版本适配给所有的用户。</li>
+</ul>
+
+<h3 id="56-软件质量管理">5.6 软件质量管理</h3>
+<p>软件质量定义：<code class="language-plaintext highlighter-rouge">软件满足显性、隐性需求的完整程度</code>；包含功能性能需求、开发规范、行业隐含标准。</p>
+
+<p><strong>1） 软件质量三大维度（三角模型）</strong></p>
+<ol>
+  <li>产品运行（使用时）：正确性、健壮性、效率、完整性、可用性、风险</li>
+  <li>产品修改（维护迭代）：可理解性、可维修性、灵活性、可测试性</li>
+  <li>产品转移（移植复用）：可移植性、可复用性、互运行性</li>
+</ol>
+
+<p><strong>2） 软件质量保证 SQA</strong><br />
+软件质量保证（Software Quality Assurance, SQA）是建立一套有计划、有系统的方法，来向管理层保证拟定出的标准、步骤、实践和方法能够正确地被所有项目所采用。<br />
+软件质量保证的<code class="language-plaintext highlighter-rouge">关注点</code>集中在<code class="language-plaintext highlighter-rouge">一开始就避免缺陷的产生</code>。<br />
+软件质量保证的<code class="language-plaintext highlighter-rouge">目标</code>是<code class="language-plaintext highlighter-rouge">以独立审查的方式，从第三方的角度监控软件开发任务的执行</code>，就软件项目是否正确遵循己制订的计划、标准和规程给开发人员和管理层提供反映产品和过程质量的信息和数据，提高项目透明度，同时辅助软件工程取得高质量的软件产品。<br />
+软件质量保证的<code class="language-plaintext highlighter-rouge">主要作用</code>是给<code class="language-plaintext highlighter-rouge">管理者提供预定义的软件过程的保证 </code> 
+软件质量保证的<code class="language-plaintext highlighter-rouge">主要任务</code>包括：<code class="language-plaintext highlighter-rouge">SQA审计与评审、SQA报告、处理不合格问题</code>。</p>
+
+<h3 id="57-软件过程能力成熟度-csmm">5.7 软件过程能力成熟度 CSMM</h3>
+<p>软件过程能力：组织依靠标准化流程、技术、人员达成业务目标的综合能力。国内标准《软件过程能力成熟度模型》简称 CSMM （Chinese Software Capability Maturity Model）。</p>
+
+<h4 id="571-csmm-四大能力域">5.7.1 CSMM 四大能力域</h4>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">治理域</code>：战略与治理、目标管理；定义组织业务方向与目标</li>
+  <li><code class="language-plaintext highlighter-rouge">开发与交付域</code>：需求、设计、开发、测试、部署、服务、开源管理；交付符合需求的软件</li>
+  <li><code class="language-plaintext highlighter-rouge">管理与支持域</code>：项目策划、项目监控、项目结项、质量保证、风险管理、配置管理、供应商管理；保障项目成本、进度、质量可控</li>
+  <li><code class="language-plaintext highlighter-rouge">组织管理域</code>：过程管理、人员能力管理、组织资源管理、过程能力管理；整体提升组织研发能力</li>
+</ol>
+
+<h4 id="572-csmm-五级成熟度">5.7.2 CSMM 五级成熟度</h4>
+<ul>
+  <li>1级 <code class="language-plaintext highlighter-rouge">初始级</code>：流程无规范，交付结果不可控，完全依赖开发人员个人能力</li>
+  <li>2级 <code class="language-plaintext highlighter-rouge">项目规范级</code>：单项目建立基础管理流程，项目可按计划交付，有基础保障</li>
+  <li>3级 <code class="language-plaintext highlighter-rouge">组织改进级</code>：全组织统一标准流程，项目复用组织过程资产，持续优化流程</li>
+  <li>4级 <code class="language-plaintext highlighter-rouge">量化提升级</code>：全流程量化管理，使用统计数据分析预测项目绩效，建立基线模型</li>
+  <li>5级 <code class="language-plaintext highlighter-rouge">创新引领级</code>：通过技术、管理创新持续提升业务价值，行业标杆流程输出</li>
+</ul>
+
+
+        
+    </article>
+</div>
+<div class="copyright">
+    
+    <div class="custom-font">最后编辑于：2026-11-17</div>
+    
+    <div class="custom-font">本文链接：<a href="/sipme/17873792627" class='articleLink'>https://gorpeln.top/sipme/17873792627</a></div>
+    <div class="custom-font">如有任何知识产权、版权问题或理论错误，还请指正。转载请附上原文出处链接。</div>
+</div>
+</div>
+<div class="prevandnext">
+    
+    <div>
+        <span class="custom-font">上一篇 ：</span><a href="/sipme/17868908517" title="第4章 - 信息系统架构" class="custom-font" target="_blank">第4章 - 信息系统架构</a>
+    </div>
+    
+    
+    <div>
+        <span class="custom-font">下一篇 ：</span><a href="/sipme/17874830137" title="第6章 - 数据工程" class="custom-font" target="_blank">第6章 - 数据工程</a>
+    </div>
+    
+</div>
+<div class="livere waline-box">
+    <div id="waline"></div>
+</div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右边栏 二维码、主题、返回顶部 -->
+    <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+      <div class="themeModel" id="themeModel"></div>
+      <div class="qrcode" id="qrcodeBtn" onclick="createQrcode('/sipme/17873792627')"></div>
+      <div class="qrcodeImg" id="qrcode"></div>
+      <div id="backtotop"><a href="#"><div class="bttbg"></div></a></div>
+    </div>
+
+    <!-- search  搜索 -->
+    <div class="cb-search-tool" id="cb-close-btn">
+        <input type="text" class="form-control cb-search-content" id="cb-search-content" style="position: fixed; top: 6em" placeholder="文章标题 日期 标签" />
+    </div>
+    <!-- 手机菜单 mune -->
+     <header class="site-header-menu">
+  <ul class="menuNav">
+    <li class="menuBtn" style="border-top: 0 solid #aaa">
+      <i class="fas fa-stream fa-fw" style="color: white; font-size: 14px; font-weight: 400"></i>
+      <ul class="sub-nav">
+        <li style="border-radius: 8px 8px 0 0"><a href="/"><i class="fas fa-home fa-fw"></i>首页</a></li>
+        <li><a href="/archives"><i class="fas fa-archive fa-fw"></i>归档</a></li>
+        <li><a href="/nav"><i class="fas fa-globe-asia fa-fw"></i>导航</a></li>
+        <li><a href="/links"><i class="fas fa-comment-dots fa-fw"></i>友链</a></li>
+        <li><a href="/about"><i class="fas fa-user fa-fw"></i>关于</a></li>
+        <li><div id="themeModelOfmobile"><i class="fas fa-moon fa-fw"></i>黑夜</div></li>
+        <li><a href="https://www.travellings.cn/go.html" class="safe-item-auto-load"><i class="fas fa-subway fa-fw"></i>开往</a></li>
+        <li style="border-radius: 0 0 8px 8px"><a id="cb-search-btn-two" class="safe-item-auto-load"><i class="fas fa-search fa-fw"></i>搜索</a></li>
+      </ul>
+    </li>
+  </ul>
+</header>
+ 
+    <!-- footer -->
+    <footer class="site-footer">
+
+    <div class="img-container">
+        <img src="https://img.gorpeln.top/p/footer_girl.png" class="girlImg" alt="底部图片">
+    </div>
+    <div id="htmer_time" class="runTime" onmouseover="over(this)" onmouseout="out(this)" onclick="clickHandler(this)">隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本</div>
+    <div class="footerDes">
+        <div class="post-margin">
+            ©2015 - <text id="currentYear"></text> gorpeln 版权所有 ·
+            <a href="http://beian.miit.gov.cn/" class="footer-item">
+                <img src="/assets/img/footer_beian.png" style="height: 16px" class="footerImg" />京ICP备2021024484号-2
+            </a>
+            ·
+            <a target=" _blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202004694" class="footer-item">
+                <img src="/assets/img/footer_gonganbeian.png" style="height: 16px" class="footerImg" />京公网安备11011202004694号
+            </a>
+            ·
+            <a target="_blank" href="https://icp.gov.moe/?keyword=20240031" class="footer-item">
+                萌ICP备20240031号
+            </a>
+            ·
+            <a target="_blank" href="/record" class="footer-item">V4.11.74</a>
+        </div>
+    </div>
+</footer>
+    
+    
+</body>
+
+<!-- js_include -->
+<script type="text/javascript" src="/assets/js/jquery.js"></script>
+<script type="text/javascript" src="/assets/js/bootstrap.js"></script>
+<script type="text/javascript" src="/assets/js/jquery.pjax.js"></script>
+<script type="text/javascript" src="/assets/js/prettify/prettify.js"></script>
+<script type="text/javascript" src="/assets/js/stickUp.min.js"></script>
+<script type="text/javascript" src="/assets/js/main.js"></script>
+<script type="text/javascript" src="/assets/js/search/bootstrap3-typeahead.min.js"></script>
+<!-- 目录 -->
+<script type="text/javascript" src="/assets/js/toc.js"></script>
+<!-- 安全跳转页面 -->
+<script type="text/javascript" src="/assets/js/safe.js"></script>
+<!--  樱花背景 -->
+<!-- <script type="text/javascript" src="/assets/js/sakura.js"></script> -->
+<!--  丝带背景 -->
+<script size="150" alpha="0.3" zindex="-2" src="/assets/js/ribbon.min.js"></script>
+<!-- search 搜索 -->
+<script type="text/javascript" src="/assets/js/search/cb-search.js"></script>
+
+
+<!-- 农历库，必须在calendar.js前面！ -->
+<script src="/assets/js/lunar.min.js"></script>
+<script src="/assets/js/calendar.js"></script>
+
+
+
+
+<!-- 动态显示网站运行时间 -->
+<script>
+    document.getElementById('currentYear') && (document.getElementById('currentYear').textContent = new Date().getFullYear());
+
+    function siteTime(startDateStr) {
+        const now = new Date();
+
+        // 解析起始时间
+        const start = new Date(startDateStr);
+
+        // 检查是否是合法的时间格式
+        if (isNaN(start.getTime())) {
+            console.error("Invalid start date:", startDateStr);
+            document.getElementById('htmer_time').innerHTML = "时间计算出错，请检查配置。";
+            return;
+        }
+
+        // 计算年份差
+        let diffYears = now.getFullYear() - start.getFullYear();
+
+        // 构造今年对应的纪念日时间点（精确到小时/分/秒）
+        const anniversaryThisYear = new Date(start);
+        anniversaryThisYear.setFullYear(now.getFullYear());
+
+        // 如果还没到今年的纪念日时间点，则减去一年
+        if (now < anniversaryThisYear) {
+            diffYears--;
+        }
+
+        // 根据年份差确定要比较的起始周年时间
+        const anniversaryTargetYear = new Date(start);
+        anniversaryTargetYear.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+        // 计算周年之后的时间差（毫秒）
+        const timeDiff = now - anniversaryTargetYear;
+
+        // 时间单位（毫秒）
+        const daysInMs = 1000 * 60 * 60 * 24;
+        const hoursInMs = 1000 * 60 * 60;
+        const minutesInMs = 1000 * 60;
+
+        // 计算天、小时、分、秒
+        const diffDays = Math.floor(timeDiff / daysInMs);
+        const diffHours = Math.floor((timeDiff % daysInMs) / hoursInMs);
+        const diffMinutes = Math.floor((timeDiff % hoursInMs) / minutesInMs);
+        const diffSeconds = Math.floor((timeDiff % minutesInMs) / 1000);
+
+        // 更新页面内容
+        document.getElementById('htmer_time').innerHTML =
+            `本站已安全运行：${diffYears} 年 ${diffDays} 天 ${diffHours} 时 ${diffMinutes} 分 ${diffSeconds} 秒&nbsp;&nbsp;`;
+
+        // 每秒更新一次
+        setTimeout(() => siteTime(startDateStr), 1000);
+    }   
+
+    const startDate = "2015-08-23 09:00:00 +0800"; 
+    siteTime(startDate);
+</script>
+<!-- 网站运行时间事件 -->
+<script>
+    function over(obj) {
+        obj.innerHTML ="隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本";
+    }
+
+    function out(obj) {}
+
+    function clickHandler() {
+        // 跳转到指定的URL
+        window.location.href = "/article/17265361548";
+    }
+</script>
+<!-- 控制台输出 -->
+<script>
+    var HoldLog = console.log;
+    console.log = function() {};
+    let nowDate = new Date();
+    queueMicrotask(() => {
+        const Log = function() {
+            HoldLog.apply(console, arguments);
+        };
+        console.log = Log;
+
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客名称%c gorpeln的个人博客 - gorpeln",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客链接%c https://gorpeln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c联系方式%c help@gor*eln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博主寄语%c 趁年轻，做自己想做的！",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c版本号 %c V4.11.74",
+                "",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+
+        const loadTime = Math.round(performance.now() * 100) / 100 / 1000;
+        const formattedLoadTime = loadTime.toFixed(2) + "s";
+        setTimeout(
+            Log.bind(
+                console,
+                `%c页面加载消耗了: %c${formattedLoadTime}`,
+                "",
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+            ),
+        );
+
+        const hitKey = "hit";
+        let hitCount = localStorage.getItem(hitKey) ?
+            parseInt(localStorage.getItem(hitKey)) :
+            0;
+        hitCount++;
+        localStorage.setItem(hitKey, hitCount);
+        setTimeout(
+            Log.bind(
+                console,
+                `这是你第 %c${hitCount}%c 次在本站打开控制台，你想知道什么秘密吗 ～_～`,
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+                "",
+            ),
+        );
+        setTimeout(
+            console.warn.bind(
+                console,
+                "%c NCC2-036 %c 调用前置摄像头拍照成功，你现在正处于监控中...",
+                "color:white; background-color:#d9534f;border-radius: 2px;line-height:16px;",
+                "",
+            ),
+        );
+    });
+</script>
+<!-- 自定义快捷键 -->
+<script>
+    const SCROLL_OFFSET = 500;          // 定义滚动距离底部的偏移量
+    const SCROLL_DURATION = 500;        // 定义滚动动画的持续时间
+    const DOUBLE_CLICK_THRESHOLD = 300; // 定义双击的时间阈值（毫秒）
+
+    // 创建一个映射，用于存储按键与目标操作之间的关系
+    const keyToActionMap = {
+        p: () => window.open("/p", "_blank"),                   // 双击p在新标签页打开p页面
+        t: () => window.open("/tool", "_blank"),                // 双击t在新标签页打开tool页面
+        f: () => window.open("/article/14402966023", "_blank"), // 双击打开 Hello World 格式 页面
+        h: () => window.open("/", "_blank"),                    // 双击打开 首页
+        ArrowDown: scrollToBottom,                              // 双击向下箭头滑动页面最底部
+        ArrowUp: scrollToTop,                                   // 双击向上箭头滑动页面最顶部部
+    };
+
+    // 存储上一次按键的时间戳和按键标识符
+    let lastKeyPress = {};
+
+    document.addEventListener("keydown", function(event) {
+        const keyPressed = event.key;
+        const lowerCaseKey = keyPressed.toLowerCase();
+        const currentKey = keyToActionMap.hasOwnProperty(keyPressed) ?
+            keyPressed :
+            lowerCaseKey;
+
+        if (keyToActionMap.hasOwnProperty(currentKey)) {
+            const now = Date.now();
+            const previousTime = lastKeyPress[currentKey] || 0;
+            const timeDifference = now - previousTime;
+
+            if (timeDifference < DOUBLE_CLICK_THRESHOLD && timeDifference > 0) {
+                keyToActionMap[currentKey]();
+                lastKeyPress[currentKey] = 0;
+            } else {
+                lastKeyPress[currentKey] = now;
+            }
+        }
+    });
+
+    // 定义滚动到页面底部的函数
+    function scrollToBottom() {
+        const start = window.scrollY;
+        const end = document.body.scrollHeight - SCROLL_OFFSET;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+
+    // 定义滚动到页面顶部的函数
+    function scrollToTop() {
+        const start = window.scrollY;
+        const end = 0;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+</script>
+<!-- 渲染数学公式 -->
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [
+                ['$', '$'],
+                ['\\(', '\\)']
+            ],
+            displayMath: [
+                ['$$', '$$'],
+                ['\\[', '\\]']
+            ]
+        }
+    };
+</script>
+<script type="text/javascript" src="/assets/js/mathjax/tex-mml-chtml.js"></script>
+<!-- 网站分析 -->
+<!-- 百度统计 -->
+<script>
+// 先拦截卸载事件绑定，再加载百度统计
+(function () {
+  const originAddEvt = window.addEventListener;
+  window.addEventListener = function (type) {
+    if (type === 'beforeunload' || type === 'unload') return;
+    return originAddEvt.apply(this, arguments);
+  };
+  Object.defineProperty(window, 'onbeforeunload', { set: () => {} });
+})();
+
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f6f6caffb2365e545b75821d5d116c62";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+<!-- 百度自动收录 -->
+<script>
+  (function(){
+      var bp = document.createElement('script');
+      var curProtocol = window.location.protocol.split(':')[0];
+      if (curProtocol === 'https') {
+          bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      }
+      else {
+          bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+      }
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(bp, s);
+  })();
+</script>
+
+<!-- 头条自动收录 -->
+<script>
+  (function(){
+  var el = document.createElement("script");
+  el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?1e00c552c856203cd30ebe459d7b7f2f0fbac7661d05e8193da5880b90f3b4d119d1c501ebd3301f5e2290626f5b53d078c8250527fa0dfd9783a026ff3cf719";
+  el.id = "ttzz";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(el, s);
+  })(window)
+</script>
+<!-- 防镜像 -->
+
+<script>
+   function _0x17aa(){var _0x39ef1b=['left','removeChild','9999','alert-message','flexWrap','port','center','div','appendChild','200FeByLO','className','YmxvZy4yMDIwOTAueHl6','30px','569272slRPwH','parentNode','393071MMVoWd','overflow','add','replace','includes','0.1','警告：你当前浏览的页面非官方页面，可能存在有害信息！将在5秒后为你跳转至官方页面进行浏览！','alignItems','width','transform','whiteSpace','hostname','height','margin','567541SsolIH','YmxvZy5nb3JwZWxuLnRvcA==','location','fontSize','background','position','top','30MixXDM','80px','100%','aHR0cHM6Ly9nb3JwZWxuLnRvcA==','hidden','style','zIndex','classList','d3d3LmdvcnBlbG4udG9w','flex','808318iwlhfR','none','Z29ycGVsbi50b3A=','110%','body','25mwMKir','2799NfnTJp','justifyContent','color','opacity','753306DnApFK','MTI3LjAuMC4xOjQwMDA=','fade-out','3352TvwIlh','-5%','nowrap','248372ThEblC'];_0x17aa=function(){return _0x39ef1b;};return _0x17aa();}function _0x50c9(_0x3af4d2,_0x112676){var _0x17aa91=_0x17aa();return _0x50c9=function(_0x50c9ec,_0x458073){_0x50c9ec=_0x50c9ec-0x159;var _0x43c326=_0x17aa91[_0x50c9ec];return _0x43c326;},_0x50c9(_0x3af4d2,_0x112676);}(function(_0xda0fba,_0x406113){var _0x2fc09c=_0x50c9,_0x4fbebc=_0xda0fba();while(!![]){try{var _0x472f1b=parseInt(_0x2fc09c(0x161))/0x1+parseInt(_0x2fc09c(0x172))/0x2+parseInt(_0x2fc09c(0x17c))/0x3+parseInt(_0x2fc09c(0x182))/0x4*(parseInt(_0x2fc09c(0x177))/0x5)+-parseInt(_0x2fc09c(0x168))/0x6*(parseInt(_0x2fc09c(0x192))/0x7)+-parseInt(_0x2fc09c(0x17f))/0x8*(-parseInt(_0x2fc09c(0x178))/0x9)+-parseInt(_0x2fc09c(0x18c))/0xa*(parseInt(_0x2fc09c(0x190))/0xb);if(_0x472f1b===_0x406113)break;else _0x4fbebc['push'](_0x4fbebc['shift']());}catch(_0x88247d){_0x4fbebc['push'](_0x4fbebc['shift']());}}}(_0x17aa,0x54e7b),(function(){var _0x12b93b=_0x50c9,_0x190ee1=[_0x12b93b(0x174),_0x12b93b(0x170),_0x12b93b(0x17d),_0x12b93b(0x18e),_0x12b93b(0x162)],_0x5561ac=_0x12b93b(0x16b),_0x409513=document[_0x12b93b(0x163)][_0x12b93b(0x15e)]+(document[_0x12b93b(0x163)][_0x12b93b(0x188)]?':'+document[_0x12b93b(0x163)][_0x12b93b(0x188)]:'');function _0x17249e(_0x557012){var _0x38371b=_0x12b93b,_0x3f8aba=document['createElement'](_0x38371b(0x18a));_0x3f8aba[_0x38371b(0x16d)]['pointerEvents']=_0x38371b(0x173),_0x3f8aba['style'][_0x38371b(0x166)]='fixed',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x167)]='0',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x183)]=_0x38371b(0x180),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15b)]=_0x38371b(0x175),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15f)]=_0x38371b(0x16a),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x16e)]=_0x38371b(0x185),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x17b)]=_0x38371b(0x197),_0x3f8aba['style'][_0x38371b(0x165)]='transparent',_0x3f8aba['style'][_0x38371b(0x193)]=_0x38371b(0x16c),_0x3f8aba['style']['display']=_0x38371b(0x171),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x179)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15a)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x187)]='wrap';var _0x4bfe75=document['createElement']('div');_0x4bfe75['innerText']=_0x557012,_0x4bfe75['style'][_0x38371b(0x17a)]='black',_0x4bfe75['style'][_0x38371b(0x164)]=_0x38371b(0x18f),_0x4bfe75[_0x38371b(0x16d)][_0x38371b(0x15c)]='rotate(-30deg)',_0x4bfe75['style'][_0x38371b(0x15d)]=_0x38371b(0x181),_0x4bfe75['style'][_0x38371b(0x160)]=_0x38371b(0x169);for(var _0x3bc1f2=0x0;_0x3bc1f2<0x64;_0x3bc1f2++){_0x3f8aba[_0x38371b(0x18b)](_0x4bfe75['cloneNode'](!![]));}document[_0x38371b(0x176)][_0x38371b(0x18b)](_0x3f8aba);}function _0x51aeaf(_0x136cd9){var _0x294086=_0x12b93b,_0xdf4b20=document['createElement']('div');_0xdf4b20[_0x294086(0x18d)]=_0x294086(0x186),_0xdf4b20['innerText']=_0x136cd9,document['body']['appendChild'](_0xdf4b20),setTimeout(function(){var _0x103619=_0x294086;_0xdf4b20[_0x103619(0x16f)][_0x103619(0x194)](_0x103619(0x17e)),setTimeout(function(){var _0x307e39=_0x103619;_0xdf4b20[_0x307e39(0x191)]&&_0xdf4b20['parentNode'][_0x307e39(0x184)](_0xdf4b20);},0xc8);},0xbb8),setTimeout(function(){var _0x4bbde4=_0x294086;window[_0x4bbde4(0x163)][_0x4bbde4(0x195)](atob(_0x5561ac));},0x1388);}!_0x190ee1[_0x12b93b(0x196)](btoa(_0x409513))&&(_0x17249e(atob(_0x190ee1[0x0])),_0x51aeaf(_0x12b93b(0x159)));}()));
+</script>
+<!-- 移动端 菜单 menu -->
+<script>
+    $(function () {
+      // 点击菜单项时显示/隐藏子菜单
+      $(".menuNav>li").click(function () {
+        var submenu = $(this).children("ul");
+        submenu.slideToggle(300);
+      });
+
+      // 点击页面其他区域时隐藏子菜单
+      $(document).click(function (event) {
+        var target = $(event.target);
+        if (!target.closest(".menuNav").length) {
+          $(".menuNav ul").slideUp(300);
+        }
+      });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 定义滚动动画的持续时间
+      const SCROLL_DURATION = 500;
+
+      function scrollToPosition(end) {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+          const currentScroll = start + (end - start) * progress;
+          window.scrollTo(0, currentScroll);
+
+          if (progress < 1) {
+            window.requestAnimationFrame(scrollStep);
+          }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+      }
+
+      const menuNav = document.querySelector(".menuNav");
+      let startY = 0;
+
+      if (menuNav) {
+        menuNav.addEventListener("touchstart", function (event) {
+          startY = event.touches[0].clientY;
+        });
+
+        menuNav.addEventListener("touchend", function (event) {
+          const endY = event.changedTouches[0].clientY;
+          const deltaY = endY - startY;
+
+          if (deltaY < 0) {
+            // 向上滑动
+            scrollToPosition(0);
+          } else if (deltaY > 0) {
+            // 向下滑动
+            scrollToPosition(document.body.scrollHeight);
+          }
+        });
+      }
+    });
+</script>
+
+
+  <!-- waline 评论 -->
+  <!-- post、works、links、about、record -->
+  <script type="module">
+    // 中文默认
+        const locale = {
+          placeholder: '快来评论吧~',
+          sofa: '评论区空空如也~喵呜呜呜~',
+          more: '加载更多...',
+          preview: '预览',
+          emoji: '表情',
+          uploadImage: '上传图片',
+          seconds: '秒前',
+          minutes: '分钟前',
+          hours: '小时前',
+          days: '天前',
+          now: '刚刚',
+          uploading: '正在上传',
+          login: '登录(可选)',
+          logout: '退出',
+          admin: '博主',
+          sticky: '置顶',
+          word: '字',
+          wordHint: '评论字数应在 $0 到 $1 字之间！\n当前字数：$2',
+          anonymous: '匿名',
+          level0: '潜水',
+          level1: '冒泡',
+          level2: '吐槽',
+          level3: '活跃',
+          level4: '话痨',
+          level5: '传说',
+          gif: '表情包',
+          gifSearchPlaceholder: '搜索表情包',
+          profile: '个人资料',
+          approved: '通过',
+          waiting: '待审核',
+          spam: '垃圾',
+          unsticky: '取消置顶',
+          oldest: '按倒序',
+          latest: '按正序',
+          hottest: '按热度',
+          reactionTitle: '你认为这篇文章怎么样？',
+        };
+
+        // import { init } from '/assets/js/waline.js';
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+
+       init({
+            el: '#waline',
+            serverURL: 'https://waline.202090.xyz', //https://waline.202090.xyz
+            lang: 'zh-CN',
+            pageview: true, // 浏览量统计
+            comment: true, // 评论数统计
+            meta: ['nick', 'mail', 'link'],     // 评论者相关属性，默认['nick', 'mail', 'link'],
+            requiredMeta: ['nick', 'mail'],     // 设置评论者属性必填项，默认[]（即匿名）
+            pageSize: 10,
+            copyright: true, // 是否显示页脚版权信息
+            login: 'enable',  // 登录模式状态，默认值enable，force可以强制登录
+            // locale,
+            reaction: true,// 文章评分
+            devtool: false, // 禁用 Source Map
+            avatar: 'gravatar',
+            avatarCDN: 'https://www.gravatar.com/avatar',
+            mathjax: false, //关闭 LaTeX 公式解析
+            noRss: true,
+            imageUploader: (file) => {
+                const formData = new FormData();
+                formData.append('smfile', file);
+                return fetch('https://api.sm.ms/v2/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'd85fb434-fee6-517c-e317-55a4185854f7' // 需要在 sm.ms 后台获取
+                    },
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if (res.code === 'success') return res.data.url;
+                    throw new Error(res.messages);
+                });
+            } // 测试中，还没有配置好
+        });
+
+
+      window.onload = function() {
+        var nick_input = document.getElementById("wl-nick");
+        if (nick_input) {
+          nick_input.placeholder = "昵称/QQ号（必填）";
+        }
+
+        var mail_input = document.getElementById("wl-mail");
+        if (mail_input) {
+          mail_input.placeholder = "邮箱（必填）";
+        }
+
+        var link_input = document.getElementById("wl-link");
+        if (link_input) {
+          link_input.placeholder = "网址（可选）";
+        }
+
+      };
+</script>
+
+
+
+
+
+<!-- 页面跳转 -->
+<script>
+  function pushNew(path) {
+      if (path == '/') {
+          window.location.href = path;
+      } else {
+          window.open(path);
+      }
+  }
+
+  const postUrls = [
+       
+        
+          "/article/17923219777",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+        
+          "/ipt/17776331427",
+         
+       
+        
+          "/article/17754788856",
+         
+       
+        
+          "/article/17728808438",
+         
+       
+        
+          "/article/17711167178",
+         
+       
+        
+          "/article/17687280368",
+         
+       
+        
+          "/article/17657167928",
+         
+       
+        
+          "/article/17644183553",
+         
+       
+        
+          "/article/17594958674",
+         
+       
+        
+          "/article/17592227011",
+         
+       
+        
+          "/article/17577220915",
+         
+       
+        
+          "/article/17559116027",
+         
+       
+        
+          "/article/17529840977",
+         
+       
+        
+          "/article/17529840360",
+         
+       
+        
+          "/article/17499800077",
+         
+       
+        
+          "/article/17491980488",
+         
+       
+        
+          "/article/17486910472",
+         
+       
+         
+       
+        
+          "/article/17460739947",
+         
+       
+        
+          "/article/17456663587",
+         
+       
+        
+          "/article/17426995265",
+         
+       
+        
+          "/article/17384679236",
+         
+       
+        
+          "/article/17372028582",
+         
+       
+        
+          "/article/17347677826",
+         
+       
+        
+          "/article/17347663476",
+         
+       
+        
+          "/article/17347655378",
+         
+       
+        
+          "/article/17310530239",
+         
+       
+         
+       
+        
+          "/article/17280983368",
+         
+       
+        
+          "/article/17265361548",
+         
+       
+        
+          "/article/17245056864",
+         
+       
+        
+          "/article/17202356559",
+         
+       
+        
+          "/article/17196724432",
+         
+       
+        
+          "/article/17146497169",
+         
+       
+        
+          "/article/17123887436",
+         
+       
+        
+          "/article/17113627324",
+         
+       
+        
+          "/article/17094338798",
+         
+       
+        
+          "/article/17087779433",
+         
+       
+        
+          "/article/17049566482",
+         
+       
+        
+          "/article/17040105944",
+         
+       
+        
+          "/article/17016025546",
+         
+       
+        
+          "/article/16990919984",
+         
+       
+        
+          "/article/16962230954",
+         
+       
+        
+          "/article/16959932733",
+         
+       
+        
+          "/article/16927632006",
+         
+       
+        
+          "/article/16895899334",
+         
+       
+        
+          "/article/16874238349",
+         
+       
+        
+          "/article/16829158558",
+         
+       
+        
+          "/article/16827504397",
+         
+       
+        
+          "/article/16786112870",
+         
+       
+        
+          "/article/16755875711",
+         
+       
+        
+          "/article/16726547033",
+         
+       
+        
+          "/article/16718726252",
+         
+       
+        
+          "/article/16682372627",
+         
+       
+        
+          "/article/16651247353",
+         
+       
+        
+          "/article/16621400624",
+         
+       
+        
+          "/article/16610720911",
+         
+       
+        
+          "/article/16577323953",
+         
+       
+        
+          "/article/16542416251",
+         
+       
+        
+          "/article/16516610954",
+         
+       
+        
+          "/article/16514594954",
+         
+       
+        
+          "/article/16491590954",
+         
+       
+        
+          "/article/16489862954",
+         
+       
+        
+          "/article/16489790954",
+         
+       
+        
+          "/article/16489168044",
+         
+       
+        
+          "/article/16440529320",
+         
+       
+        
+          "/article/16410066714",
+         
+       
+        
+          "/article/16235525192",
+         
+       
+        
+          "/article/16202019892",
+         
+       
+        
+          "/article/16199142732",
+         
+       
+        
+          "/article/16175510629",
+         
+       
+        
+          "/article/16168523139",
+         
+       
+        
+          "/article/16132790510",
+         
+       
+        
+          "/article/16131808742",
+         
+       
+        
+          "/article/16096373020",
+         
+       
+        
+          "/article/16088892195",
+         
+       
+        
+          "/article/16043955947",
+         
+       
+        
+          "/article/16017022152",
+         
+       
+        
+          "/article/16005868715",
+         
+       
+        
+          "/article/15987505965",
+         
+       
+        
+          "/article/15981552003",
+         
+       
+         
+       
+         
+       
+        
+          "/article/15937625033",
+         
+       
+        
+          "/article/15932337513",
+         
+       
+        
+          "/article/15931534585",
+         
+       
+        
+          "/article/15884027619",
+         
+       
+        
+          "/article/15862323579",
+         
+       
+        
+          "/article/15861494710",
+         
+       
+        
+          "/article/15860813363",
+         
+       
+        
+          "/article/15854795957",
+         
+       
+        
+          "/article/15846874151",
+         
+       
+        
+          "/article/15821713417",
+         
+       
+        
+          "/article/15805392787",
+         
+       
+        
+          "/article/15788283058",
+         
+       
+        
+          "/article/15786589400",
+         
+       
+        
+          "/article/15778684175",
+         
+       
+        
+          "/article/15776115840",
+         
+       
+        
+          "/article/15733745781",
+         
+       
+        
+          "/article/15713829999",
+         
+       
+        
+          "/article/15713825459",
+         
+       
+        
+          "/article/15700906142",
+         
+       
+        
+          "/article/15692409843",
+         
+       
+        
+          "/article/15664680297",
+         
+       
+        
+          "/article/15662012632",
+         
+       
+        
+          "/article/15632033519",
+         
+       
+        
+          "/article/15623480718",
+         
+       
+        
+          "/article/15618778699",
+         
+       
+        
+          "/article/15612663893",
+         
+       
+        
+          "/article/15611722666",
+         
+       
+        
+          "/article/15605697133",
+         
+       
+        
+          "/article/15599710733",
+         
+       
+        
+          "/article/15589479418",
+         
+       
+        
+          "/article/15583474979",
+         
+       
+        
+          "/article/15575387722",
+         
+       
+        
+          "/article/15573877312",
+         
+       
+        
+          "/article/15549830140",
+         
+       
+        
+          "/article/15547100706",
+         
+       
+        
+          "/article/15526269575",
+         
+       
+        
+          "/article/15524857215",
+         
+       
+        
+          "/article/15515973239",
+         
+       
+        
+          "/article/15501213244",
+         
+       
+        
+          "/article/15500354146",
+         
+       
+        
+          "/article/15495225362",
+         
+       
+        
+          "/article/15493658365",
+         
+       
+        
+          "/article/15474431442",
+         
+       
+        
+          "/article/15462756619",
+         
+       
+        
+          "/article/15438182232",
+         
+       
+        
+          "/article/15429884147",
+         
+       
+        
+          "/article/15421638259",
+         
+       
+        
+          "/article/15419058710",
+         
+       
+        
+          "/article/15405204060",
+         
+       
+        
+          "/article/15394160033",
+         
+       
+        
+          "/article/15393512853",
+         
+       
+        
+          "/article/15389885669",
+         
+       
+        
+          "/article/15385436862",
+         
+       
+        
+          "/article/15368306590",
+         
+       
+        
+          "/article/15361983047",
+         
+       
+        
+          "/article/15359479766",
+         
+       
+        
+          "/article/15334663054",
+         
+       
+        
+          "/article/15326844122",
+         
+       
+        
+          "/article/15326844120",
+         
+       
+        
+          "/article/15324985037",
+         
+       
+        
+          "/article/15288656748",
+         
+       
+        
+          "/article/15288536422",
+         
+       
+        
+          "/article/15261978139",
+         
+       
+        
+          "/article/15228363519",
+         
+       
+        
+          "/article/15226027614",
+         
+       
+        
+          "/article/15215990385",
+         
+       
+        
+          "/article/15209452183",
+         
+       
+        
+          "/article/15204862561",
+         
+       
+        
+          "/article/15178011950",
+         
+       
+        
+          "/article/15166860457",
+         
+       
+        
+          "/article/15153005416",
+         
+       
+        
+          "/article/15136989613",
+         
+       
+        
+          "/article/15119562214",
+         
+       
+        
+          "/article/15115957926",
+         
+       
+        
+          "/article/15090326823",
+         
+       
+        
+          "/article/15077042074",
+         
+       
+        
+          "/article/15076490854",
+         
+       
+        
+          "/article/15064370822",
+         
+       
+        
+          "/article/15034734259",
+         
+       
+        
+          "/article/15006512926",
+         
+       
+        
+          "/article/14985344961",
+         
+       
+        
+          "/article/14973389134",
+         
+       
+        
+          "/article/14970863549",
+         
+       
+        
+          "/article/14968977690",
+         
+       
+        
+          "/article/14957851016",
+         
+       
+        
+          "/article/14922464812",
+         
+       
+        
+          "/article/14906012630",
+         
+       
+        
+          "/article/14903507538",
+         
+       
+        
+          "/article/14896376367",
+         
+       
+        
+          "/article/14882587810",
+         
+       
+        
+          "/article/14875801742",
+         
+       
+        
+          "/article/14873067700",
+         
+       
+        
+          "/article/14872573275",
+         
+       
+        
+          "/article/14863391315",
+         
+       
+        
+          "/article/14861973259",
+         
+       
+        
+          "/article/14776665877",
+         
+       
+        
+          "/article/14743559444",
+         
+       
+        
+          "/article/14696000759",
+         
+       
+        
+          "/article/14669248561",
+         
+       
+        
+          "/article/14457584631",
+         
+       
+        
+          "/article/14439563950",
+         
+       
+        
+          "/article/14427478333",
+         
+       
+        
+          "/article/14411221175",
+         
+       
+        
+          "/article/14404771043",
+         
+       
+        
+          "/article/14402966023",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+      
+  ];
+
+  function pushRandom() {
+      const randomIndex = Math.floor(Math.random() * postUrls.length);
+      const randomUrl = postUrls[randomIndex];
+      window.open(randomUrl);
+  }
+</script>
+<!-- 目录 -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+      const toc = document.getElementById('toc');
+      const siteInfoNav = document.getElementById('siteInfoNav');
+      const aside1 = document.querySelector('.col-md-3.col-lg-3.hidden-xs.hidden-sm.aside1');
+
+      function updateTocWidth() {
+          const aside1Width = aside1.offsetWidth;
+          const style = window.getComputedStyle(aside1);
+          const paddingLeft = parseInt(style.paddingLeft, 10);
+          const paddingRight = parseInt(style.paddingRight, 10);
+          const actualWidth = aside1Width - paddingLeft - paddingRight;
+          toc.style.width = actualWidth + 'px';
+      }
+
+      // 初始设置 toc 宽度
+      updateTocWidth();
+
+      // 监听页面滚动事件
+      window.addEventListener('scroll', function () {
+          const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+          const siteInfoNavStyle = window.getComputedStyle(siteInfoNav);
+          const marginTop = parseInt(siteInfoNavStyle.marginTop, 10);
+          const tocTop = siteInfoNav.offsetTop + siteInfoNav.offsetHeight;
+
+          if (scrollTop >= tocTop + marginTop*2 ) {
+              toc.classList.add('fixed');
+          } else {
+              toc.classList.remove('fixed');
+          }
+      });
+
+      // 监听窗口 resize 事件，更新 toc 宽度
+      window.addEventListener('resize', function () {
+          updateTocWidth();
+      });
+  });
+</script>
+<script>
+  $(document).ready(function() {
+      $("#toc").toc({
+          noBackToTopLinks: true,
+          title: "",
+          minimumHeaders: 3,
+          headers: "h1, h2, h3, h4, h5, h6",
+          listType: "ul", // values: [ol|ul]
+          showEffect: "fadeIn", // values: [show|slideDown|fadeIn|none]
+          showSpeed: "0", // set to 0 to deactivate effect  | slow
+          classes: {
+              list: "",
+              item: "",
+          },
+          highlightOnScroll: true,
+          highlightOffset: 100,
+      });
+  });
+  // $("#toc").css("display", "block");
+</script>
+<!-- 二维码 -->
+<script type="text/javascript" src="/assets/js/qrcode.js"></script>
+<script>
+  // 生成二维码
+  var qrcode = new QRCode(document.getElementById("qrcode"), {
+      width: 150,
+      height: 150
+  });
+
+  function createQrcode(url) {
+
+      qrcode.makeCode('https://gorpeln.top' + url);
+
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      } else {
+          qrcodeImg.style.display = 'block';
+      }
+  }
+
+  // 隐藏二维码
+  function hiddenQRCode() {
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      }
+  }
+</script>
+<!-- 博客更新时间 左边栏 -->
+<script>
+  var value = document
+      .getElementById("current-date")
+      .getAttribute("data-value");
+  console.log(value); // 输出：hello
+  // 创建一个表示给定日期和时间的 Date 对象
+  var givenDate = new Date(value);
+
+  // 获取当前时间的 Date 对象
+  var currentDate = new Date();
+
+  // 获取前一天的时间
+  var previousDate = new Date(currentDate);
+  previousDate.setDate(currentDate.getDate() - 7);
+
+  // 获取年、月、日
+  var year = currentDate.getFullYear();
+  var month = currentDate.getMonth() + 1; // 月份从 0 开始，需要加 1
+  var day = previousDate.getDate();
+
+  // 比较给定日期和当前日期
+  if (givenDate < previousDate) {
+      // 将日期显示在页面上
+      var dateElement = document.getElementById("current-date");
+      dateElement.textContent = year + "/" + month + "/" + day;
+  }
+</script>
+<!-- rss 添加声音 -->
+<script>
+  $(document).ready(function() {
+      $(".rss-subscribe").click(function(event) {
+          // 阻止事件冒泡，防止点击div时触发a标签的点击事件
+          event.stopPropagation();
+
+          // 播放音频
+          var audio = new Audio("https://img.gorpeln.top/media/cat.mp3");
+          audio.play();
+      });
+  });
+</script>
+<!-- 博客运行时间 左边栏 -->
+<script>
+  const startDateStr = "2015-08-23 09:00:00 +0800";
+
+  // 获取显示元素
+  const runtimeElement = document.getElementById("runtime");
+
+  function updateRuntime() {
+      const now = new Date();
+      const start = new Date(startDateStr);
+
+      if (isNaN(start.getTime())) {
+          runtimeElement.textContent = "Error";
+          return;
+      }
+
+      let fullYears = now.getFullYear() - start.getFullYear();
+
+      // 构造当前年的纪念日时间点
+      const anniversaryThisYear = new Date(start);
+      anniversaryThisYear.setFullYear(now.getFullYear());
+
+      if (now < anniversaryThisYear) {
+          fullYears--; // 如果还没到今年的纪念时间点，则减一年
+      }
+
+      // 构建实际应比较的起始时间
+      const targetAnniversary = new Date(start);
+      targetAnniversary.setFullYear(
+          now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1)
+      );
+
+      // 计算从 targetAnniversary 到 now 的毫秒差，并转成天数
+      const diffMs = now - targetAnniversary;
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      // 更新页面内容
+      runtimeElement.textContent = `${fullYears}年${days}天`;
+  }
+
+  // 初始化一次
+  updateRuntime();
+
+  // 每 24 小时更新一次（可选）
+  setTimeout(() => {
+      updateRuntime();
+      setInterval(updateRuntime, 24 * 60 * 60 * 1000); // 每天更新一次
+  }, getNextMidnight() - new Date());
+
+  // 辅助函数：获取今天午夜的时间戳
+  function getNextMidnight() {
+      const now = new Date();
+      const nextMidnight = new Date(now);
+      nextMidnight.setHours(24, 0, 0, 0);
+      return nextMidnight;
+  }
+</script>
+<!-- 主题切换 -->
+<script src="/assets/js/themeToggle.js"></script>
+<!-- 节假日 左边栏 -->
+<script src="/assets/js/countdown.js"></script>
+
+
+</html>

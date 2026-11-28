@@ -1,0 +1,3539 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+    <title>第21节 - 计算专题（挣值计算、其他） - gorpeln's Blog</title>
+    <meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享,软考,技术,考试,五大过程组,十大管理,49过程" />
+    <meta name="description" content="成本类计算考察知识点  掌握挣值管理中的PV、EV、AC、SV、CV、SPI、CPI  CV、SV、CPI、SPI公式必须记住，计算结果要对；需要根据求得的值判断项目的进度和成本的执行情况，并给出相应的解决措施  典型和非典型需要会判断，公式需要记住  对于挣值，核心是找参数，拿到题目后就需要找参数  案例分析一定要写过程、公式，就算结果不对，也有过程分  需要掌握BAC、ETC、EAC、V...">
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="canonical" href="/sipme/17917213557">
+    <link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="/feed.xml" />
+    <!-- Open Graph -->
+    <meta name="author" content="gorpeln">
+    <meta property="og:title" content="第21节 - 计算专题（挣值计算、其他） | gorpeln's Blog">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="/sipme/17917213557">
+    <meta property="og:description" content="成本类计算考察知识点  掌握挣值管理中的PV、EV、AC、SV、CV、SPI、CPI  CV、SV、CPI、SPI公式必须记住，计算结果要对；需要根据求得的值判断项目的进度和成本的执行情况，并给出相应的解决措施  典型和非典型需要会判断，公式需要记住  对于挣值，核心是找参数，拿到题目后就需要找参数  案例分析一定要写过程、公式，就算结果不对，也有过程分  需要掌握BAC、ETC、EAC、V...">
+    <meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+    <meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/js/prettify/prettify.css">
+    <link rel="stylesheet" href="/assets/fontawesome-pro/css/all.css">
+    <link rel="stylesheet" href="/assets/css/warning.min.css">
+    <link rel="stylesheet" href="/assets/css/cb-search.css">
+    <link rel="stylesheet" href="/assets/css/waline.css">
+    <link rel="stylesheet" href="/assets/css/deng.css">
+
+    <!-- 站点验证 -->
+    <!-- <meta name="baidu-site-verification" content="codeva-ecAQzAyzAH" /> -->
+    <meta name="google-site-verification" content="NHkkNJPy6eQF4_7HqhTiaf9rttREYHhSZ73TbHQtCSQ" />
+    <meta name="bytedance-verification-code" content="jggixz6LOxpGdFP9NnX2" />
+    <meta name="shenma-site-verification" content="53874434c2c9ca0abf46059648dd5bc8_1768723034">
+
+    <!-- 分析追踪 -->
+    <script async src="https://umami.202090.xyz/4080547E-5575-D430-4F85-93518B7BFD1A" data-website-id="f8a549ac-991b-4c33-a0e3-509dc7fe1c2b"></script>
+    
+</head>
+<body>
+    <div id="percentageCounter" class="percentageCounter"></div>
+
+    <script>
+          (function () {
+            var darkMode = localStorage.getItem("darkMode");
+            if (darkMode === "enabled") {
+              document.body.classList.add("dark-mode");
+            }
+          })();
+    </script>
+
+    <div class="content">
+      <div class="container">
+        <div class="row">
+          <!-- 左侧栏 -->
+          <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+            <!-- 个人信息 -->
+            <div class="profile box-shadow center">
+              <div class="overlay"></div>
+              <div class="center gavatar">
+                <a href="/" class="profile_gavatar">
+                  <img class="circle" src="/assets/img/logo.png" />
+                  <div class="light-sweep"></div>
+                </a>
+              </div>
+              <div class="nickname">风未止</div>
+              <div class="center profile_desc">趁年轻，做自己想做的！</div>
+              <div class="center profile_subdesc">
+                There is no best, only better!
+                <br />
+              </div>
+              <div class="site-state">
+                <div class="site-state-item site-state-posts">
+                  <a href="/archives" target="_blank">
+                    <span class="site-state-item-count">272</span>
+                    <span class="site-state-item-name">归档</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories" target="_blank">
+                    <span class="site-state-item-count">10</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags" target="_blank">
+                    <span class="site-state-item-count">723</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              </div>
+              <div class="rss-subscribe">
+                <a target="_blank" href="/feed.xml">
+                    <i class="fas fa-rss" style="padding-right: 5px"></i>RSS
+                </a>
+              </div>
+            </div>
+            <!-- 博客公告 -->
+            <div class="siteNav" style="display: none">
+              <div class="noticeTitle">
+                <i class="fas fa-bullhorn fa-shake"></i> 公告
+              </div>
+              <div class="noticeDetail">
+                欢迎访问 gorpeln's Blog ，如有任何问题可以随时联系我！
+              </div>
+            </div>
+            <!-- 博客导航 -->
+            <div class="siteNav">
+              <div class="navTitle">博客导航</div>
+              <ul>
+                <li onclick="pushNew('/')">
+                  <a><i class="fas fa-home fa-fw"></i>首页</a>
+                </li>
+                <li onclick="pushNew('/nav')">
+                  <a><i class="fas fa-globe-asia fa-fw"></i>导航</a>
+                </li>
+                <li onclick="pushNew('/works')">
+                  <a><i class="fab fa-git-square fa-fw"></i>项目</a>
+                  <span class="articleCount">4 </span>
+                </li>
+                
+                <li onclick="pushNew('/links')">
+                  <a><i class="fas fa-comment-dots fa-fw"></i>友链</a>
+                  <span class="articleCount">28 </span>
+                </li>
+                <li onclick="pushNew('/about')">
+                  <a><i class="fas fa-user fa-fw"></i>关于</a>
+                </li>
+                <li onclick="pushNew('/resume')">
+                  <a><i class="fas fa-envelope-open-text fa-fw"></i>简历</a>
+                  <span class="articleCount">※</span>
+                </li>
+                <li onclick="pushRandom()">
+                  <a><i class="fas fa-random fa-fw"></i>随机</a>
+                </li>
+                <li id="cb-search-btn">
+                  <a class="search-btn"><i class="fas fa-search fa-fw"></i>搜索</a>
+                  <span class="search-tip">双击 control </span>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章分类 -->
+            <div class="categoryNav">
+              <div class="categoryNavTitle">文章分类</div>
+              <div>
+                <ul>
+                  
+                                    
+                  <li onclick="pushNew('/categories#开发笔记')" class="categoryList">
+                    <a name="开发笔记" class="default-categoryNav-name">开发笔记</a>
+                    <a name="开发笔记" class="articleCount">73</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#产品设计')" class="categoryList">
+                    <a name="产品设计" class="default-categoryNav-name">产品设计</a>
+                    <a name="产品设计" class="articleCount">16</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#程序人生')" class="categoryList">
+                    <a name="程序人生" class="default-categoryNav-name">程序人生</a>
+                    <a name="程序人生" class="articleCount">21</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#个人博客')" class="categoryList">
+                    <a name="个人博客" class="default-categoryNav-name">个人博客</a>
+                    <a name="个人博客" class="articleCount">37</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#工具教程')" class="categoryList">
+                    <a name="工具教程" class="default-categoryNav-name">工具教程</a>
+                    <a name="工具教程" class="articleCount">29</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#生活随笔')" class="categoryList">
+                    <a name="生活随笔" class="default-categoryNav-name">生活随笔</a>
+                    <a name="生活随笔" class="articleCount">5</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#学习备考')" class="categoryList">
+                    <a name="学习备考" class="default-categoryNav-name">学习备考</a>
+                    <a name="学习备考" class="articleCount">25</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#未分类')" class="categoryList">
+                    <a name="未分类" class="default-categoryNav-name">未分类</a>
+                    <a name="未分类" class="articleCount">4</a>
+                  </li>
+                  
+                </ul>
+              </div>
+            </div>
+            <!-- 个人档案 -->
+            <div class="contactNav">
+              <div class="contactNavTitle">个人档案</div>
+              <div class="contact-container">
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/qqLogo.png" />
+                  <span class="contact-name">contact via email</span>
+                </a>
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/gmailLogo.png" />
+                  <span class="contact-name">help@gor*eln.top</span>
+                </a>
+                <a class="contact-item" href="https://gorpeln.blog.csdn.net" target="_blank">
+                  <img src="/assets/img/csdnLogo.png" />
+                  <span class="contact-name">gorpeln.blog.csdn.net</span>
+                </a>
+                <a class="contact-item" href="/about" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="contact-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 友情链接 -->
+            <div class="friendlinkNav" id="friendlinkNav">
+              <div class="friendlinkNavTitle">友情链接</div>
+              <div class="friend-container">
+                
+                    
+                        <a class="friend-item" href="https://www.foreverblog.cn/blog/577.html" target="_blank">
+                          <img src="https://www.foreverblog.cn/favicon.ico" />
+                          <span class="friend-name">十年之约</span>
+                        </a>
+                    
+                
+                    
+                        <a class="friend-item" href="https://www.travellings.cn/go.html" target="_blank">
+                          <img src="https://list.travellings.cn/favicon.ico" />
+                          <span class="friend-name">开往-友链接力</span>
+                        </a>
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                <a class="friend-item" href="/links" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="friend-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 日历 -->
+            <div class="calendarNav" id="card-calendar">
+              <div class="calendar-inner">
+                <div id="calendar-area-left">
+                  <div id="calendar-week">-</div>
+                  <div id="calendar-date">-</div>
+                  <div id="calendar-solar">-</div>
+                  <div id="calendar-lunar">-</div>
+                </div>
+
+                <div id="calendar-area-right">
+                  <div id="calendar-main"></div>
+                </div>
+              </div>
+            </div>
+            <!-- 节日提醒 -->
+            <div class="countdownNav" id="countdownNav">
+              <div class="card-widget card-countdown">
+                <div class="item-content">
+                  <div class="cd-count-left">
+                    <span class="cd-text">距离</span>
+                    <span class="cd-name" id="eventName">节日</span>
+                    <span class="cd-time" id="daysUntil">00</span>
+                    <span class="cd-date" id="eventDate">
+                      
+                      1970-01-01
+                    </span>
+                  </div>
+                  <div id="countRight" class="cd-count-right">
+                    <div id="countRight" class="cd-count-right">
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">今日</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本周</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本月</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本年</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 网站资讯 -->
+            <div class="siteInfoNav" id="siteInfoNav">
+              <div class="navTitle">网站资讯</div>
+              <ul>
+                <li>
+                  <p>文章数目</p>
+                  <p>272</p>
+                </li>
+                <li>
+                  <p>本站总字数</p>
+                  <p>139.8k</p>
+                </li>
+                <li>
+                  <p>已运行时间</p>
+                  <p id="runtime">加载中...</p>
+                </li>
+                <li>
+                  <p>最近更新时间</p>
+                  <p id="current-date" data-value="2026-11-28 16:13:09 +0800">
+                    2026/11/28
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章目录 -->
+            <div id="toc" class="customCatalog"></div>
+          </div>
+          <!-- 页面详情 -->
+          <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 box-shadow aside2" onclick="hiddenQRCode()">
+            <div class="page-content" id="pjax"><div class="post">
+    <header class="post-header">
+        <h1 class="post-title">第21节 - 计算专题（挣值计算、其他）</h1>
+        <div class="info">
+            时间：
+            <text style="padding-top: 0;margin-right:2em;">2026-10-11</text>
+            分类：
+            <a class="item-date tags-a" href="/categories.html#学习备考" target="_blank">
+                学习备考
+            </a>
+            <text style="margin-right:2em;"></text>
+            标签：
+            
+            <span class="index-post-tag">
+                
+                
+                <a class="pjaxlink" href="/tags#软考" target="_blank">软考</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#技术" target="_blank">技术</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#考试" target="_blank">考试</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#五大过程组" target="_blank">五大过程组</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#十大管理" target="_blank">十大管理</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#49过程" target="_blank">49过程</a>
+                
+                
+            </span>
+            
+        </div>
+    </header>
+    <article class="post-content">
+        <h2 id="成本类计算考察知识点">成本类计算考察知识点</h2>
+<ol>
+  <li>掌握挣值管理中的PV、EV、AC、SV、CV、SPI、CPI</li>
+  <li>CV、SV、CPI、SPI公式必须记住，计算结果要对；需要根据求得的值判断项目的进度和成本的执行情况，并给出相应的解决措施</li>
+  <li>典型和非典型需要会判断，公式需要记住</li>
+  <li>对于挣值，核心是找参数，拿到题目后就需要找参数</li>
+  <li>案例分析一定要写过程、公式，就算结果不对，也有过程分</li>
+  <li>需要掌握BAC、ETC、EAC、VAC、TCPI的定义</li>
+</ol>
+
+<h2 id="挣值分析3个参数">挣值分析3个参数</h2>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">计划价值</code>(<code class="language-plaintext highlighter-rouge">PV</code> Planned Value)</strong>：截止到某时间点计划要完成工作量的价值，也就是计划要做的事的价值。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">挣值</code>(<code class="language-plaintext highlighter-rouge">EV</code> Earned Value)</strong>：截止到某时间点实际已经完成工作量的价值，也就是实际做了的事的价值。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">实际成本</code>(<code class="language-plaintext highlighter-rouge">AC</code> Actual Cost)</strong>：截止到某时间点实际已经发生的成本，也就是实际花了多少钱。</li>
+</ul>
+
+<blockquote>
+  <p>举例：砌围墙案例
+项目：砌100米围墙，预算100元/米，总预算BAC = 100 * 100 = 10000元，计划10天完成，每天砌10米。
+第4天结束检查：</p>
+  <ul>
+    <li>PV：计划完成40米 → PV = 40 * 100 = 4000元</li>
+    <li>EV：实际完成30米 → EV = 30 * 100 = 3000元</li>
+    <li>AC：实际花费5000元</li>
+    <li>BAC：总预算10000元</li>
+  </ul>
+</blockquote>
+
+<h2 id="挣值分析4个绩效指标">挣值分析4个绩效指标</h2>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">进度偏差</code>（Schedule Variance, SV）<code class="language-plaintext highlighter-rouge">SV = EV - PV</code>
+    <ul>
+      <li>测量项目进度绩效的一种指标，表示为挣值与计划价值之差。它是在某个给定的时间点，项目提前或落后的进度。</li>
+      <li>若SV = EV - PV &gt;0，则项目进度超前</li>
+      <li>若SV = EV - PV &lt;0，则项目进度落后</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">成本偏差</code>（Cost Variance, CV） <code class="language-plaintext highlighter-rouge">CV = EV - AC</code>
+    <ul>
+      <li>测量项目成本绩效的一种指标，表示为挣值与实际成本之差。它是在某个给定的时间点，项目预算的亏空或盈余。</li>
+      <li>若CV = EV - AC&gt;0，则成本节约</li>
+      <li>若CV = EV - AC&lt;0，则成本超支</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">进度绩效指数</code>（Schedule Performance Index, SPI） <code class="language-plaintext highlighter-rouge">SPI = EV/PV</code>
+    <ul>
+      <li>测量效率的一种指标，表示为挣值与计划值之比。</li>
+      <li>当SPI&lt;1，即EV&lt;PV时，说明项目进度落后</li>
+      <li>当SPI&gt;1，即EV&gt;PV时，说明项目进度超前</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">成本绩效指数</code>（Cost Performance Index, CPI） <code class="language-plaintext highlighter-rouge">CPI = EV/AC</code>
+    <ul>
+      <li>测量预算资源的成本绩效的一种指标，表示为挣值与实际成本之比。</li>
+      <li>当CPI&lt;1，即EV&lt;AC时，说明成本超支</li>
+      <li>当CPI&gt;1，即EV&gt;AC时，说明成本节约</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="项目情况对应的采取措施">项目情况对应的采取措施</h2>
+<ul>
+  <li>进度落后，成本超支
+    <ol>
+      <li>用高效人员代替低效人员</li>
+      <li>在防范风险的情况下对活动进行并行施工</li>
+      <li>减小活动范围或降低活动要求</li>
+      <li>通过改进方法或技术提高生产效率</li>
+      <li>加强质量管理，及时发现问题，减少返工，从而缩短工期</li>
+    </ol>
+  </li>
+  <li>进度落后，成本节约
+    <ol>
+      <li>赶工，投入更多的资源或增加工作时间，以缩短关键活动的工期</li>
+      <li>快速跟进，并行施工，以缩短关键路径的长度</li>
+      <li>使用高素质的资源或经验更丰富的人员</li>
+      <li>减小活动范围或降低活动要求</li>
+      <li>改进方法或技术，以提高生产效率</li>
+      <li>加强质量管理，及时发现问题，减少返工，从而缩短工期</li>
+    </ol>
+  </li>
+  <li>进度超前，成本节约
+    <ol>
+      <li>抽调部分人员用于其他项目</li>
+      <li>加强质量控制，密切监控项目</li>
+      <li>必要时调整计划或基准等方法改进，或者改变相关计划</li>
+    </ol>
+  </li>
+  <li>进度超前，成本超支
+    <ol>
+      <li>整个项目需要抽出部分人员以放慢工作进度</li>
+      <li>整个项目存在成本超支现象，需要采取控制成本措施</li>
+      <li>项目中区分不同的任务，采取不同的成本及进度措施</li>
+      <li>必要时调整成本基准</li>
+      <li>优化施工方案、提高效率、加强质量管理减少返工、加强沟通，以降低成本</li>
+      <li>在确保进度按期完成的基础上，可以降低进度以节约成本</li>
+      <li>总结项目进度”提前”的经验，并记录下来，把这经验传播到项目的其他班组，甚至其他项目或未来的项目</li>
+    </ol>
+  </li>
+</ul>
+
+<h2 id="预测技术指标">预测技术指标</h2>
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">完工预算</code>(Budget At Completion, <code class="language-plaintext highlighter-rouge">BAC</code>),对完成该项目的计划预算,也就是完成整个项目计划多少预算(完工时的PV总和)<code class="language-plaintext highlighter-rouge">成本基准</code></p>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">完工尚需估算</code>(Estimate To Completion, <code class="language-plaintext highlighter-rouge">ETC</code>),在某个时点,预测完成剩余的工作还需要多少成本
+    <ul>
+      <li>(1)按照预算单价(CPI=1)完成ETC工作(剩余工作):<code class="language-plaintext highlighter-rouge">非典型(纠偏)</code>:当前的偏差被视为一种特例,并且项目团队认为将来不会发生类似的偏差。<code class="language-plaintext highlighter-rouge">ETC=BAC-EV</code></li>
+      <li>(2)按照当前CPI(挣值EV/实际成本AC)完成ETC工作(剩余工作):<code class="language-plaintext highlighter-rouge">典型(不纠偏)</code>当前出现的偏差被视为具有典型性,可以代表未来的偏差 。<code class="language-plaintext highlighter-rouge">ETC=(BAC-EV)/CPI</code></li>
+      <li><code class="language-plaintext highlighter-rouge">典型(不纠偏)</code>在题目中的表述为：<code class="language-plaintext highlighter-rouge">若按照目前的绩效情况</code>。</li>
+      <li>如果项目要求<code class="language-plaintext highlighter-rouge">按期完成</code>，则<code class="language-plaintext highlighter-rouge">ETC=(BAC-EV)/(CPI*SPI)</code></li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">完工估算</code>(Estimate At Completion, EAC) : <code class="language-plaintext highlighter-rouge">EAC=AC+ETC</code>。在某个时点,预测完成整个项目需要的成本,就是实际已经花掉的成本加上完工尚需估算ETC。
+    <ul>
+      <li>在<code class="language-plaintext highlighter-rouge">非典型(纠偏)</code>的情况下：<code class="language-plaintext highlighter-rouge">EAC=AC+BAC-EV</code></li>
+      <li>在<code class="language-plaintext highlighter-rouge">典型(不纠偏)</code>的情况下：<code class="language-plaintext highlighter-rouge">EAC=BAC/CPI</code></li>
+    </ul>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">完工偏差</code>(Variance At Completion, VAC): <code class="language-plaintext highlighter-rouge">VAC=BAC-EAC</code>。在某个时点,预测项目在完工的时候将会出现的总的项目的成本偏差。也就是项目开始时原计划的预算减去现在预测的总个项目将会花的成本。完工偏差VAC实际上就是预测项目完工时的成本偏差CV。</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">完工总时间预测</code>：<code class="language-plaintext highlighter-rouge">计划总工期/SPI</code>。原计划工期10个月,目前SPI为0.5,则预测的完工工期=10/0.5=20</p>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">完工尚需绩效指数</code>(To‑Complete Performance Index, <code class="language-plaintext highlighter-rouge">TCPI</code>): 在某个时点,预测如果要在计划的预算内完成项目,则未来的工作必须要达到的绩效水平。
+    <ul>
+      <li>(1)未来的项目绩效按照原定预算BAC完成: <code class="language-plaintext highlighter-rouge">TCPI =(BAC -EV)/(BAC‑AC)</code>【还有多少钱的活/手里剩下的钱】。如果管理层说: 现在财务比较紧张,没有多余的钱分配到项目了,必须用手头的钱把事情办好! 那就需要知道剩余还有多少工作量(BAC‑EV)以及剩余的预算(BAC‑AC),即(BAC‑EV)/(BAC‑AC);</li>
+      <li>(2)未来的项目绩效按照新的EAC完成: <code class="language-plaintext highlighter-rouge">TCPI=(BAC-EV) /(EAC-AC)</code>。如果管理层说:你的挣值报告很有道理,剩下的工作就按新的估算来做吧。那就需要看看还剩 下多少活(BAC‑EV),然后按新的完工估算看看还有多少钱(EAC‑AC),即(BAC‑EV)/(EAC‑AC)。</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="其他">其他</h2>
+<p><code class="language-plaintext highlighter-rouge">成本控制的主要工作内容</code>：</p>
+<ul>
+  <li>①对造成成本基准变更的因素施加影响；</li>
+  <li>②确保所有变更请求都得到及时处理；</li>
+  <li>③当变更实际发生时，管理变更；</li>
+  <li>④确保成本支出不超过批准的资金限额，既不超出按时段、WBS组件和活动分配的限额，也不超出项目总限额；</li>
+  <li>⑤监督成本绩效，找出并分析与成本基准间的偏差；</li>
+  <li>⑥对照资金支出，监督工作绩效；</li>
+  <li>⑦防止在成本或资源使用报告中出现未经批准的变更；</li>
+  <li>⑧向干系人报告所有经批准的变更及其相关成本；</li>
+  <li>⑨设法把预期的成本超支控制在可接受的范围内等。</li>
+</ul>
+
+<table>
+  <thead>
+    <tr>
+      <th>任务</th>
+      <th>计划工期（天）</th>
+      <th>计划成本（元/天）</th>
+      <th>已发生费用</th>
+      <th>已完成工作量</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>甲</td>
+      <td>10</td>
+      <td>2000</td>
+      <td>16000</td>
+      <td>20%</td>
+    </tr>
+    <tr>
+      <td>乙</td>
+      <td>9</td>
+      <td>3000</td>
+      <td>13000</td>
+      <td>30%</td>
+    </tr>
+    <tr>
+      <td>丙</td>
+      <td>12</td>
+      <td>4000</td>
+      <td>27000</td>
+      <td>30%</td>
+    </tr>
+    <tr>
+      <td>丁</td>
+      <td>13</td>
+      <td>2000</td>
+      <td>19000</td>
+      <td>80%</td>
+    </tr>
+    <tr>
+      <td>戊</td>
+      <td>7</td>
+      <td>1800</td>
+      <td>10000</td>
+      <td>50%</td>
+    </tr>
+    <tr>
+      <td>合计</td>
+      <td> </td>
+      <td> </td>
+      <td>85000</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p>开工5天后的pv、ev、ac分别是：</p>
+<ul>
+  <li>pv = <code class="language-plaintext highlighter-rouge">计划成本（元/天）× 实际工期（天）</code> = 2000×5+3000×5+4000×5+2000×5+1800×5=64000</li>
+  <li>ev = <code class="language-plaintext highlighter-rouge">计划成本（元/天）× 计划工期（天）</code>=2000×10×20%+3000×9×30%+4000×12×30+2000×13×80%+1800×7×50% = 53600</li>
+  <li>ac = 85000</li>
+</ul>
+
+<p>因为<code class="language-plaintext highlighter-rouge">进度落后较多，而成本是节约的，所以可能原因</code>：</p>
+<ul>
+  <li>（1）进度计划制定不准，没有采取有效的历时估算方法和网络计划技术</li>
+  <li>（2）资源分配问题，或资源投入不足</li>
+  <li>（3）进度执行的监控不力，未及时发现变更或发现后未及时纠偏。</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">冲突类型</code></p>
+<ul>
+  <li>进度冲突</li>
+  <li>资源冲突</li>
+  <li>成本冲突</li>
+  <li>技术冲突</li>
+  <li>个人冲突</li>
+  <li>项目优先级冲突</li>
+  <li>管理过程冲突</li>
+</ul>
+
+<p>风险常见问题：</p>
+<ul>
+  <li>未制定风险管理计划，风险管理计划未提审核。</li>
+  <li>未进行风险识别或风险识别不到位，不能一个人进行风险识别</li>
+  <li>没有做风险定性分析</li>
+  <li>没有做风险定量分析</li>
+  <li>风险登记册中缺乏风险分类</li>
+  <li>缺乏风险责任人</li>
+  <li>风险登记册中缺乏等级缺乏风险优先级</li>
+  <li>风险没有进行再评估</li>
+  <li>没有进行风险审计</li>
+</ul>
+
+<h2 id="巧记公式">巧记公式</h2>
+<p>以上公式中，以S开头的缩写，都是表示进度的，schedulel jedju. l。以C开头的缩写，都是表示成本的，cost。而且有一个规律，计算公式都是EV开头；偏差是用減法，即然是減法，那么肯定也是跟0比较；指数是用除法，那么也肯定是跟1比较。<br />
+进度偏差SV =EV -PV，即然是进度方面的偏差，计算的肯定是进度方面的内容，那么上面两个参数PV、AC那个是跟进度有关系呢？肯定是PV计划值子，所以公式SV=EV-PV的记忆就出来了。SV&gt;0，进度超前，SV&lt;O，进度落后。<br />
+成本偏差CV=EV-AC，同上道理，成本方面的偏差，计算的也肯定是成本方面的内容，那么上面两个参数PV、AC那个是跟成本有关系的呢？肯定是AC实际成本了。所以公式CV=EV - AC的记忆也出来了CV&gt;0，成本节约，CV&lt;O，成本超支。  <br />
+进度绩效指数SPI=EV/PV，也好理解了，S开头的缩写，肯定是关于进度方面指数了，公式以EV作为开头的，SPI=1，进度与计划相符，SPI&gt;1，进度超前，SPI&lt;1，进度落后。  <br />
+成本绩效指数CPI =EV/AC，C开头的缩写，关于成本方面指数，公式以EV开头，CPI=1，资金使用效率一般；CPI&gt;1成本节约，资金使用效率高；CPI&lt;1，成本超支，资金使用效率低。</p>
+
+<h2 id="成本计算题">成本计算题</h2>
+<p>【基础练习】如果挣值EV是300万元,实际成本AC是350万元,计划值PV是375 万元。进度执行指数显示()。
+A、仅以原始计划速率的86%进行项目
+B、正在以原始计划速率的93%进行项目
+C、正在以原始计划速率的107%进行项目
+D、仅以原始计划速率的80%进行项目</p>
+
+<p>[解析 1 SPI =EV / PV=300 / 375=0.8]
+<strong>【答案】D</strong></p>
+
+<p>【基础练习】某项目计划工期12个月,每月预算1万元,在4月末时,发现实际 完成3个月的工作量,花费3.5万元。
+问题:
+(1)在4月末时,此项目的EV、PV、AC? 
+[EV=3 PV=4 AC=3.5]</p>
+
+<p>(2)评价此时该项目的进度、成本绩效。 
+[C P I=E V / A C=3 / 3.5&lt;1 成本超支]
+[SPI=EV / PV=3 / 4&lt;1 进度落后]</p>
+
+<h3 id="2012年上半年第46题">【2012年上半年‑第46题】</h3>
+<p>某ERP软件开发项目共有12个模块,项目经理对软件 进行了成本预算,预算每个模块的开发成本为5万元,按照项目管理计划,每 月开发一个模块,12个月完成开发工作。在项目进行到第3个月底的时候,项 目经理对照计划,发现刚完成了2个模块的开发工作,经统计,实际花费的成 本为15万元。若按照目前的绩效情况,到所有模块开发完成时预计花费的总成 本为()。
+A.90万
+B.75万
+C.70万
+D.66.7万</p>
+
+<p><strong>【答案】A</strong>
+<strong>【解析】</strong>根据题意得:
+(BAC=12 * 5=60 万) 3月底的 (PV=3 * 5=15 万) : (A C=15 万) : (E V=2 * 5=10 万)
+若按照目前的绩效情况,即典型情况,可以直接用 (BAC / CPI =60 /(10 / 15)=90) 万。也可以先算 ETC,再算 EAC,结果是一样的。</p>
+
+<h3 id="2012年下半年第57题">【2012年下半年‑第57题】</h3>
+<p>如果挣值EV是300万元,实际成本AC是350万元,计 划值PV是375万元。进度执行指数显示()。
+A.仅以原始计划速率的86%进行项目
+B.正在以原始计划速率的93%进行项目
+C.正在以原始计划速率的107%进行项目
+D.仅以原始计划速率的80%进行项目</p>
+
+<p><strong>【答案】D</strong>
+<strong>【解析】</strong>SPI=EV/PV=300/375=0. 8=80% 即仅以原始计划速率的80%进行项目</p>
+
+<h3 id="2013年上半年第39题">【2013年上半年‑第39题】</h3>
+<p>在某一时刻,项目CP1为1.05,这表示()
+A.项目100元的成本创造了105元的价值
+B.项目100元的成本创造了100元的价值
+C.项目进度提前了5%
+D.项目进落后了5%</p>
+
+<p><strong>【答案】A</strong>
+<strong>【解析】</strong>CPI=EV/AC, CPI为成本绩效指数,当CPI大于1时,表示项目实际成本 低于预算(项目是节约的),所以,选A。</p>
+
+<h3 id="2013年下半年第46题">【2013年下半年‑第46题】</h3>
+<p>某信息化建设项目的状态数据为:实际成本 ((AC) =44150 元) ,计划值(PV) (=40800 元) ,挣值 ((EV) =36610 元) ,则成本执行(绩效)指数是()
+A. -7540
+B. -4190
+C.0.83
+D.0.93</p>
+
+<p><strong>【答案】C</strong>
+<strong>【解析】</strong>这一题完全考对挣值计算公式的记忆, (CPI=EV / AC) 
+[CPI=EV / AC=36610 / 44150=0.83 。]</p>
+
+<h3 id="2014年上半年第46题">【2014年上半年‑第46题】</h3>
+<p>某项目计划安排为:2014年4月30日完成1000万元的投资任务。在当期进行项 目绩效时评估结果为:完成计划投资额的90%,而CPI为50%,这时的项目实际 花费为()万元。
+A.450
+B. 900
+C.1800
+D. 2000</p>
+
+<p><strong>【答案】C</strong>
+<strong>【解析】</strong>完成计划投资额的90%,所以EV=900万, (CPI=EV / AC) ,所以 (AC=1800) 万</p>
+
+<h3 id="2014年下半年第4849题">【2014年下半年‑第48、49题】</h3>
+<p>某项目计划成本为 400万元,计划工期为4年,项目进行到两年时,监理发 现预算成本为 200万元,实际成本为 100万元,挣值为 50万元,则项目成 本偏差为(1)万元,项目进度偏差为(2)万元。
+(48) A. 150
+B.-50
+C.-150
+D.50
+(49) A. 150
+B.50
+C. -150
+D.-50</p>
+
+<p><strong>【答案】(1)B(2)C</strong>
+<strong>【解析】</strong>在项目进行到两年时的 (PV=200万) , (AC=100 万) , (E V=50 万) 
+[成本偏差 CV=EV‑AC=50‑100=-50 万]
+[进度偏差 S V=E V‑P V=50‑200=-150 万]</p>
+
+<h3 id="2014年下半年第68题">【2014年下半年‑第68题】</h3>
+<p>在项目实施期间的某次周例会上,项目经理向大家通报了项目目前的进度。根 据以下表格,目前的进度()。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>活动</th>
+      <th>计划值(元)</th>
+      <th>完成百分比</th>
+      <th>实际成本(元)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>基础设计</td>
+      <td>20000</td>
+      <td>90%</td>
+      <td>10000</td>
+    </tr>
+    <tr>
+      <td>详细设计</td>
+      <td>50000</td>
+      <td>90%</td>
+      <td>60000</td>
+    </tr>
+    <tr>
+      <td>测试</td>
+      <td>30000</td>
+      <td>100%</td>
+      <td>40000</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A.提前计划7%
+B.落后计划15%
+C.落后计划7%
+D.提前计划 15%</p>
+
+<p><strong>【答案】C</strong>
+<strong>【解析】</strong>在目前的监控点,该项目的挣值EV、PV及SPI如下: 
+[EV=20000 × 90 \%+50000 × 90 \%+30000 × 100 \%=93000;]
+[PV=20000+50000+30000=100000 ; SPI=EV / PV=93000 / 10000=93 \%;]
+落后于进度计划: (1‑93 \%=7 \%) 。</p>
+
+<h3 id="2015年上半年第47题">【2015年上半年‑第47题】</h3>
+<p>某土方工程总挖方量为 4000立方米。预算单价为45元/立方米。计划用10 天完成,每天 400立方米。开工后第7天早晨刚上班时业主项目管理人员前 去测量,取得了两个数据;已完成挖方2000立方米,支付给承包单位的工程 进度款累计已支付120000元,那么此时项目CPI和SPI分别为()</p>
+
+<p>[A. C P I=0.75: S P 1=0.75]
+[B. C P I=0.83: S P I=0.83]
+[C. C P I=0.75: S P I=0.83]
+[D. C P I=0.83 ; S P I=0.75]</p>
+
+<p><strong>【答案】C</strong>
+<strong>【解析】</strong> (AC=120000) , (EV=2000 * 45=90000) , PV=6<em>400</em>45=108000</p>
+
+<h3 id="2015年上半年第60题">【2015年上半年‑第60题】</h3>
+<p>某项目的绩效报告给出了该项目的 PV、EV、AC、CV、SV、CPI、SPI,据此可 判断出该项目的()
+A.成本偏差、进度偏差
+B.成本绩效指数、质量绩效指数
+C.进度绩效指数、质量绩效指数
+D.质量偏差、进度偏差</p>
+
+<p><strong>【答案】A</strong>
+<strong>【解析】</strong>这个太简单了吧,BCD都有质量,肯定是不对的。答案是A。</p>
+
+<h3 id="2015年下半年第47题">【2015年下半年‑第47题】</h3>
+<p>某项目经理2015年6月1日为止的成本执行(绩效)数据为:PV(计划 值)=20000元,EV(挣值)=21000元。AC(实际成本)=22000元。则SV (进度偏差)是()元
+A.1000
+B. ‑1000
+C. 2000
+D.‑2000</p>
+
+<p><strong>【答案】A</strong>
+<strong>【解析】</strong>这题很简单,记住公式就可以 
+[SV=EV‑PV=21000‑20000=1000]</p>
+
+<h3 id="2016年上半年第57题">【2016年上半年‑第57题】</h3>
+<p>某项目当前的 (PV=150) 、 (AC=120) 、 (EV=140) ,则项目的绩效情况是()。
+A.进度超前,成本节约
+B.进度滞后,成本超支
+C.进度超前,成本超支
+D.进度滞后,成本节约</p>
+
+<p><strong>【答案】D</strong>
+<strong>【解析】</strong>
+[ C V=E V‑A C=140‑120=20&gt;0]
+[SV=EV‑PV=140‑150=‑10&lt;0]
+CV为正值时,表示成本节省
+SV为负值时,表示进度延误</p>
+
+<h3 id="2016年下半年第45题">【2016年下半年‑第45题】</h3>
+<p>某个项目的预算是3000万元,工期为5个月,现在过去了3个月,实际成本1800 万元,项目进度和绩效都符合计划,而且这种情况也会持续下去,则再过3个 月,项目的EV是()万元。
+A. 1800
+B. 2400
+C.1200
+D.3000</p>
+
+<p><strong>【答案】D</strong>
+<strong>【解析】</strong>三个月后即6个月,按照当前进度,项目只需要5个月就能完成,6个 月后项目已经完成,即当项目完成的时候,EV之和、PV之和均为BAC。</p>
+
+<h3 id="2016年下半年第46题">【2016年下半年‑第46题】</h3>
+<p>挣值管理是项目监控的重要手段, (EAC=AC+BAC‑EV) 公式所计算的是项目的()
+A.完工尚需估算
+B.进度绩效指数
+C.完工估算
+D.完工偏差</p>
+
+<p><strong>【答案】C</strong>
+<strong>【解析】</strong>EAC是完工估算</p>
+
+<h3 id="2017年下半年第52题">【2017年下半年‑第52题】</h3>
+<p>下表给出某信息化建设项目到2017年9月1日为止的成本执行(绩效) 数据,基 于该数据,项目经理对完工估算(EAC)进行预测,假设当前的成本偏差被看 作是可代表未来偏差的典型偏差时,EAC应为()元</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>活动</th>
+      <th>完成百分比%</th>
+      <th>计划值</th>
+      <th>实际成本 (AC)元</th>
+      <th>挣值 (EV)元</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A</td>
+      <td>100</td>
+      <td>1000.00</td>
+      <td>1000.00</td>
+      <td>1000.00</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>B</td>
+      <td>100</td>
+      <td>2000.00</td>
+      <td>2000.00</td>
+      <td>2000.00</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>C</td>
+      <td>100</td>
+      <td>5000.00</td>
+      <td>5100.00</td>
+      <td>5000.00</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>D</td>
+      <td>80</td>
+      <td>3000.00</td>
+      <td>3200.00</td>
+      <td>2400.00</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>E</td>
+      <td>60</td>
+      <td>4000.00</td>
+      <td>4500.00</td>
+      <td>2400.00</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>合计</td>
+      <td> </td>
+      <td>15000.00</td>
+      <td>16000.00</td>
+      <td>12800.00</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <p>报告日期:2017年9月1日 BAC=50000元</p>
+</blockquote>
+
+<p>A. 45000.00
+B.50000.00
+C.53200.00
+D.62500.00</p>
+
+<p><strong>【答案】D</strong>
+<strong>【解析】</strong>按典型偏差公式计算:EAC=BAC/CPI=50000/(12800/16000)=62500
+[E A C=B A C / C P I=50000 /(12800 / 16000)=62500]元。</p>
+
+<h3 id="2018年上半年第52题">【2018年上半年‑第52题】</h3>
+<p>某信息化项目到2017年12月31日的成本执行(绩效)数据如下表。根据表不正 确的是:()。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>活动编码</th>
+      <th>活动</th>
+      <th>PV/元</th>
+      <th>AC/元</th>
+      <th>EV/元</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>召开项目会议</td>
+      <td>2000</td>
+      <td>2000</td>
+      <td>2000</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>制定项目计划</td>
+      <td>900</td>
+      <td>1000</td>
+      <td>900</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>客户需求分析</td>
+      <td>5000</td>
+      <td>5500</td>
+      <td>5000</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>系统总体设计</td>
+      <td>10500</td>
+      <td>11500</td>
+      <td>7350</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>系统编码</td>
+      <td>20500</td>
+      <td>22500</td>
+      <td>19000</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>界面设计</td>
+      <td>5200</td>
+      <td>5250</td>
+      <td>4160</td>
+    </tr>
+    <tr>
+      <td>合计</td>
+      <td> </td>
+      <td>44100</td>
+      <td>47750</td>
+      <td>38410</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <p>项目总预算 (BAC) 167500</p>
+</blockquote>
+
+<p>A.非典型偏差时,完工估算(EAC)为176840元
+B.该项目成本偏差为‑9340元
+C.该项目进度绩效指数为0.80
+D.此项目目前成本超支,进度落后</p>
+
+<p><strong>【答案】C</strong>
+<strong>【解析】</strong>进度绩效指数 (SPI=EV / PV=38410 / 44100=0.87) ,C是不正确的选项。</p>
+
+<h3 id="2018年下半年第52题">【2018年下半年‑第52题】</h3>
+<p>某工程项目,完工预算为2000万元。到目前为止,由于某些特殊原因,实际支 出800万元,成本绩效指数为0.8,假设后续不再发生成本偏差,则完工估算 (EAC)为()万元。
+A. 2500
+B.2160
+C.2000
+D. 2800</p>
+
+<p><strong>【答案】B</strong>
+<strong>【解析】</strong>(1)后续不再发生成本偏差,说明是非典型偏差。如果当前的偏差 被看作是非典型的,并且项目团队预期在以后将不会发生这种类似偏差时,这 种方法被经常使用。ETC等于BAC减去挣值(EV)。 
+[(2) E V=A C × C P I=800 × 0.8=640 万元;]
+[(3) ETC=B A C‑E V=2000‑640=1360 万元;]
+[(4,完工估算 E A C=A C+E T C=1360+800=2160 万元]</p>
+
+<h3 id="2019年下半年第50题">【2019年下半年‑第50题】</h3>
+<p>下表给出了某信息化建设项目到2019年8月1日为止的成本执行(绩效) 数据,如果当前的成本偏差是非典型的,则完工估算(EAC)为:()元</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>活动编号</th>
+      <th>活动</th>
+      <th>预计完成 百分比%</th>
+      <th>实际完成 百分比%</th>
+      <th>活动计划值(元) PV</th>
+      <th>实际成本(元) AC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A</td>
+      <td>100</td>
+      <td>100</td>
+      <td>2000.00</td>
+      <td>2000.00</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>B</td>
+      <td>100</td>
+      <td>100</td>
+      <td>1600.00</td>
+      <td>1800.00</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>C</td>
+      <td>100</td>
+      <td>100</td>
+      <td>2500.00</td>
+      <td>2800.00</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>D</td>
+      <td>100</td>
+      <td>80</td>
+      <td>1500.00</td>
+      <td>1600.00</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>E</td>
+      <td>100</td>
+      <td>75</td>
+      <td>2000.00</td>
+      <td>1800.00</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>F</td>
+      <td>100</td>
+      <td>60</td>
+      <td>2500.00</td>
+      <td>2200.00</td>
+    </tr>
+    <tr>
+      <td>合计</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td>12100.00</td>
+      <td>12200.00</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <p>项目总预算(BAC):50000.00 报告日期:2019年8月1日。</p>
+</blockquote>
+
+<p>A. 59238. 00
+B.51900. 00
+C.50100.00
+D. 48100. 00</p>
+
+<p><strong>【答案】B</strong>
+<strong>【解析】</strong> EV=2000+1600+2500+1500<em>0. 8+2000</em>0. 75+2500*0. 6=10300 
+[ETC=BAC‑EV=50000‑10300=39700]
+[E A C=A C+E T C=12200+39700=51900]</p>
+
+<h3 id="2020年下半年第50题">【2020年下半年‑第50题】</h3>
+<p>某项目计划工期60天。当项目进行到50天的时候,成本绩效指数为80%,实际成 本为180万元,当前计划 成本为160万元。该项目的绩效情况为()。
+A. CPI&gt;1, SPI&gt;1
+B. CPI&lt;1, SPI&lt;1
+C. CPI&gt;1, SPI&lt;1
+D. CPI&lt;1, SPI&gt;1</p>
+
+<p><strong>【答案】B</strong>
+<strong>【解析】</strong>依题意可知 (PV=160万元) , CP1=80%, (A C=180 万元) ,
+则EV=CPI<em>AC=80%</em>180=144万元, (SPI =E V / P V=144 / 160=0.9) ,所以 CPI &lt;1, SPI &lt;1。</p>
+
+<h3 id="2021年上半年第50题">【2021年上半年‑第50题】</h3>
+<p>某软件开发项目到2021年3月1日为止的成本绩效数据如下:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>活动编号</th>
+      <th>活动</th>
+      <th>完成百分比%</th>
+      <th>PV(万 元)</th>
+      <th>AC (万元)</th>
+      <th>EV(万元)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>召开启动会议</td>
+      <td>100</td>
+      <td>1</td>
+      <td>1</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td> </td>
+      <td>100</td>
+      <td>0.9</td>
+      <td>1</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>可行性研究</td>
+      <td>100</td>
+      <td>4</td>
+      <td>4.2</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td> </td>
+      <td>100</td>
+      <td>0.75</td>
+      <td>0.75</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>制定项目计划</td>
+      <td>100</td>
+      <td>2.1</td>
+      <td>2.1</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>客户需求调研</td>
+      <td>100</td>
+      <td>6</td>
+      <td>6.5</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td> </td>
+      <td>100</td>
+      <td>4.5</td>
+      <td>5.5</td>
+      <td>4.5</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>研究现有系统</td>
+      <td>100</td>
+      <td> </td>
+      <td>5.7</td>
+      <td>5.2</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>撰写需求分析报告</td>
+      <td>100</td>
+      <td>0.65</td>
+      <td>0.65</td>
+      <td>0.65</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>设计界面</td>
+      <td>80</td>
+      <td>5.2</td>
+      <td>5.25</td>
+      <td>4.16</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>总体设计</td>
+      <td>70</td>
+      <td>10.5</td>
+      <td>11.5</td>
+      <td>7.35</td>
+    </tr>
+    <tr>
+      <td>合计</td>
+      <td> </td>
+      <td> </td>
+      <td>40.8</td>
+      <td>44.15</td>
+      <td>37.06</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <p>项目总预算(BAC) 187.5</p>
+</blockquote>
+
+<p>根据当前的项目绩效,如果当前偏差是非典型的,项目完工估算值(EAC)是()。
+A. 194.6
+B. 187.5
+C.190.5
+D.193.8</p>
+
+<p><strong>【答案】A</strong>
+<strong>【解析】</strong> (E V=37.06) 、 (AC=44.15) , 则ETC=BAC‑EV=187.5‑37. 06=150.44,所以 EAC=AC+ETC=44. 15+150. 44=194. 59=194.6</p>
+
+<h3 id="2021年下半年第50题">【2021年下半年‑第50题】</h3>
+<p>某项目中活动A的成本估算为1000元,总工期为10天,项目经理在施工第8天晚 上查看工作进度,发现任务只完成了70%,成本消耗了600元。为了不影响项目 整体进度,活动A需要按时完工,项目经理计划在现有成本条件下进行赶工, 请计算活动A完工尚需效绩指数(TCP1)为()。
+A. 1.5
+B. 0.75
+C.1.17
+D. 0.8</p>
+
+<p><strong>【答案】B</strong>
+<strong>【解析】</strong>在现有成本条件下进行赶工,说明是按原预算的公式:TCPI= (BAC‑EV)/(BAC‑AC)=(1000‑700)/(1000‑600)=300/400=0.75</p>
+
+<h3 id="2022年上半年第50题">【2022年上半年‑第50题】</h3>
+<p>如果项目的成本预算是1000万,当前的实际成本是500万,挣值是450 万, 则该项目的成本绩效指数是(),成本绩效为()。
+A.0.9 成本超支 B.1.1成本节约 C.1.1成本超支 D.0.9成本节约</p>
+
+<p><strong>【答案】A</strong>
+<strong>【解析】</strong>P351, (PV =1000) : (A C=500) : (E V=450) 。所以 (CPI=EV / AC=0.9) , (SPI=EV / PV=0.45) 。</p>
+
+<h3 id="2022年上半年第50题广东卷">【2022年上半年‑第50题(广东卷)】</h3>
+<p>某项目进行到40天的时候,实际进度为计划的90%,实际成本为110万元,计划 成本为130万元,则该项目的绩效为
+A.成本节约,进度超前
+B.成本超支,进度滞后
+C.成本节约,进度滞后
+D.成本超支,进度超前</p>
+
+<p><strong>【答案】C</strong>
+<strong>【解析】</strong> (A C=110) , (P V=130) , (EV=130 * 90 \%=117) 所以 (CV=7) , (SV=‑13) ,所以CV=EV‑AC=7, (SV=EV‑PV=‑13) 成本节约、进度落后。</p>
+
+<h3 id="2022年下半年第49题">【2022年下半年‑第49题】</h3>
+<p>下表给出了某信息化建设项目到2022年9月1日为止的成本执行(绩效)数据。如 果当前的成本偏差是非典型的,则完工估算(EAC)为()元。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th> </th>
+      <th> </th>
+      <th>计划值(PV)/元</th>
+      <th>实际成本(AC)/元</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td>2000.00</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>C</td>
+      <td> </td>
+      <td>2500.00</td>
+      <td>2200.00</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>D</td>
+      <td>80</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>E</td>
+      <td>75</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>F</td>
+      <td>60</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td>10500.00</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <p>项目总预算(BAC):50000.00 报告日期:2022年9月1日</p>
+</blockquote>
+
+<p>A. 49950.00
+B. 48000.00
+C. 48050.00
+D.50050.00</p>
+
+<p><strong>【答案】A</strong>
+<strong>【解析】</strong>EV=2000+1500+2500+1000<em>0. 8+3000</em>0. 75+2500*0. 6=10550 
+[E A C=B A C‑E V+A C=50000‑10550+10500=49950]</p>
+
+<h3 id="2022年下半年第49题广东卷">【2022年下半年‑第49题(广东卷)】</h3>
+<p>某项目到 2022年6月30日的部分成本执行(绩效)数据如下表,据此判断该 项目()。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>活动编号</th>
+      <th>活动</th>
+      <th> </th>
+      <th>计划值(PV)/元</th>
+      <th>实际成本(AC) /元</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td>100</td>
+      <td>2000.00</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>B</td>
+      <td>100</td>
+      <td>1000.00</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>C</td>
+      <td>50</td>
+      <td>800.00</td>
+      <td>300.00</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td> </td>
+      <td> </td>
+      <td>900.00</td>
+      <td>850.00</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>E</td>
+      <td>60</td>
+      <td>1500.00</td>
+      <td>1000.00</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>F</td>
+      <td>30</td>
+      <td>3000.00</td>
+      <td>800.00</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A.进度超前、成本节约
+B.进度滞后、成本节约
+C.进度超前、成本超支
+D.进度滞后、成本超支</p>
+
+<p><strong>【答案】B</strong>
+<strong>【解析】</strong>EV=2000+1000+0. 5<em>800+900+0. 6</em>1500+0. 3*3000=6100 
+[PV=2000+1000+800+900+1500+3000=9200]
+[AC=2200+800+300+850+1000+800=5950]
+EV小于PV,大于AC,所以进度滞后、成本节约。</p>
+
+<h3 id="2023年上半年第48题">【2023年上半年‑第48题】</h3>
+<p>下表是某项目截止3月20日的成本执行(绩效)情况:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>活动</th>
+      <th>计划值(PV)/万元</th>
+      <th>实际成本(AC)/万元</th>
+      <th>完成百分比%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td> </td>
+      <td>A</td>
+      <td>8000.00</td>
+      <td>9000.00</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>B</td>
+      <td>5000.00</td>
+      <td> </td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>C</td>
+      <td>3000.00</td>
+      <td>3000.00</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>D</td>
+      <td>4000.00</td>
+      <td>3000.00</td>
+      <td>90</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>E</td>
+      <td>3000.00</td>
+      <td>2000.00</td>
+      <td>80</td>
+    </tr>
+    <tr>
+      <td>合计</td>
+      <td> </td>
+      <td>23000.00</td>
+      <td>22000.00</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <p>项目总预算 (BAC) /万元: 25000.00</p>
+</blockquote>
+
+<p>按照当前项目绩效,如果剩余工作仍按计划效率完成,则完工尚需估算(ETC) 为()。
+A.2000万元
+B.2500万元
+C.3000万元
+D.4136.36万元</p>
+
+<p><strong>【答案】C</strong>
+<strong>【解析】</strong>各活动的 PV*对应完成百分比,得 (EV=8000+5000+3000+3600+2400=22000) ,题目说是”仍按计划效率完成”,说 明是非典型,所以ETC=(BAC‑EV) (=(25000‑22000)=3000) 。按计划效率,意思是按原预算计划的效率,所以应 该是非典型。如果题是说”按此效率完成”,那是典型的。</p>
+
+<h3 id="2023年下半年第2批次">【2023年下半年‑第2批次】</h3>
+<p>某项目的效率、进度和成本情况如下图所示。对于当前情况的描述,不正确的 是()。</p>
+
+<p>[A. CP 1=1]
+B.不存在成本偏差
+C.进度提前
+D.进度拖延</p>
+
+<p><strong>【答案】C</strong>
+<strong>【解析】</strong>当前时间点:EV=AC,所以AB正确,EV小于PV,进度落后D正确。所以 只有C是不正确的。</p>
+
+<h3 id="2023年下半年第3批次">【2023年下半年‑第3批次】</h3>
+<p>下表给出了某项目2023年1至4月的成本执行数据,其中()适合采取”赶工” 的方式来控制项目进度。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>时间点</th>
+      <th>1月</th>
+      <th>2月</th>
+      <th>3月</th>
+      <th>4月</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>累计PV (万元)</td>
+      <td>54.7</td>
+      <td> </td>
+      <td> </td>
+      <td>485</td>
+    </tr>
+    <tr>
+      <td>累计EV(万元)</td>
+      <td> </td>
+      <td>328.2</td>
+      <td>405</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>累计AC(万元)</td>
+      <td>55.7</td>
+      <td>327.9</td>
+      <td> </td>
+      <td>498</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A.1月
+B.4月
+C.2月
+D.3月</p>
+
+<p><strong>【答案】D</strong>
+<strong>【解析】</strong>1月份的 (C V=E V‑A C=53.8‑55.7=‑1.9&lt;0) , SV=EV‑PV=53. 8‑54. 7=‑0. 9&lt;0, 进度滞后,成本超支,适合采用”快速跟进”的方式来控制项目进度。
+2月份的 (CV=EV‑AC=328.2‑327.9=0.3&gt;0) , SV=EV‑PV=328. 2‑326. 5=1.7&gt;0,进度 提前,成本节约,不需要控制项目进度。
+3月份的CV=EV‑AC‑405‑399=6&gt;0, SV=EV‑PV=405‑417.5=‑12. 5&lt;0,进度滞后, 成本节约,适合采取”赶工”的方式来控制项目进度。
+4月份的CV=EV‑AC=488.6‑498=‑9.4&lt;0, SV=EV‑PV=488. 6‑485=3. 6&gt;0,进度提前, 成本超支,不需要控制项目进度。</p>
+
+<h3 id="2023年下半年第4批次">【2023年下半年‑第4批次】</h3>
+<p>某个项目的BAC为600万元。截至目前PV为280万元,AC为250万元,EV为240万 元,按照当前绩效项目的EAC为()。
+A.655
+B.610
+C.675
+D.625</p>
+
+<p><strong>【答案】D</strong>
+<strong>【解析】</strong>“按照当前绩效”为不纠偏,典型偏差,因此 (EAC=BAC / CPI=600 ÷240 / 250=625)</p>
+
+<h3 id="2024年下半年第1批次">【2024年下半年‑第1批次】</h3>
+<p>某项目计划8周完成,项目经理就前6周的项目进展情况进行分析和汇报如下: 项目当前的成本绩效指数为()。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>周</th>
+      <th>PV (元)</th>
+      <th>AC(元)</th>
+      <th>完成百分比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>2,000</td>
+      <td>2,000</td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>3,000</td>
+      <td>2,900</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>5,000</td>
+      <td>5,200</td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>12,000</td>
+      <td>10,000</td>
+      <td>60%</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>17,000</td>
+      <td> </td>
+      <td>80%</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>19,000</td>
+      <td>18,000</td>
+      <td>90%</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>20,000</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>22,000</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A.1.11
+B.0.92
+C.0.90
+D. 1.09</p>
+
+<p><strong>【答案】C</strong>
+<strong>【解析】</strong>
+[ E V=2000+3000+5000+12000 × 60 \%+17000 × 80 \%+19000 × 90 \%=47900 (元)]
+[AC=2000+2900+5200+10000+15000+18000=53100 (元]
+[成本绩效指数 C P I=E V / A C=47900 / 53100=0.90]</p>
+
+<h3 id="2024年下半年第2批次">【2024年下半年‑第2批次】</h3>
+<p>某项目的PV为1000, EV为1200, AC为1500, BAC为8000,则基于典型偏差,项 目ETC和EAC分别是()和()。
+A. 8500、10000
+B.8500、9700
+C.6800、8300
+D.6800、8000</p>
+
+<p><strong>【答案】A</strong>
+<strong>【解析】</strong>本题考查挣值分析。
+[CPI=EV / AC=1200 / 1500=0.8]
+[ETC=(BAC‑EV) / CPI=(8000‑1200) / 0.8=8500]
+[E A C=A C+E T C=1500+8500=10000]</p>
+
+<h3 id="试题332024年下半年第2批次">试题33‑【2024年下半年‑第2批次】</h3>
+<p>某公司正在执行的几个项目,绩效数据如下表所示,则项目()能提前完成且 不超支。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>PV</th>
+      <th>AC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td> </td>
+      <td>1200</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td>1500</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A.B
+B.A
+C.C
+D.D</p>
+
+<p><strong>【答案】D</strong>
+<strong>【解析】</strong>通过SPI及CPI进行计算,可得:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th> </th>
+      <th> </th>
+      <th> </th>
+      <th>SPI</th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td>0.94</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td>1600</td>
+      <td>0.8</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td>2000</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>E</td>
+      <td>1000</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="2024年下半年第2批次-1">【2024年下半年‑第2批次】</h3>
+<p>某公司中标国外‑地铁项目,要研发生产‑批轨道交通设备。项目经理在估算 工作成本2000万后,为防止汇率变动预留了50万,为防止未知风险预留了100 万,则该项目成本基准为()万元。
+A. 2000
+B.2050
+C.2100
+D.2150</p>
+
+<p><strong>【答案】B</strong>
+<strong>【解析】</strong>成本基准=成本估算+应急储备=2000+50=2050。100万属于管理储备。</p>
+
+<h3 id="2024年下半年第3批次">【2024年下半年‑第3批次】</h3>
+<p>一个软件开发项目计划在6个月内完成,预算为50万元,根据项目进度安排第 三个月末计划完成40%的工作,到了第三个月末时,项目团队已完成了计划中 60%的工作,实际花费了35万元,当前的成本偏差为()万元
+A.‑5
+B.10
+C.15
+D.5</p>
+
+<p><strong>【答案】A</strong>
+<strong>【解析】</strong>
+[ A C=35 E V=50 * 60 \%=30 CV=E V‑A C=‑5]</p>
+
+<h3 id="2024年下半年第5批次">【2024年下半年‑第5批次】</h3>
+<p>某软件开发项目共有12个模块,项目经理对软件进行了成本预算,预算每个模 块的开发成本为5万元,按照项目管理计划,每月开发一个模块,12个月完成 开发工作。在项目进行到第3个月底的时候,项目经理对照计划,发现刚完成 了2个模块的开发工作,经统计,实际花费的成本为15万元。若按照目前的绩 效情况,到所有模块开发完成时预计花费的总成本为()。
+A.90万元
+B.80万元
+C.85万元
+D.70.7万元</p>
+
+<p><strong>【答案】A</strong>
+<strong>【解析】</strong>本题考查挣值分析。
+EV=2*5=10万元, (AC=15 万元) , (BAC=12 * 5=60 万元) , 
+[CPI=EV / AC=10 / 15=2 / 3,]
+[ETC=(BAC‑EV) / CPI=(60‑10) /(2 / 3)=75 万元]
+[E A C=A C+E T C=15+75=90 万元]</p>
+
+
+
+        
+    </article>
+</div>
+<div class="copyright">
+    
+    <div class="custom-font">最后编辑于：2026-11-17</div>
+    
+    <div class="custom-font">本文链接：<a href="/sipme/17917213557" class='articleLink'>https://gorpeln.top/sipme/17917213557</a></div>
+    <div class="custom-font">如有任何知识产权、版权问题或理论错误，还请指正。转载请附上原文出处链接。</div>
+</div>
+</div>
+<div class="prevandnext">
+    
+    <div>
+        <span class="custom-font">上一篇 ：</span><a href="/sipme/17916942797" title="第20节 - 计算专题（单代号、双代号、六标识图、时标网络图）" class="custom-font" target="_blank">第20节 - 计算专题（单代号、双代号、六标识图、时标网络图）</a>
+    </div>
+    
+    
+    <div>
+        <span class="custom-font">下一篇 ：</span><a href="/article/17923219777" title="系统集成项目管理工程师" class="custom-font" target="_blank">系统集成项目管理工程师</a>
+    </div>
+    
+</div>
+<div class="livere waline-box">
+    <div id="waline"></div>
+</div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右边栏 二维码、主题、返回顶部 -->
+    <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+      <div class="themeModel" id="themeModel"></div>
+      <div class="qrcode" id="qrcodeBtn" onclick="createQrcode('/sipme/17917213557')"></div>
+      <div class="qrcodeImg" id="qrcode"></div>
+      <div id="backtotop"><a href="#"><div class="bttbg"></div></a></div>
+    </div>
+
+    <!-- search  搜索 -->
+    <div class="cb-search-tool" id="cb-close-btn">
+        <input type="text" class="form-control cb-search-content" id="cb-search-content" style="position: fixed; top: 6em" placeholder="文章标题 日期 标签" />
+    </div>
+    <!-- 手机菜单 mune -->
+     <header class="site-header-menu">
+  <ul class="menuNav">
+    <li class="menuBtn" style="border-top: 0 solid #aaa">
+      <i class="fas fa-stream fa-fw" style="color: white; font-size: 14px; font-weight: 400"></i>
+      <ul class="sub-nav">
+        <li style="border-radius: 8px 8px 0 0"><a href="/"><i class="fas fa-home fa-fw"></i>首页</a></li>
+        <li><a href="/archives"><i class="fas fa-archive fa-fw"></i>归档</a></li>
+        <li><a href="/nav"><i class="fas fa-globe-asia fa-fw"></i>导航</a></li>
+        <li><a href="/links"><i class="fas fa-comment-dots fa-fw"></i>友链</a></li>
+        <li><a href="/about"><i class="fas fa-user fa-fw"></i>关于</a></li>
+        <li><div id="themeModelOfmobile"><i class="fas fa-moon fa-fw"></i>黑夜</div></li>
+        <li><a href="https://www.travellings.cn/go.html" class="safe-item-auto-load"><i class="fas fa-subway fa-fw"></i>开往</a></li>
+        <li style="border-radius: 0 0 8px 8px"><a id="cb-search-btn-two" class="safe-item-auto-load"><i class="fas fa-search fa-fw"></i>搜索</a></li>
+      </ul>
+    </li>
+  </ul>
+</header>
+ 
+    <!-- footer -->
+    <footer class="site-footer">
+
+    <div class="img-container">
+        <img src="https://img.gorpeln.top/p/footer_girl.png" class="girlImg" alt="底部图片">
+    </div>
+    <div id="htmer_time" class="runTime" onmouseover="over(this)" onmouseout="out(this)" onclick="clickHandler(this)">隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本</div>
+    <div class="footerDes">
+        <div class="post-margin">
+            ©2015 - <text id="currentYear"></text> gorpeln 版权所有 ·
+            <a href="http://beian.miit.gov.cn/" class="footer-item">
+                <img src="/assets/img/footer_beian.png" style="height: 16px" class="footerImg" />京ICP备2021024484号-2
+            </a>
+            ·
+            <a target=" _blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202004694" class="footer-item">
+                <img src="/assets/img/footer_gonganbeian.png" style="height: 16px" class="footerImg" />京公网安备11011202004694号
+            </a>
+            ·
+            <a target="_blank" href="https://icp.gov.moe/?keyword=20240031" class="footer-item">
+                萌ICP备20240031号
+            </a>
+            ·
+            <a target="_blank" href="/record" class="footer-item">V4.11.74</a>
+        </div>
+    </div>
+</footer>
+    
+    
+</body>
+
+<!-- js_include -->
+<script type="text/javascript" src="/assets/js/jquery.js"></script>
+<script type="text/javascript" src="/assets/js/bootstrap.js"></script>
+<script type="text/javascript" src="/assets/js/jquery.pjax.js"></script>
+<script type="text/javascript" src="/assets/js/prettify/prettify.js"></script>
+<script type="text/javascript" src="/assets/js/stickUp.min.js"></script>
+<script type="text/javascript" src="/assets/js/main.js"></script>
+<script type="text/javascript" src="/assets/js/search/bootstrap3-typeahead.min.js"></script>
+<!-- 目录 -->
+<script type="text/javascript" src="/assets/js/toc.js"></script>
+<!-- 安全跳转页面 -->
+<script type="text/javascript" src="/assets/js/safe.js"></script>
+<!--  樱花背景 -->
+<!-- <script type="text/javascript" src="/assets/js/sakura.js"></script> -->
+<!--  丝带背景 -->
+<script size="150" alpha="0.3" zindex="-2" src="/assets/js/ribbon.min.js"></script>
+<!-- search 搜索 -->
+<script type="text/javascript" src="/assets/js/search/cb-search.js"></script>
+
+
+<!-- 农历库，必须在calendar.js前面！ -->
+<script src="/assets/js/lunar.min.js"></script>
+<script src="/assets/js/calendar.js"></script>
+
+
+
+
+<!-- 动态显示网站运行时间 -->
+<script>
+    document.getElementById('currentYear') && (document.getElementById('currentYear').textContent = new Date().getFullYear());
+
+    function siteTime(startDateStr) {
+        const now = new Date();
+
+        // 解析起始时间
+        const start = new Date(startDateStr);
+
+        // 检查是否是合法的时间格式
+        if (isNaN(start.getTime())) {
+            console.error("Invalid start date:", startDateStr);
+            document.getElementById('htmer_time').innerHTML = "时间计算出错，请检查配置。";
+            return;
+        }
+
+        // 计算年份差
+        let diffYears = now.getFullYear() - start.getFullYear();
+
+        // 构造今年对应的纪念日时间点（精确到小时/分/秒）
+        const anniversaryThisYear = new Date(start);
+        anniversaryThisYear.setFullYear(now.getFullYear());
+
+        // 如果还没到今年的纪念日时间点，则减去一年
+        if (now < anniversaryThisYear) {
+            diffYears--;
+        }
+
+        // 根据年份差确定要比较的起始周年时间
+        const anniversaryTargetYear = new Date(start);
+        anniversaryTargetYear.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+        // 计算周年之后的时间差（毫秒）
+        const timeDiff = now - anniversaryTargetYear;
+
+        // 时间单位（毫秒）
+        const daysInMs = 1000 * 60 * 60 * 24;
+        const hoursInMs = 1000 * 60 * 60;
+        const minutesInMs = 1000 * 60;
+
+        // 计算天、小时、分、秒
+        const diffDays = Math.floor(timeDiff / daysInMs);
+        const diffHours = Math.floor((timeDiff % daysInMs) / hoursInMs);
+        const diffMinutes = Math.floor((timeDiff % hoursInMs) / minutesInMs);
+        const diffSeconds = Math.floor((timeDiff % minutesInMs) / 1000);
+
+        // 更新页面内容
+        document.getElementById('htmer_time').innerHTML =
+            `本站已安全运行：${diffYears} 年 ${diffDays} 天 ${diffHours} 时 ${diffMinutes} 分 ${diffSeconds} 秒&nbsp;&nbsp;`;
+
+        // 每秒更新一次
+        setTimeout(() => siteTime(startDateStr), 1000);
+    }   
+
+    const startDate = "2015-08-23 09:00:00 +0800"; 
+    siteTime(startDate);
+</script>
+<!-- 网站运行时间事件 -->
+<script>
+    function over(obj) {
+        obj.innerHTML ="隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本";
+    }
+
+    function out(obj) {}
+
+    function clickHandler() {
+        // 跳转到指定的URL
+        window.location.href = "/article/17265361548";
+    }
+</script>
+<!-- 控制台输出 -->
+<script>
+    var HoldLog = console.log;
+    console.log = function() {};
+    let nowDate = new Date();
+    queueMicrotask(() => {
+        const Log = function() {
+            HoldLog.apply(console, arguments);
+        };
+        console.log = Log;
+
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客名称%c gorpeln的个人博客 - gorpeln",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客链接%c https://gorpeln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c联系方式%c help@gor*eln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博主寄语%c 趁年轻，做自己想做的！",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c版本号 %c V4.11.74",
+                "",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+
+        const loadTime = Math.round(performance.now() * 100) / 100 / 1000;
+        const formattedLoadTime = loadTime.toFixed(2) + "s";
+        setTimeout(
+            Log.bind(
+                console,
+                `%c页面加载消耗了: %c${formattedLoadTime}`,
+                "",
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+            ),
+        );
+
+        const hitKey = "hit";
+        let hitCount = localStorage.getItem(hitKey) ?
+            parseInt(localStorage.getItem(hitKey)) :
+            0;
+        hitCount++;
+        localStorage.setItem(hitKey, hitCount);
+        setTimeout(
+            Log.bind(
+                console,
+                `这是你第 %c${hitCount}%c 次在本站打开控制台，你想知道什么秘密吗 ～_～`,
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+                "",
+            ),
+        );
+        setTimeout(
+            console.warn.bind(
+                console,
+                "%c NCC2-036 %c 调用前置摄像头拍照成功，你现在正处于监控中...",
+                "color:white; background-color:#d9534f;border-radius: 2px;line-height:16px;",
+                "",
+            ),
+        );
+    });
+</script>
+<!-- 自定义快捷键 -->
+<script>
+    const SCROLL_OFFSET = 500;          // 定义滚动距离底部的偏移量
+    const SCROLL_DURATION = 500;        // 定义滚动动画的持续时间
+    const DOUBLE_CLICK_THRESHOLD = 300; // 定义双击的时间阈值（毫秒）
+
+    // 创建一个映射，用于存储按键与目标操作之间的关系
+    const keyToActionMap = {
+        p: () => window.open("/p", "_blank"),                   // 双击p在新标签页打开p页面
+        t: () => window.open("/tool", "_blank"),                // 双击t在新标签页打开tool页面
+        f: () => window.open("/article/14402966023", "_blank"), // 双击打开 Hello World 格式 页面
+        h: () => window.open("/", "_blank"),                    // 双击打开 首页
+        ArrowDown: scrollToBottom,                              // 双击向下箭头滑动页面最底部
+        ArrowUp: scrollToTop,                                   // 双击向上箭头滑动页面最顶部部
+    };
+
+    // 存储上一次按键的时间戳和按键标识符
+    let lastKeyPress = {};
+
+    document.addEventListener("keydown", function(event) {
+        const keyPressed = event.key;
+        const lowerCaseKey = keyPressed.toLowerCase();
+        const currentKey = keyToActionMap.hasOwnProperty(keyPressed) ?
+            keyPressed :
+            lowerCaseKey;
+
+        if (keyToActionMap.hasOwnProperty(currentKey)) {
+            const now = Date.now();
+            const previousTime = lastKeyPress[currentKey] || 0;
+            const timeDifference = now - previousTime;
+
+            if (timeDifference < DOUBLE_CLICK_THRESHOLD && timeDifference > 0) {
+                keyToActionMap[currentKey]();
+                lastKeyPress[currentKey] = 0;
+            } else {
+                lastKeyPress[currentKey] = now;
+            }
+        }
+    });
+
+    // 定义滚动到页面底部的函数
+    function scrollToBottom() {
+        const start = window.scrollY;
+        const end = document.body.scrollHeight - SCROLL_OFFSET;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+
+    // 定义滚动到页面顶部的函数
+    function scrollToTop() {
+        const start = window.scrollY;
+        const end = 0;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+</script>
+<!-- 渲染数学公式 -->
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [
+                ['$', '$'],
+                ['\\(', '\\)']
+            ],
+            displayMath: [
+                ['$$', '$$'],
+                ['\\[', '\\]']
+            ]
+        }
+    };
+</script>
+<script type="text/javascript" src="/assets/js/mathjax/tex-mml-chtml.js"></script>
+<!-- 网站分析 -->
+<!-- 百度统计 -->
+<script>
+// 先拦截卸载事件绑定，再加载百度统计
+(function () {
+  const originAddEvt = window.addEventListener;
+  window.addEventListener = function (type) {
+    if (type === 'beforeunload' || type === 'unload') return;
+    return originAddEvt.apply(this, arguments);
+  };
+  Object.defineProperty(window, 'onbeforeunload', { set: () => {} });
+})();
+
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f6f6caffb2365e545b75821d5d116c62";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+<!-- 百度自动收录 -->
+<script>
+  (function(){
+      var bp = document.createElement('script');
+      var curProtocol = window.location.protocol.split(':')[0];
+      if (curProtocol === 'https') {
+          bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      }
+      else {
+          bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+      }
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(bp, s);
+  })();
+</script>
+
+<!-- 头条自动收录 -->
+<script>
+  (function(){
+  var el = document.createElement("script");
+  el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?1e00c552c856203cd30ebe459d7b7f2f0fbac7661d05e8193da5880b90f3b4d119d1c501ebd3301f5e2290626f5b53d078c8250527fa0dfd9783a026ff3cf719";
+  el.id = "ttzz";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(el, s);
+  })(window)
+</script>
+<!-- 防镜像 -->
+
+<script>
+   function _0x17aa(){var _0x39ef1b=['left','removeChild','9999','alert-message','flexWrap','port','center','div','appendChild','200FeByLO','className','YmxvZy4yMDIwOTAueHl6','30px','569272slRPwH','parentNode','393071MMVoWd','overflow','add','replace','includes','0.1','警告：你当前浏览的页面非官方页面，可能存在有害信息！将在5秒后为你跳转至官方页面进行浏览！','alignItems','width','transform','whiteSpace','hostname','height','margin','567541SsolIH','YmxvZy5nb3JwZWxuLnRvcA==','location','fontSize','background','position','top','30MixXDM','80px','100%','aHR0cHM6Ly9nb3JwZWxuLnRvcA==','hidden','style','zIndex','classList','d3d3LmdvcnBlbG4udG9w','flex','808318iwlhfR','none','Z29ycGVsbi50b3A=','110%','body','25mwMKir','2799NfnTJp','justifyContent','color','opacity','753306DnApFK','MTI3LjAuMC4xOjQwMDA=','fade-out','3352TvwIlh','-5%','nowrap','248372ThEblC'];_0x17aa=function(){return _0x39ef1b;};return _0x17aa();}function _0x50c9(_0x3af4d2,_0x112676){var _0x17aa91=_0x17aa();return _0x50c9=function(_0x50c9ec,_0x458073){_0x50c9ec=_0x50c9ec-0x159;var _0x43c326=_0x17aa91[_0x50c9ec];return _0x43c326;},_0x50c9(_0x3af4d2,_0x112676);}(function(_0xda0fba,_0x406113){var _0x2fc09c=_0x50c9,_0x4fbebc=_0xda0fba();while(!![]){try{var _0x472f1b=parseInt(_0x2fc09c(0x161))/0x1+parseInt(_0x2fc09c(0x172))/0x2+parseInt(_0x2fc09c(0x17c))/0x3+parseInt(_0x2fc09c(0x182))/0x4*(parseInt(_0x2fc09c(0x177))/0x5)+-parseInt(_0x2fc09c(0x168))/0x6*(parseInt(_0x2fc09c(0x192))/0x7)+-parseInt(_0x2fc09c(0x17f))/0x8*(-parseInt(_0x2fc09c(0x178))/0x9)+-parseInt(_0x2fc09c(0x18c))/0xa*(parseInt(_0x2fc09c(0x190))/0xb);if(_0x472f1b===_0x406113)break;else _0x4fbebc['push'](_0x4fbebc['shift']());}catch(_0x88247d){_0x4fbebc['push'](_0x4fbebc['shift']());}}}(_0x17aa,0x54e7b),(function(){var _0x12b93b=_0x50c9,_0x190ee1=[_0x12b93b(0x174),_0x12b93b(0x170),_0x12b93b(0x17d),_0x12b93b(0x18e),_0x12b93b(0x162)],_0x5561ac=_0x12b93b(0x16b),_0x409513=document[_0x12b93b(0x163)][_0x12b93b(0x15e)]+(document[_0x12b93b(0x163)][_0x12b93b(0x188)]?':'+document[_0x12b93b(0x163)][_0x12b93b(0x188)]:'');function _0x17249e(_0x557012){var _0x38371b=_0x12b93b,_0x3f8aba=document['createElement'](_0x38371b(0x18a));_0x3f8aba[_0x38371b(0x16d)]['pointerEvents']=_0x38371b(0x173),_0x3f8aba['style'][_0x38371b(0x166)]='fixed',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x167)]='0',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x183)]=_0x38371b(0x180),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15b)]=_0x38371b(0x175),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15f)]=_0x38371b(0x16a),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x16e)]=_0x38371b(0x185),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x17b)]=_0x38371b(0x197),_0x3f8aba['style'][_0x38371b(0x165)]='transparent',_0x3f8aba['style'][_0x38371b(0x193)]=_0x38371b(0x16c),_0x3f8aba['style']['display']=_0x38371b(0x171),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x179)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15a)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x187)]='wrap';var _0x4bfe75=document['createElement']('div');_0x4bfe75['innerText']=_0x557012,_0x4bfe75['style'][_0x38371b(0x17a)]='black',_0x4bfe75['style'][_0x38371b(0x164)]=_0x38371b(0x18f),_0x4bfe75[_0x38371b(0x16d)][_0x38371b(0x15c)]='rotate(-30deg)',_0x4bfe75['style'][_0x38371b(0x15d)]=_0x38371b(0x181),_0x4bfe75['style'][_0x38371b(0x160)]=_0x38371b(0x169);for(var _0x3bc1f2=0x0;_0x3bc1f2<0x64;_0x3bc1f2++){_0x3f8aba[_0x38371b(0x18b)](_0x4bfe75['cloneNode'](!![]));}document[_0x38371b(0x176)][_0x38371b(0x18b)](_0x3f8aba);}function _0x51aeaf(_0x136cd9){var _0x294086=_0x12b93b,_0xdf4b20=document['createElement']('div');_0xdf4b20[_0x294086(0x18d)]=_0x294086(0x186),_0xdf4b20['innerText']=_0x136cd9,document['body']['appendChild'](_0xdf4b20),setTimeout(function(){var _0x103619=_0x294086;_0xdf4b20[_0x103619(0x16f)][_0x103619(0x194)](_0x103619(0x17e)),setTimeout(function(){var _0x307e39=_0x103619;_0xdf4b20[_0x307e39(0x191)]&&_0xdf4b20['parentNode'][_0x307e39(0x184)](_0xdf4b20);},0xc8);},0xbb8),setTimeout(function(){var _0x4bbde4=_0x294086;window[_0x4bbde4(0x163)][_0x4bbde4(0x195)](atob(_0x5561ac));},0x1388);}!_0x190ee1[_0x12b93b(0x196)](btoa(_0x409513))&&(_0x17249e(atob(_0x190ee1[0x0])),_0x51aeaf(_0x12b93b(0x159)));}()));
+</script>
+<!-- 移动端 菜单 menu -->
+<script>
+    $(function () {
+      // 点击菜单项时显示/隐藏子菜单
+      $(".menuNav>li").click(function () {
+        var submenu = $(this).children("ul");
+        submenu.slideToggle(300);
+      });
+
+      // 点击页面其他区域时隐藏子菜单
+      $(document).click(function (event) {
+        var target = $(event.target);
+        if (!target.closest(".menuNav").length) {
+          $(".menuNav ul").slideUp(300);
+        }
+      });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 定义滚动动画的持续时间
+      const SCROLL_DURATION = 500;
+
+      function scrollToPosition(end) {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+          const currentScroll = start + (end - start) * progress;
+          window.scrollTo(0, currentScroll);
+
+          if (progress < 1) {
+            window.requestAnimationFrame(scrollStep);
+          }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+      }
+
+      const menuNav = document.querySelector(".menuNav");
+      let startY = 0;
+
+      if (menuNav) {
+        menuNav.addEventListener("touchstart", function (event) {
+          startY = event.touches[0].clientY;
+        });
+
+        menuNav.addEventListener("touchend", function (event) {
+          const endY = event.changedTouches[0].clientY;
+          const deltaY = endY - startY;
+
+          if (deltaY < 0) {
+            // 向上滑动
+            scrollToPosition(0);
+          } else if (deltaY > 0) {
+            // 向下滑动
+            scrollToPosition(document.body.scrollHeight);
+          }
+        });
+      }
+    });
+</script>
+
+
+  <!-- waline 评论 -->
+  <!-- post、works、links、about、record -->
+  <script type="module">
+    // 中文默认
+        const locale = {
+          placeholder: '快来评论吧~',
+          sofa: '评论区空空如也~喵呜呜呜~',
+          more: '加载更多...',
+          preview: '预览',
+          emoji: '表情',
+          uploadImage: '上传图片',
+          seconds: '秒前',
+          minutes: '分钟前',
+          hours: '小时前',
+          days: '天前',
+          now: '刚刚',
+          uploading: '正在上传',
+          login: '登录(可选)',
+          logout: '退出',
+          admin: '博主',
+          sticky: '置顶',
+          word: '字',
+          wordHint: '评论字数应在 $0 到 $1 字之间！\n当前字数：$2',
+          anonymous: '匿名',
+          level0: '潜水',
+          level1: '冒泡',
+          level2: '吐槽',
+          level3: '活跃',
+          level4: '话痨',
+          level5: '传说',
+          gif: '表情包',
+          gifSearchPlaceholder: '搜索表情包',
+          profile: '个人资料',
+          approved: '通过',
+          waiting: '待审核',
+          spam: '垃圾',
+          unsticky: '取消置顶',
+          oldest: '按倒序',
+          latest: '按正序',
+          hottest: '按热度',
+          reactionTitle: '你认为这篇文章怎么样？',
+        };
+
+        // import { init } from '/assets/js/waline.js';
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+
+       init({
+            el: '#waline',
+            serverURL: 'https://waline.202090.xyz', //https://waline.202090.xyz
+            lang: 'zh-CN',
+            pageview: true, // 浏览量统计
+            comment: true, // 评论数统计
+            meta: ['nick', 'mail', 'link'],     // 评论者相关属性，默认['nick', 'mail', 'link'],
+            requiredMeta: ['nick', 'mail'],     // 设置评论者属性必填项，默认[]（即匿名）
+            pageSize: 10,
+            copyright: true, // 是否显示页脚版权信息
+            login: 'enable',  // 登录模式状态，默认值enable，force可以强制登录
+            // locale,
+            reaction: true,// 文章评分
+            devtool: false, // 禁用 Source Map
+            avatar: 'gravatar',
+            avatarCDN: 'https://www.gravatar.com/avatar',
+            mathjax: false, //关闭 LaTeX 公式解析
+            noRss: true,
+            imageUploader: (file) => {
+                const formData = new FormData();
+                formData.append('smfile', file);
+                return fetch('https://api.sm.ms/v2/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'd85fb434-fee6-517c-e317-55a4185854f7' // 需要在 sm.ms 后台获取
+                    },
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if (res.code === 'success') return res.data.url;
+                    throw new Error(res.messages);
+                });
+            } // 测试中，还没有配置好
+        });
+
+
+      window.onload = function() {
+        var nick_input = document.getElementById("wl-nick");
+        if (nick_input) {
+          nick_input.placeholder = "昵称/QQ号（必填）";
+        }
+
+        var mail_input = document.getElementById("wl-mail");
+        if (mail_input) {
+          mail_input.placeholder = "邮箱（必填）";
+        }
+
+        var link_input = document.getElementById("wl-link");
+        if (link_input) {
+          link_input.placeholder = "网址（可选）";
+        }
+
+      };
+</script>
+
+
+
+
+
+<!-- 页面跳转 -->
+<script>
+  function pushNew(path) {
+      if (path == '/') {
+          window.location.href = path;
+      } else {
+          window.open(path);
+      }
+  }
+
+  const postUrls = [
+       
+        
+          "/article/17923219777",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+        
+          "/ipt/17776331427",
+         
+       
+        
+          "/article/17754788856",
+         
+       
+        
+          "/article/17728808438",
+         
+       
+        
+          "/article/17711167178",
+         
+       
+        
+          "/article/17687280368",
+         
+       
+        
+          "/article/17657167928",
+         
+       
+        
+          "/article/17644183553",
+         
+       
+        
+          "/article/17594958674",
+         
+       
+        
+          "/article/17592227011",
+         
+       
+        
+          "/article/17577220915",
+         
+       
+        
+          "/article/17559116027",
+         
+       
+        
+          "/article/17529840977",
+         
+       
+        
+          "/article/17529840360",
+         
+       
+        
+          "/article/17499800077",
+         
+       
+        
+          "/article/17491980488",
+         
+       
+        
+          "/article/17486910472",
+         
+       
+         
+       
+        
+          "/article/17460739947",
+         
+       
+        
+          "/article/17456663587",
+         
+       
+        
+          "/article/17426995265",
+         
+       
+        
+          "/article/17384679236",
+         
+       
+        
+          "/article/17372028582",
+         
+       
+        
+          "/article/17347677826",
+         
+       
+        
+          "/article/17347663476",
+         
+       
+        
+          "/article/17347655378",
+         
+       
+        
+          "/article/17310530239",
+         
+       
+         
+       
+        
+          "/article/17280983368",
+         
+       
+        
+          "/article/17265361548",
+         
+       
+        
+          "/article/17245056864",
+         
+       
+        
+          "/article/17202356559",
+         
+       
+        
+          "/article/17196724432",
+         
+       
+        
+          "/article/17146497169",
+         
+       
+        
+          "/article/17123887436",
+         
+       
+        
+          "/article/17113627324",
+         
+       
+        
+          "/article/17094338798",
+         
+       
+        
+          "/article/17087779433",
+         
+       
+        
+          "/article/17049566482",
+         
+       
+        
+          "/article/17040105944",
+         
+       
+        
+          "/article/17016025546",
+         
+       
+        
+          "/article/16990919984",
+         
+       
+        
+          "/article/16962230954",
+         
+       
+        
+          "/article/16959932733",
+         
+       
+        
+          "/article/16927632006",
+         
+       
+        
+          "/article/16895899334",
+         
+       
+        
+          "/article/16874238349",
+         
+       
+        
+          "/article/16829158558",
+         
+       
+        
+          "/article/16827504397",
+         
+       
+        
+          "/article/16786112870",
+         
+       
+        
+          "/article/16755875711",
+         
+       
+        
+          "/article/16726547033",
+         
+       
+        
+          "/article/16718726252",
+         
+       
+        
+          "/article/16682372627",
+         
+       
+        
+          "/article/16651247353",
+         
+       
+        
+          "/article/16621400624",
+         
+       
+        
+          "/article/16610720911",
+         
+       
+        
+          "/article/16577323953",
+         
+       
+        
+          "/article/16542416251",
+         
+       
+        
+          "/article/16516610954",
+         
+       
+        
+          "/article/16514594954",
+         
+       
+        
+          "/article/16491590954",
+         
+       
+        
+          "/article/16489862954",
+         
+       
+        
+          "/article/16489790954",
+         
+       
+        
+          "/article/16489168044",
+         
+       
+        
+          "/article/16440529320",
+         
+       
+        
+          "/article/16410066714",
+         
+       
+        
+          "/article/16235525192",
+         
+       
+        
+          "/article/16202019892",
+         
+       
+        
+          "/article/16199142732",
+         
+       
+        
+          "/article/16175510629",
+         
+       
+        
+          "/article/16168523139",
+         
+       
+        
+          "/article/16132790510",
+         
+       
+        
+          "/article/16131808742",
+         
+       
+        
+          "/article/16096373020",
+         
+       
+        
+          "/article/16088892195",
+         
+       
+        
+          "/article/16043955947",
+         
+       
+        
+          "/article/16017022152",
+         
+       
+        
+          "/article/16005868715",
+         
+       
+        
+          "/article/15987505965",
+         
+       
+        
+          "/article/15981552003",
+         
+       
+         
+       
+         
+       
+        
+          "/article/15937625033",
+         
+       
+        
+          "/article/15932337513",
+         
+       
+        
+          "/article/15931534585",
+         
+       
+        
+          "/article/15884027619",
+         
+       
+        
+          "/article/15862323579",
+         
+       
+        
+          "/article/15861494710",
+         
+       
+        
+          "/article/15860813363",
+         
+       
+        
+          "/article/15854795957",
+         
+       
+        
+          "/article/15846874151",
+         
+       
+        
+          "/article/15821713417",
+         
+       
+        
+          "/article/15805392787",
+         
+       
+        
+          "/article/15788283058",
+         
+       
+        
+          "/article/15786589400",
+         
+       
+        
+          "/article/15778684175",
+         
+       
+        
+          "/article/15776115840",
+         
+       
+        
+          "/article/15733745781",
+         
+       
+        
+          "/article/15713829999",
+         
+       
+        
+          "/article/15713825459",
+         
+       
+        
+          "/article/15700906142",
+         
+       
+        
+          "/article/15692409843",
+         
+       
+        
+          "/article/15664680297",
+         
+       
+        
+          "/article/15662012632",
+         
+       
+        
+          "/article/15632033519",
+         
+       
+        
+          "/article/15623480718",
+         
+       
+        
+          "/article/15618778699",
+         
+       
+        
+          "/article/15612663893",
+         
+       
+        
+          "/article/15611722666",
+         
+       
+        
+          "/article/15605697133",
+         
+       
+        
+          "/article/15599710733",
+         
+       
+        
+          "/article/15589479418",
+         
+       
+        
+          "/article/15583474979",
+         
+       
+        
+          "/article/15575387722",
+         
+       
+        
+          "/article/15573877312",
+         
+       
+        
+          "/article/15549830140",
+         
+       
+        
+          "/article/15547100706",
+         
+       
+        
+          "/article/15526269575",
+         
+       
+        
+          "/article/15524857215",
+         
+       
+        
+          "/article/15515973239",
+         
+       
+        
+          "/article/15501213244",
+         
+       
+        
+          "/article/15500354146",
+         
+       
+        
+          "/article/15495225362",
+         
+       
+        
+          "/article/15493658365",
+         
+       
+        
+          "/article/15474431442",
+         
+       
+        
+          "/article/15462756619",
+         
+       
+        
+          "/article/15438182232",
+         
+       
+        
+          "/article/15429884147",
+         
+       
+        
+          "/article/15421638259",
+         
+       
+        
+          "/article/15419058710",
+         
+       
+        
+          "/article/15405204060",
+         
+       
+        
+          "/article/15394160033",
+         
+       
+        
+          "/article/15393512853",
+         
+       
+        
+          "/article/15389885669",
+         
+       
+        
+          "/article/15385436862",
+         
+       
+        
+          "/article/15368306590",
+         
+       
+        
+          "/article/15361983047",
+         
+       
+        
+          "/article/15359479766",
+         
+       
+        
+          "/article/15334663054",
+         
+       
+        
+          "/article/15326844122",
+         
+       
+        
+          "/article/15326844120",
+         
+       
+        
+          "/article/15324985037",
+         
+       
+        
+          "/article/15288656748",
+         
+       
+        
+          "/article/15288536422",
+         
+       
+        
+          "/article/15261978139",
+         
+       
+        
+          "/article/15228363519",
+         
+       
+        
+          "/article/15226027614",
+         
+       
+        
+          "/article/15215990385",
+         
+       
+        
+          "/article/15209452183",
+         
+       
+        
+          "/article/15204862561",
+         
+       
+        
+          "/article/15178011950",
+         
+       
+        
+          "/article/15166860457",
+         
+       
+        
+          "/article/15153005416",
+         
+       
+        
+          "/article/15136989613",
+         
+       
+        
+          "/article/15119562214",
+         
+       
+        
+          "/article/15115957926",
+         
+       
+        
+          "/article/15090326823",
+         
+       
+        
+          "/article/15077042074",
+         
+       
+        
+          "/article/15076490854",
+         
+       
+        
+          "/article/15064370822",
+         
+       
+        
+          "/article/15034734259",
+         
+       
+        
+          "/article/15006512926",
+         
+       
+        
+          "/article/14985344961",
+         
+       
+        
+          "/article/14973389134",
+         
+       
+        
+          "/article/14970863549",
+         
+       
+        
+          "/article/14968977690",
+         
+       
+        
+          "/article/14957851016",
+         
+       
+        
+          "/article/14922464812",
+         
+       
+        
+          "/article/14906012630",
+         
+       
+        
+          "/article/14903507538",
+         
+       
+        
+          "/article/14896376367",
+         
+       
+        
+          "/article/14882587810",
+         
+       
+        
+          "/article/14875801742",
+         
+       
+        
+          "/article/14873067700",
+         
+       
+        
+          "/article/14872573275",
+         
+       
+        
+          "/article/14863391315",
+         
+       
+        
+          "/article/14861973259",
+         
+       
+        
+          "/article/14776665877",
+         
+       
+        
+          "/article/14743559444",
+         
+       
+        
+          "/article/14696000759",
+         
+       
+        
+          "/article/14669248561",
+         
+       
+        
+          "/article/14457584631",
+         
+       
+        
+          "/article/14439563950",
+         
+       
+        
+          "/article/14427478333",
+         
+       
+        
+          "/article/14411221175",
+         
+       
+        
+          "/article/14404771043",
+         
+       
+        
+          "/article/14402966023",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+      
+  ];
+
+  function pushRandom() {
+      const randomIndex = Math.floor(Math.random() * postUrls.length);
+      const randomUrl = postUrls[randomIndex];
+      window.open(randomUrl);
+  }
+</script>
+<!-- 目录 -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+      const toc = document.getElementById('toc');
+      const siteInfoNav = document.getElementById('siteInfoNav');
+      const aside1 = document.querySelector('.col-md-3.col-lg-3.hidden-xs.hidden-sm.aside1');
+
+      function updateTocWidth() {
+          const aside1Width = aside1.offsetWidth;
+          const style = window.getComputedStyle(aside1);
+          const paddingLeft = parseInt(style.paddingLeft, 10);
+          const paddingRight = parseInt(style.paddingRight, 10);
+          const actualWidth = aside1Width - paddingLeft - paddingRight;
+          toc.style.width = actualWidth + 'px';
+      }
+
+      // 初始设置 toc 宽度
+      updateTocWidth();
+
+      // 监听页面滚动事件
+      window.addEventListener('scroll', function () {
+          const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+          const siteInfoNavStyle = window.getComputedStyle(siteInfoNav);
+          const marginTop = parseInt(siteInfoNavStyle.marginTop, 10);
+          const tocTop = siteInfoNav.offsetTop + siteInfoNav.offsetHeight;
+
+          if (scrollTop >= tocTop + marginTop*2 ) {
+              toc.classList.add('fixed');
+          } else {
+              toc.classList.remove('fixed');
+          }
+      });
+
+      // 监听窗口 resize 事件，更新 toc 宽度
+      window.addEventListener('resize', function () {
+          updateTocWidth();
+      });
+  });
+</script>
+<script>
+  $(document).ready(function() {
+      $("#toc").toc({
+          noBackToTopLinks: true,
+          title: "",
+          minimumHeaders: 3,
+          headers: "h1, h2, h3, h4, h5, h6",
+          listType: "ul", // values: [ol|ul]
+          showEffect: "fadeIn", // values: [show|slideDown|fadeIn|none]
+          showSpeed: "0", // set to 0 to deactivate effect  | slow
+          classes: {
+              list: "",
+              item: "",
+          },
+          highlightOnScroll: true,
+          highlightOffset: 100,
+      });
+  });
+  // $("#toc").css("display", "block");
+</script>
+<!-- 二维码 -->
+<script type="text/javascript" src="/assets/js/qrcode.js"></script>
+<script>
+  // 生成二维码
+  var qrcode = new QRCode(document.getElementById("qrcode"), {
+      width: 150,
+      height: 150
+  });
+
+  function createQrcode(url) {
+
+      qrcode.makeCode('https://gorpeln.top' + url);
+
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      } else {
+          qrcodeImg.style.display = 'block';
+      }
+  }
+
+  // 隐藏二维码
+  function hiddenQRCode() {
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      }
+  }
+</script>
+<!-- 博客更新时间 左边栏 -->
+<script>
+  var value = document
+      .getElementById("current-date")
+      .getAttribute("data-value");
+  console.log(value); // 输出：hello
+  // 创建一个表示给定日期和时间的 Date 对象
+  var givenDate = new Date(value);
+
+  // 获取当前时间的 Date 对象
+  var currentDate = new Date();
+
+  // 获取前一天的时间
+  var previousDate = new Date(currentDate);
+  previousDate.setDate(currentDate.getDate() - 7);
+
+  // 获取年、月、日
+  var year = currentDate.getFullYear();
+  var month = currentDate.getMonth() + 1; // 月份从 0 开始，需要加 1
+  var day = previousDate.getDate();
+
+  // 比较给定日期和当前日期
+  if (givenDate < previousDate) {
+      // 将日期显示在页面上
+      var dateElement = document.getElementById("current-date");
+      dateElement.textContent = year + "/" + month + "/" + day;
+  }
+</script>
+<!-- rss 添加声音 -->
+<script>
+  $(document).ready(function() {
+      $(".rss-subscribe").click(function(event) {
+          // 阻止事件冒泡，防止点击div时触发a标签的点击事件
+          event.stopPropagation();
+
+          // 播放音频
+          var audio = new Audio("https://img.gorpeln.top/media/cat.mp3");
+          audio.play();
+      });
+  });
+</script>
+<!-- 博客运行时间 左边栏 -->
+<script>
+  const startDateStr = "2015-08-23 09:00:00 +0800";
+
+  // 获取显示元素
+  const runtimeElement = document.getElementById("runtime");
+
+  function updateRuntime() {
+      const now = new Date();
+      const start = new Date(startDateStr);
+
+      if (isNaN(start.getTime())) {
+          runtimeElement.textContent = "Error";
+          return;
+      }
+
+      let fullYears = now.getFullYear() - start.getFullYear();
+
+      // 构造当前年的纪念日时间点
+      const anniversaryThisYear = new Date(start);
+      anniversaryThisYear.setFullYear(now.getFullYear());
+
+      if (now < anniversaryThisYear) {
+          fullYears--; // 如果还没到今年的纪念时间点，则减一年
+      }
+
+      // 构建实际应比较的起始时间
+      const targetAnniversary = new Date(start);
+      targetAnniversary.setFullYear(
+          now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1)
+      );
+
+      // 计算从 targetAnniversary 到 now 的毫秒差，并转成天数
+      const diffMs = now - targetAnniversary;
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      // 更新页面内容
+      runtimeElement.textContent = `${fullYears}年${days}天`;
+  }
+
+  // 初始化一次
+  updateRuntime();
+
+  // 每 24 小时更新一次（可选）
+  setTimeout(() => {
+      updateRuntime();
+      setInterval(updateRuntime, 24 * 60 * 60 * 1000); // 每天更新一次
+  }, getNextMidnight() - new Date());
+
+  // 辅助函数：获取今天午夜的时间戳
+  function getNextMidnight() {
+      const now = new Date();
+      const nextMidnight = new Date(now);
+      nextMidnight.setHours(24, 0, 0, 0);
+      return nextMidnight;
+  }
+</script>
+<!-- 主题切换 -->
+<script src="/assets/js/themeToggle.js"></script>
+<!-- 节假日 左边栏 -->
+<script src="/assets/js/countdown.js"></script>
+
+
+</html>

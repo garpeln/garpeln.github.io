@@ -1,6 +1,22 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>
             <url>
+                <loc>https://gorpeln.top/article/17923219777</loc>
+                <priority>0.8</priority>
+            </url>
+            <url>
+                <loc>https://gorpeln.top/ipt/17776331427</loc>
+                <priority>0.8</priority>
+            </url>
+            <url>
+                <loc>https://gorpeln.top/article/17754788856</loc>
+                <priority>0.8</priority>
+            </url>
+            <url>
+                <loc>https://gorpeln.top/article/17728808438</loc>
+                <priority>0.8</priority>
+            </url>
+            <url>
                 <loc>https://gorpeln.top/article/17711167178</loc>
                 <priority>0.8</priority>
             </url>
@@ -910,6 +926,10 @@
             </url>
             <url>
                 <loc>https://gorpeln.top/page/18/</loc>
+                <priority>1.0</priority>
+            </url>
+            <url>
+                <loc>https://gorpeln.top/page/19/</loc>
                 <priority>1.0</priority>
             </url>
 </urlset>

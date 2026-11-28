@@ -1,0 +1,2756 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+    <title>第15章 - 组织保障 - gorpeln's Blog</title>
+    <meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享,软考,技术,考试,五大过程组,十大管理,49过程" />
+    <meta name="description" content="15.1信息和文档管理">
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="canonical" href="/sipme/17908652737">
+    <link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="/feed.xml" />
+    <!-- Open Graph -->
+    <meta name="author" content="gorpeln">
+    <meta property="og:title" content="第15章 - 组织保障 | gorpeln's Blog">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="/sipme/17908652737">
+    <meta property="og:description" content="15.1信息和文档管理">
+    <meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+    <meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/js/prettify/prettify.css">
+    <link rel="stylesheet" href="/assets/fontawesome-pro/css/all.css">
+    <link rel="stylesheet" href="/assets/css/warning.min.css">
+    <link rel="stylesheet" href="/assets/css/cb-search.css">
+    <link rel="stylesheet" href="/assets/css/waline.css">
+    <link rel="stylesheet" href="/assets/css/deng.css">
+
+    <!-- 站点验证 -->
+    <!-- <meta name="baidu-site-verification" content="codeva-ecAQzAyzAH" /> -->
+    <meta name="google-site-verification" content="NHkkNJPy6eQF4_7HqhTiaf9rttREYHhSZ73TbHQtCSQ" />
+    <meta name="bytedance-verification-code" content="jggixz6LOxpGdFP9NnX2" />
+    <meta name="shenma-site-verification" content="53874434c2c9ca0abf46059648dd5bc8_1768723034">
+
+    <!-- 分析追踪 -->
+    <script async src="https://umami.202090.xyz/4080547E-5575-D430-4F85-93518B7BFD1A" data-website-id="f8a549ac-991b-4c33-a0e3-509dc7fe1c2b"></script>
+    
+</head>
+<body>
+    <div id="percentageCounter" class="percentageCounter"></div>
+
+    <script>
+          (function () {
+            var darkMode = localStorage.getItem("darkMode");
+            if (darkMode === "enabled") {
+              document.body.classList.add("dark-mode");
+            }
+          })();
+    </script>
+
+    <div class="content">
+      <div class="container">
+        <div class="row">
+          <!-- 左侧栏 -->
+          <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+            <!-- 个人信息 -->
+            <div class="profile box-shadow center">
+              <div class="overlay"></div>
+              <div class="center gavatar">
+                <a href="/" class="profile_gavatar">
+                  <img class="circle" src="/assets/img/logo.png" />
+                  <div class="light-sweep"></div>
+                </a>
+              </div>
+              <div class="nickname">风未止</div>
+              <div class="center profile_desc">趁年轻，做自己想做的！</div>
+              <div class="center profile_subdesc">
+                There is no best, only better!
+                <br />
+              </div>
+              <div class="site-state">
+                <div class="site-state-item site-state-posts">
+                  <a href="/archives" target="_blank">
+                    <span class="site-state-item-count">272</span>
+                    <span class="site-state-item-name">归档</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories" target="_blank">
+                    <span class="site-state-item-count">10</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags" target="_blank">
+                    <span class="site-state-item-count">723</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              </div>
+              <div class="rss-subscribe">
+                <a target="_blank" href="/feed.xml">
+                    <i class="fas fa-rss" style="padding-right: 5px"></i>RSS
+                </a>
+              </div>
+            </div>
+            <!-- 博客公告 -->
+            <div class="siteNav" style="display: none">
+              <div class="noticeTitle">
+                <i class="fas fa-bullhorn fa-shake"></i> 公告
+              </div>
+              <div class="noticeDetail">
+                欢迎访问 gorpeln's Blog ，如有任何问题可以随时联系我！
+              </div>
+            </div>
+            <!-- 博客导航 -->
+            <div class="siteNav">
+              <div class="navTitle">博客导航</div>
+              <ul>
+                <li onclick="pushNew('/')">
+                  <a><i class="fas fa-home fa-fw"></i>首页</a>
+                </li>
+                <li onclick="pushNew('/nav')">
+                  <a><i class="fas fa-globe-asia fa-fw"></i>导航</a>
+                </li>
+                <li onclick="pushNew('/works')">
+                  <a><i class="fab fa-git-square fa-fw"></i>项目</a>
+                  <span class="articleCount">4 </span>
+                </li>
+                
+                <li onclick="pushNew('/links')">
+                  <a><i class="fas fa-comment-dots fa-fw"></i>友链</a>
+                  <span class="articleCount">28 </span>
+                </li>
+                <li onclick="pushNew('/about')">
+                  <a><i class="fas fa-user fa-fw"></i>关于</a>
+                </li>
+                <li onclick="pushNew('/resume')">
+                  <a><i class="fas fa-envelope-open-text fa-fw"></i>简历</a>
+                  <span class="articleCount">※</span>
+                </li>
+                <li onclick="pushRandom()">
+                  <a><i class="fas fa-random fa-fw"></i>随机</a>
+                </li>
+                <li id="cb-search-btn">
+                  <a class="search-btn"><i class="fas fa-search fa-fw"></i>搜索</a>
+                  <span class="search-tip">双击 control </span>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章分类 -->
+            <div class="categoryNav">
+              <div class="categoryNavTitle">文章分类</div>
+              <div>
+                <ul>
+                  
+                                    
+                  <li onclick="pushNew('/categories#开发笔记')" class="categoryList">
+                    <a name="开发笔记" class="default-categoryNav-name">开发笔记</a>
+                    <a name="开发笔记" class="articleCount">73</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#产品设计')" class="categoryList">
+                    <a name="产品设计" class="default-categoryNav-name">产品设计</a>
+                    <a name="产品设计" class="articleCount">16</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#程序人生')" class="categoryList">
+                    <a name="程序人生" class="default-categoryNav-name">程序人生</a>
+                    <a name="程序人生" class="articleCount">21</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#个人博客')" class="categoryList">
+                    <a name="个人博客" class="default-categoryNav-name">个人博客</a>
+                    <a name="个人博客" class="articleCount">37</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#工具教程')" class="categoryList">
+                    <a name="工具教程" class="default-categoryNav-name">工具教程</a>
+                    <a name="工具教程" class="articleCount">29</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#生活随笔')" class="categoryList">
+                    <a name="生活随笔" class="default-categoryNav-name">生活随笔</a>
+                    <a name="生活随笔" class="articleCount">5</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#学习备考')" class="categoryList">
+                    <a name="学习备考" class="default-categoryNav-name">学习备考</a>
+                    <a name="学习备考" class="articleCount">25</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#未分类')" class="categoryList">
+                    <a name="未分类" class="default-categoryNav-name">未分类</a>
+                    <a name="未分类" class="articleCount">4</a>
+                  </li>
+                  
+                </ul>
+              </div>
+            </div>
+            <!-- 个人档案 -->
+            <div class="contactNav">
+              <div class="contactNavTitle">个人档案</div>
+              <div class="contact-container">
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/qqLogo.png" />
+                  <span class="contact-name">contact via email</span>
+                </a>
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/gmailLogo.png" />
+                  <span class="contact-name">help@gor*eln.top</span>
+                </a>
+                <a class="contact-item" href="https://gorpeln.blog.csdn.net" target="_blank">
+                  <img src="/assets/img/csdnLogo.png" />
+                  <span class="contact-name">gorpeln.blog.csdn.net</span>
+                </a>
+                <a class="contact-item" href="/about" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="contact-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 友情链接 -->
+            <div class="friendlinkNav" id="friendlinkNav">
+              <div class="friendlinkNavTitle">友情链接</div>
+              <div class="friend-container">
+                
+                    
+                        <a class="friend-item" href="https://www.foreverblog.cn/blog/577.html" target="_blank">
+                          <img src="https://www.foreverblog.cn/favicon.ico" />
+                          <span class="friend-name">十年之约</span>
+                        </a>
+                    
+                
+                    
+                        <a class="friend-item" href="https://www.travellings.cn/go.html" target="_blank">
+                          <img src="https://list.travellings.cn/favicon.ico" />
+                          <span class="friend-name">开往-友链接力</span>
+                        </a>
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                <a class="friend-item" href="/links" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="friend-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 日历 -->
+            <div class="calendarNav" id="card-calendar">
+              <div class="calendar-inner">
+                <div id="calendar-area-left">
+                  <div id="calendar-week">-</div>
+                  <div id="calendar-date">-</div>
+                  <div id="calendar-solar">-</div>
+                  <div id="calendar-lunar">-</div>
+                </div>
+
+                <div id="calendar-area-right">
+                  <div id="calendar-main"></div>
+                </div>
+              </div>
+            </div>
+            <!-- 节日提醒 -->
+            <div class="countdownNav" id="countdownNav">
+              <div class="card-widget card-countdown">
+                <div class="item-content">
+                  <div class="cd-count-left">
+                    <span class="cd-text">距离</span>
+                    <span class="cd-name" id="eventName">节日</span>
+                    <span class="cd-time" id="daysUntil">00</span>
+                    <span class="cd-date" id="eventDate">
+                      
+                      1970-01-01
+                    </span>
+                  </div>
+                  <div id="countRight" class="cd-count-right">
+                    <div id="countRight" class="cd-count-right">
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">今日</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本周</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本月</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本年</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 网站资讯 -->
+            <div class="siteInfoNav" id="siteInfoNav">
+              <div class="navTitle">网站资讯</div>
+              <ul>
+                <li>
+                  <p>文章数目</p>
+                  <p>272</p>
+                </li>
+                <li>
+                  <p>本站总字数</p>
+                  <p>139.8k</p>
+                </li>
+                <li>
+                  <p>已运行时间</p>
+                  <p id="runtime">加载中...</p>
+                </li>
+                <li>
+                  <p>最近更新时间</p>
+                  <p id="current-date" data-value="2026-11-28 16:13:09 +0800">
+                    2026/11/28
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章目录 -->
+            <div id="toc" class="customCatalog"></div>
+          </div>
+          <!-- 页面详情 -->
+          <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 box-shadow aside2" onclick="hiddenQRCode()">
+            <div class="page-content" id="pjax"><div class="post">
+    <header class="post-header">
+        <h1 class="post-title">第15章 - 组织保障</h1>
+        <div class="info">
+            时间：
+            <text style="padding-top: 0;margin-right:2em;">2026-10-01</text>
+            分类：
+            <a class="item-date tags-a" href="/categories.html#学习备考" target="_blank">
+                学习备考
+            </a>
+            <text style="margin-right:2em;"></text>
+            标签：
+            
+            <span class="index-post-tag">
+                
+                
+                <a class="pjaxlink" href="/tags#软考" target="_blank">软考</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#技术" target="_blank">技术</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#考试" target="_blank">考试</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#五大过程组" target="_blank">五大过程组</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#十大管理" target="_blank">十大管理</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#49过程" target="_blank">49过程</a>
+                
+                
+            </span>
+            
+        </div>
+    </header>
+    <article class="post-content">
+        <h3 id="151信息和文档管理">15.1信息和文档管理</h3>
+
+<p>信息系统相关信息(文档)是指某种数据媒体和其中所记录的数据。</p>
+
+<h4 id="1511信息和文档">15.1.1信息和文档</h4>
+
+<p>1.<code class="language-plaintext highlighter-rouge">信息系统信息</code><br />
+信息系统中的信息可以分为<code class="language-plaintext highlighter-rouge">用户信息</code>、<code class="language-plaintext highlighter-rouge">业务信息</code>、<code class="language-plaintext highlighter-rouge">经营管理信息</code>和<code class="language-plaintext highlighter-rouge">系统运行信息</code>等。</p>
+
+<p>2.<code class="language-plaintext highlighter-rouge">信息系统文档</code>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>种类</th>
+      <th>含义</th>
+      <th>包括</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">开发文档</code></td>
+      <td>描述开发过程本身</td>
+      <td>①可行性研究报告和项目任务书;②需求规格说明;③功能规格说明;④设计规格说明，包括程序和数据规格说明;⑤<code class="language-plaintext highlighter-rouge">开发计划</code>; ⑥软件集成和测试计划;⑦<code class="language-plaintext highlighter-rouge">质量保证计划</code>;⑧安全和测试信息</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">产品文档</code></td>
+      <td>描述开发过程的产物</td>
+      <td>①培训手册;②参考手册和用户指南;③软件支持手册;④产品手册和信息广告</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">管理文档</code></td>
+      <td>记录项目管理的信息</td>
+      <td>①开发过程的每个阶段的进度和进度变更的记录;②软件变更情况的记录;③开发团队的职责定义;④项目计划、项目阶段报告;⑤配置管理计划</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>文档的质量通常可以分为4级。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>种类</th>
+      <th>含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>最低限度文档<br />(1级文档)</td>
+      <td>适合开发工作量低于一个人•月的<code class="language-plaintext highlighter-rouge">开发者自用程序</code>。<br />该文档应包含程序清单、开发记录、测试数据和程序简介</td>
+    </tr>
+    <tr>
+      <td>内部文档<br />(2级文档)</td>
+      <td>可用于没有与其他用户共享资源的<code class="language-plaintext highlighter-rouge">专用程序</code>。2级文档还包括程序清单内足够的注释以帮助用户安装和使用程序</td>
+    </tr>
+    <tr>
+      <td>工作文档<br />(3级文档)</td>
+      <td>适合于由同一单位内若干人<code class="language-plaintext highlighter-rouge">联合开发的程序</code>，或可被其他单位使用的程序。</td>
+    </tr>
+    <tr>
+      <td>正式文档<br />(4级文档)</td>
+      <td>适合那些要正式发行供<code class="language-plaintext highlighter-rouge">普遍使用的软件产品</code>。关键性程序或具有重复管理应用性质（如工资计算）的程序需要4级文档</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="1512信息文档管理规则和方法">15.1.2信息(文档)管理规则和方法</h4>
+
+<p>信息系统文档的规范化管理主要体现在<code class="language-plaintext highlighter-rouge">文档书写规范</code>、<code class="language-plaintext highlighter-rouge">图表编号规则</code>、<code class="language-plaintext highlighter-rouge">文档目录编写标准</code>和<code class="language-plaintext highlighter-rouge">文档管理制度</code>等几个方面。</p>
+<ul>
+  <li>(1)文档书写规范:应该遵循统一的书写规范,包括符号的使用、图标的含义、程 序中注释行的使用、注明文档书写人及书写日期等;</li>
+  <li>(2)图表编号规则：对图表进行有规则的编号，可以方便查找图标</li>
+  <li>(3)文档目录编写标准;</li>
+  <li>(4)文档管理制度:应该建立相应的文档管理制度</li>
+</ul>
+
+<p>2.信息(文档)定级保护<br />
+应根据侵害可能<code class="language-plaintext highlighter-rouge">影响对象</code>和<code class="language-plaintext highlighter-rouge">影响程度</code>,对信息系统项目的信息(文档)进行分析并 定级,按相应的定级保护策略进行管理。</p>
+<ul>
+  <li>(1)根据项目干系人和项目价值目标的识别,影响对象主要包括:
+    <ul>
+      <li>个人、法人和其他组织的合法权益和经济利益;</li>
+      <li>社会秩序、公共利益;</li>
+      <li>国家安全。</li>
+    </ul>
+  </li>
+  <li>(2)对影响对象的侵害影响程度,归结为:
+    <ul>
+      <li>无影响;</li>
+      <li>造成一般损害;</li>
+      <li>造成严重损害;</li>
+      <li>造成特别严重损害。</li>
+    </ul>
+  </li>
+</ul>
+
+<p>基于以上定级方法,组织可以将项目信息(文档),结合自身业务的特点来定义分 级标准,并建立相应的分级管理策略。</p>
+
+<p>特别要注意的是,在项目应用时,应结合客户要求和合同要求,建立项目信息 (文档)管理策略。文档中有密级要求的,应注意保密和权限管理。<code class="language-plaintext highlighter-rouge">项目干系人签字确 认后的文档要与相关联的电子文档一一对应,这些电子文档还应设置为只读</code>。</p>
+
+<p>3.信息(文档)配置管理 <br />
+在信息系统项目中,配置管理可用于问题分析、变更影响度分析、异常分析等, 因此,配置项与真实情况的匹配度和详细度非常重要。</p>
+
+<p>在组织实施信息系统项目过程中,常常会遇到变更的发生。变更一般有主动变 更和被动变更两种。</p>
+<ul>
+  <li>主动变更是主动发起的变更,常用于提高项目收益,包括降低成本、改进过程 以及提高项目的便捷性和有效性等;</li>
+  <li>被动变更常用于范围变化、异常、错误和适应不断变化的环境等,如随需求 的增加,相应需要增加系统的功能或投资等。</li>
+</ul>
+
+<p>变更管理是对变更从提出、审议、批准、实施到完成的整个过程的管理。</p>
+
+<h3 id="152配置管理">15.2配置管理</h3>
+
+<p>配置管理是为了系统地控制配置变更,在信息系统项目的整个生命周期 中维持配置的完整性和可跟踪性,而标识信息系统建设在不同时间点上配置 的学科。</p>
+
+<h4 id="1521基本概念">15.2.1基本概念</h4>
+
+<p>1.配置项(Configuration Item, CI)<br />
+配置项的定义为:”为配置管理设计的硬件、软件或两者的集合,它在配置管理过 程中作为一单个实体来对待”。</p>
+
+<p>比较典型的配置项包括<code class="language-plaintext highlighter-rouge">项目计划书、技术解决方案、需求文档、设计文档、源代码、可执行代码、测试用例、运行软件所需的各种数据、设备型号及其关键部件等</code>,它们经评审和检查通过后进入配置管理。</p>
+
+<p>配置项可以分为基线配置项和非基线配置项两类</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">基线配置项</code>可能包括所有的<code class="language-plaintext highlighter-rouge">设计文档和源程序</code>等;</li>
+  <li><code class="language-plaintext highlighter-rouge">非基线配置项</code>可能包括项目的<code class="language-plaintext highlighter-rouge">各类计划和报告</code>等。</li>
+</ul>
+
+<p>所有配置项的操作权限应由配置管理员严格管理,基本原则是:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">基线配置项</code>向<code class="language-plaintext highlighter-rouge">开发人员</code>开放读取的权限;</li>
+  <li><code class="language-plaintext highlighter-rouge">非基线配置项</code>向<code class="language-plaintext highlighter-rouge">项目经理、CCB</code>及相关人员开放。</li>
+</ul>
+
+<p>2.配置项状态<br />
+配置项的状态可分为”<code class="language-plaintext highlighter-rouge">草稿</code>”“<code class="language-plaintext highlighter-rouge">正式</code>“和”<code class="language-plaintext highlighter-rouge">修改</code>“三种。</p>
+<ul>
+  <li>配置项刚建立时,其状态为”草稿”。配置项通过评审后,其状态变为 “正式”。</li>
+  <li>此后若更改配置项,则其状态变为”修改”。当配置项修改完毕并重新通 过评审时,其状态又变为”正式”</li>
+</ul>
+
+<p>3.配置项版本号</p>
+<ul>
+  <li>①处于”<code class="language-plaintext highlighter-rouge">草稿</code>“状态的配置项的版本号格式为<code class="language-plaintext highlighter-rouge">0.YZ</code>,YZ的数字范围为01~ 99。 随着草稿的修正,YZ的取值应递增。YZ的初值和增幅由用户自己把握。(例 如: 0.5、<code class="language-plaintext highlighter-rouge">0.91</code>)</li>
+  <li>②处于”<code class="language-plaintext highlighter-rouge">正式</code>“状态的配置项的版本号格式为<code class="language-plaintext highlighter-rouge">X.Y</code>,X为主版本号,取值范围 为1~9。Y为次版本号,取值范围为0~9。配置项第一次成为”正式”文件 时,版本号为1.0。(例如:正式V1.0,升级幅度小变为:<code class="language-plaintext highlighter-rouge">V1.1</code>、V1.2,升级幅 度大变为:V2.0)</li>
+  <li>③处于”<code class="language-plaintext highlighter-rouge">修改</code>“状态的配置项的版本号格式为<code class="language-plaintext highlighter-rouge">X.YZ</code>。配置项正在修改时,一般 只增大z值,X.Y值保持不变。当配置项修改完毕,状态成为”正式”时,将z 值设置为0,增加X.Y值。(例如:<code class="language-plaintext highlighter-rouge">1.13</code>)</li>
+</ul>
+
+<p>4.配置项版本管理 <br />
+在信息系统项目开发过程中,绝大部分的配置项都要经过多次的修改才能最终确定下来。<code class="language-plaintext highlighter-rouge">对配置项的任何修改都将产生新的版本</code>。<code class="language-plaintext highlighter-rouge">由于我们不能保证新版本一定比旧版本"好",所以不能抛弃旧版本</code>。版本管理的目的是<code class="language-plaintext highlighter-rouge">按照一定的规则保存配置项的所有版本,避免发生版本丢失或混淆等现象</code>,并 且可以快速准确地查找到配置项的任何版本。</p>
+
+<p>5.配置基线<br />
+配置基线<code class="language-plaintext highlighter-rouge">由一组配置项组成</code>,这些配置项构成一个相对稳定的逻辑实体。<code class="language-plaintext highlighter-rouge">基线中的配置项被"冻结"了,不能再被任何人随意修改</code>。对基线的变更必须遵循正式的变更控制程序。</p>
+
+<p><code class="language-plaintext highlighter-rouge">产品的一个测试版本</code>(可能包括需求分析说明书、概要设计说明书、详细设计 说明书、己编译的可执行代码、测试大纲、测试用例、使用手册等) <code class="language-plaintext highlighter-rouge">是基线的一个例子</code>。</p>
+
+<p>基线通常对应于开发过程中的里程碑,<code class="language-plaintext highlighter-rouge">一个产品可以有多个基线,也可以只有一个基线</code>。交付给外部顾客的基线一般称为<code class="language-plaintext highlighter-rouge">发行基线</code>,内部开发使用的基线一般称为<code class="language-plaintext highlighter-rouge">构造基线</code>。</p>
+
+<p>对于每一个基线,要定义下列内容:<code class="language-plaintext highlighter-rouge">建立基线的事件、受控的配置项、建立和变更基线的程序、批准变更基线所需的权限</code>。</p>
+
+<p>6.配置管理数据库<br />
+配置管理数据库主要内容包括:</p>
+<ul>
+  <li>1发布内容,包括每个配置项及其版本号;</li>
+  <li>2经批准的变更可能影响到的配置项;</li>
+  <li>3与某个配置项有关的所有变更请求;</li>
+  <li>4配置项变更轨迹;</li>
+  <li>5特定的设备和软件;</li>
+  <li>6计划升级、替换或弃用的配置项;</li>
+  <li>7与配置项有关的变更和问题;</li>
+  <li>8来自于特定时期特定供应商的配置项;</li>
+  <li>9受问题影响的所有配置项。</li>
+</ul>
+
+<p>7.配置库 <br />
+配置库可以分开发库、受控库、产品库3种:</p>
+<ul>
+  <li>(1)<code class="language-plaintext highlighter-rouge">开发库</code>。开发库也称为<code class="language-plaintext highlighter-rouge">动态库、程序员库或工作库</code>,用于保存开发人员当前正在开发的 配置实体,如新模块、文档、数据元素或进行修改的已有元素。动态中的配置项被置于版本 管理之下。动态库是开发人员的个人工作区,由开发人员自行控制。无须对其进行配置控制。
+【<code class="language-plaintext highlighter-rouge">可以任意的修改</code>】</li>
+  <li>(2)<code class="language-plaintext highlighter-rouge">受控库</code>。受控库也称为<code class="language-plaintext highlighter-rouge">主库</code>,包含当前的基线以及对基线的变更。受控库中的配置项被 置于完全的配置管理之下。在信息系统开发的某个阶段工作结束时,将当前的工作产品存入 受控库。
+【<code class="language-plaintext highlighter-rouge">可以修改,需要走变更流程</code>】</li>
+  <li>(3) <code class="language-plaintext highlighter-rouge">产品库</code>。产品库也称为<code class="language-plaintext highlighter-rouge">静态库、发行库、软件仓库</code>,包含已发布使用的各种基线的存档, 被置于完全的配置管理之下。在开发的信息系统产品完成系统测试之后,作为最终产品存入 产品库内,等待交付用户或现场安装。
+【<code class="language-plaintext highlighter-rouge">一般不再修改,真要修改的话需要走变更流程</code>】</li>
+</ul>
+
+<p>配置库的建库模式有两种:按配置项类型建库和按开发任务建库</p>
+<ul>
+  <li>(1)<code class="language-plaintext highlighter-rouge">按配置项的类型分类建库</code>。这种模式适用于通用软件的开发组织。在这样的组织内, 往往产品的继承性较强,工具比较统一,对并行开发有一定的需求。使用这样的库结构有利 于对配置项的统一管理和控制,同时也能提高编译和发布的效率。但由于这样的库结构并不 是面向各个开发团队的开发任务的,所以可能会造成开发人员的工作目录结构过于复杂,带 来一些不必要的麻烦。
+【如:通用产品】</li>
+  <li>(2)<code class="language-plaintext highlighter-rouge">按开发任务建立相应的配置库</code>。这种模式适用于专业软件的开发组织。在这样的组织 内,使用的开发工具种类繁多,开发模式以线性发展为主,所以没必要把配置项严格分类存 储,人为增加目录的复杂性。对于研发性的软件组织来说,采用这种设置策略比较灵活。
+【如:定制产品】</li>
+</ul>
+
+<h4 id="1522角色与职责">15.2.2角色与职责</h4>
+
+<p>配置管理相关角色常包括:<code class="language-plaintext highlighter-rouge">配置控制委员会</code>(CCB)、<code class="language-plaintext highlighter-rouge">配置管理负责人</code>、<code class="language-plaintext highlighter-rouge">配置管理员</code>和<code class="language-plaintext highlighter-rouge">配置项负责人</code>等。</p>
+
+<p>1.配置控制委员会<br />
+配置控制委员会也称为变更控制委员会,它不只是控制变更,也负有更多的配置 管理任务,具体工作包括:</p>
+<ul>
+  <li>①制定和修改项目配置管理策略;</li>
+  <li>②审批和发布配置管理计划;</li>
+  <li>③审批基线的设置、产品的版本等;</li>
+  <li>④审查、评价、批准、推迟或否决变更申请;</li>
+  <li>⑤监督己批准变更的实施;</li>
+  <li>⑥接收变更与验证结果,确认变更是否按要求完成;</li>
+  <li>⑦根据配置管理报告决定相应的对策。</li>
+</ul>
+
+<p>2.配置管理负责人<br />
+配置管理负责人也称配置经理,负责管理和决策整个项目生命周期中的配置活动, 具体有:</p>
+<ul>
+  <li>①管理所有活动,包括计划、识别、控制、审计和回顾;</li>
+  <li>②负责配置管理过程;</li>
+  <li>③通过审计过程确保配置管理数据库的准确和真实;</li>
+  <li>④审批配置库或配置管理数据库的结构性变更;</li>
+  <li>⑤定义配置项责任人;</li>
+  <li>⑥指派配置审计员;</li>
+  <li>⑦定义配置管理数据库范围、配置项属性、配置项之间关系和配置项状态;</li>
+  <li>⑧评估配置管理过程并持续改进;</li>
+  <li>⑨参与变更管理过程评估;</li>
+  <li>⑩对项目成员进行配置管理培训</li>
+</ul>
+
+<p>3.配置管理员<br />
+配置管理员负责在整个项目生命周期中进行配置管理的主要实施活动,具体 有:</p>
+<ul>
+  <li>①建立和维护配置管理系统;</li>
+  <li>②建立和维护配置库或配置管理数据库;</li>
+  <li>③配置项识别;</li>
+  <li>④建立和管理基线;</li>
+  <li>⑤版本管理和配置控制;</li>
+  <li>⑥配置状态报告;</li>
+  <li>⑦配置审计;</li>
+  <li>⑧发布管理和交付。</li>
+</ul>
+
+<p>4.配置项负责人<br />
+配置项负责人确保所负责的配置项的准确和真实:</p>
+<ul>
+  <li>①记录所负责配置项的所有变更;</li>
+  <li>②维护配置项之间的关系;</li>
+  <li>③调查审计中发现的配置项差异,完成差异报告;</li>
+  <li>④遵从配置管理过程;</li>
+  <li>⑤参与配置管理过程评估。</li>
+</ul>
+
+<h4 id="1523目标与方针">15.2.3目标与方针</h4>
+
+<p>1.管理目标<br />
+针对信息系统开发项目,常需要通过实施软件配置管理达到配置管理的目标, 即在整个软件生命周期中建立和维护项目产品的完整性。</p>
+
+<p>2.管理方针<br />
+为了实现配置管理目标,组织应定义配置管理过程,制定配置管理相关制度。配 置管理应基于项目类型和交付物等定义覆盖全面的管理范围。</p>
+
+<p>配置管理的关键成功因素主要包括:</p>
+<ul>
+  <li>所有配置项应该记录;</li>
+  <li>配置项应该分类;</li>
+  <li>所有配置项要进行编号;</li>
+  <li>应该定期对配置库或配置管理数据库中的配置项信息进行审计;</li>
+  <li>每个配置项在建立后,应有配置负责人负责;</li>
+  <li>要关注配置项的变化情况;</li>
+  <li>应该定期对配置管理进行回顾;</li>
+  <li>能够与项目的其他管理活动进行关联。</li>
+</ul>
+
+<h4 id="1524管理活动">15.2.4管理活动</h4>
+
+<p>配置管理的日常管理活动主要包括6个主要活动</p>
+<ul>
+  <li>①<code class="language-plaintext highlighter-rouge">制订配置管理计划</code>(写一个文档,叫做配置管理计划,规定如何做好配置管理)</li>
+  <li>②<code class="language-plaintext highlighter-rouge">配置项识别</code>(识别出需要把哪些东西作为配置项来管理)</li>
+  <li>③<code class="language-plaintext highlighter-rouge">配置项控制</code>(配置项有一些变更,需要做好配置变更的控制)</li>
+  <li>④<code class="language-plaintext highlighter-rouge">配置状态报告</code>(需要报告配置项的状态是什么样的)</li>
+  <li>⑤<code class="language-plaintext highlighter-rouge">配置审计</code>(做好审计,看有哪些好的,哪些不好的经验教训,效果怎么样)</li>
+  <li>⑥<code class="language-plaintext highlighter-rouge">配置管理回顾与改进</code>(定期回顾配置管理活动的实施情况,发现在配置管理执 行过程中有无问题,找到改进点,继而优化配置管理过程)</li>
+</ul>
+
+<p>1.制定配置管理计划 <br />
+配置管理计划是对如何开展项目配置管理工作的规划,是配置管理过程的 基础,应该形成文件并在整个项目生命周期内处于受控状态。<code class="language-plaintext highlighter-rouge">CCB负责审批该计划</code>。</p>
+
+<p>配置管理计划的主要内容包括:</p>
+<ul>
+  <li>配置管理的目标和范围;</li>
+  <li>配置管理活动主要包括配置项识别、配置项控制、配置状态报告、配置审计、 配置管理回顾及改进等;</li>
+  <li>配置管理角色和责任安排;</li>
+  <li>实施这些活动的规范和流程,如配置项命名规则;</li>
+  <li>实施这些活动的进度安排,如日程安排和程序;</li>
+  <li>与其他管理之间(如变更管理等)的接口控制;</li>
+  <li>负责实施这些活动的人员或团队,以及他们和其他团队之间的关系;</li>
+  <li>配置管理信息系统的规划包括配置数据的存放地点、配置项运行的受控环境、 与其他服务管理系统的联系和接口、构建和安装等支持工具;</li>
+  <li>配置管理的日常事务包括许可证控制、配置项的存档等;</li>
+  <li>计划的配置基准线、重大发布、里程碑,以及针对以后每个期间的工作量计 划和资源计划。</li>
+</ul>
+
+<p>2.配置项识别<br />
+配置项识别的基本步骤如下:</p>
+<ul>
+  <li>(1)识别需要受控的配置项;</li>
+  <li>(2)为每个配置项指定唯一的标识号;</li>
+  <li>(3)定义每个配置项的重要特征;</li>
+  <li>(4)确定每个配置项的所有者及其责任;</li>
+  <li>(5)确定配置项进入配置管理的时间和条件;</li>
+  <li>(6)建立和控制基线;</li>
+  <li>(7)维护文档和组件的修订与产品版本之间的关系。</li>
+</ul>
+
+<p>3.配置项控制<br />
+配置项控制即配置项和基线的变更控制,包括:变更申请、变更评估、 通告评估结果、变更实施、变更验证与确认、变更的发布、基于配置库的变 更控制等任务。</p>
+
+<ul>
+  <li>(1)<code class="language-plaintext highlighter-rouge">变更申请</code>。相关人员(如项目经理)填写变更申请表,说明要变更的内容、变更的原因、受变更影响 的关联配置项和有关基线、变更实施方案、工作量和变更实施人等,并提交给CCB。</li>
+  <li>(2)<code class="language-plaintext highlighter-rouge">变更评估</code>。CCB负责组织对变更申请进行评估并确定:
+    <ul>
+      <li>①变更对项目的影响;</li>
+      <li>②变更的内容是否必要;</li>
+      <li>③变更的范围是否考虑周全;</li>
+      <li>④变更的实施方案是否可行;</li>
+      <li>⑤变更工作量估计是否合理。</li>
+      <li>CCB决定是否接受变更,并将决定通知相关人员。</li>
+    </ul>
+  </li>
+  <li>(3)<code class="language-plaintext highlighter-rouge">通告评估结果</code>。CCB把关于每个变更申请的批准、否决或推迟的决定通知受此处置意见影响的每个干 系人。</li>
+  <li>(4)<code class="language-plaintext highlighter-rouge">变更实施</code>:项目经理组织修改相关的配置项,并在相应的文档、程序代码或配置管理数据中记录变更 信息</li>
+  <li>(5)<code class="language-plaintext highlighter-rouge">变更验证与确认</code>:项目经理指定人员对变更后的配置项进行测试或验证。项目经理应将变更与验证的 结果提交给CCB,由其确认变更是否已经按要求完成。</li>
+  <li>(6) <code class="language-plaintext highlighter-rouge">变更的发布</code>:配置管理员将变更后的配置项纳入基线。配置管理员将变更内容和结果通知相关人员 并做好记录。</li>
+  <li>(7)<code class="language-plaintext highlighter-rouge">基于配置库的变更控制</code>:现以某软件产品升级为例,其过程简述为:
+    <ul>
+      <li>①将待升级的基线(假设版本号为v2.1)从产品库中取出,放入受控库。</li>
+      <li>②程序员将修改的代码段从受控库中出(Check out,放入的开发库中进行修改。代被检出后 即被”锁定”,以保证同一段代码只能同时被一个程序员修改,如果甲正对其修改,乙就无法Check out。</li>
+      <li>③程序员将开发库中修改的代码段检入(Check in)受控库。检入,代码的”定”被解除,其他程序 员可以Check out该段代码了。</li>
+      <li>④软件产品的升级修改工作全部完成后,将受控库中的新基线存入产品库中(软件产品的版本号更新为 V2.2,旧的V2.1版并不删除,继续在产品库中保存)。</li>
+      <li><img src="https://img.gorpeln.top/rk/sipm/sipm_15_001.png" alt="基于配置库的变更控制" /></li>
+    </ul>
+  </li>
+</ul>
+
+<p>4.配置状态报告<br />
+配置状态报告应该包含以下内容:</p>
+<ul>
+  <li>①每个受控配置项的<code class="language-plaintext highlighter-rouge">标识和状态</code></li>
+  <li>②每个<code class="language-plaintext highlighter-rouge">变更申请的状态和已批准的修改的实施状态</code>。</li>
+  <li>③每个基线的<code class="language-plaintext highlighter-rouge">当前和过去版本的状态以及各版本的比较</code>。</li>
+  <li>④其他配置管理<code class="language-plaintext highlighter-rouge">过程活动的记录等</code>。</li>
+</ul>
+
+<p>5.配置审计<br />
+配置审计也称配置审核或配置评价,包括<code class="language-plaintext highlighter-rouge">功能配置审计</code>和<code class="language-plaintext highlighter-rouge">物理配置审计</code>,分别用以验证当前配置项的一致性和完整性。<br />
+配置审计的实施是为了确保项目配置管理的有效性性,体现了配置管理的最 根本要求:不允许出现任何混乱现象。包括:</p>
+<ul>
+  <li>①防止向用户提交不适合的产品,如交付了用户手册的不正确版本。</li>
+  <li>②发现不完善的实现,如开发出不符合初始规格说明或未按变更请求实施变 更。</li>
+  <li>③找出各配置项间不匹配或不相容的现象。</li>
+  <li>④确认配置项已在所要求的质量控制审核之后纳入基线并入库保存。</li>
+  <li>⑤确认记录和文档保持着可追溯性。</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">功能配置审计</code>是审计配置项的一致性(<code class="language-plaintext highlighter-rouge">配置项的实际功效是否与其需求一致</code>),验证:</p>
+<ul>
+  <li>①配置项的开发已圆满完成;</li>
+  <li>②配置项已达到配置标识中规定的性能和功能特征;</li>
+  <li>③配置项的操作和支持文档己完成并且是符合要求的。</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">物理配置审计</code>是审计配置项的完整性(<code class="language-plaintext highlighter-rouge">配置项的物理存在是否与预期一致</code>), 验证:</p>
+<ul>
+  <li>①要交付的配置项是否存在;</li>
+  <li>②配置项中是否包含了所有必需的项目。</li>
+</ul>
+
+<p>一般来说,配置审计应当定期进行,应当进行配置审计的场景包括:</p>
+<ul>
+  <li>①实施新的配置库或配置管理数据库之后;</li>
+  <li>②对信息系统实施重大变更前后;</li>
+  <li>③在一项软件发布和安装被导入实际运作环境之前;</li>
+  <li>④灾难恢复之后或事件恢复正常之后;</li>
+  <li>⑤发现未经授权的配置项后;</li>
+  <li>⑥任何其他必要的时候等。</li>
+</ul>
+
+<p>6.配置管理回顾及改进<br />
+配置管理回顾与改进是指定期回顾配置管理活动的实施情况,目的是发现在 配置管理执行过程中有无问题,找到改进点,优化配置管理过程。</p>
+
+<p>配置管理回顾与改进活动包括:</p>
+<ul>
+  <li>①对本次配置管理回顾进行准备,设定日期和主题,通知相关人等参加会议。 根据配置管理绩效衡量指标,要求配置项责任人提供配置项统计信息;</li>
+  <li>②召开配置管理回顾会议,在设定日期召开回顾会议,对配置管理报告进行 汇报,听取各方意见,回顾上次过程改进计划执行情况;</li>
+  <li>③根据会议结论,制订并提交服务改进计划;</li>
+  <li>④根据过程改进计划,协调落实改进。</li>
+</ul>
+
+<h3 id="153变更管理">15.3变更管理</h3>
+<h4 id="1531基本概念">15.3.1基本概念</h4>
+
+<p>1.项目变更的含义<br />
+变更管理的实质,是根据项目推进过程中越来越丰富的项目认知,不断 调整项目努力方向和资源配置,最大程度地满足项目需求,提升项目价值。</p>
+
+<p>2.变更产生的原因<br />
+变更的常见原因:</p>
+<ul>
+  <li>①产品范围(成果)定义的过失或者疏忽。</li>
+  <li>②项目范围(工作)定义的过失或者疏忽。</li>
+  <li>③增值变更。</li>
+  <li>④应对风险的紧急计划或回避计划。</li>
+  <li>⑤项目执行过程与基准要求不一致带来的被动调整。</li>
+  <li>⑥外部事件。</li>
+</ul>
+
+<p>3.变更分类</p>
+<ul>
+  <li>(1)根据变更性质可分为:<code class="language-plaintext highlighter-rouge">重大变更、重要变更和一般变更</code>。通过不同审批权限控制。</li>
+  <li>(2)根据变更的迫切性可分为:<code class="language-plaintext highlighter-rouge">紧急变更、非紧急变更</code>。通过不同变更处理流程进行。</li>
+</ul>
+
+<p>4.变更管理原则 <br />
+变更管理的原则是<code class="language-plaintext highlighter-rouge">项目基准化</code>、<code class="language-plaintext highlighter-rouge">变更管理过程规范化</code>。包括:</p>
+<ul>
+  <li>(1)基准管理:基准是变更的依据。</li>
+  <li>(2)变更控制流程化:所有变更都必须遵循这个控制流程进行控制。</li>
+  <li>(3)明确组织分工:至少应明确变更相关工作的评估、评审、执行的职能。</li>
+  <li>(4)与干系人充分沟通:须征求项目重要干系人的意见,获得对项目变更的 支持。</li>
+  <li>(5)变更的及时性:变更宜早不宜晚,只做必须要变更的。由于变更可能带 来连锁反应,所以可做可不做的,尽量不做。</li>
+  <li>(6)评估变更的可能影响:变更的来源是多样的,既需要完成对客户可视的 成果、交付期等变更操作,还需要完成对客户不可视的项目内部工作的变更。</li>
+  <li>(7) 妥善保存变更产生的相关文档,确保其完整、及时、准确、清晰,适当 时可以引入配置管理工具。</li>
+</ul>
+
+<p>5.变更管理与相关活动的关系</p>
+<ul>
+  <li>
+    <p>1)变更管理与项目整合管理的关系
+变更管理是项目整合管理的一部分,实施整体变更控制过程贯穿项目始终。</p>
+  </li>
+  <li>
+    <p>2)变更管理与配置管理的关系
+项目的配置管理计划应规定哪些项目组件受控于配置控制程序。对配置项的 任何变更都应该提出变更请求,并经过变更控制。配置管理重点关注可交付 产品(包括中间产品)及各过程文档,而变更管理则着眼于识别、记录、批 准或否决对项目文件、可交付产品或基准的变更。</p>
+  </li>
+</ul>
+
+<p>变更管理过程中包含的部分配置管理活动如下。
+配置项识别 配置状态记录 配置确认与审计</p>
+
+<h4 id="1532角色与职责">15.3.2角色与职责</h4>
+
+<p>信息系统项目中,通常会定义<code class="language-plaintext highlighter-rouge">变更控制委员会</code>(CCB)、<code class="language-plaintext highlighter-rouge">变更管理负责人</code>、<code class="language-plaintext highlighter-rouge">变更请求者</code>、<code class="language-plaintext highlighter-rouge">变更实施者</code>和<code class="language-plaintext highlighter-rouge">变更顾问委员会</code>等。</p>
+
+<p><code class="language-plaintext highlighter-rouge">项目经理</code>:项目经理在变更中的作用是:</p>
+<ul>
+  <li>响应变更提出者的需求;</li>
+  <li>评估变更对项目的影响及应对方案;</li>
+  <li>将需求由技术要求转化为资源需求,供授权人决策;</li>
+  <li>依据变更评审结果调整基准,确保项目基准反映项目实施情况,</li>
+  <li>并监控变更及己批准的变更正确实施。</li>
+</ul>
+
+<p>1.<code class="language-plaintext highlighter-rouge">变更控制委员会</code>(CCB):变更控制委员会是由主要项目干系人代表组成的一个正式团体, 它是决策机构,不是作业机构,通过评审手段决定项目基准是否能变更。其主要职责包括:</p>
+<ul>
+  <li>①负责审查、评价、批准、推迟或否决项目变更;</li>
+  <li>②将变更申请的批准、否决或推迟的决定通知受此处置意见影响的相关干系人;</li>
+  <li>③接收变更与验证结果,确认变更是否按要求完成</li>
+</ul>
+
+<p>2.<code class="language-plaintext highlighter-rouge">变更管理负责人</code>:也称变更经理,通常是变更管理过程解决方案的负责人,其主要职责包 括:</p>
+<ul>
+  <li>①负责整个变更过程方案的结果;</li>
+  <li>②负责变更管理过程的监控;</li>
+  <li>③负责协调相关的资源,保障所有变更按照预定过程顺利运作;</li>
+  <li>④确定变更类型,组织变更计划和日程安排;</li>
+  <li>⑤ 管理变更的日程安排;</li>
+  <li>⑥变更实施完成之后的回顾和关闭;</li>
+  <li>⑦ 承担变更相关责任,并且具有相应权限;</li>
+  <li>⑧可能以逐级审批形式或团队会议的形式参与变更的风险评估和审批等。</li>
+</ul>
+
+<p>3.<code class="language-plaintext highlighter-rouge">变更请求者</code>:需要具备理解变更过程的能力要求,提出变更需求。其主要职责包括:</p>
+<ul>
+  <li>①提出变更需求,记录并提交变更请求单;</li>
+  <li>②初步评价变更的风险和影响,给变更请求设定适当的变更类型。</li>
+</ul>
+
+<p>4.<code class="language-plaintext highlighter-rouge">变更实施者</code>:需要具备执行变更方案的技术能力,按照批准的变更计划实施变更的内容 (包括必要时的恢复步骤)。其主要职责包括:</p>
+<ul>
+  <li>①负责按照变更计划实施具体的变更任务;</li>
+  <li>②负责记录并保存变更过程中的产物,将变更后的基准纳入项目基准中;</li>
+  <li>③参与变更正确性的验证与确认工作。</li>
+</ul>
+
+<p>5.<code class="language-plaintext highlighter-rouge">变更顾问委员会</code>:主要职责包括:</p>
+<ul>
+  <li>①在紧急变更时,可以对被授权者行使审批权限;</li>
+  <li>②定期听取变更经理汇报,评估变更管理执行情况,必要时提出改进建议等。</li>
+</ul>
+
+<h4 id="1533工作程序">15.3.3工作程序</h4>
+
+<p>变更的流程:</p>
+<ul>
+  <li>①变更申请</li>
+  <li>②对变更的初审</li>
+  <li>③变更方案论证</li>
+  <li>④变更审查</li>
+  <li>⑤发出通知并实施</li>
+  <li>⑥实施监控</li>
+  <li>⑦效果评估</li>
+  <li>⑧变更收尾;</li>
+</ul>
+
+<p>(1)<code class="language-plaintext highlighter-rouge">变更申请</code>。变更的提出应当及时以正式方式进行,并留下面记录。变更的提出可以是各种形式,但在 评估前应以书面形式提出。项目的干系人都可以提出变更申请,但一般情况下都需要经过指定人员进行审 批,一般项目经理或者项目配置管理员负责相关信息的收集,以及对变更申请的初审。</p>
+
+<p>(2)<code class="language-plaintext highlighter-rouge">对变更的初审</code>
+变更初审的目的主要包括:<br />
+①对变更提出方施加影响,确认变更的必要性,确保变更是有价值的;
+②格式校验,完整性校验,确保评估所需信息准备充分;
+③在干系人间就提出供评估的变更信息达成共识等。
+变更初审的常见方式为变更申请文档的审核流转。</p>
+
+<p>(3)<code class="language-plaintext highlighter-rouge">变更方案论证</code>。<br />
+变更方案的主要作用,首先是对变更请求是否可实现进行论证,如果可能实现,则将变更请求由技术要求 转化为资源需求,以供CCB决策。
+对于一些大型的变更,可以召开相关的变更方案论证会议,通常需要由变更顾问委员会(相关技术和经济 方面的专家组成) 进行相关论证,并将相关专家意见作为项目变更方案的一部分,报项目CCB作为决策参考。</p>
+
+<p>(4)<code class="language-plaintext highlighter-rouge">变更审查</code>:评审过程常包括客户、相关领域的专业人士等。审查通常是文档、会签形式,重大的变更 审查可以采用正式会议形式。应当在评审过程中将专业评审、经济评审分开,对于涉及项目目标和交付成 果的变更,客户和服务对象的意见应放在核心位置。</p>
+
+<p>(5)<code class="language-plaintext highlighter-rouge">发出通知并实施</code> 变更评审通过后,意味着基准的调整,同时确保变更方案中的资源需求及时到位。如果变更造成交付期的 调整,应在变更确认时发布,而非在交付前公布。</p>
+
+<p>(6)<code class="language-plaintext highlighter-rouge">实施监控</code>:变更实施的过程监控,通常由项目经理负责基准的监控。CCB监控变更的主要成果、进度 里程碑等,也可以通过监理单位完成监控。</p>
+
+<p>(7)<code class="language-plaintext highlighter-rouge">效果评估</code>:变更评估的关注内容主要包括:</p>
+<ul>
+  <li>①评估依据是项目的基准;</li>
+  <li>②结合变更的初衷来看,变更所要达到的目的是否已达成;</li>
+  <li>③评估变更方案中的技术论证、经济论证内容与实施过程的差距,并促发解决。</li>
+</ul>
+
+<p>(8)<code class="language-plaintext highlighter-rouge">变更收尾</code>:变更收尾是判断发生变更后的项目是否已纳入正常轨道。配置基准调整后,需要确认的是 资源配置是否及时到位,若涉及人员的调整,则需要更加关注。变更完成后对项目的整体监控应按新的基 准进行。</p>
+
+<h4 id="1534变更控制">15.3.4变更控制</h4>
+
+<p><code class="language-plaintext highlighter-rouge">项目规模小</code>、与其他项目的关联度小时,变更的提出与处理过程<code class="language-plaintext highlighter-rouge">可在操作上力求简便、高效</code>。但小项目的变更仍应注意对变更产生的因素施加影响 (如防止不必要的变更,减少无谓的评估,提高必要变更的通过效率等),对变更的确认应当正式化,变更的操作过程应当规范化。</p>
+
+<p>(1)变更申请的控制<br />
+变更申请是变更管理流程的起点,故应严格控制变更申请的提交。变更控制的前提是项目基准健全, 变更处理的流程事先达成共识。严格控制是指变更管理体系能确保项目基准反映项目的实施情况。<br />
+变更申请的提交,首先应当确保覆盖所有变更操作,这意味着如果变更申请操作可以被绕过,那么变 更申请的严格管理便毫无意义。</p>
+
+<p>(2)变更内容的控制</p>
+<ul>
+  <li>①对进度变更的控制</li>
+  <li>②对成本变更的控制</li>
+  <li>③对合同变更的控制。合同变更控制是规定合同修改的过程,它包括文书工作、跟踪系统、争议解决程 序以及批准变更所需的审批层次。合同变更控制应当与整体变更控制结合起来。</li>
+</ul>
+
+<p>(3) 变更类型的控制</p>
+<ul>
+  <li>①标准变更的控制<br />
+  标准变更通常是低风险、预先授权的变更,这类变更已得到充分理解和完整记录,并且可以在不需要额外 授权的情况下实现。它们通常作为服务请求发起,但也可以是操作改变。当创建或修改标准变更时,对于 任何其他变更,应进行全面的风险评估和授权。此风险评估不需要在每次实施标准变更时重复,只有在对 此类执行方式修改时进行评估。</li>
+  <li>②正常变更的控制<br />
+  正常变更通常是常规的、较低风险的变更,依据15.3.3的工作程序,通过已确定的变更授权角色和变更管 理流程进行管理。组织可通过使用自动化来提高变更效率,使用连续集成和连续部署的自动化管道控制大 部分变更控制过程。</li>
+  <li>③紧急变更的控制<br />
+  紧急变更通常不包括在变更计划中,必须快速响应,尽快实施,例如业务中断故障或事故、安全攻击等。 处理紧急变更的程序在需要时可以精简,遇到紧急变化时和决策权限变更时可以临时调整,如少数了解业 务风险的高级管理人员和重要干系人的决策权发生变化时。</li>
+</ul>
+
+<p>(4)变更输入输出的控制</p>
+<ul>
+  <li>
+    <p>①变更输入的控制主要包括:
+  项目控制变更的基准、项目计划、配置管理计划、项目文件和组织过程资产等; 变更前的项目工作绩效报告;
+  提出的变更请求和变更方案等。</p>
+  </li>
+  <li>
+    <p>②变更输出的控制主要包括:
+      - 批准的变更请求;
+      - 更新的项目基准,更新的项目计划、配置管理计划、项目文件和变更日志等;
+      - 变更后的项目工作绩效报告,对比变更执行效果;
+      - 共享经验教训,如偏差产生的原因,己采取的行动措施,以及所吸取的经验教训,使其成为本项目和实 施组织内其他项目历史数据的组成部分。</p>
+  </li>
+</ul>
+
+<h4 id="1535版本发布和回退计划">15.3.5版本发布和回退计划</h4>
+
+<p>版本发布前的准备工作包括:
+①进行相关的回退分析;
+②备份版本发布所涉及的存储过程、函数等其他数据的存储及回退管理;
+③备份配置数据,包括数据备份的方式;
+④备份在线生产平台接口、应用、工作流等版本;
+⑤启动回退机制的触发条件;
+⑥对变更回退的机制职责的说明,如通知相关部门,确定需要回退的关联系 统和回退时间点等。</p>
+
+<p>回退步骤通常包括:
+①通知相关用户系统开始回退;
+②通知各关联系统进行版本回退;
+③回退存储过程等数据对象;
+④配置数据回退;
+⑤应用程序、接口程序、工作流等版本回退;
+⑥回退完成通知各周边关联系统;
+⑦回退后进行相关测试,保证回退系统能够正常运行;
+⑧通知用户回退完成等</p>
+
+
+        
+    </article>
+</div>
+<div class="copyright">
+    
+    <div class="custom-font">最后编辑于：2026-11-17</div>
+    
+    <div class="custom-font">本文链接：<a href="/sipme/17908652737" class='articleLink'>https://gorpeln.top/sipme/17908652737</a></div>
+    <div class="custom-font">如有任何知识产权、版权问题或理论错误，还请指正。转载请附上原文出处链接。</div>
+</div>
+</div>
+<div class="prevandnext">
+    
+    <div>
+        <span class="custom-font">上一篇 ：</span><a href="/sipme/17905156767" title="第14章 - 收尾过程组" class="custom-font" target="_blank">第14章 - 收尾过程组</a>
+    </div>
+    
+    
+    <div>
+        <span class="custom-font">下一篇 ：</span><a href="/sipme/17909401917" title="第16章 - 监理基础知识" class="custom-font" target="_blank">第16章 - 监理基础知识</a>
+    </div>
+    
+</div>
+<div class="livere waline-box">
+    <div id="waline"></div>
+</div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右边栏 二维码、主题、返回顶部 -->
+    <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+      <div class="themeModel" id="themeModel"></div>
+      <div class="qrcode" id="qrcodeBtn" onclick="createQrcode('/sipme/17908652737')"></div>
+      <div class="qrcodeImg" id="qrcode"></div>
+      <div id="backtotop"><a href="#"><div class="bttbg"></div></a></div>
+    </div>
+
+    <!-- search  搜索 -->
+    <div class="cb-search-tool" id="cb-close-btn">
+        <input type="text" class="form-control cb-search-content" id="cb-search-content" style="position: fixed; top: 6em" placeholder="文章标题 日期 标签" />
+    </div>
+    <!-- 手机菜单 mune -->
+     <header class="site-header-menu">
+  <ul class="menuNav">
+    <li class="menuBtn" style="border-top: 0 solid #aaa">
+      <i class="fas fa-stream fa-fw" style="color: white; font-size: 14px; font-weight: 400"></i>
+      <ul class="sub-nav">
+        <li style="border-radius: 8px 8px 0 0"><a href="/"><i class="fas fa-home fa-fw"></i>首页</a></li>
+        <li><a href="/archives"><i class="fas fa-archive fa-fw"></i>归档</a></li>
+        <li><a href="/nav"><i class="fas fa-globe-asia fa-fw"></i>导航</a></li>
+        <li><a href="/links"><i class="fas fa-comment-dots fa-fw"></i>友链</a></li>
+        <li><a href="/about"><i class="fas fa-user fa-fw"></i>关于</a></li>
+        <li><div id="themeModelOfmobile"><i class="fas fa-moon fa-fw"></i>黑夜</div></li>
+        <li><a href="https://www.travellings.cn/go.html" class="safe-item-auto-load"><i class="fas fa-subway fa-fw"></i>开往</a></li>
+        <li style="border-radius: 0 0 8px 8px"><a id="cb-search-btn-two" class="safe-item-auto-load"><i class="fas fa-search fa-fw"></i>搜索</a></li>
+      </ul>
+    </li>
+  </ul>
+</header>
+ 
+    <!-- footer -->
+    <footer class="site-footer">
+
+    <div class="img-container">
+        <img src="https://img.gorpeln.top/p/footer_girl.png" class="girlImg" alt="底部图片">
+    </div>
+    <div id="htmer_time" class="runTime" onmouseover="over(this)" onmouseout="out(this)" onclick="clickHandler(this)">隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本</div>
+    <div class="footerDes">
+        <div class="post-margin">
+            ©2015 - <text id="currentYear"></text> gorpeln 版权所有 ·
+            <a href="http://beian.miit.gov.cn/" class="footer-item">
+                <img src="/assets/img/footer_beian.png" style="height: 16px" class="footerImg" />京ICP备2021024484号-2
+            </a>
+            ·
+            <a target=" _blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202004694" class="footer-item">
+                <img src="/assets/img/footer_gonganbeian.png" style="height: 16px" class="footerImg" />京公网安备11011202004694号
+            </a>
+            ·
+            <a target="_blank" href="https://icp.gov.moe/?keyword=20240031" class="footer-item">
+                萌ICP备20240031号
+            </a>
+            ·
+            <a target="_blank" href="/record" class="footer-item">V4.11.74</a>
+        </div>
+    </div>
+</footer>
+    
+    
+</body>
+
+<!-- js_include -->
+<script type="text/javascript" src="/assets/js/jquery.js"></script>
+<script type="text/javascript" src="/assets/js/bootstrap.js"></script>
+<script type="text/javascript" src="/assets/js/jquery.pjax.js"></script>
+<script type="text/javascript" src="/assets/js/prettify/prettify.js"></script>
+<script type="text/javascript" src="/assets/js/stickUp.min.js"></script>
+<script type="text/javascript" src="/assets/js/main.js"></script>
+<script type="text/javascript" src="/assets/js/search/bootstrap3-typeahead.min.js"></script>
+<!-- 目录 -->
+<script type="text/javascript" src="/assets/js/toc.js"></script>
+<!-- 安全跳转页面 -->
+<script type="text/javascript" src="/assets/js/safe.js"></script>
+<!--  樱花背景 -->
+<!-- <script type="text/javascript" src="/assets/js/sakura.js"></script> -->
+<!--  丝带背景 -->
+<script size="150" alpha="0.3" zindex="-2" src="/assets/js/ribbon.min.js"></script>
+<!-- search 搜索 -->
+<script type="text/javascript" src="/assets/js/search/cb-search.js"></script>
+
+
+<!-- 农历库，必须在calendar.js前面！ -->
+<script src="/assets/js/lunar.min.js"></script>
+<script src="/assets/js/calendar.js"></script>
+
+
+
+
+<!-- 动态显示网站运行时间 -->
+<script>
+    document.getElementById('currentYear') && (document.getElementById('currentYear').textContent = new Date().getFullYear());
+
+    function siteTime(startDateStr) {
+        const now = new Date();
+
+        // 解析起始时间
+        const start = new Date(startDateStr);
+
+        // 检查是否是合法的时间格式
+        if (isNaN(start.getTime())) {
+            console.error("Invalid start date:", startDateStr);
+            document.getElementById('htmer_time').innerHTML = "时间计算出错，请检查配置。";
+            return;
+        }
+
+        // 计算年份差
+        let diffYears = now.getFullYear() - start.getFullYear();
+
+        // 构造今年对应的纪念日时间点（精确到小时/分/秒）
+        const anniversaryThisYear = new Date(start);
+        anniversaryThisYear.setFullYear(now.getFullYear());
+
+        // 如果还没到今年的纪念日时间点，则减去一年
+        if (now < anniversaryThisYear) {
+            diffYears--;
+        }
+
+        // 根据年份差确定要比较的起始周年时间
+        const anniversaryTargetYear = new Date(start);
+        anniversaryTargetYear.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+        // 计算周年之后的时间差（毫秒）
+        const timeDiff = now - anniversaryTargetYear;
+
+        // 时间单位（毫秒）
+        const daysInMs = 1000 * 60 * 60 * 24;
+        const hoursInMs = 1000 * 60 * 60;
+        const minutesInMs = 1000 * 60;
+
+        // 计算天、小时、分、秒
+        const diffDays = Math.floor(timeDiff / daysInMs);
+        const diffHours = Math.floor((timeDiff % daysInMs) / hoursInMs);
+        const diffMinutes = Math.floor((timeDiff % hoursInMs) / minutesInMs);
+        const diffSeconds = Math.floor((timeDiff % minutesInMs) / 1000);
+
+        // 更新页面内容
+        document.getElementById('htmer_time').innerHTML =
+            `本站已安全运行：${diffYears} 年 ${diffDays} 天 ${diffHours} 时 ${diffMinutes} 分 ${diffSeconds} 秒&nbsp;&nbsp;`;
+
+        // 每秒更新一次
+        setTimeout(() => siteTime(startDateStr), 1000);
+    }   
+
+    const startDate = "2015-08-23 09:00:00 +0800"; 
+    siteTime(startDate);
+</script>
+<!-- 网站运行时间事件 -->
+<script>
+    function over(obj) {
+        obj.innerHTML ="隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本";
+    }
+
+    function out(obj) {}
+
+    function clickHandler() {
+        // 跳转到指定的URL
+        window.location.href = "/article/17265361548";
+    }
+</script>
+<!-- 控制台输出 -->
+<script>
+    var HoldLog = console.log;
+    console.log = function() {};
+    let nowDate = new Date();
+    queueMicrotask(() => {
+        const Log = function() {
+            HoldLog.apply(console, arguments);
+        };
+        console.log = Log;
+
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客名称%c gorpeln的个人博客 - gorpeln",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客链接%c https://gorpeln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c联系方式%c help@gor*eln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博主寄语%c 趁年轻，做自己想做的！",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c版本号 %c V4.11.74",
+                "",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+
+        const loadTime = Math.round(performance.now() * 100) / 100 / 1000;
+        const formattedLoadTime = loadTime.toFixed(2) + "s";
+        setTimeout(
+            Log.bind(
+                console,
+                `%c页面加载消耗了: %c${formattedLoadTime}`,
+                "",
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+            ),
+        );
+
+        const hitKey = "hit";
+        let hitCount = localStorage.getItem(hitKey) ?
+            parseInt(localStorage.getItem(hitKey)) :
+            0;
+        hitCount++;
+        localStorage.setItem(hitKey, hitCount);
+        setTimeout(
+            Log.bind(
+                console,
+                `这是你第 %c${hitCount}%c 次在本站打开控制台，你想知道什么秘密吗 ～_～`,
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+                "",
+            ),
+        );
+        setTimeout(
+            console.warn.bind(
+                console,
+                "%c NCC2-036 %c 调用前置摄像头拍照成功，你现在正处于监控中...",
+                "color:white; background-color:#d9534f;border-radius: 2px;line-height:16px;",
+                "",
+            ),
+        );
+    });
+</script>
+<!-- 自定义快捷键 -->
+<script>
+    const SCROLL_OFFSET = 500;          // 定义滚动距离底部的偏移量
+    const SCROLL_DURATION = 500;        // 定义滚动动画的持续时间
+    const DOUBLE_CLICK_THRESHOLD = 300; // 定义双击的时间阈值（毫秒）
+
+    // 创建一个映射，用于存储按键与目标操作之间的关系
+    const keyToActionMap = {
+        p: () => window.open("/p", "_blank"),                   // 双击p在新标签页打开p页面
+        t: () => window.open("/tool", "_blank"),                // 双击t在新标签页打开tool页面
+        f: () => window.open("/article/14402966023", "_blank"), // 双击打开 Hello World 格式 页面
+        h: () => window.open("/", "_blank"),                    // 双击打开 首页
+        ArrowDown: scrollToBottom,                              // 双击向下箭头滑动页面最底部
+        ArrowUp: scrollToTop,                                   // 双击向上箭头滑动页面最顶部部
+    };
+
+    // 存储上一次按键的时间戳和按键标识符
+    let lastKeyPress = {};
+
+    document.addEventListener("keydown", function(event) {
+        const keyPressed = event.key;
+        const lowerCaseKey = keyPressed.toLowerCase();
+        const currentKey = keyToActionMap.hasOwnProperty(keyPressed) ?
+            keyPressed :
+            lowerCaseKey;
+
+        if (keyToActionMap.hasOwnProperty(currentKey)) {
+            const now = Date.now();
+            const previousTime = lastKeyPress[currentKey] || 0;
+            const timeDifference = now - previousTime;
+
+            if (timeDifference < DOUBLE_CLICK_THRESHOLD && timeDifference > 0) {
+                keyToActionMap[currentKey]();
+                lastKeyPress[currentKey] = 0;
+            } else {
+                lastKeyPress[currentKey] = now;
+            }
+        }
+    });
+
+    // 定义滚动到页面底部的函数
+    function scrollToBottom() {
+        const start = window.scrollY;
+        const end = document.body.scrollHeight - SCROLL_OFFSET;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+
+    // 定义滚动到页面顶部的函数
+    function scrollToTop() {
+        const start = window.scrollY;
+        const end = 0;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+</script>
+<!-- 渲染数学公式 -->
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [
+                ['$', '$'],
+                ['\\(', '\\)']
+            ],
+            displayMath: [
+                ['$$', '$$'],
+                ['\\[', '\\]']
+            ]
+        }
+    };
+</script>
+<script type="text/javascript" src="/assets/js/mathjax/tex-mml-chtml.js"></script>
+<!-- 网站分析 -->
+<!-- 百度统计 -->
+<script>
+// 先拦截卸载事件绑定，再加载百度统计
+(function () {
+  const originAddEvt = window.addEventListener;
+  window.addEventListener = function (type) {
+    if (type === 'beforeunload' || type === 'unload') return;
+    return originAddEvt.apply(this, arguments);
+  };
+  Object.defineProperty(window, 'onbeforeunload', { set: () => {} });
+})();
+
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f6f6caffb2365e545b75821d5d116c62";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+<!-- 百度自动收录 -->
+<script>
+  (function(){
+      var bp = document.createElement('script');
+      var curProtocol = window.location.protocol.split(':')[0];
+      if (curProtocol === 'https') {
+          bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      }
+      else {
+          bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+      }
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(bp, s);
+  })();
+</script>
+
+<!-- 头条自动收录 -->
+<script>
+  (function(){
+  var el = document.createElement("script");
+  el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?1e00c552c856203cd30ebe459d7b7f2f0fbac7661d05e8193da5880b90f3b4d119d1c501ebd3301f5e2290626f5b53d078c8250527fa0dfd9783a026ff3cf719";
+  el.id = "ttzz";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(el, s);
+  })(window)
+</script>
+<!-- 防镜像 -->
+
+<script>
+   function _0x17aa(){var _0x39ef1b=['left','removeChild','9999','alert-message','flexWrap','port','center','div','appendChild','200FeByLO','className','YmxvZy4yMDIwOTAueHl6','30px','569272slRPwH','parentNode','393071MMVoWd','overflow','add','replace','includes','0.1','警告：你当前浏览的页面非官方页面，可能存在有害信息！将在5秒后为你跳转至官方页面进行浏览！','alignItems','width','transform','whiteSpace','hostname','height','margin','567541SsolIH','YmxvZy5nb3JwZWxuLnRvcA==','location','fontSize','background','position','top','30MixXDM','80px','100%','aHR0cHM6Ly9nb3JwZWxuLnRvcA==','hidden','style','zIndex','classList','d3d3LmdvcnBlbG4udG9w','flex','808318iwlhfR','none','Z29ycGVsbi50b3A=','110%','body','25mwMKir','2799NfnTJp','justifyContent','color','opacity','753306DnApFK','MTI3LjAuMC4xOjQwMDA=','fade-out','3352TvwIlh','-5%','nowrap','248372ThEblC'];_0x17aa=function(){return _0x39ef1b;};return _0x17aa();}function _0x50c9(_0x3af4d2,_0x112676){var _0x17aa91=_0x17aa();return _0x50c9=function(_0x50c9ec,_0x458073){_0x50c9ec=_0x50c9ec-0x159;var _0x43c326=_0x17aa91[_0x50c9ec];return _0x43c326;},_0x50c9(_0x3af4d2,_0x112676);}(function(_0xda0fba,_0x406113){var _0x2fc09c=_0x50c9,_0x4fbebc=_0xda0fba();while(!![]){try{var _0x472f1b=parseInt(_0x2fc09c(0x161))/0x1+parseInt(_0x2fc09c(0x172))/0x2+parseInt(_0x2fc09c(0x17c))/0x3+parseInt(_0x2fc09c(0x182))/0x4*(parseInt(_0x2fc09c(0x177))/0x5)+-parseInt(_0x2fc09c(0x168))/0x6*(parseInt(_0x2fc09c(0x192))/0x7)+-parseInt(_0x2fc09c(0x17f))/0x8*(-parseInt(_0x2fc09c(0x178))/0x9)+-parseInt(_0x2fc09c(0x18c))/0xa*(parseInt(_0x2fc09c(0x190))/0xb);if(_0x472f1b===_0x406113)break;else _0x4fbebc['push'](_0x4fbebc['shift']());}catch(_0x88247d){_0x4fbebc['push'](_0x4fbebc['shift']());}}}(_0x17aa,0x54e7b),(function(){var _0x12b93b=_0x50c9,_0x190ee1=[_0x12b93b(0x174),_0x12b93b(0x170),_0x12b93b(0x17d),_0x12b93b(0x18e),_0x12b93b(0x162)],_0x5561ac=_0x12b93b(0x16b),_0x409513=document[_0x12b93b(0x163)][_0x12b93b(0x15e)]+(document[_0x12b93b(0x163)][_0x12b93b(0x188)]?':'+document[_0x12b93b(0x163)][_0x12b93b(0x188)]:'');function _0x17249e(_0x557012){var _0x38371b=_0x12b93b,_0x3f8aba=document['createElement'](_0x38371b(0x18a));_0x3f8aba[_0x38371b(0x16d)]['pointerEvents']=_0x38371b(0x173),_0x3f8aba['style'][_0x38371b(0x166)]='fixed',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x167)]='0',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x183)]=_0x38371b(0x180),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15b)]=_0x38371b(0x175),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15f)]=_0x38371b(0x16a),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x16e)]=_0x38371b(0x185),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x17b)]=_0x38371b(0x197),_0x3f8aba['style'][_0x38371b(0x165)]='transparent',_0x3f8aba['style'][_0x38371b(0x193)]=_0x38371b(0x16c),_0x3f8aba['style']['display']=_0x38371b(0x171),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x179)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15a)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x187)]='wrap';var _0x4bfe75=document['createElement']('div');_0x4bfe75['innerText']=_0x557012,_0x4bfe75['style'][_0x38371b(0x17a)]='black',_0x4bfe75['style'][_0x38371b(0x164)]=_0x38371b(0x18f),_0x4bfe75[_0x38371b(0x16d)][_0x38371b(0x15c)]='rotate(-30deg)',_0x4bfe75['style'][_0x38371b(0x15d)]=_0x38371b(0x181),_0x4bfe75['style'][_0x38371b(0x160)]=_0x38371b(0x169);for(var _0x3bc1f2=0x0;_0x3bc1f2<0x64;_0x3bc1f2++){_0x3f8aba[_0x38371b(0x18b)](_0x4bfe75['cloneNode'](!![]));}document[_0x38371b(0x176)][_0x38371b(0x18b)](_0x3f8aba);}function _0x51aeaf(_0x136cd9){var _0x294086=_0x12b93b,_0xdf4b20=document['createElement']('div');_0xdf4b20[_0x294086(0x18d)]=_0x294086(0x186),_0xdf4b20['innerText']=_0x136cd9,document['body']['appendChild'](_0xdf4b20),setTimeout(function(){var _0x103619=_0x294086;_0xdf4b20[_0x103619(0x16f)][_0x103619(0x194)](_0x103619(0x17e)),setTimeout(function(){var _0x307e39=_0x103619;_0xdf4b20[_0x307e39(0x191)]&&_0xdf4b20['parentNode'][_0x307e39(0x184)](_0xdf4b20);},0xc8);},0xbb8),setTimeout(function(){var _0x4bbde4=_0x294086;window[_0x4bbde4(0x163)][_0x4bbde4(0x195)](atob(_0x5561ac));},0x1388);}!_0x190ee1[_0x12b93b(0x196)](btoa(_0x409513))&&(_0x17249e(atob(_0x190ee1[0x0])),_0x51aeaf(_0x12b93b(0x159)));}()));
+</script>
+<!-- 移动端 菜单 menu -->
+<script>
+    $(function () {
+      // 点击菜单项时显示/隐藏子菜单
+      $(".menuNav>li").click(function () {
+        var submenu = $(this).children("ul");
+        submenu.slideToggle(300);
+      });
+
+      // 点击页面其他区域时隐藏子菜单
+      $(document).click(function (event) {
+        var target = $(event.target);
+        if (!target.closest(".menuNav").length) {
+          $(".menuNav ul").slideUp(300);
+        }
+      });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 定义滚动动画的持续时间
+      const SCROLL_DURATION = 500;
+
+      function scrollToPosition(end) {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+          const currentScroll = start + (end - start) * progress;
+          window.scrollTo(0, currentScroll);
+
+          if (progress < 1) {
+            window.requestAnimationFrame(scrollStep);
+          }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+      }
+
+      const menuNav = document.querySelector(".menuNav");
+      let startY = 0;
+
+      if (menuNav) {
+        menuNav.addEventListener("touchstart", function (event) {
+          startY = event.touches[0].clientY;
+        });
+
+        menuNav.addEventListener("touchend", function (event) {
+          const endY = event.changedTouches[0].clientY;
+          const deltaY = endY - startY;
+
+          if (deltaY < 0) {
+            // 向上滑动
+            scrollToPosition(0);
+          } else if (deltaY > 0) {
+            // 向下滑动
+            scrollToPosition(document.body.scrollHeight);
+          }
+        });
+      }
+    });
+</script>
+
+
+  <!-- waline 评论 -->
+  <!-- post、works、links、about、record -->
+  <script type="module">
+    // 中文默认
+        const locale = {
+          placeholder: '快来评论吧~',
+          sofa: '评论区空空如也~喵呜呜呜~',
+          more: '加载更多...',
+          preview: '预览',
+          emoji: '表情',
+          uploadImage: '上传图片',
+          seconds: '秒前',
+          minutes: '分钟前',
+          hours: '小时前',
+          days: '天前',
+          now: '刚刚',
+          uploading: '正在上传',
+          login: '登录(可选)',
+          logout: '退出',
+          admin: '博主',
+          sticky: '置顶',
+          word: '字',
+          wordHint: '评论字数应在 $0 到 $1 字之间！\n当前字数：$2',
+          anonymous: '匿名',
+          level0: '潜水',
+          level1: '冒泡',
+          level2: '吐槽',
+          level3: '活跃',
+          level4: '话痨',
+          level5: '传说',
+          gif: '表情包',
+          gifSearchPlaceholder: '搜索表情包',
+          profile: '个人资料',
+          approved: '通过',
+          waiting: '待审核',
+          spam: '垃圾',
+          unsticky: '取消置顶',
+          oldest: '按倒序',
+          latest: '按正序',
+          hottest: '按热度',
+          reactionTitle: '你认为这篇文章怎么样？',
+        };
+
+        // import { init } from '/assets/js/waline.js';
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+
+       init({
+            el: '#waline',
+            serverURL: 'https://waline.202090.xyz', //https://waline.202090.xyz
+            lang: 'zh-CN',
+            pageview: true, // 浏览量统计
+            comment: true, // 评论数统计
+            meta: ['nick', 'mail', 'link'],     // 评论者相关属性，默认['nick', 'mail', 'link'],
+            requiredMeta: ['nick', 'mail'],     // 设置评论者属性必填项，默认[]（即匿名）
+            pageSize: 10,
+            copyright: true, // 是否显示页脚版权信息
+            login: 'enable',  // 登录模式状态，默认值enable，force可以强制登录
+            // locale,
+            reaction: true,// 文章评分
+            devtool: false, // 禁用 Source Map
+            avatar: 'gravatar',
+            avatarCDN: 'https://www.gravatar.com/avatar',
+            mathjax: false, //关闭 LaTeX 公式解析
+            noRss: true,
+            imageUploader: (file) => {
+                const formData = new FormData();
+                formData.append('smfile', file);
+                return fetch('https://api.sm.ms/v2/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'd85fb434-fee6-517c-e317-55a4185854f7' // 需要在 sm.ms 后台获取
+                    },
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if (res.code === 'success') return res.data.url;
+                    throw new Error(res.messages);
+                });
+            } // 测试中，还没有配置好
+        });
+
+
+      window.onload = function() {
+        var nick_input = document.getElementById("wl-nick");
+        if (nick_input) {
+          nick_input.placeholder = "昵称/QQ号（必填）";
+        }
+
+        var mail_input = document.getElementById("wl-mail");
+        if (mail_input) {
+          mail_input.placeholder = "邮箱（必填）";
+        }
+
+        var link_input = document.getElementById("wl-link");
+        if (link_input) {
+          link_input.placeholder = "网址（可选）";
+        }
+
+      };
+</script>
+
+
+
+
+
+<!-- 页面跳转 -->
+<script>
+  function pushNew(path) {
+      if (path == '/') {
+          window.location.href = path;
+      } else {
+          window.open(path);
+      }
+  }
+
+  const postUrls = [
+       
+        
+          "/article/17923219777",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+        
+          "/ipt/17776331427",
+         
+       
+        
+          "/article/17754788856",
+         
+       
+        
+          "/article/17728808438",
+         
+       
+        
+          "/article/17711167178",
+         
+       
+        
+          "/article/17687280368",
+         
+       
+        
+          "/article/17657167928",
+         
+       
+        
+          "/article/17644183553",
+         
+       
+        
+          "/article/17594958674",
+         
+       
+        
+          "/article/17592227011",
+         
+       
+        
+          "/article/17577220915",
+         
+       
+        
+          "/article/17559116027",
+         
+       
+        
+          "/article/17529840977",
+         
+       
+        
+          "/article/17529840360",
+         
+       
+        
+          "/article/17499800077",
+         
+       
+        
+          "/article/17491980488",
+         
+       
+        
+          "/article/17486910472",
+         
+       
+         
+       
+        
+          "/article/17460739947",
+         
+       
+        
+          "/article/17456663587",
+         
+       
+        
+          "/article/17426995265",
+         
+       
+        
+          "/article/17384679236",
+         
+       
+        
+          "/article/17372028582",
+         
+       
+        
+          "/article/17347677826",
+         
+       
+        
+          "/article/17347663476",
+         
+       
+        
+          "/article/17347655378",
+         
+       
+        
+          "/article/17310530239",
+         
+       
+         
+       
+        
+          "/article/17280983368",
+         
+       
+        
+          "/article/17265361548",
+         
+       
+        
+          "/article/17245056864",
+         
+       
+        
+          "/article/17202356559",
+         
+       
+        
+          "/article/17196724432",
+         
+       
+        
+          "/article/17146497169",
+         
+       
+        
+          "/article/17123887436",
+         
+       
+        
+          "/article/17113627324",
+         
+       
+        
+          "/article/17094338798",
+         
+       
+        
+          "/article/17087779433",
+         
+       
+        
+          "/article/17049566482",
+         
+       
+        
+          "/article/17040105944",
+         
+       
+        
+          "/article/17016025546",
+         
+       
+        
+          "/article/16990919984",
+         
+       
+        
+          "/article/16962230954",
+         
+       
+        
+          "/article/16959932733",
+         
+       
+        
+          "/article/16927632006",
+         
+       
+        
+          "/article/16895899334",
+         
+       
+        
+          "/article/16874238349",
+         
+       
+        
+          "/article/16829158558",
+         
+       
+        
+          "/article/16827504397",
+         
+       
+        
+          "/article/16786112870",
+         
+       
+        
+          "/article/16755875711",
+         
+       
+        
+          "/article/16726547033",
+         
+       
+        
+          "/article/16718726252",
+         
+       
+        
+          "/article/16682372627",
+         
+       
+        
+          "/article/16651247353",
+         
+       
+        
+          "/article/16621400624",
+         
+       
+        
+          "/article/16610720911",
+         
+       
+        
+          "/article/16577323953",
+         
+       
+        
+          "/article/16542416251",
+         
+       
+        
+          "/article/16516610954",
+         
+       
+        
+          "/article/16514594954",
+         
+       
+        
+          "/article/16491590954",
+         
+       
+        
+          "/article/16489862954",
+         
+       
+        
+          "/article/16489790954",
+         
+       
+        
+          "/article/16489168044",
+         
+       
+        
+          "/article/16440529320",
+         
+       
+        
+          "/article/16410066714",
+         
+       
+        
+          "/article/16235525192",
+         
+       
+        
+          "/article/16202019892",
+         
+       
+        
+          "/article/16199142732",
+         
+       
+        
+          "/article/16175510629",
+         
+       
+        
+          "/article/16168523139",
+         
+       
+        
+          "/article/16132790510",
+         
+       
+        
+          "/article/16131808742",
+         
+       
+        
+          "/article/16096373020",
+         
+       
+        
+          "/article/16088892195",
+         
+       
+        
+          "/article/16043955947",
+         
+       
+        
+          "/article/16017022152",
+         
+       
+        
+          "/article/16005868715",
+         
+       
+        
+          "/article/15987505965",
+         
+       
+        
+          "/article/15981552003",
+         
+       
+         
+       
+         
+       
+        
+          "/article/15937625033",
+         
+       
+        
+          "/article/15932337513",
+         
+       
+        
+          "/article/15931534585",
+         
+       
+        
+          "/article/15884027619",
+         
+       
+        
+          "/article/15862323579",
+         
+       
+        
+          "/article/15861494710",
+         
+       
+        
+          "/article/15860813363",
+         
+       
+        
+          "/article/15854795957",
+         
+       
+        
+          "/article/15846874151",
+         
+       
+        
+          "/article/15821713417",
+         
+       
+        
+          "/article/15805392787",
+         
+       
+        
+          "/article/15788283058",
+         
+       
+        
+          "/article/15786589400",
+         
+       
+        
+          "/article/15778684175",
+         
+       
+        
+          "/article/15776115840",
+         
+       
+        
+          "/article/15733745781",
+         
+       
+        
+          "/article/15713829999",
+         
+       
+        
+          "/article/15713825459",
+         
+       
+        
+          "/article/15700906142",
+         
+       
+        
+          "/article/15692409843",
+         
+       
+        
+          "/article/15664680297",
+         
+       
+        
+          "/article/15662012632",
+         
+       
+        
+          "/article/15632033519",
+         
+       
+        
+          "/article/15623480718",
+         
+       
+        
+          "/article/15618778699",
+         
+       
+        
+          "/article/15612663893",
+         
+       
+        
+          "/article/15611722666",
+         
+       
+        
+          "/article/15605697133",
+         
+       
+        
+          "/article/15599710733",
+         
+       
+        
+          "/article/15589479418",
+         
+       
+        
+          "/article/15583474979",
+         
+       
+        
+          "/article/15575387722",
+         
+       
+        
+          "/article/15573877312",
+         
+       
+        
+          "/article/15549830140",
+         
+       
+        
+          "/article/15547100706",
+         
+       
+        
+          "/article/15526269575",
+         
+       
+        
+          "/article/15524857215",
+         
+       
+        
+          "/article/15515973239",
+         
+       
+        
+          "/article/15501213244",
+         
+       
+        
+          "/article/15500354146",
+         
+       
+        
+          "/article/15495225362",
+         
+       
+        
+          "/article/15493658365",
+         
+       
+        
+          "/article/15474431442",
+         
+       
+        
+          "/article/15462756619",
+         
+       
+        
+          "/article/15438182232",
+         
+       
+        
+          "/article/15429884147",
+         
+       
+        
+          "/article/15421638259",
+         
+       
+        
+          "/article/15419058710",
+         
+       
+        
+          "/article/15405204060",
+         
+       
+        
+          "/article/15394160033",
+         
+       
+        
+          "/article/15393512853",
+         
+       
+        
+          "/article/15389885669",
+         
+       
+        
+          "/article/15385436862",
+         
+       
+        
+          "/article/15368306590",
+         
+       
+        
+          "/article/15361983047",
+         
+       
+        
+          "/article/15359479766",
+         
+       
+        
+          "/article/15334663054",
+         
+       
+        
+          "/article/15326844122",
+         
+       
+        
+          "/article/15326844120",
+         
+       
+        
+          "/article/15324985037",
+         
+       
+        
+          "/article/15288656748",
+         
+       
+        
+          "/article/15288536422",
+         
+       
+        
+          "/article/15261978139",
+         
+       
+        
+          "/article/15228363519",
+         
+       
+        
+          "/article/15226027614",
+         
+       
+        
+          "/article/15215990385",
+         
+       
+        
+          "/article/15209452183",
+         
+       
+        
+          "/article/15204862561",
+         
+       
+        
+          "/article/15178011950",
+         
+       
+        
+          "/article/15166860457",
+         
+       
+        
+          "/article/15153005416",
+         
+       
+        
+          "/article/15136989613",
+         
+       
+        
+          "/article/15119562214",
+         
+       
+        
+          "/article/15115957926",
+         
+       
+        
+          "/article/15090326823",
+         
+       
+        
+          "/article/15077042074",
+         
+       
+        
+          "/article/15076490854",
+         
+       
+        
+          "/article/15064370822",
+         
+       
+        
+          "/article/15034734259",
+         
+       
+        
+          "/article/15006512926",
+         
+       
+        
+          "/article/14985344961",
+         
+       
+        
+          "/article/14973389134",
+         
+       
+        
+          "/article/14970863549",
+         
+       
+        
+          "/article/14968977690",
+         
+       
+        
+          "/article/14957851016",
+         
+       
+        
+          "/article/14922464812",
+         
+       
+        
+          "/article/14906012630",
+         
+       
+        
+          "/article/14903507538",
+         
+       
+        
+          "/article/14896376367",
+         
+       
+        
+          "/article/14882587810",
+         
+       
+        
+          "/article/14875801742",
+         
+       
+        
+          "/article/14873067700",
+         
+       
+        
+          "/article/14872573275",
+         
+       
+        
+          "/article/14863391315",
+         
+       
+        
+          "/article/14861973259",
+         
+       
+        
+          "/article/14776665877",
+         
+       
+        
+          "/article/14743559444",
+         
+       
+        
+          "/article/14696000759",
+         
+       
+        
+          "/article/14669248561",
+         
+       
+        
+          "/article/14457584631",
+         
+       
+        
+          "/article/14439563950",
+         
+       
+        
+          "/article/14427478333",
+         
+       
+        
+          "/article/14411221175",
+         
+       
+        
+          "/article/14404771043",
+         
+       
+        
+          "/article/14402966023",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+      
+  ];
+
+  function pushRandom() {
+      const randomIndex = Math.floor(Math.random() * postUrls.length);
+      const randomUrl = postUrls[randomIndex];
+      window.open(randomUrl);
+  }
+</script>
+<!-- 目录 -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+      const toc = document.getElementById('toc');
+      const siteInfoNav = document.getElementById('siteInfoNav');
+      const aside1 = document.querySelector('.col-md-3.col-lg-3.hidden-xs.hidden-sm.aside1');
+
+      function updateTocWidth() {
+          const aside1Width = aside1.offsetWidth;
+          const style = window.getComputedStyle(aside1);
+          const paddingLeft = parseInt(style.paddingLeft, 10);
+          const paddingRight = parseInt(style.paddingRight, 10);
+          const actualWidth = aside1Width - paddingLeft - paddingRight;
+          toc.style.width = actualWidth + 'px';
+      }
+
+      // 初始设置 toc 宽度
+      updateTocWidth();
+
+      // 监听页面滚动事件
+      window.addEventListener('scroll', function () {
+          const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+          const siteInfoNavStyle = window.getComputedStyle(siteInfoNav);
+          const marginTop = parseInt(siteInfoNavStyle.marginTop, 10);
+          const tocTop = siteInfoNav.offsetTop + siteInfoNav.offsetHeight;
+
+          if (scrollTop >= tocTop + marginTop*2 ) {
+              toc.classList.add('fixed');
+          } else {
+              toc.classList.remove('fixed');
+          }
+      });
+
+      // 监听窗口 resize 事件，更新 toc 宽度
+      window.addEventListener('resize', function () {
+          updateTocWidth();
+      });
+  });
+</script>
+<script>
+  $(document).ready(function() {
+      $("#toc").toc({
+          noBackToTopLinks: true,
+          title: "",
+          minimumHeaders: 3,
+          headers: "h1, h2, h3, h4, h5, h6",
+          listType: "ul", // values: [ol|ul]
+          showEffect: "fadeIn", // values: [show|slideDown|fadeIn|none]
+          showSpeed: "0", // set to 0 to deactivate effect  | slow
+          classes: {
+              list: "",
+              item: "",
+          },
+          highlightOnScroll: true,
+          highlightOffset: 100,
+      });
+  });
+  // $("#toc").css("display", "block");
+</script>
+<!-- 二维码 -->
+<script type="text/javascript" src="/assets/js/qrcode.js"></script>
+<script>
+  // 生成二维码
+  var qrcode = new QRCode(document.getElementById("qrcode"), {
+      width: 150,
+      height: 150
+  });
+
+  function createQrcode(url) {
+
+      qrcode.makeCode('https://gorpeln.top' + url);
+
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      } else {
+          qrcodeImg.style.display = 'block';
+      }
+  }
+
+  // 隐藏二维码
+  function hiddenQRCode() {
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      }
+  }
+</script>
+<!-- 博客更新时间 左边栏 -->
+<script>
+  var value = document
+      .getElementById("current-date")
+      .getAttribute("data-value");
+  console.log(value); // 输出：hello
+  // 创建一个表示给定日期和时间的 Date 对象
+  var givenDate = new Date(value);
+
+  // 获取当前时间的 Date 对象
+  var currentDate = new Date();
+
+  // 获取前一天的时间
+  var previousDate = new Date(currentDate);
+  previousDate.setDate(currentDate.getDate() - 7);
+
+  // 获取年、月、日
+  var year = currentDate.getFullYear();
+  var month = currentDate.getMonth() + 1; // 月份从 0 开始，需要加 1
+  var day = previousDate.getDate();
+
+  // 比较给定日期和当前日期
+  if (givenDate < previousDate) {
+      // 将日期显示在页面上
+      var dateElement = document.getElementById("current-date");
+      dateElement.textContent = year + "/" + month + "/" + day;
+  }
+</script>
+<!-- rss 添加声音 -->
+<script>
+  $(document).ready(function() {
+      $(".rss-subscribe").click(function(event) {
+          // 阻止事件冒泡，防止点击div时触发a标签的点击事件
+          event.stopPropagation();
+
+          // 播放音频
+          var audio = new Audio("https://img.gorpeln.top/media/cat.mp3");
+          audio.play();
+      });
+  });
+</script>
+<!-- 博客运行时间 左边栏 -->
+<script>
+  const startDateStr = "2015-08-23 09:00:00 +0800";
+
+  // 获取显示元素
+  const runtimeElement = document.getElementById("runtime");
+
+  function updateRuntime() {
+      const now = new Date();
+      const start = new Date(startDateStr);
+
+      if (isNaN(start.getTime())) {
+          runtimeElement.textContent = "Error";
+          return;
+      }
+
+      let fullYears = now.getFullYear() - start.getFullYear();
+
+      // 构造当前年的纪念日时间点
+      const anniversaryThisYear = new Date(start);
+      anniversaryThisYear.setFullYear(now.getFullYear());
+
+      if (now < anniversaryThisYear) {
+          fullYears--; // 如果还没到今年的纪念时间点，则减一年
+      }
+
+      // 构建实际应比较的起始时间
+      const targetAnniversary = new Date(start);
+      targetAnniversary.setFullYear(
+          now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1)
+      );
+
+      // 计算从 targetAnniversary 到 now 的毫秒差，并转成天数
+      const diffMs = now - targetAnniversary;
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      // 更新页面内容
+      runtimeElement.textContent = `${fullYears}年${days}天`;
+  }
+
+  // 初始化一次
+  updateRuntime();
+
+  // 每 24 小时更新一次（可选）
+  setTimeout(() => {
+      updateRuntime();
+      setInterval(updateRuntime, 24 * 60 * 60 * 1000); // 每天更新一次
+  }, getNextMidnight() - new Date());
+
+  // 辅助函数：获取今天午夜的时间戳
+  function getNextMidnight() {
+      const now = new Date();
+      const nextMidnight = new Date(now);
+      nextMidnight.setHours(24, 0, 0, 0);
+      return nextMidnight;
+  }
+</script>
+<!-- 主题切换 -->
+<script src="/assets/js/themeToggle.js"></script>
+<!-- 节假日 左边栏 -->
+<script src="/assets/js/countdown.js"></script>
+
+
+</html>

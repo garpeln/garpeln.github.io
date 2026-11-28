@@ -1,0 +1,2557 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+    <title>第6章 - 数据工程 - gorpeln's Blog</title>
+    <meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享,软考,技术,考试,五大过程组,十大管理,49过程" />
+    <meta name="description" content="6.1 数据采集和预处理6.1.1 数据采集数据采集又称数据收集，是指根据用户需要收集相关数据的过程。">
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="canonical" href="/sipme/17874830137">
+    <link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="/feed.xml" />
+    <!-- Open Graph -->
+    <meta name="author" content="gorpeln">
+    <meta property="og:title" content="第6章 - 数据工程 | gorpeln's Blog">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="/sipme/17874830137">
+    <meta property="og:description" content="6.1 数据采集和预处理6.1.1 数据采集数据采集又称数据收集，是指根据用户需要收集相关数据的过程。">
+    <meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+    <meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/js/prettify/prettify.css">
+    <link rel="stylesheet" href="/assets/fontawesome-pro/css/all.css">
+    <link rel="stylesheet" href="/assets/css/warning.min.css">
+    <link rel="stylesheet" href="/assets/css/cb-search.css">
+    <link rel="stylesheet" href="/assets/css/waline.css">
+    <link rel="stylesheet" href="/assets/css/deng.css">
+
+    <!-- 站点验证 -->
+    <!-- <meta name="baidu-site-verification" content="codeva-ecAQzAyzAH" /> -->
+    <meta name="google-site-verification" content="NHkkNJPy6eQF4_7HqhTiaf9rttREYHhSZ73TbHQtCSQ" />
+    <meta name="bytedance-verification-code" content="jggixz6LOxpGdFP9NnX2" />
+    <meta name="shenma-site-verification" content="53874434c2c9ca0abf46059648dd5bc8_1768723034">
+
+    <!-- 分析追踪 -->
+    <script async src="https://umami.202090.xyz/4080547E-5575-D430-4F85-93518B7BFD1A" data-website-id="f8a549ac-991b-4c33-a0e3-509dc7fe1c2b"></script>
+    
+</head>
+<body>
+    <div id="percentageCounter" class="percentageCounter"></div>
+
+    <script>
+          (function () {
+            var darkMode = localStorage.getItem("darkMode");
+            if (darkMode === "enabled") {
+              document.body.classList.add("dark-mode");
+            }
+          })();
+    </script>
+
+    <div class="content">
+      <div class="container">
+        <div class="row">
+          <!-- 左侧栏 -->
+          <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+            <!-- 个人信息 -->
+            <div class="profile box-shadow center">
+              <div class="overlay"></div>
+              <div class="center gavatar">
+                <a href="/" class="profile_gavatar">
+                  <img class="circle" src="/assets/img/logo.png" />
+                  <div class="light-sweep"></div>
+                </a>
+              </div>
+              <div class="nickname">风未止</div>
+              <div class="center profile_desc">趁年轻，做自己想做的！</div>
+              <div class="center profile_subdesc">
+                There is no best, only better!
+                <br />
+              </div>
+              <div class="site-state">
+                <div class="site-state-item site-state-posts">
+                  <a href="/archives" target="_blank">
+                    <span class="site-state-item-count">272</span>
+                    <span class="site-state-item-name">归档</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories" target="_blank">
+                    <span class="site-state-item-count">10</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags" target="_blank">
+                    <span class="site-state-item-count">723</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              </div>
+              <div class="rss-subscribe">
+                <a target="_blank" href="/feed.xml">
+                    <i class="fas fa-rss" style="padding-right: 5px"></i>RSS
+                </a>
+              </div>
+            </div>
+            <!-- 博客公告 -->
+            <div class="siteNav" style="display: none">
+              <div class="noticeTitle">
+                <i class="fas fa-bullhorn fa-shake"></i> 公告
+              </div>
+              <div class="noticeDetail">
+                欢迎访问 gorpeln's Blog ，如有任何问题可以随时联系我！
+              </div>
+            </div>
+            <!-- 博客导航 -->
+            <div class="siteNav">
+              <div class="navTitle">博客导航</div>
+              <ul>
+                <li onclick="pushNew('/')">
+                  <a><i class="fas fa-home fa-fw"></i>首页</a>
+                </li>
+                <li onclick="pushNew('/nav')">
+                  <a><i class="fas fa-globe-asia fa-fw"></i>导航</a>
+                </li>
+                <li onclick="pushNew('/works')">
+                  <a><i class="fab fa-git-square fa-fw"></i>项目</a>
+                  <span class="articleCount">4 </span>
+                </li>
+                
+                <li onclick="pushNew('/links')">
+                  <a><i class="fas fa-comment-dots fa-fw"></i>友链</a>
+                  <span class="articleCount">28 </span>
+                </li>
+                <li onclick="pushNew('/about')">
+                  <a><i class="fas fa-user fa-fw"></i>关于</a>
+                </li>
+                <li onclick="pushNew('/resume')">
+                  <a><i class="fas fa-envelope-open-text fa-fw"></i>简历</a>
+                  <span class="articleCount">※</span>
+                </li>
+                <li onclick="pushRandom()">
+                  <a><i class="fas fa-random fa-fw"></i>随机</a>
+                </li>
+                <li id="cb-search-btn">
+                  <a class="search-btn"><i class="fas fa-search fa-fw"></i>搜索</a>
+                  <span class="search-tip">双击 control </span>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章分类 -->
+            <div class="categoryNav">
+              <div class="categoryNavTitle">文章分类</div>
+              <div>
+                <ul>
+                  
+                                    
+                  <li onclick="pushNew('/categories#开发笔记')" class="categoryList">
+                    <a name="开发笔记" class="default-categoryNav-name">开发笔记</a>
+                    <a name="开发笔记" class="articleCount">73</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#产品设计')" class="categoryList">
+                    <a name="产品设计" class="default-categoryNav-name">产品设计</a>
+                    <a name="产品设计" class="articleCount">16</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#程序人生')" class="categoryList">
+                    <a name="程序人生" class="default-categoryNav-name">程序人生</a>
+                    <a name="程序人生" class="articleCount">21</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#个人博客')" class="categoryList">
+                    <a name="个人博客" class="default-categoryNav-name">个人博客</a>
+                    <a name="个人博客" class="articleCount">37</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#工具教程')" class="categoryList">
+                    <a name="工具教程" class="default-categoryNav-name">工具教程</a>
+                    <a name="工具教程" class="articleCount">29</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#生活随笔')" class="categoryList">
+                    <a name="生活随笔" class="default-categoryNav-name">生活随笔</a>
+                    <a name="生活随笔" class="articleCount">5</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#学习备考')" class="categoryList">
+                    <a name="学习备考" class="default-categoryNav-name">学习备考</a>
+                    <a name="学习备考" class="articleCount">25</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#未分类')" class="categoryList">
+                    <a name="未分类" class="default-categoryNav-name">未分类</a>
+                    <a name="未分类" class="articleCount">4</a>
+                  </li>
+                  
+                </ul>
+              </div>
+            </div>
+            <!-- 个人档案 -->
+            <div class="contactNav">
+              <div class="contactNavTitle">个人档案</div>
+              <div class="contact-container">
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/qqLogo.png" />
+                  <span class="contact-name">contact via email</span>
+                </a>
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/gmailLogo.png" />
+                  <span class="contact-name">help@gor*eln.top</span>
+                </a>
+                <a class="contact-item" href="https://gorpeln.blog.csdn.net" target="_blank">
+                  <img src="/assets/img/csdnLogo.png" />
+                  <span class="contact-name">gorpeln.blog.csdn.net</span>
+                </a>
+                <a class="contact-item" href="/about" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="contact-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 友情链接 -->
+            <div class="friendlinkNav" id="friendlinkNav">
+              <div class="friendlinkNavTitle">友情链接</div>
+              <div class="friend-container">
+                
+                    
+                        <a class="friend-item" href="https://www.foreverblog.cn/blog/577.html" target="_blank">
+                          <img src="https://www.foreverblog.cn/favicon.ico" />
+                          <span class="friend-name">十年之约</span>
+                        </a>
+                    
+                
+                    
+                        <a class="friend-item" href="https://www.travellings.cn/go.html" target="_blank">
+                          <img src="https://list.travellings.cn/favicon.ico" />
+                          <span class="friend-name">开往-友链接力</span>
+                        </a>
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                <a class="friend-item" href="/links" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="friend-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 日历 -->
+            <div class="calendarNav" id="card-calendar">
+              <div class="calendar-inner">
+                <div id="calendar-area-left">
+                  <div id="calendar-week">-</div>
+                  <div id="calendar-date">-</div>
+                  <div id="calendar-solar">-</div>
+                  <div id="calendar-lunar">-</div>
+                </div>
+
+                <div id="calendar-area-right">
+                  <div id="calendar-main"></div>
+                </div>
+              </div>
+            </div>
+            <!-- 节日提醒 -->
+            <div class="countdownNav" id="countdownNav">
+              <div class="card-widget card-countdown">
+                <div class="item-content">
+                  <div class="cd-count-left">
+                    <span class="cd-text">距离</span>
+                    <span class="cd-name" id="eventName">节日</span>
+                    <span class="cd-time" id="daysUntil">00</span>
+                    <span class="cd-date" id="eventDate">
+                      
+                      1970-01-01
+                    </span>
+                  </div>
+                  <div id="countRight" class="cd-count-right">
+                    <div id="countRight" class="cd-count-right">
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">今日</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本周</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本月</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本年</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 网站资讯 -->
+            <div class="siteInfoNav" id="siteInfoNav">
+              <div class="navTitle">网站资讯</div>
+              <ul>
+                <li>
+                  <p>文章数目</p>
+                  <p>272</p>
+                </li>
+                <li>
+                  <p>本站总字数</p>
+                  <p>139.8k</p>
+                </li>
+                <li>
+                  <p>已运行时间</p>
+                  <p id="runtime">加载中...</p>
+                </li>
+                <li>
+                  <p>最近更新时间</p>
+                  <p id="current-date" data-value="2026-11-28 16:13:09 +0800">
+                    2026/11/28
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章目录 -->
+            <div id="toc" class="customCatalog"></div>
+          </div>
+          <!-- 页面详情 -->
+          <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 box-shadow aside2" onclick="hiddenQRCode()">
+            <div class="page-content" id="pjax"><div class="post">
+    <header class="post-header">
+        <h1 class="post-title">第6章 - 数据工程</h1>
+        <div class="info">
+            时间：
+            <text style="padding-top: 0;margin-right:2em;">2026-08-23</text>
+            分类：
+            <a class="item-date tags-a" href="/categories.html#学习备考" target="_blank">
+                学习备考
+            </a>
+            <text style="margin-right:2em;"></text>
+            标签：
+            
+            <span class="index-post-tag">
+                
+                
+                <a class="pjaxlink" href="/tags#软考" target="_blank">软考</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#技术" target="_blank">技术</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#考试" target="_blank">考试</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#五大过程组" target="_blank">五大过程组</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#十大管理" target="_blank">十大管理</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#49过程" target="_blank">49过程</a>
+                
+                
+            </span>
+            
+        </div>
+    </header>
+    <article class="post-content">
+        <h3 id="61-数据采集和预处理">6.1 数据采集和预处理</h3>
+<h4 id="611-数据采集">6.1.1 数据采集</h4>
+<p>数据采集又称数据收集，是指根据用户需要收集相关数据的过程。</p>
+
+<p><strong>1、采集的数据类型</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">结构化数据</code>：是以<code class="language-plaintext highlighter-rouge">关系型数据库表</code>管理的数据</li>
+  <li><code class="language-plaintext highlighter-rouge">半结构化数据</code>：是指<code class="language-plaintext highlighter-rouge">非关系模型的、有基本固定结构模式</code>的数据，例如日志文件、XML 文档、E-mail 等</li>
+  <li><code class="language-plaintext highlighter-rouge">非结构化数据</code>：是指<code class="language-plaintext highlighter-rouge">没有固定模式的数据</code>，如所有格式的办公文档、文本、图片、HTML、各类报表、图像和音频/视频信息等</li>
+</ul>
+
+<p><strong>2、数据采集的方法</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">传感器采集</code>：通过传感器感知相应的信息，并将这些信息按一定规律变换成电信号或其他所需的信息输出，从而获取相关数据，是目前应用非常广泛的一种采集方式</li>
+  <li><code class="language-plaintext highlighter-rouge">系统日志采集</code>：是通过平台系统读取、收集日志文件变化。系统日志记录系统中硬件、软件和系统运行情况及问题的信息。系统日志一般为流式数据，数据量非常庞大</li>
+  <li><code class="language-plaintext highlighter-rouge">网络采集</code>：是指通过互联网公开采集接口或者网络爬虫等方式从互联网或特定网络上获取大量数据信息的方式。根据系统结构和实现技术，网络爬虫可分为通用网络爬虫、聚焦网络爬虫、增量式网络爬虫、深层网络爬虫等类型</li>
+  <li><code class="language-plaintext highlighter-rouge">其他数据采集</code>：如通过与<strong>数据服务商</strong>合作，使用特定数据采集方式获取数据</li>
+</ul>
+
+<h4 id="612-数据预处理">6.1.2 数据预处理</h4>
+<p>数据的预处理一般采用数据清洗的方法来实现。数据预处理是<code class="language-plaintext highlighter-rouge">一个去除数据集重复记录，发现并纠正数据错误，并将数据转换成符合标准的过程</code>，从而使数据实现<code class="language-plaintext highlighter-rouge">准确性、完整性、一致性、唯一性、适时性、有效性</code>等。一般来说，数据预处理主要包括数据分析、数据检测和数据修正 3 个步骤。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">数据分析</code>：是指从数据中发现控制数据的一般规则，比如字段域、业务规则等。<code class="language-plaintext highlighter-rouge">通过对数据的分析，定义出数据清理的规则，并选择合适的算法</code></li>
+  <li><code class="language-plaintext highlighter-rouge">数据检测</code>：是指根据预定义的清理规则及相关数据清理算法，<code class="language-plaintext highlighter-rouge">检测数据是否正确</code>，比如是否满足字段域、业务规则等，或检测记录是否重复</li>
+  <li><code class="language-plaintext highlighter-rouge">数据修正</code>：是指<code class="language-plaintext highlighter-rouge">手工或自动地修正</code>检测到的错误数据或重复的记录等</li>
+</ul>
+
+<h4 id="613-数据预处理方法">6.1.3 数据预处理方法</h4>
+<p>进行预处理的数据主要包括数据缺失、数据异常、数据不一致、数据重复、数据格式不符等情况，针对不同问题需要采用不同的数据处理方法。</p>
+<ul>
+  <li>1、<code class="language-plaintext highlighter-rouge">缺失数据</code>的预处理：数据缺失产生的原因主要分为环境原因和人为原因，需要针对不同的原因采取不同的数据预处理方法。
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">删除缺失值</code>：是最常见的、简单有效的方法，当样本数很多的时候，并且出现缺失值的样本占整个样本的比例相对较小时，可以将有缺失值的样本直接丢弃</li>
+      <li><code class="language-plaintext highlighter-rouge">均值填补法</code>：根据缺失值的属性相关系数最大的那个属性把数据分成几个组，再分别计算每个组的均值，用均值代替缺失数值</li>
+      <li><code class="language-plaintext highlighter-rouge">热卡填补法</code>：通过在数据库中找到一个与包含缺失值变量最相似的对象，然后采用相似对象的值进行数据填充</li>
+      <li>其他方法：最近距离决定填补法、回归填补法、多重填补法、K - 最近邻法、有序最近邻法、基于贝叶斯的方法等</li>
+    </ul>
+  </li>
+  <li>2、<code class="language-plaintext highlighter-rouge">异常数据</code>的预处理：对于异常数据或有噪声的数据，如<code class="language-plaintext highlighter-rouge">超过明确取值范围的数据</code>、离群点数据，可以采用分箱法和回归法来进行处理。
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">分箱法</code>：<code class="language-plaintext highlighter-rouge">通过考察数据的 “近邻”（即周围的值）来平滑处理有序的数据值</code>，这些有序的值被分布到一些 “桶” 或 “箱” 中，进行局部光滑。一般而言，宽度越大数据预处理的效果越好</li>
+      <li><code class="language-plaintext highlighter-rouge">回归法</code>：<code class="language-plaintext highlighter-rouge">一个函数拟合数据来光滑数据</code>，消除噪声。线性回归涉及找出拟合两个属性（或变量）的 “最佳” 直线，使得一个属性能够预测另一个。多线性回归是线性回归的扩展，它涉及多于两个属性，并且数据拟合到一个多维面</li>
+    </ul>
+  </li>
+  <li>3、<code class="language-plaintext highlighter-rouge">不一致数据</code>的预处理
+    <ul>
+      <li>不一致数据是指具有<code class="language-plaintext highlighter-rouge">逻辑错误或者数据类型不一致</code>的数据，如年龄与生日数据不符。这一类数据的清洗可以使用人工修改，也可以借助工具来找到违反限制的数据，如知道数据的函数依赖关系，可以通过函数关系修改属性值。但是大部分的不一致情况都需要进行数据变换，即定义一系列的变换纠正数据，有一些商业工具可以提供数据变换的功能，例如数据迁移工具和 ETL 工具等。</li>
+    </ul>
+  </li>
+  <li>4、<code class="language-plaintext highlighter-rouge">重复数据</code>的预处理
+    <ul>
+      <li>数据本身存在的或数据清洗后可能会产生的重复值。重复值的存在会影响后续模型训练的质量，造成计算及存储浪费。去除重复值的操作一般最后进行，可以<code class="language-plaintext highlighter-rouge">使用 Excel、VBA (Visual Basic 宏语言)、Python 等工具处理</code>。</li>
+    </ul>
+  </li>
+  <li>5、<code class="language-plaintext highlighter-rouge">格式不符</code>数据的预处理
+    <ul>
+      <li>一般人工收集或者应用系统用户填写的数据，容易存在格式问题。一般需要<code class="language-plaintext highlighter-rouge">将不同类型的数据内容清洗成统一类型的文件和统一格式</code>，如将 TXT、CSV、Excel、HTML 以及 PDF 清洗成统一的 Excel 文件，将显示不一致的时间、日期、数值或者内容中有空格、单引号、双引号等情况进行格式的统一调整。</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="62-数据存储及管理">6.2 数据存储及管理</h3>
+<h4 id="621-数据存储">6.2.1 数据存储</h4>
+<p><strong>1、数据存储介质</strong><br />
+数据存储首先要解决的是存储介质的问题。存储介质是数据存储的载体，是数据存储的基础。存储介质并不是越贵越好、越先进越好，<code class="language-plaintext highlighter-rouge">要根据不同的应用环境，合理选择存储介质</code>。存储介质的类型主要有磁带、光盘、磁盘、内存、闪存、云存储等。</p>
+
+<p><strong>2、存储形式</strong> <br />
+一般而言，主要有 3 种形式来记录和存储数据，分别是文件存储、块存储和对象存储。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">文件存储</code>：文件存储也称为文件级或基于文件的存储，是一种用于组织和存储数据的分层存储方法。换言之，数据存储在文件中，文件被组织在文件夹中，文件夹则被组织在目录和子目录的层次结构下</li>
+  <li><code class="language-plaintext highlighter-rouge">块存储</code>：块存储有时也称为块级存储，是一种用于将数据存储成块的技术。这些块随后作为单独的部分存储，每个部分都有唯一的标识符。对于需要快速、高效和可靠地进行数据传输的计算场景，开发人员一般倾向于使用块存储</li>
+  <li><code class="language-plaintext highlighter-rouge">对象存储</code>：对象存储通常称为基于对象的存储，是一种用于处理大量非结构化数据的数据存储架构。这些数据无法轻易组织到具有行和列的传统关系数据库中，或不符合其要求，如电子邮件、视频、照片、网页、音频文件、传感器数据以及其他类型的媒体和 Web 内容 (文本或非文本)</li>
+</ul>
+
+<p><strong>3、存储管理</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">资源调度管理</code>：资源调度管理的功能主要是<code class="language-plaintext highlighter-rouge">添加或删除存储节点</code>，编辑存储节点的信息，设定某些类型存储资源属于某个节点，或者设定这些资源比较均衡地存储到节点上。它包含存储控制、拓扑配置以及各种网络设备 (如集线器、交换机、路由器和网桥等) 的故障隔离</li>
+  <li><code class="language-plaintext highlighter-rouge">存储资源管理</code>：存储资源管理是一类应用程序，它们管理和监控物理和逻辑层次上的存储资源，从而简化资源管理，提高数据的可用性。被管理的资源主要是存储硬件，如 RAID、磁带以及光盘库。存储资源管理<code class="language-plaintext highlighter-rouge">不仅包括监控存储系统的状况、可用性、性能以及配置情况，还包括容量和配置管理以及事件报警等，从而提供优化策略</code></li>
+  <li><code class="language-plaintext highlighter-rouge">负载均衡管理</code>：负载均衡是为了避免存储资源由于资源类型、服务器访问频率和时间不均衡造成浪费或形成系统瓶颈而<code class="language-plaintext highlighter-rouge">平衡负载</code>的技术</li>
+  <li><code class="language-plaintext highlighter-rouge">安全管理</code>：存储系统的安全主要是防止<code class="language-plaintext highlighter-rouge">恶意用户攻击系统或窃取数据</code>。系统攻击大致分为两类：一类以扰乱服务器正常工作为目的，如拒绝服务 (DoS) 攻击、勒索病毒攻击等；另一类以入侵或破坏服务器为目的，如窃取数据、修改网页等</li>
+</ul>
+
+<h4 id="622-数据归档">6.2.2 数据归档</h4>
+<p>数据归档是<code class="language-plaintext highlighter-rouge">将不活跃的 “冷” 数据从可立即访问的存储介质迁移到查询性能较低、低成本、大容量的存储介质中</code>，这一过程是可逆的，即归档的数据可以恢复到原存储介质中。数据归档策略需要与业务策略、分区策略保持一致，以确保最需要数据的可用性和系统的高性能。 <br />
+在开展数据归档活动时，有以下 3 点值得注意：</p>
+<ol>
+  <li>数据归档一般只在业务低峰期执行。因为数据归档过程需要不断地读写生产数据库，这个过程将会大量使用网络，会对线上业务造成压力。</li>
+  <li>数据归档之后，将会删除生产数据库的数据，将会造成数据空洞，即表空间并未及时释放，若长时间没有新的数据填充，会造成空间浪费的情况。</li>
+  <li>如果数据归档影响了线上业务，一定要及时止损，结束数据归档，进行问题复盘，及时找到问题和解决方案。</li>
+</ol>
+
+<h4 id="623-数据备份">6.2.3 数据备份</h4>
+<p><strong>1、备份结构</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">DAS 备份结构</code>：最简单的备份结构就是将备份设备 (RAID 或磁带库) 直接连接到备份服务器上。DAS 各备份结构往往适合数据量不大、操作系统类型单一、服务器数量有限的情况</li>
+  <li><code class="language-plaintext highlighter-rouge">基于 LAN 的备份结构</code>：基于 LAN 的备份结构是一种 C/S 模型，多个服务器或客户端通过局域网共享备份系统。这种结构在小型的网络环境中较为常见，用户通过备份服务器将数据备份到 RAID 或磁带机上。与 DAS 备份结构相比，这种结构最主要的优点是用户可以通过 LAN 共享备份设备，并且可以对备份工作进行集中管理。缺点是备份数据流通过 LAN 到达备份服务器，这样就和业务数据流混合在一起，会占用网络资源</li>
+  <li><code class="language-plaintext highlighter-rouge">LAN-FREE 备份结构</code>：为了克服基于 LAN 备份结构的缺点，该结构将备份数据流和业务数据流分开，业务数据流主要通过业务网络进行传输，而备份数据流通过 SAN 进行传输。其主要缺点是由于备份数据流要经过应用服务器，因此会影响应用服务器提供正常的服务</li>
+  <li><code class="language-plaintext highlighter-rouge">SERVER-FREE 备份结构</code>：SERVER-FREE 备份结构是 LAN-FREE 备份结构的改进。它不依赖应用服务器，而是通过第三方备份代理直接将数据从应用服务器的存储设备传送到备份设备上。第三方备份代理是一种软、硬结合的智能设备，使用网络数据管理协议 (NDMP) 发送命令，从需要备份的应用服务器上获得需要备份数据的信息，然后通过 SAN 直接从应用服务器的存储设备将需要备份的数据读出，再存储到备份设备上</li>
+</ul>
+
+<p><strong>2、备份策略</strong><br />
+备份策略是指确定需要备份的内容、备份时间和备份方式。主要有 3 种备份策略：完全备份、差分备份和增量备份。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">完全备份</code> (Full Backup)：每次都对需要进行备份的数据进行全备份。当数据丢失时，用完全备份下来的数据进行恢复即可。这种备份主要有两个缺点：一是由于每次都对数据进行全备份，会占用较多的服务器、网络等资源；二是在备份数据中有大量的数据是重复的，对备份介质资源的消耗往往也较大</li>
+  <li><code class="language-plaintext highlighter-rouge">差分备份</code> (Differential Backup)：每次所备份的数据只是相对上一次完全备份之后发生变化的数据。与完全备份相比，差分备份所需时间短，而且节省了存储空间。另外，差分备份的数据恢复很方便，管理员只需两份备份数据，如星期日的完全备份数据和故障发生前一天的差分备份数据，就能对系统数据进行恢复</li>
+  <li><code class="language-plaintext highlighter-rouge">增量备份</code> (Incremental Backup)：每次所备份的数据只是相对于上一次备份后改变的数据。这种备份策略没有重复的备份数据，节省了备份数据存储空间，缩短了备份的时间，但是当进行数据恢复时就会比较复杂。如果其中有一个增量备份数据出现问题，那么后面的数据也就无法恢复了。因此增量备份的可靠性没有完全备份和差分备份高</li>
+  <li><img src="https://img.gorpeln.top/rk/sipm/sipm_6_001.png" alt="备份策略" /></li>
+</ul>
+
+<h4 id="624-数据容灾">6.2.4 数据容灾</h4>
+<p><code class="language-plaintext highlighter-rouge">数据备份</code>是数据容灾的基础。 <br />
+从技术上看，衡量容灾系统有两个主要指标</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">RPO</code> (Recovery Point Object，恢复点目标)：代表了当灾难发生时允许丢失的数据量。</li>
+  <li><code class="language-plaintext highlighter-rouge">RTO</code> (Recovery Time Object，恢复时间目标)：代表了系统恢复的时间。</li>
+</ul>
+
+<p>数据容灾的关键技术主要包括远程镜像技术和快照技术。</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">远程镜像技术</code>：远程镜像技术是在主数据中心和备份中心之间进行数据备份时用到的远程复制技术。按主从镜像所处的位置分为本地镜像和远程镜像。本地镜像的主从镜像处于同一个 RAID 中，而远程镜像的主从镜像通常分布在城域网或广域网中。由于远程镜像在远程维护数据的镜像，因此在灾难发生时，存储在异地的数据不会受到影响。</li>
+  <li><code class="language-plaintext highlighter-rouge">快照技术</code>：所谓快照，就是关于指定数据集合的一个完全可用的复制，该复制是相应数据在某个时间点 (复制开始的时间点) 的映像。快照的作用有两个：
+    <ul>
+      <li>① 能够进行在线数据恢复，可以将数据恢复成快照产生时间点时的状态；</li>
+      <li>② 为用户提供另外一个数据访问通道，比如在原数据在线运行时，利用快照数据进行其他系统的测试、应用开发验证、数据分析、数据模型训练等。</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="63-数据治理和建模">6.3 数据治理和建模</h3>
+<p>数据治理是<code class="language-plaintext highlighter-rouge">开展数据价值化活动的基础</code>，关注对数字要素的管控能力，覆盖组织对数据相关活动的统筹、评估、指导和监督等工作，需要重点关注元数据、数据标准化、数据质量、数据模型和数据建模等方面的内容。</p>
+
+<h4 id="631-元数据">6.3.1 元数据</h4>
+<p>元数据是<code class="language-plaintext highlighter-rouge">关于数据的数据</code> (Data About Data)。其实质是用于描述信息资源或数据的内容、覆盖范围、质量、管理方式、数据的所有者、数据的提供方式等有关的信息。<code class="language-plaintext highlighter-rouge">如 这个表格 的 创建时间、创建人、修改时间、文件大小、存储位置等</code></p>
+<ul>
+  <li><strong>信息对象</strong>：元数据描述的对象可以是单一的全文、目录、图像、数值型数据以及多媒体 (声音、动态图像) 等，也可以是多个单一数据资源组成的资源集合，或是这些资源的生产、加工、使用、管理、技术处理、保存等过程及其过程中产生的参数的描述等。</li>
+  <li><strong>元数据体系</strong>：根据信息对象从产生到服务的生命周期中，元数据描述和管理内容的不同以及元数据作用的不同，可以将元数据分为多种类型，从最基本的资源内容描述元数据开始，到指导描述元数据的元元数据，形成了一个层次分明、结构开放的元数据体系。</li>
+</ul>
+
+<h4 id="632-数据标准化">6.3.2 数据标准化</h4>
+<p>数据标准化的主要内容包括<code class="language-plaintext highlighter-rouge">元数据标准化</code>、<code class="language-plaintext highlighter-rouge">数据元标准化</code>、<code class="language-plaintext highlighter-rouge">数据模式标准化</code>和<code class="language-plaintext highlighter-rouge">数据分类与编码标准化</code>。<em class="color-gray">二维表中每一个单元格都是一个数据元，如表格中身份证号的约束；数据模式标准化值是数据表结构、表之间关系标准化，如数据表中有那些字段、主外键约束；</em> <br />
+数据标准化阶段的具体过程包括确定数据需求、制定数据标准、批准数据标准和实施数据标准。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">确定数据需求</code>：本阶段将产生数据需求及相关的元数据、域值等文件。在确定数据需求时应考虑现行法规、政策，以及现行的数据标准</li>
+  <li><code class="language-plaintext highlighter-rouge">制定数据标准</code>：本阶段要处理 “确定数据需求” 阶段提出的数据需求。如果现有的数据标准不能满足该数据需求，可以建议制定新的数据标准，也可建议修改或者封存已有的数据标准。推荐的、新的或修改的数据标准记录在数据字典中。这个阶段将产生供审查和批准的成套建议</li>
+  <li><code class="language-plaintext highlighter-rouge">批准数据标准</code>：本阶段的数据管理机构对提交的数据标准建议、现行数据标准的修改或封存建议进行审查。一经批准，该数据标准将扩充或修改数据模型</li>
+  <li><code class="language-plaintext highlighter-rouge">实施数据标准</code>：本阶段涉及在各信息系统中实施和改进已批准的数据标准</li>
+</ul>
+
+<h4 id="633-数据质量">6.3.3 数据质量</h4>
+<p>衡量数据质量的指标体系包括完整性、规范性、一致性、准确性、唯一性、及时性等。数据质量是一个广义的概念，是数据产品满足指标、状态和要求能力的特征总和。</p>
+
+<ul>
+  <li>数据质量描述：数据质量可以通过数据质量元素来描述，数据质量元素分为<code class="language-plaintext highlighter-rouge">数据质量定量元素</code>和<code class="language-plaintext highlighter-rouge">数据质量非定量元素</code>。</li>
+  <li>数据质量评价过程：是产生和报告数据质量结果的一系列步骤。
+    <ul>
+      <li>第一步：确定适用的数据质量定量元素及数据质量范围</li>
+      <li>第二步：确定数据质量度量方法</li>
+      <li>第三步：选择并使用数据质量评价方法</li>
+      <li>第四步：确定数据质量结果，输出定量质量报告</li>
+      <li>第五步：对照一致性质量层次，判定是否通过，输出验收报告</li>
+    </ul>
+  </li>
+  <li>数据质量评价方法：分为<code class="language-plaintext highlighter-rouge">直接评价法</code>和<code class="language-plaintext highlighter-rouge">间接评价法</code>。
+    <ul>
+      <li>直接评价法：通过将数据与内部或外部的参照信息 (如理论值等) 进行对比来确定数据质量。</li>
+      <li>间接评价法：利用数据相关信息 (如对数据源、采集方法等的描述) 推断或评估数据质量。</li>
+    </ul>
+  </li>
+  <li>数据质量控制：分成<code class="language-plaintext highlighter-rouge">前期控制</code>和<code class="language-plaintext highlighter-rouge">后期控制</code>两大部分。
+    <ul>
+      <li>前期控制：数据录入前的质量控制、数据录入过程中的实时质量控制；</li>
+      <li>后期控制：数据录入完成后的后处理质量控制与评价。</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="634-数据模型">6.3.4 数据模型</h4>
+
+<p>根据模型应用的目的不同，可以将数据模型划分为 3 类：概念模型、逻辑模型和物理模型。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">概念模型</code>：概念模型也称信息模型，它是按用户的观点来对数据和信息建模，也就是说，把现实世界中的客观对象抽象为某一种信息结构，这种信息结构不依赖于具体的计算机系统也不对应某个具体的 DBMS，它是概念级别的模型。基本元素：实体、属性、域、键、关联 <code class="language-plaintext highlighter-rouge">面向业务 不考虑数据库、软件技术 E-R图</code></li>
+  <li><code class="language-plaintext highlighter-rouge">逻辑模型</code>：逻辑模型是在概念模型的基础上确定模型的数据结构，目前主要的数据结构有层次模型、网状模型、关系模型、面向对象模型和对象关系模型。其中，关系模型成为目前最重要的一种逻辑数据模型。如：概念转成关系模型结构中关系模式 (数据表)。<code class="language-plaintext highlighter-rouge">把概念模型转为关系模型，不考虑数据库产品 二维表</code></li>
+  <li><code class="language-plaintext highlighter-rouge">物理模型</code>：物理数据模型是在逻辑数据模型的基础上，考虑各种具体的技术实现因素，进行数据库体系结构设计，真正实现数据在数据库中的存放。<code class="language-plaintext highlighter-rouge">面向数据库产品，落地逻辑模型 在MySQL中实现</code></li>
+</ul>
+
+<h4 id="635-数据建模">6.3.5 数据建模</h4>
+<p>数据建模过程包括数据需求分析、概念模型设计、逻辑模型设计和物理模型设计等过程。</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">数据需求分析</code>：数据需求分析就是分析用户对数据的需要和要求。数据需求分析是数据建模的起点，数据需求掌握的准确程度将直接影响后续阶段数据模型的质量</li>
+  <li><code class="language-plaintext highlighter-rouge">概念模型设计</code>：将需求分析得到的结果抽象为概念模型的过程就是概念模型设计，其任务是确定实体和数据及其关联</li>
+  <li><code class="language-plaintext highlighter-rouge">逻辑模型设计</code>：逻辑模型设计的任务就是将概念模型中的实体、属性和关联转换为关系模型结构中的关系模式</li>
+  <li><code class="language-plaintext highlighter-rouge">物理模型设计</code>：如果要将数据模型转换为真正的数据库结构，还需要针对具体的 DBMS 进行物理模型设计，使数据模型走向数据存储应用环节。物理模型考虑的主要问题包括命名、确定字段类型和编写必要的存储过程与触发器等</li>
+</ul>
+
+<h3 id="64-数据仓库和数据资产">6.4 数据仓库和数据资产</h3>
+
+<h4 id="641-数据仓库">6.4.1 数据仓库</h4>
+<p>为了满足人们对预测、决策分析的需要，在传统数据库的基础上产生了能够满足预测、决策分析需要的数据环境就叫做<code class="language-plaintext highlighter-rouge">数据仓库</code>。是面向主题、集成、非易失、随时间变化的数据集合，支撑管理决策</p>
+
+<p>四层架构： 
+<img src="https://img.gorpeln.top/rk/sipm/sipm_2_003.png" alt="数据仓库四层架构" /></p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">数据源</code>：数据仓库的<code class="language-plaintext highlighter-rouge">基础</code>，包括各类数据库</li>
+  <li><code class="language-plaintext highlighter-rouge">存储与管理</code>：数据仓库<code class="language-plaintext highlighter-rouge">核心</code>，ETL 抽取清洗加载</li>
+  <li><code class="language-plaintext highlighter-rouge">OLAP 服务器</code>：联机分析处理服务器，多维数据分析
+    <ul>
+      <li>ROLAP：基于关系数据库</li>
+      <li>MOLAP：多维数据立方体</li>
+      <li>HOLAP：混合架构</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">前端工具</code>：查询工具、报表工具、数据挖掘工具、分析工具</li>
+</ol>
+
+<h4 id="642-主题库">6.4.2 主题库</h4>
+<p>主题库建设是<code class="language-plaintext highlighter-rouge">数据仓库建设的一部分</code>。主题库是为了便利工作、精准快速地反映工作对象全貌而建立的融合各类原始数据、资源数据等，围绕能标识组织、人员、产权、财务等的主题对象，长期积累<code class="language-plaintext highlighter-rouge">形成的多种维度的数据集合</code>。例如，<code class="language-plaintext highlighter-rouge">人口主题库、土地主题库、企业主题库</code>、产权主题库、财务主题库、组织主题库等。</p>
+
+<p>主题库建设可采用多层级体系结构，即数据源层、构件层、主题库层。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">数据源层</code>：数据源层存放数据管理信息的各种管理表和数据的各类数据表</li>
+  <li><code class="language-plaintext highlighter-rouge">构件层</code>：构件层包括基础构件和组合构件。基础构件包括用户交互相关的查询数据、展现数据和存储数据构件，以及数据维护相关的采集数据、载入数据和更新数据构件。组合构件由基础构件组装而成，能够完成相对独立的复杂功能</li>
+  <li><code class="language-plaintext highlighter-rouge">主题库层</code>：按业务需求通过构建组合，形成具有统一访问接口的主题库</li>
+</ul>
+
+<h4 id="643-数据资产管理">6.4.3 数据资产管理</h4>
+<p>在数字时代，<code class="language-plaintext highlighter-rouge">数据是一种重要的生产要素</code>，把数据转化成可流通的数据要素，重点包含数据资源化、数据资产化两个环节。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">数据资源化</code>：通过<code class="language-plaintext highlighter-rouge">将原始数据转变为数据资源</code>，使数据具备一定的潜在价值，是数据资产化的必要前提。<code class="language-plaintext highlighter-rouge">数据资源化以数据治理为工作重点</code>，以提升数据质量、保障数据安全为目标，确保数据的准确性、一致性、时效性和完整性，推动数据内外部流通。</li>
+  <li><code class="language-plaintext highlighter-rouge">数据资产化</code>：通过<code class="language-plaintext highlighter-rouge">将数据资源转变为数据资产</code>，使数据资源的潜在价值得以充分释放。数据资产化以扩大数据资产的应用范围、显性化数据资产的成本与效益为工作重点，并使数据供给端与数据消费端之间形成良性反馈闭环。</li>
+</ul>
+
+<p>数据资产化之后，核心工作：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">数据资产流通</code>：通过数据共享、数据开放或数据交易等流通模式，推动数据资产在组织内外部的价值实现。
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">数据共享</code>：打通组织各部门间的数据壁垒，建立统一的数据共享机制，加速数据资源在组织内部流动。</li>
+      <li><code class="language-plaintext highlighter-rouge">数据开放</code>：向社会公众提供易于获取和理解的数据。</li>
+      <li><code class="language-plaintext highlighter-rouge">数据交易</code>：交易双方通过合同约定，在安全合规的前提下，开展以数据或其衍生形态为核心的交易行为。</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">数据资产运营</code>：对数据服务、数据流通情况<code class="language-plaintext highlighter-rouge">进行持续跟踪和分析</code>，以数据价值管理为参考，从数据使用者的视角出发，全面评价数据应用效果，建立科学的正向反馈和闭环管理机制，促进数据资产的迭代和完善，不断适应和满足数据资产的应用和创新。</li>
+  <li><code class="language-plaintext highlighter-rouge">数据价值评估</code>：数据资产管理的<code class="language-plaintext highlighter-rouge">关键环节</code>，<code class="language-plaintext highlighter-rouge">是数据资产化的价值基线</code>。</li>
+</ul>
+
+<h4 id="644-数据资源编目">6.4.4 数据资源编目</h4>
+
+<p>数据资源编目是实现数据资产管理的重要手段。数据资源目录体系设计包括概念模型设计和业务模型设计等，概念模型设计明确数据资源目录的构成要素，通过业务模型设计规范数据资源目录的业务框架。</p>
+
+<ul>
+  <li>数据资源目录分类
+    <ul>
+      <li>资源目录：能够准确浏览组织所记录或拥有的线上、线下原始数据资源的目录，如电子文档索引、数据库表、电子文件、电子表格、纸质文档等</li>
+      <li>资产目录：对原始数据资源进行标准化处理，识别数据资产及其信息要素，包括基本信息、业务信息、管理信息和价值信息等，按照分类、分级，登记到数据资产目录中</li>
+      <li>服务目录：对外提供的可视化共享数据目录。服务目录主要分为两类：一类是指标报表、分析报告等数据应用，可以直接使用；另一类是共享接口，提供鉴权、加密、计量、标签化等功能，并对接外部系统</li>
+    </ul>
+  </li>
+  <li>信息项分类
+    <ul>
+      <li>数据资源信息项：是记录原始数据资源的元数据流水账，是对原始数据资源的定义描述</li>
+      <li>数据资产信息项：是记录经过一系列处理后所形成的主题数据资源、基础数据资源的元数据流水账，是对数据资产的定义描述</li>
+      <li>数据服务信息项：是记录需要对外提供数据应用、数据接口两类数据服务的元数据流水账，是对数据服务的定义描述</li>
+    </ul>
+  </li>
+  <li>数据资源库
+    <ul>
+      <li>数据资源库是存储各类数据资源的物理数据库，常分为专题数据资源库、主题数据资源库和基础数据资源库。</li>
+    </ul>
+  </li>
+  <li>标准规范
+    <ul>
+      <li>元数据规范：描述数据资源所必须具备的特征要素</li>
+      <li>编码规范：规定了数据资源目录相关编码的表示形式、结构和维护规则</li>
+      <li>分类标准：规范了数据资源分类的原则和方法</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="65-数据分析及应用">6.5 数据分析及应用</h3>
+<h4 id="651-数据集成">6.5.1 数据集成</h4>
+
+<p>数据集成就<code class="language-plaintext highlighter-rouge">是将驻留在不同数据源中的数据进行整合，向用户提供统一的数据视图，使得用户能以透明的方式访问数据</code>。</p>
+
+<h5 id="1数据集成方法">1、数据集成方法</h5>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">模式集成</code>：也叫虚拟视图方法，是人们最早采用的数据集成方法，也是其他数据集成方法的基础。其基本思想是：在构建集成系统时，<code class="language-plaintext highlighter-rouge">将各数据源共享的视图集成为全局模式，供用户透明地访问各数据源的数据</code></li>
+  <li><code class="language-plaintext highlighter-rouge">复制集成</code>：<code class="language-plaintext highlighter-rouge">将数据源中的数据复制到相关的其他数据源上</code>，并对数据源的整体一致性进行维护，从而提高数据的共享和利用效率。数据复制<code class="language-plaintext highlighter-rouge">可以是整个数据源的复制，也可以是仅对变化数据的传播与复制</code></li>
+  <li><code class="language-plaintext highlighter-rouge">混合集成</code>：该方法为了提高中间件系统的性能，<code class="language-plaintext highlighter-rouge">保留虚拟数据模式视图为用户所用</code>，同时提供数据复制的方法</li>
+</ul>
+
+<h5 id="2数据访问接口标准">2、数据访问接口标准</h5>
+<p>数据库访问接口标准，作用：<code class="language-plaintext highlighter-rouge">程序不关心底层是什么数据库</code>（MySQL、Oracle），<code class="language-plaintext highlighter-rouge">通过统一规范链接数据库</code></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">ODBC</code>：ODBC（Open Database Connectivity <code class="language-plaintext highlighter-rouge">开放数据库互连</code>） 是用于数据库访问的应用程序编程接口 (API)。ODBC 由应用程序接口、驱动程序管理器、驱动程序和数据源 4 个组件组成</li>
+  <li><code class="language-plaintext highlighter-rouge">JDBC</code>：（Java Database Connectivity <code class="language-plaintext highlighter-rouge">Java 数据库连接</code>）是用于执行 SQL 语句的 Java 应用程序接口，它由 Java 语言编写的类和接口组成。JDBC 是一种规范，其宗旨是各数据库开发商为 Java 程序提供标准的数据库访问类和接口</li>
+  <li><code class="language-plaintext highlighter-rouge">OLE DB</code>：OLE DB（Object Linking and Embedding Database <code class="language-plaintext highlighter-rouge">对象链接与嵌入数据库</code>） 是一个基于组件对象模型的数据存储对象，能提供对所有类型数据的操作，甚至能在离线的情况下存取数据</li>
+  <li><code class="language-plaintext highlighter-rouge">ADO</code>：ADO（ActiveX Data Objects <code class="language-plaintext highlighter-rouge">ActiveX 数据对象</code>） 是应用层的接口，它的应用场合非常广泛，不仅可用在 VC、VB、Delphi 等高级编程语言环境，还可用在 Web 开发等领域。ADO 使用简单，易于学习，已成为常用的实现数据访问的主要手段之一。ADO 是 COM 自动接口，几乎所有数据库工具、应用程序开发环境和脚本语言都可以访问这种接口</li>
+</ul>
+
+<h5 id="3web-services-技术">3、Web Services 技术</h5>
+<p>Web Services 技术是一个面向访问的分布式计算模型，是实现 Web 数据和信息集成的有效机制。它的<code class="language-plaintext highlighter-rouge">本质是用一种标准化方式实现不同服务系统之间的互调或集成</code>。它基于 XML、SOAP (简单对象访问协议)、WSDL (Web 服务描述语言) 和 UDDI (统一描述、发现和集成协议规范) 等协议。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">WSDL</code>：（Web Services Description Language <code class="language-plaintext highlighter-rouge">Web 服务描述语言</code>）基于 XML 格式的 Web 服务描述语言，通俗解释：<code class="language-plaintext highlighter-rouge">接口的详细说明书</code>。</li>
+  <li><code class="language-plaintext highlighter-rouge">SOAP</code>：（Simple Object Access Protocol 简单对象访问协议）消息传递协议，规定 Web Services 之间信息传递规则，通俗解释：<code class="language-plaintext highlighter-rouge">网络传输的标准信封</code>。</li>
+  <li><code class="language-plaintext highlighter-rouge">UDDI</code>：（Universal Description Discovery and Integration <code class="language-plaintext highlighter-rouge">统一描述、发现和集成协议</code>）注册服务规范，存放、检索 WSDL 文件，类似目录服务器，通俗解释：<code class="language-plaintext highlighter-rouge">互联网上的政务服务企业黄页</code>。</li>
+</ul>
+
+<h5 id="4数据网格技术">4、数据网格技术</h5>
+<p>数据网格<code class="language-plaintext highlighter-rouge">是一种用于大型数据集的分布式管理与分析的体系结构</code>，目标是实现对分布、异构的海量数据进行一体化存储、管理、访问、传输与服务，为用户提供数据访问接口和共享机制，统一、透明地访问和操作各个分布、异构的数据资源。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">分布透明性</code>：用户感觉不到数据是分布在不同的地方的</li>
+  <li><code class="language-plaintext highlighter-rouge">异构透明性</code>：用户感觉不到数据的异构性，感觉不到数据存储方式、格式、数据库系统差异</li>
+  <li><code class="language-plaintext highlighter-rouge">数据位置透明性</code>：用户不用知道数据源的具体位置</li>
+  <li><code class="language-plaintext highlighter-rouge">数据访问方式透明性</code>：不同系统访问方式不同，但返回结果统一</li>
+</ul>
+
+<h4 id="652-数据挖掘">6.5.2 数据挖掘</h4>
+<p>数据挖掘是指从大量数据中提取或 “挖掘” 知识。</p>
+<h5 id="1数据挖掘与传统数据分析区别">1、数据挖掘与传统数据分析区别</h5>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">数据量</code>：数据挖掘需要更大规模数据，数据量越大效果越好；传统分析数据量较小。</li>
+  <li><code class="language-plaintext highlighter-rouge">分析方法</code>：传统分析仅使用统计学；数据挖掘融合统计、人工智能、可视化等多技术。</li>
+  <li><code class="language-plaintext highlighter-rouge">分析侧重</code>：传统是回顾、验证型，分析已发生事实；数据挖掘是预测、发现型，预判未来、挖掘原因。</li>
+  <li><code class="language-plaintext highlighter-rouge">成熟度</code>：传统统计方法成熟；数据挖掘部分算法仍在迭代发展。</li>
+</ol>
+
+<h5 id="2数据挖掘核心任务">2、数据挖掘核心任务</h5>
+<p>数据挖掘目标是<code class="language-plaintext highlighter-rouge">挖掘数据隐藏规律与关联，支撑决策</code>。核心任务：数据总结、关联分析、分类和预测、聚类分析、孤立点分析。</p>
+
+<h5 id="3数据挖掘完整流程">3、数据挖掘完整流程</h5>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">确定分析对象</code>：定义清晰挖掘目标，明确业务需求</li>
+  <li><code class="language-plaintext highlighter-rouge">数据准备</code>：挖掘成功的核心前提，分为数据选择、数据预处理（清洗、集成、变换、归约）</li>
+  <li><code class="language-plaintext highlighter-rouge">数据挖掘</code>：分为模型构建、挖掘处理两步，搭建适配算法模型并执行挖掘计算</li>
+  <li><code class="language-plaintext highlighter-rouge">结果评估</code>：对挖掘输出结果做解读、校验、评估</li>
+  <li><code class="language-plaintext highlighter-rouge">结果应用</code>：经业务决策人员确认后落地，指导业务实践，流程可循环迭代</li>
+</ul>
+
+<h4 id="653-数据服务">6.5.3 数据服务</h4>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">数据目录服务</code>：检索服务，快速定位、检索所需数据资源，是数据共享基础功能</li>
+  <li><code class="language-plaintext highlighter-rouge">数据查询与浏览及下载服务</code>：用户获取数据的基础方式，支持在线浏览、条件查询、批量下载</li>
+  <li><code class="language-plaintext highlighter-rouge">数据分发服务</code>：数据生产者向使用者传递数据，核心包含数据发布、数据检索、数据质量评价</li>
+</ul>
+
+<h4 id="654-数据可视化">6.5.4 数据可视化</h4>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">一维</code>数据可视化：纯线性数据，如<code class="language-plaintext highlighter-rouge">文本</code>、数字表格、代码</li>
+  <li><code class="language-plaintext highlighter-rouge">二维</code>数据可视化：两个核心属性，地图、<code class="language-plaintext highlighter-rouge">平面图</code>、GIS 系统为典型</li>
+  <li><code class="language-plaintext highlighter-rouge">三维</code>数据可视化：<code class="language-plaintext highlighter-rouge">立体</code>空间信息，3D 建模、仿真模拟</li>
+  <li><code class="language-plaintext highlighter-rouge">多维</code>数据可视化：属性<code class="language-plaintext highlighter-rouge">超过三维</code>，一般需要降维展示</li>
+  <li><code class="language-plaintext highlighter-rouge">时态</code>数据可视化：二维特例，<code class="language-plaintext highlighter-rouge">一轴为时间</code>，展示数据随时间变化趋势（折线、时序图）</li>
+  <li><code class="language-plaintext highlighter-rouge">层次</code>数据可视化：<code class="language-plaintext highlighter-rouge">树形层级</code>结构，组织架构、文件目录、家谱</li>
+  <li><code class="language-plaintext highlighter-rouge">网络</code>数据可视化：无固定层级，节点可关联任意多个其他节点，社交网络、链路<code class="language-plaintext highlighter-rouge">拓扑</code></li>
+</ul>
+
+<h3 id="66-数据脱敏和分类分级">6.6 数据脱敏和分类分级</h3>
+<h4 id="661-数据脱敏">6.6.1 数据脱敏</h4>
+
+<p>数据使用常常需要经过脱敏化处理，即<code class="language-plaintext highlighter-rouge">对数据进行去隐私化处理，实现对敏感信息的保护</code>，这样既能够有效利用数据，又能保证数据使用的安全性。</p>
+
+<ol>
+  <li><strong>敏感数据分类</strong>：<code class="language-plaintext highlighter-rouge">个人</code>敏感数据、<code class="language-plaintext highlighter-rouge">商业</code>敏感数据、<code class="language-plaintext highlighter-rouge">国家</code>秘密数据；密级划分 <code class="language-plaintext highlighter-rouge">L1 (公开)、L2 (保密)、L3 (机密)、L4 (绝密)、L5 (私密)</code>。</li>
+  <li><strong>数据脱敏定义</strong>：对自然人标识、用户资料等敏感信息模糊、加扰、加密、转换，使原始身份无法识别、推算、关联。</li>
+  <li><strong>脱敏两类方式</strong>
+    <ul>
+      <li>可恢复：加解密算法，脱敏后可还原原始数据；</li>
+      <li>不可恢复：替换、生成算法，脱敏后无法复原原始数据。</li>
+    </ul>
+  </li>
+  <li><strong>数据脱敏六大原则</strong>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">算法不可逆</code>原则：常规脱敏算法不可逆，防止通过脱敏数据反推原始敏感信息，仅特殊场景允许复敏</li>
+      <li><code class="language-plaintext highlighter-rouge">保持数据特征</code>原则：脱敏后保留原始数据分布特征，满足测试、建模使用需求</li>
+      <li><code class="language-plaintext highlighter-rouge">保留引用完整性</code>原则：主键脱敏时，关联外键同步修改，维持数据表关联关系</li>
+      <li><code class="language-plaintext highlighter-rouge">规避融合风险</code>原则：多源非敏感数据合并后可能产生敏感信息，提前预判并脱敏相关字段</li>
+      <li><code class="language-plaintext highlighter-rouge">脱敏过程自动化</code>原则：依托规则自动执行脱敏，区分生产、测试等环境管控</li>
+      <li><code class="language-plaintext highlighter-rouge">脱敏结果可重复</code>原则：同一字段多次脱敏结果保持稳定（或可控差异化），保障模型、测试可复现</li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="662-数据分类">6.6.2 数据分类</h4>
+
+<p>数据分类两大要素：分类对象、分类依据。</p>
+<ul>
+  <li>分类对象：待划分的各类数据实体；</li>
+  <li>分类依据：数据自身属性、业务特征；</li>
+</ul>
+
+<p>处理规则：优先遵循国家、行业标准；无行业标准则按企业经营维度分类。</p>
+
+<h4 id="663-数据分级">6.6.3 数据分级</h4>
+<p>数据分级：依据数据泄露后对国家安全、公共利益、个人/企业合法权益的危害程度划分，支撑数据全生命周期安全管控。<br />
+分级常用维度：数据特性、价值高低、<code class="language-plaintext highlighter-rouge">敏感程度</code>（公开、秘密、机密、绝密）、司法影响范围。<br />
+<code class="language-plaintext highlighter-rouge">国家三层基础分级框架</code>：核心数据、重要数据、一般数据</p>
+
+
+
+        
+    </article>
+</div>
+<div class="copyright">
+    
+    <div class="custom-font">最后编辑于：2026-11-17</div>
+    
+    <div class="custom-font">本文链接：<a href="/sipme/17874830137" class='articleLink'>https://gorpeln.top/sipme/17874830137</a></div>
+    <div class="custom-font">如有任何知识产权、版权问题或理论错误，还请指正。转载请附上原文出处链接。</div>
+</div>
+</div>
+<div class="prevandnext">
+    
+    <div>
+        <span class="custom-font">上一篇 ：</span><a href="/sipme/17873792627" title="第5章 - 软件工程" class="custom-font" target="_blank">第5章 - 软件工程</a>
+    </div>
+    
+    
+    <div>
+        <span class="custom-font">下一篇 ：</span><a href="/sipme/17880125027" title="第7章 - 软硬件系统集成" class="custom-font" target="_blank">第7章 - 软硬件系统集成</a>
+    </div>
+    
+</div>
+<div class="livere waline-box">
+    <div id="waline"></div>
+</div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右边栏 二维码、主题、返回顶部 -->
+    <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+      <div class="themeModel" id="themeModel"></div>
+      <div class="qrcode" id="qrcodeBtn" onclick="createQrcode('/sipme/17874830137')"></div>
+      <div class="qrcodeImg" id="qrcode"></div>
+      <div id="backtotop"><a href="#"><div class="bttbg"></div></a></div>
+    </div>
+
+    <!-- search  搜索 -->
+    <div class="cb-search-tool" id="cb-close-btn">
+        <input type="text" class="form-control cb-search-content" id="cb-search-content" style="position: fixed; top: 6em" placeholder="文章标题 日期 标签" />
+    </div>
+    <!-- 手机菜单 mune -->
+     <header class="site-header-menu">
+  <ul class="menuNav">
+    <li class="menuBtn" style="border-top: 0 solid #aaa">
+      <i class="fas fa-stream fa-fw" style="color: white; font-size: 14px; font-weight: 400"></i>
+      <ul class="sub-nav">
+        <li style="border-radius: 8px 8px 0 0"><a href="/"><i class="fas fa-home fa-fw"></i>首页</a></li>
+        <li><a href="/archives"><i class="fas fa-archive fa-fw"></i>归档</a></li>
+        <li><a href="/nav"><i class="fas fa-globe-asia fa-fw"></i>导航</a></li>
+        <li><a href="/links"><i class="fas fa-comment-dots fa-fw"></i>友链</a></li>
+        <li><a href="/about"><i class="fas fa-user fa-fw"></i>关于</a></li>
+        <li><div id="themeModelOfmobile"><i class="fas fa-moon fa-fw"></i>黑夜</div></li>
+        <li><a href="https://www.travellings.cn/go.html" class="safe-item-auto-load"><i class="fas fa-subway fa-fw"></i>开往</a></li>
+        <li style="border-radius: 0 0 8px 8px"><a id="cb-search-btn-two" class="safe-item-auto-load"><i class="fas fa-search fa-fw"></i>搜索</a></li>
+      </ul>
+    </li>
+  </ul>
+</header>
+ 
+    <!-- footer -->
+    <footer class="site-footer">
+
+    <div class="img-container">
+        <img src="https://img.gorpeln.top/p/footer_girl.png" class="girlImg" alt="底部图片">
+    </div>
+    <div id="htmer_time" class="runTime" onmouseover="over(this)" onmouseout="out(this)" onclick="clickHandler(this)">隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本</div>
+    <div class="footerDes">
+        <div class="post-margin">
+            ©2015 - <text id="currentYear"></text> gorpeln 版权所有 ·
+            <a href="http://beian.miit.gov.cn/" class="footer-item">
+                <img src="/assets/img/footer_beian.png" style="height: 16px" class="footerImg" />京ICP备2021024484号-2
+            </a>
+            ·
+            <a target=" _blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202004694" class="footer-item">
+                <img src="/assets/img/footer_gonganbeian.png" style="height: 16px" class="footerImg" />京公网安备11011202004694号
+            </a>
+            ·
+            <a target="_blank" href="https://icp.gov.moe/?keyword=20240031" class="footer-item">
+                萌ICP备20240031号
+            </a>
+            ·
+            <a target="_blank" href="/record" class="footer-item">V4.11.74</a>
+        </div>
+    </div>
+</footer>
+    
+    
+</body>
+
+<!-- js_include -->
+<script type="text/javascript" src="/assets/js/jquery.js"></script>
+<script type="text/javascript" src="/assets/js/bootstrap.js"></script>
+<script type="text/javascript" src="/assets/js/jquery.pjax.js"></script>
+<script type="text/javascript" src="/assets/js/prettify/prettify.js"></script>
+<script type="text/javascript" src="/assets/js/stickUp.min.js"></script>
+<script type="text/javascript" src="/assets/js/main.js"></script>
+<script type="text/javascript" src="/assets/js/search/bootstrap3-typeahead.min.js"></script>
+<!-- 目录 -->
+<script type="text/javascript" src="/assets/js/toc.js"></script>
+<!-- 安全跳转页面 -->
+<script type="text/javascript" src="/assets/js/safe.js"></script>
+<!--  樱花背景 -->
+<!-- <script type="text/javascript" src="/assets/js/sakura.js"></script> -->
+<!--  丝带背景 -->
+<script size="150" alpha="0.3" zindex="-2" src="/assets/js/ribbon.min.js"></script>
+<!-- search 搜索 -->
+<script type="text/javascript" src="/assets/js/search/cb-search.js"></script>
+
+
+<!-- 农历库，必须在calendar.js前面！ -->
+<script src="/assets/js/lunar.min.js"></script>
+<script src="/assets/js/calendar.js"></script>
+
+
+
+
+<!-- 动态显示网站运行时间 -->
+<script>
+    document.getElementById('currentYear') && (document.getElementById('currentYear').textContent = new Date().getFullYear());
+
+    function siteTime(startDateStr) {
+        const now = new Date();
+
+        // 解析起始时间
+        const start = new Date(startDateStr);
+
+        // 检查是否是合法的时间格式
+        if (isNaN(start.getTime())) {
+            console.error("Invalid start date:", startDateStr);
+            document.getElementById('htmer_time').innerHTML = "时间计算出错，请检查配置。";
+            return;
+        }
+
+        // 计算年份差
+        let diffYears = now.getFullYear() - start.getFullYear();
+
+        // 构造今年对应的纪念日时间点（精确到小时/分/秒）
+        const anniversaryThisYear = new Date(start);
+        anniversaryThisYear.setFullYear(now.getFullYear());
+
+        // 如果还没到今年的纪念日时间点，则减去一年
+        if (now < anniversaryThisYear) {
+            diffYears--;
+        }
+
+        // 根据年份差确定要比较的起始周年时间
+        const anniversaryTargetYear = new Date(start);
+        anniversaryTargetYear.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+        // 计算周年之后的时间差（毫秒）
+        const timeDiff = now - anniversaryTargetYear;
+
+        // 时间单位（毫秒）
+        const daysInMs = 1000 * 60 * 60 * 24;
+        const hoursInMs = 1000 * 60 * 60;
+        const minutesInMs = 1000 * 60;
+
+        // 计算天、小时、分、秒
+        const diffDays = Math.floor(timeDiff / daysInMs);
+        const diffHours = Math.floor((timeDiff % daysInMs) / hoursInMs);
+        const diffMinutes = Math.floor((timeDiff % hoursInMs) / minutesInMs);
+        const diffSeconds = Math.floor((timeDiff % minutesInMs) / 1000);
+
+        // 更新页面内容
+        document.getElementById('htmer_time').innerHTML =
+            `本站已安全运行：${diffYears} 年 ${diffDays} 天 ${diffHours} 时 ${diffMinutes} 分 ${diffSeconds} 秒&nbsp;&nbsp;`;
+
+        // 每秒更新一次
+        setTimeout(() => siteTime(startDateStr), 1000);
+    }   
+
+    const startDate = "2015-08-23 09:00:00 +0800"; 
+    siteTime(startDate);
+</script>
+<!-- 网站运行时间事件 -->
+<script>
+    function over(obj) {
+        obj.innerHTML ="隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本";
+    }
+
+    function out(obj) {}
+
+    function clickHandler() {
+        // 跳转到指定的URL
+        window.location.href = "/article/17265361548";
+    }
+</script>
+<!-- 控制台输出 -->
+<script>
+    var HoldLog = console.log;
+    console.log = function() {};
+    let nowDate = new Date();
+    queueMicrotask(() => {
+        const Log = function() {
+            HoldLog.apply(console, arguments);
+        };
+        console.log = Log;
+
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客名称%c gorpeln的个人博客 - gorpeln",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客链接%c https://gorpeln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c联系方式%c help@gor*eln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博主寄语%c 趁年轻，做自己想做的！",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c版本号 %c V4.11.74",
+                "",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+
+        const loadTime = Math.round(performance.now() * 100) / 100 / 1000;
+        const formattedLoadTime = loadTime.toFixed(2) + "s";
+        setTimeout(
+            Log.bind(
+                console,
+                `%c页面加载消耗了: %c${formattedLoadTime}`,
+                "",
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+            ),
+        );
+
+        const hitKey = "hit";
+        let hitCount = localStorage.getItem(hitKey) ?
+            parseInt(localStorage.getItem(hitKey)) :
+            0;
+        hitCount++;
+        localStorage.setItem(hitKey, hitCount);
+        setTimeout(
+            Log.bind(
+                console,
+                `这是你第 %c${hitCount}%c 次在本站打开控制台，你想知道什么秘密吗 ～_～`,
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+                "",
+            ),
+        );
+        setTimeout(
+            console.warn.bind(
+                console,
+                "%c NCC2-036 %c 调用前置摄像头拍照成功，你现在正处于监控中...",
+                "color:white; background-color:#d9534f;border-radius: 2px;line-height:16px;",
+                "",
+            ),
+        );
+    });
+</script>
+<!-- 自定义快捷键 -->
+<script>
+    const SCROLL_OFFSET = 500;          // 定义滚动距离底部的偏移量
+    const SCROLL_DURATION = 500;        // 定义滚动动画的持续时间
+    const DOUBLE_CLICK_THRESHOLD = 300; // 定义双击的时间阈值（毫秒）
+
+    // 创建一个映射，用于存储按键与目标操作之间的关系
+    const keyToActionMap = {
+        p: () => window.open("/p", "_blank"),                   // 双击p在新标签页打开p页面
+        t: () => window.open("/tool", "_blank"),                // 双击t在新标签页打开tool页面
+        f: () => window.open("/article/14402966023", "_blank"), // 双击打开 Hello World 格式 页面
+        h: () => window.open("/", "_blank"),                    // 双击打开 首页
+        ArrowDown: scrollToBottom,                              // 双击向下箭头滑动页面最底部
+        ArrowUp: scrollToTop,                                   // 双击向上箭头滑动页面最顶部部
+    };
+
+    // 存储上一次按键的时间戳和按键标识符
+    let lastKeyPress = {};
+
+    document.addEventListener("keydown", function(event) {
+        const keyPressed = event.key;
+        const lowerCaseKey = keyPressed.toLowerCase();
+        const currentKey = keyToActionMap.hasOwnProperty(keyPressed) ?
+            keyPressed :
+            lowerCaseKey;
+
+        if (keyToActionMap.hasOwnProperty(currentKey)) {
+            const now = Date.now();
+            const previousTime = lastKeyPress[currentKey] || 0;
+            const timeDifference = now - previousTime;
+
+            if (timeDifference < DOUBLE_CLICK_THRESHOLD && timeDifference > 0) {
+                keyToActionMap[currentKey]();
+                lastKeyPress[currentKey] = 0;
+            } else {
+                lastKeyPress[currentKey] = now;
+            }
+        }
+    });
+
+    // 定义滚动到页面底部的函数
+    function scrollToBottom() {
+        const start = window.scrollY;
+        const end = document.body.scrollHeight - SCROLL_OFFSET;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+
+    // 定义滚动到页面顶部的函数
+    function scrollToTop() {
+        const start = window.scrollY;
+        const end = 0;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+</script>
+<!-- 渲染数学公式 -->
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [
+                ['$', '$'],
+                ['\\(', '\\)']
+            ],
+            displayMath: [
+                ['$$', '$$'],
+                ['\\[', '\\]']
+            ]
+        }
+    };
+</script>
+<script type="text/javascript" src="/assets/js/mathjax/tex-mml-chtml.js"></script>
+<!-- 网站分析 -->
+<!-- 百度统计 -->
+<script>
+// 先拦截卸载事件绑定，再加载百度统计
+(function () {
+  const originAddEvt = window.addEventListener;
+  window.addEventListener = function (type) {
+    if (type === 'beforeunload' || type === 'unload') return;
+    return originAddEvt.apply(this, arguments);
+  };
+  Object.defineProperty(window, 'onbeforeunload', { set: () => {} });
+})();
+
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f6f6caffb2365e545b75821d5d116c62";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+<!-- 百度自动收录 -->
+<script>
+  (function(){
+      var bp = document.createElement('script');
+      var curProtocol = window.location.protocol.split(':')[0];
+      if (curProtocol === 'https') {
+          bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      }
+      else {
+          bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+      }
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(bp, s);
+  })();
+</script>
+
+<!-- 头条自动收录 -->
+<script>
+  (function(){
+  var el = document.createElement("script");
+  el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?1e00c552c856203cd30ebe459d7b7f2f0fbac7661d05e8193da5880b90f3b4d119d1c501ebd3301f5e2290626f5b53d078c8250527fa0dfd9783a026ff3cf719";
+  el.id = "ttzz";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(el, s);
+  })(window)
+</script>
+<!-- 防镜像 -->
+
+<script>
+   function _0x17aa(){var _0x39ef1b=['left','removeChild','9999','alert-message','flexWrap','port','center','div','appendChild','200FeByLO','className','YmxvZy4yMDIwOTAueHl6','30px','569272slRPwH','parentNode','393071MMVoWd','overflow','add','replace','includes','0.1','警告：你当前浏览的页面非官方页面，可能存在有害信息！将在5秒后为你跳转至官方页面进行浏览！','alignItems','width','transform','whiteSpace','hostname','height','margin','567541SsolIH','YmxvZy5nb3JwZWxuLnRvcA==','location','fontSize','background','position','top','30MixXDM','80px','100%','aHR0cHM6Ly9nb3JwZWxuLnRvcA==','hidden','style','zIndex','classList','d3d3LmdvcnBlbG4udG9w','flex','808318iwlhfR','none','Z29ycGVsbi50b3A=','110%','body','25mwMKir','2799NfnTJp','justifyContent','color','opacity','753306DnApFK','MTI3LjAuMC4xOjQwMDA=','fade-out','3352TvwIlh','-5%','nowrap','248372ThEblC'];_0x17aa=function(){return _0x39ef1b;};return _0x17aa();}function _0x50c9(_0x3af4d2,_0x112676){var _0x17aa91=_0x17aa();return _0x50c9=function(_0x50c9ec,_0x458073){_0x50c9ec=_0x50c9ec-0x159;var _0x43c326=_0x17aa91[_0x50c9ec];return _0x43c326;},_0x50c9(_0x3af4d2,_0x112676);}(function(_0xda0fba,_0x406113){var _0x2fc09c=_0x50c9,_0x4fbebc=_0xda0fba();while(!![]){try{var _0x472f1b=parseInt(_0x2fc09c(0x161))/0x1+parseInt(_0x2fc09c(0x172))/0x2+parseInt(_0x2fc09c(0x17c))/0x3+parseInt(_0x2fc09c(0x182))/0x4*(parseInt(_0x2fc09c(0x177))/0x5)+-parseInt(_0x2fc09c(0x168))/0x6*(parseInt(_0x2fc09c(0x192))/0x7)+-parseInt(_0x2fc09c(0x17f))/0x8*(-parseInt(_0x2fc09c(0x178))/0x9)+-parseInt(_0x2fc09c(0x18c))/0xa*(parseInt(_0x2fc09c(0x190))/0xb);if(_0x472f1b===_0x406113)break;else _0x4fbebc['push'](_0x4fbebc['shift']());}catch(_0x88247d){_0x4fbebc['push'](_0x4fbebc['shift']());}}}(_0x17aa,0x54e7b),(function(){var _0x12b93b=_0x50c9,_0x190ee1=[_0x12b93b(0x174),_0x12b93b(0x170),_0x12b93b(0x17d),_0x12b93b(0x18e),_0x12b93b(0x162)],_0x5561ac=_0x12b93b(0x16b),_0x409513=document[_0x12b93b(0x163)][_0x12b93b(0x15e)]+(document[_0x12b93b(0x163)][_0x12b93b(0x188)]?':'+document[_0x12b93b(0x163)][_0x12b93b(0x188)]:'');function _0x17249e(_0x557012){var _0x38371b=_0x12b93b,_0x3f8aba=document['createElement'](_0x38371b(0x18a));_0x3f8aba[_0x38371b(0x16d)]['pointerEvents']=_0x38371b(0x173),_0x3f8aba['style'][_0x38371b(0x166)]='fixed',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x167)]='0',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x183)]=_0x38371b(0x180),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15b)]=_0x38371b(0x175),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15f)]=_0x38371b(0x16a),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x16e)]=_0x38371b(0x185),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x17b)]=_0x38371b(0x197),_0x3f8aba['style'][_0x38371b(0x165)]='transparent',_0x3f8aba['style'][_0x38371b(0x193)]=_0x38371b(0x16c),_0x3f8aba['style']['display']=_0x38371b(0x171),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x179)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15a)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x187)]='wrap';var _0x4bfe75=document['createElement']('div');_0x4bfe75['innerText']=_0x557012,_0x4bfe75['style'][_0x38371b(0x17a)]='black',_0x4bfe75['style'][_0x38371b(0x164)]=_0x38371b(0x18f),_0x4bfe75[_0x38371b(0x16d)][_0x38371b(0x15c)]='rotate(-30deg)',_0x4bfe75['style'][_0x38371b(0x15d)]=_0x38371b(0x181),_0x4bfe75['style'][_0x38371b(0x160)]=_0x38371b(0x169);for(var _0x3bc1f2=0x0;_0x3bc1f2<0x64;_0x3bc1f2++){_0x3f8aba[_0x38371b(0x18b)](_0x4bfe75['cloneNode'](!![]));}document[_0x38371b(0x176)][_0x38371b(0x18b)](_0x3f8aba);}function _0x51aeaf(_0x136cd9){var _0x294086=_0x12b93b,_0xdf4b20=document['createElement']('div');_0xdf4b20[_0x294086(0x18d)]=_0x294086(0x186),_0xdf4b20['innerText']=_0x136cd9,document['body']['appendChild'](_0xdf4b20),setTimeout(function(){var _0x103619=_0x294086;_0xdf4b20[_0x103619(0x16f)][_0x103619(0x194)](_0x103619(0x17e)),setTimeout(function(){var _0x307e39=_0x103619;_0xdf4b20[_0x307e39(0x191)]&&_0xdf4b20['parentNode'][_0x307e39(0x184)](_0xdf4b20);},0xc8);},0xbb8),setTimeout(function(){var _0x4bbde4=_0x294086;window[_0x4bbde4(0x163)][_0x4bbde4(0x195)](atob(_0x5561ac));},0x1388);}!_0x190ee1[_0x12b93b(0x196)](btoa(_0x409513))&&(_0x17249e(atob(_0x190ee1[0x0])),_0x51aeaf(_0x12b93b(0x159)));}()));
+</script>
+<!-- 移动端 菜单 menu -->
+<script>
+    $(function () {
+      // 点击菜单项时显示/隐藏子菜单
+      $(".menuNav>li").click(function () {
+        var submenu = $(this).children("ul");
+        submenu.slideToggle(300);
+      });
+
+      // 点击页面其他区域时隐藏子菜单
+      $(document).click(function (event) {
+        var target = $(event.target);
+        if (!target.closest(".menuNav").length) {
+          $(".menuNav ul").slideUp(300);
+        }
+      });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 定义滚动动画的持续时间
+      const SCROLL_DURATION = 500;
+
+      function scrollToPosition(end) {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+          const currentScroll = start + (end - start) * progress;
+          window.scrollTo(0, currentScroll);
+
+          if (progress < 1) {
+            window.requestAnimationFrame(scrollStep);
+          }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+      }
+
+      const menuNav = document.querySelector(".menuNav");
+      let startY = 0;
+
+      if (menuNav) {
+        menuNav.addEventListener("touchstart", function (event) {
+          startY = event.touches[0].clientY;
+        });
+
+        menuNav.addEventListener("touchend", function (event) {
+          const endY = event.changedTouches[0].clientY;
+          const deltaY = endY - startY;
+
+          if (deltaY < 0) {
+            // 向上滑动
+            scrollToPosition(0);
+          } else if (deltaY > 0) {
+            // 向下滑动
+            scrollToPosition(document.body.scrollHeight);
+          }
+        });
+      }
+    });
+</script>
+
+
+  <!-- waline 评论 -->
+  <!-- post、works、links、about、record -->
+  <script type="module">
+    // 中文默认
+        const locale = {
+          placeholder: '快来评论吧~',
+          sofa: '评论区空空如也~喵呜呜呜~',
+          more: '加载更多...',
+          preview: '预览',
+          emoji: '表情',
+          uploadImage: '上传图片',
+          seconds: '秒前',
+          minutes: '分钟前',
+          hours: '小时前',
+          days: '天前',
+          now: '刚刚',
+          uploading: '正在上传',
+          login: '登录(可选)',
+          logout: '退出',
+          admin: '博主',
+          sticky: '置顶',
+          word: '字',
+          wordHint: '评论字数应在 $0 到 $1 字之间！\n当前字数：$2',
+          anonymous: '匿名',
+          level0: '潜水',
+          level1: '冒泡',
+          level2: '吐槽',
+          level3: '活跃',
+          level4: '话痨',
+          level5: '传说',
+          gif: '表情包',
+          gifSearchPlaceholder: '搜索表情包',
+          profile: '个人资料',
+          approved: '通过',
+          waiting: '待审核',
+          spam: '垃圾',
+          unsticky: '取消置顶',
+          oldest: '按倒序',
+          latest: '按正序',
+          hottest: '按热度',
+          reactionTitle: '你认为这篇文章怎么样？',
+        };
+
+        // import { init } from '/assets/js/waline.js';
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+
+       init({
+            el: '#waline',
+            serverURL: 'https://waline.202090.xyz', //https://waline.202090.xyz
+            lang: 'zh-CN',
+            pageview: true, // 浏览量统计
+            comment: true, // 评论数统计
+            meta: ['nick', 'mail', 'link'],     // 评论者相关属性，默认['nick', 'mail', 'link'],
+            requiredMeta: ['nick', 'mail'],     // 设置评论者属性必填项，默认[]（即匿名）
+            pageSize: 10,
+            copyright: true, // 是否显示页脚版权信息
+            login: 'enable',  // 登录模式状态，默认值enable，force可以强制登录
+            // locale,
+            reaction: true,// 文章评分
+            devtool: false, // 禁用 Source Map
+            avatar: 'gravatar',
+            avatarCDN: 'https://www.gravatar.com/avatar',
+            mathjax: false, //关闭 LaTeX 公式解析
+            noRss: true,
+            imageUploader: (file) => {
+                const formData = new FormData();
+                formData.append('smfile', file);
+                return fetch('https://api.sm.ms/v2/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'd85fb434-fee6-517c-e317-55a4185854f7' // 需要在 sm.ms 后台获取
+                    },
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if (res.code === 'success') return res.data.url;
+                    throw new Error(res.messages);
+                });
+            } // 测试中，还没有配置好
+        });
+
+
+      window.onload = function() {
+        var nick_input = document.getElementById("wl-nick");
+        if (nick_input) {
+          nick_input.placeholder = "昵称/QQ号（必填）";
+        }
+
+        var mail_input = document.getElementById("wl-mail");
+        if (mail_input) {
+          mail_input.placeholder = "邮箱（必填）";
+        }
+
+        var link_input = document.getElementById("wl-link");
+        if (link_input) {
+          link_input.placeholder = "网址（可选）";
+        }
+
+      };
+</script>
+
+
+
+
+
+<!-- 页面跳转 -->
+<script>
+  function pushNew(path) {
+      if (path == '/') {
+          window.location.href = path;
+      } else {
+          window.open(path);
+      }
+  }
+
+  const postUrls = [
+       
+        
+          "/article/17923219777",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+        
+          "/ipt/17776331427",
+         
+       
+        
+          "/article/17754788856",
+         
+       
+        
+          "/article/17728808438",
+         
+       
+        
+          "/article/17711167178",
+         
+       
+        
+          "/article/17687280368",
+         
+       
+        
+          "/article/17657167928",
+         
+       
+        
+          "/article/17644183553",
+         
+       
+        
+          "/article/17594958674",
+         
+       
+        
+          "/article/17592227011",
+         
+       
+        
+          "/article/17577220915",
+         
+       
+        
+          "/article/17559116027",
+         
+       
+        
+          "/article/17529840977",
+         
+       
+        
+          "/article/17529840360",
+         
+       
+        
+          "/article/17499800077",
+         
+       
+        
+          "/article/17491980488",
+         
+       
+        
+          "/article/17486910472",
+         
+       
+         
+       
+        
+          "/article/17460739947",
+         
+       
+        
+          "/article/17456663587",
+         
+       
+        
+          "/article/17426995265",
+         
+       
+        
+          "/article/17384679236",
+         
+       
+        
+          "/article/17372028582",
+         
+       
+        
+          "/article/17347677826",
+         
+       
+        
+          "/article/17347663476",
+         
+       
+        
+          "/article/17347655378",
+         
+       
+        
+          "/article/17310530239",
+         
+       
+         
+       
+        
+          "/article/17280983368",
+         
+       
+        
+          "/article/17265361548",
+         
+       
+        
+          "/article/17245056864",
+         
+       
+        
+          "/article/17202356559",
+         
+       
+        
+          "/article/17196724432",
+         
+       
+        
+          "/article/17146497169",
+         
+       
+        
+          "/article/17123887436",
+         
+       
+        
+          "/article/17113627324",
+         
+       
+        
+          "/article/17094338798",
+         
+       
+        
+          "/article/17087779433",
+         
+       
+        
+          "/article/17049566482",
+         
+       
+        
+          "/article/17040105944",
+         
+       
+        
+          "/article/17016025546",
+         
+       
+        
+          "/article/16990919984",
+         
+       
+        
+          "/article/16962230954",
+         
+       
+        
+          "/article/16959932733",
+         
+       
+        
+          "/article/16927632006",
+         
+       
+        
+          "/article/16895899334",
+         
+       
+        
+          "/article/16874238349",
+         
+       
+        
+          "/article/16829158558",
+         
+       
+        
+          "/article/16827504397",
+         
+       
+        
+          "/article/16786112870",
+         
+       
+        
+          "/article/16755875711",
+         
+       
+        
+          "/article/16726547033",
+         
+       
+        
+          "/article/16718726252",
+         
+       
+        
+          "/article/16682372627",
+         
+       
+        
+          "/article/16651247353",
+         
+       
+        
+          "/article/16621400624",
+         
+       
+        
+          "/article/16610720911",
+         
+       
+        
+          "/article/16577323953",
+         
+       
+        
+          "/article/16542416251",
+         
+       
+        
+          "/article/16516610954",
+         
+       
+        
+          "/article/16514594954",
+         
+       
+        
+          "/article/16491590954",
+         
+       
+        
+          "/article/16489862954",
+         
+       
+        
+          "/article/16489790954",
+         
+       
+        
+          "/article/16489168044",
+         
+       
+        
+          "/article/16440529320",
+         
+       
+        
+          "/article/16410066714",
+         
+       
+        
+          "/article/16235525192",
+         
+       
+        
+          "/article/16202019892",
+         
+       
+        
+          "/article/16199142732",
+         
+       
+        
+          "/article/16175510629",
+         
+       
+        
+          "/article/16168523139",
+         
+       
+        
+          "/article/16132790510",
+         
+       
+        
+          "/article/16131808742",
+         
+       
+        
+          "/article/16096373020",
+         
+       
+        
+          "/article/16088892195",
+         
+       
+        
+          "/article/16043955947",
+         
+       
+        
+          "/article/16017022152",
+         
+       
+        
+          "/article/16005868715",
+         
+       
+        
+          "/article/15987505965",
+         
+       
+        
+          "/article/15981552003",
+         
+       
+         
+       
+         
+       
+        
+          "/article/15937625033",
+         
+       
+        
+          "/article/15932337513",
+         
+       
+        
+          "/article/15931534585",
+         
+       
+        
+          "/article/15884027619",
+         
+       
+        
+          "/article/15862323579",
+         
+       
+        
+          "/article/15861494710",
+         
+       
+        
+          "/article/15860813363",
+         
+       
+        
+          "/article/15854795957",
+         
+       
+        
+          "/article/15846874151",
+         
+       
+        
+          "/article/15821713417",
+         
+       
+        
+          "/article/15805392787",
+         
+       
+        
+          "/article/15788283058",
+         
+       
+        
+          "/article/15786589400",
+         
+       
+        
+          "/article/15778684175",
+         
+       
+        
+          "/article/15776115840",
+         
+       
+        
+          "/article/15733745781",
+         
+       
+        
+          "/article/15713829999",
+         
+       
+        
+          "/article/15713825459",
+         
+       
+        
+          "/article/15700906142",
+         
+       
+        
+          "/article/15692409843",
+         
+       
+        
+          "/article/15664680297",
+         
+       
+        
+          "/article/15662012632",
+         
+       
+        
+          "/article/15632033519",
+         
+       
+        
+          "/article/15623480718",
+         
+       
+        
+          "/article/15618778699",
+         
+       
+        
+          "/article/15612663893",
+         
+       
+        
+          "/article/15611722666",
+         
+       
+        
+          "/article/15605697133",
+         
+       
+        
+          "/article/15599710733",
+         
+       
+        
+          "/article/15589479418",
+         
+       
+        
+          "/article/15583474979",
+         
+       
+        
+          "/article/15575387722",
+         
+       
+        
+          "/article/15573877312",
+         
+       
+        
+          "/article/15549830140",
+         
+       
+        
+          "/article/15547100706",
+         
+       
+        
+          "/article/15526269575",
+         
+       
+        
+          "/article/15524857215",
+         
+       
+        
+          "/article/15515973239",
+         
+       
+        
+          "/article/15501213244",
+         
+       
+        
+          "/article/15500354146",
+         
+       
+        
+          "/article/15495225362",
+         
+       
+        
+          "/article/15493658365",
+         
+       
+        
+          "/article/15474431442",
+         
+       
+        
+          "/article/15462756619",
+         
+       
+        
+          "/article/15438182232",
+         
+       
+        
+          "/article/15429884147",
+         
+       
+        
+          "/article/15421638259",
+         
+       
+        
+          "/article/15419058710",
+         
+       
+        
+          "/article/15405204060",
+         
+       
+        
+          "/article/15394160033",
+         
+       
+        
+          "/article/15393512853",
+         
+       
+        
+          "/article/15389885669",
+         
+       
+        
+          "/article/15385436862",
+         
+       
+        
+          "/article/15368306590",
+         
+       
+        
+          "/article/15361983047",
+         
+       
+        
+          "/article/15359479766",
+         
+       
+        
+          "/article/15334663054",
+         
+       
+        
+          "/article/15326844122",
+         
+       
+        
+          "/article/15326844120",
+         
+       
+        
+          "/article/15324985037",
+         
+       
+        
+          "/article/15288656748",
+         
+       
+        
+          "/article/15288536422",
+         
+       
+        
+          "/article/15261978139",
+         
+       
+        
+          "/article/15228363519",
+         
+       
+        
+          "/article/15226027614",
+         
+       
+        
+          "/article/15215990385",
+         
+       
+        
+          "/article/15209452183",
+         
+       
+        
+          "/article/15204862561",
+         
+       
+        
+          "/article/15178011950",
+         
+       
+        
+          "/article/15166860457",
+         
+       
+        
+          "/article/15153005416",
+         
+       
+        
+          "/article/15136989613",
+         
+       
+        
+          "/article/15119562214",
+         
+       
+        
+          "/article/15115957926",
+         
+       
+        
+          "/article/15090326823",
+         
+       
+        
+          "/article/15077042074",
+         
+       
+        
+          "/article/15076490854",
+         
+       
+        
+          "/article/15064370822",
+         
+       
+        
+          "/article/15034734259",
+         
+       
+        
+          "/article/15006512926",
+         
+       
+        
+          "/article/14985344961",
+         
+       
+        
+          "/article/14973389134",
+         
+       
+        
+          "/article/14970863549",
+         
+       
+        
+          "/article/14968977690",
+         
+       
+        
+          "/article/14957851016",
+         
+       
+        
+          "/article/14922464812",
+         
+       
+        
+          "/article/14906012630",
+         
+       
+        
+          "/article/14903507538",
+         
+       
+        
+          "/article/14896376367",
+         
+       
+        
+          "/article/14882587810",
+         
+       
+        
+          "/article/14875801742",
+         
+       
+        
+          "/article/14873067700",
+         
+       
+        
+          "/article/14872573275",
+         
+       
+        
+          "/article/14863391315",
+         
+       
+        
+          "/article/14861973259",
+         
+       
+        
+          "/article/14776665877",
+         
+       
+        
+          "/article/14743559444",
+         
+       
+        
+          "/article/14696000759",
+         
+       
+        
+          "/article/14669248561",
+         
+       
+        
+          "/article/14457584631",
+         
+       
+        
+          "/article/14439563950",
+         
+       
+        
+          "/article/14427478333",
+         
+       
+        
+          "/article/14411221175",
+         
+       
+        
+          "/article/14404771043",
+         
+       
+        
+          "/article/14402966023",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+      
+  ];
+
+  function pushRandom() {
+      const randomIndex = Math.floor(Math.random() * postUrls.length);
+      const randomUrl = postUrls[randomIndex];
+      window.open(randomUrl);
+  }
+</script>
+<!-- 目录 -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+      const toc = document.getElementById('toc');
+      const siteInfoNav = document.getElementById('siteInfoNav');
+      const aside1 = document.querySelector('.col-md-3.col-lg-3.hidden-xs.hidden-sm.aside1');
+
+      function updateTocWidth() {
+          const aside1Width = aside1.offsetWidth;
+          const style = window.getComputedStyle(aside1);
+          const paddingLeft = parseInt(style.paddingLeft, 10);
+          const paddingRight = parseInt(style.paddingRight, 10);
+          const actualWidth = aside1Width - paddingLeft - paddingRight;
+          toc.style.width = actualWidth + 'px';
+      }
+
+      // 初始设置 toc 宽度
+      updateTocWidth();
+
+      // 监听页面滚动事件
+      window.addEventListener('scroll', function () {
+          const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+          const siteInfoNavStyle = window.getComputedStyle(siteInfoNav);
+          const marginTop = parseInt(siteInfoNavStyle.marginTop, 10);
+          const tocTop = siteInfoNav.offsetTop + siteInfoNav.offsetHeight;
+
+          if (scrollTop >= tocTop + marginTop*2 ) {
+              toc.classList.add('fixed');
+          } else {
+              toc.classList.remove('fixed');
+          }
+      });
+
+      // 监听窗口 resize 事件，更新 toc 宽度
+      window.addEventListener('resize', function () {
+          updateTocWidth();
+      });
+  });
+</script>
+<script>
+  $(document).ready(function() {
+      $("#toc").toc({
+          noBackToTopLinks: true,
+          title: "",
+          minimumHeaders: 3,
+          headers: "h1, h2, h3, h4, h5, h6",
+          listType: "ul", // values: [ol|ul]
+          showEffect: "fadeIn", // values: [show|slideDown|fadeIn|none]
+          showSpeed: "0", // set to 0 to deactivate effect  | slow
+          classes: {
+              list: "",
+              item: "",
+          },
+          highlightOnScroll: true,
+          highlightOffset: 100,
+      });
+  });
+  // $("#toc").css("display", "block");
+</script>
+<!-- 二维码 -->
+<script type="text/javascript" src="/assets/js/qrcode.js"></script>
+<script>
+  // 生成二维码
+  var qrcode = new QRCode(document.getElementById("qrcode"), {
+      width: 150,
+      height: 150
+  });
+
+  function createQrcode(url) {
+
+      qrcode.makeCode('https://gorpeln.top' + url);
+
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      } else {
+          qrcodeImg.style.display = 'block';
+      }
+  }
+
+  // 隐藏二维码
+  function hiddenQRCode() {
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      }
+  }
+</script>
+<!-- 博客更新时间 左边栏 -->
+<script>
+  var value = document
+      .getElementById("current-date")
+      .getAttribute("data-value");
+  console.log(value); // 输出：hello
+  // 创建一个表示给定日期和时间的 Date 对象
+  var givenDate = new Date(value);
+
+  // 获取当前时间的 Date 对象
+  var currentDate = new Date();
+
+  // 获取前一天的时间
+  var previousDate = new Date(currentDate);
+  previousDate.setDate(currentDate.getDate() - 7);
+
+  // 获取年、月、日
+  var year = currentDate.getFullYear();
+  var month = currentDate.getMonth() + 1; // 月份从 0 开始，需要加 1
+  var day = previousDate.getDate();
+
+  // 比较给定日期和当前日期
+  if (givenDate < previousDate) {
+      // 将日期显示在页面上
+      var dateElement = document.getElementById("current-date");
+      dateElement.textContent = year + "/" + month + "/" + day;
+  }
+</script>
+<!-- rss 添加声音 -->
+<script>
+  $(document).ready(function() {
+      $(".rss-subscribe").click(function(event) {
+          // 阻止事件冒泡，防止点击div时触发a标签的点击事件
+          event.stopPropagation();
+
+          // 播放音频
+          var audio = new Audio("https://img.gorpeln.top/media/cat.mp3");
+          audio.play();
+      });
+  });
+</script>
+<!-- 博客运行时间 左边栏 -->
+<script>
+  const startDateStr = "2015-08-23 09:00:00 +0800";
+
+  // 获取显示元素
+  const runtimeElement = document.getElementById("runtime");
+
+  function updateRuntime() {
+      const now = new Date();
+      const start = new Date(startDateStr);
+
+      if (isNaN(start.getTime())) {
+          runtimeElement.textContent = "Error";
+          return;
+      }
+
+      let fullYears = now.getFullYear() - start.getFullYear();
+
+      // 构造当前年的纪念日时间点
+      const anniversaryThisYear = new Date(start);
+      anniversaryThisYear.setFullYear(now.getFullYear());
+
+      if (now < anniversaryThisYear) {
+          fullYears--; // 如果还没到今年的纪念时间点，则减一年
+      }
+
+      // 构建实际应比较的起始时间
+      const targetAnniversary = new Date(start);
+      targetAnniversary.setFullYear(
+          now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1)
+      );
+
+      // 计算从 targetAnniversary 到 now 的毫秒差，并转成天数
+      const diffMs = now - targetAnniversary;
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      // 更新页面内容
+      runtimeElement.textContent = `${fullYears}年${days}天`;
+  }
+
+  // 初始化一次
+  updateRuntime();
+
+  // 每 24 小时更新一次（可选）
+  setTimeout(() => {
+      updateRuntime();
+      setInterval(updateRuntime, 24 * 60 * 60 * 1000); // 每天更新一次
+  }, getNextMidnight() - new Date());
+
+  // 辅助函数：获取今天午夜的时间戳
+  function getNextMidnight() {
+      const now = new Date();
+      const nextMidnight = new Date(now);
+      nextMidnight.setHours(24, 0, 0, 0);
+      return nextMidnight;
+  }
+</script>
+<!-- 主题切换 -->
+<script src="/assets/js/themeToggle.js"></script>
+<!-- 节假日 左边栏 -->
+<script src="/assets/js/countdown.js"></script>
+
+
+</html>

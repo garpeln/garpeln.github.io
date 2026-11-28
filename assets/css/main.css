@@ -733,6 +733,143 @@ li.article a:hover,li.article a:focus{
 }
 */
 
+/* 日历卡片 */
+.calendarNav {
+    margin-top: 1em;
+    background-color: var(--box-color-light);
+    border-radius: 10px;
+    padding: 8px 10px;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.calendar-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    width: 100%;
+}
+
+#calendar-area-left {
+    width: calc(40% - 5px);
+    position: relative;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#calendar-area-right {
+    width: 60%;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#calendar-date {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+    color: rgb(218, 217, 230);;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+#calendar-week {
+    font-size: 0.8em;
+    color: var(--text-color, #555);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+#calendar-solar,
+#calendar-lunar {
+    color: var(--text-color, #555);
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+#calendar-solar{
+    font-size: 0.7em;
+}
+#calendar-lunar {
+    font-size: 0.7em;
+    color: var(--text-color, #888);
+}
+#calendar-main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#calendar-main a {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 0.82em;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+#calendar-main a.now {
+    background: rgb(218, 217, 230);
+    color: #ffffff;
+}
+
+.calendar-rh,
+.calendar-r0,
+.calendar-r1,
+.calendar-r2,
+.calendar-r3,
+.calendar-r4,
+.calendar-r5 {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.calendar-rh{
+    opacity: 0.3;
+}
+
+.calendar-d0,
+.calendar-d1,
+.calendar-d2,
+.calendar-d3,
+.calendar-d4,
+.calendar-d5,
+.calendar-d6 {
+    width: calc(100% / 7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calendar-rh a {
+    font-weight: 700;
+    color: #858585;
+}
+
+
+
+
+
 
 /* 基础卡片样式 */
 .post-card {
@@ -1950,7 +2087,7 @@ details summary::-webkit-details-marker {
     -moz-border-radius: 10px 10px 0 0;
     -webkit-border-radius: 10px 10px 0 0;
     height: 6.2em;
-    background: rgba(55, 55, 75, 0.96);
+    background: #38354d;
     margin: -1em -1em -4em -1em;
     overflow: hidden;
     clip-path: polygon(0 0, 100% 0, 100% 76%, 0% 100%);
@@ -3883,7 +4020,8 @@ body.dark-mode .categoryNav,
 body.dark-mode .contactNav,
 body.dark-mode .friendlinkNav,
 body.dark-mode .siteInfoNav,
-body.dark-mode .countdownNav{
+body.dark-mode .countdownNav,
+body.dark-mode .calendarNav{
     background-color: var(--box-color-dark);
 }
 
@@ -3951,6 +4089,16 @@ body.dark-mode .active-paginator {
     color: var(--font-title-color-dark);
 }
 
+body.dark-mode #calendar-date,
+body.dark-mode #calendar-main a,
+body.dark-mode #calendar-week,
+body.dark-mode #calendar-solar   {
+    color: var(--font-title-color-dark);
+}
+body.dark-mode #calendar-main a.now{
+    background-color: var(--font-title-color-dark);
+    color: var(--box-color-dark);
+}
 /*
 footer
 */

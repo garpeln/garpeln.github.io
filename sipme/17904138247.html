@@ -1,0 +1,3477 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+    <title>第13章 - 监控过程组 - gorpeln's Blog</title>
+    <meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享,软考,技术,考试,五大过程组,十大管理,49过程" />
+    <meta name="description" content="项目管理知识领域">
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="canonical" href="/sipme/17904138247">
+    <link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="/feed.xml" />
+    <!-- Open Graph -->
+    <meta name="author" content="gorpeln">
+    <meta property="og:title" content="第13章 - 监控过程组 | gorpeln's Blog">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="/sipme/17904138247">
+    <meta property="og:description" content="项目管理知识领域">
+    <meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+    <meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/js/prettify/prettify.css">
+    <link rel="stylesheet" href="/assets/fontawesome-pro/css/all.css">
+    <link rel="stylesheet" href="/assets/css/warning.min.css">
+    <link rel="stylesheet" href="/assets/css/cb-search.css">
+    <link rel="stylesheet" href="/assets/css/waline.css">
+    <link rel="stylesheet" href="/assets/css/deng.css">
+
+    <!-- 站点验证 -->
+    <!-- <meta name="baidu-site-verification" content="codeva-ecAQzAyzAH" /> -->
+    <meta name="google-site-verification" content="NHkkNJPy6eQF4_7HqhTiaf9rttREYHhSZ73TbHQtCSQ" />
+    <meta name="bytedance-verification-code" content="jggixz6LOxpGdFP9NnX2" />
+    <meta name="shenma-site-verification" content="53874434c2c9ca0abf46059648dd5bc8_1768723034">
+
+    <!-- 分析追踪 -->
+    <script async src="https://umami.202090.xyz/4080547E-5575-D430-4F85-93518B7BFD1A" data-website-id="f8a549ac-991b-4c33-a0e3-509dc7fe1c2b"></script>
+    
+</head>
+<body>
+    <div id="percentageCounter" class="percentageCounter"></div>
+
+    <script>
+          (function () {
+            var darkMode = localStorage.getItem("darkMode");
+            if (darkMode === "enabled") {
+              document.body.classList.add("dark-mode");
+            }
+          })();
+    </script>
+
+    <div class="content">
+      <div class="container">
+        <div class="row">
+          <!-- 左侧栏 -->
+          <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+            <!-- 个人信息 -->
+            <div class="profile box-shadow center">
+              <div class="overlay"></div>
+              <div class="center gavatar">
+                <a href="/" class="profile_gavatar">
+                  <img class="circle" src="/assets/img/logo.png" />
+                  <div class="light-sweep"></div>
+                </a>
+              </div>
+              <div class="nickname">风未止</div>
+              <div class="center profile_desc">趁年轻，做自己想做的！</div>
+              <div class="center profile_subdesc">
+                There is no best, only better!
+                <br />
+              </div>
+              <div class="site-state">
+                <div class="site-state-item site-state-posts">
+                  <a href="/archives" target="_blank">
+                    <span class="site-state-item-count">272</span>
+                    <span class="site-state-item-name">归档</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories" target="_blank">
+                    <span class="site-state-item-count">10</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags" target="_blank">
+                    <span class="site-state-item-count">723</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              </div>
+              <div class="rss-subscribe">
+                <a target="_blank" href="/feed.xml">
+                    <i class="fas fa-rss" style="padding-right: 5px"></i>RSS
+                </a>
+              </div>
+            </div>
+            <!-- 博客公告 -->
+            <div class="siteNav" style="display: none">
+              <div class="noticeTitle">
+                <i class="fas fa-bullhorn fa-shake"></i> 公告
+              </div>
+              <div class="noticeDetail">
+                欢迎访问 gorpeln's Blog ，如有任何问题可以随时联系我！
+              </div>
+            </div>
+            <!-- 博客导航 -->
+            <div class="siteNav">
+              <div class="navTitle">博客导航</div>
+              <ul>
+                <li onclick="pushNew('/')">
+                  <a><i class="fas fa-home fa-fw"></i>首页</a>
+                </li>
+                <li onclick="pushNew('/nav')">
+                  <a><i class="fas fa-globe-asia fa-fw"></i>导航</a>
+                </li>
+                <li onclick="pushNew('/works')">
+                  <a><i class="fab fa-git-square fa-fw"></i>项目</a>
+                  <span class="articleCount">4 </span>
+                </li>
+                
+                <li onclick="pushNew('/links')">
+                  <a><i class="fas fa-comment-dots fa-fw"></i>友链</a>
+                  <span class="articleCount">28 </span>
+                </li>
+                <li onclick="pushNew('/about')">
+                  <a><i class="fas fa-user fa-fw"></i>关于</a>
+                </li>
+                <li onclick="pushNew('/resume')">
+                  <a><i class="fas fa-envelope-open-text fa-fw"></i>简历</a>
+                  <span class="articleCount">※</span>
+                </li>
+                <li onclick="pushRandom()">
+                  <a><i class="fas fa-random fa-fw"></i>随机</a>
+                </li>
+                <li id="cb-search-btn">
+                  <a class="search-btn"><i class="fas fa-search fa-fw"></i>搜索</a>
+                  <span class="search-tip">双击 control </span>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章分类 -->
+            <div class="categoryNav">
+              <div class="categoryNavTitle">文章分类</div>
+              <div>
+                <ul>
+                  
+                                    
+                  <li onclick="pushNew('/categories#开发笔记')" class="categoryList">
+                    <a name="开发笔记" class="default-categoryNav-name">开发笔记</a>
+                    <a name="开发笔记" class="articleCount">73</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#产品设计')" class="categoryList">
+                    <a name="产品设计" class="default-categoryNav-name">产品设计</a>
+                    <a name="产品设计" class="articleCount">16</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#程序人生')" class="categoryList">
+                    <a name="程序人生" class="default-categoryNav-name">程序人生</a>
+                    <a name="程序人生" class="articleCount">21</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#个人博客')" class="categoryList">
+                    <a name="个人博客" class="default-categoryNav-name">个人博客</a>
+                    <a name="个人博客" class="articleCount">37</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#工具教程')" class="categoryList">
+                    <a name="工具教程" class="default-categoryNav-name">工具教程</a>
+                    <a name="工具教程" class="articleCount">29</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#生活随笔')" class="categoryList">
+                    <a name="生活随笔" class="default-categoryNav-name">生活随笔</a>
+                    <a name="生活随笔" class="articleCount">5</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#学习备考')" class="categoryList">
+                    <a name="学习备考" class="default-categoryNav-name">学习备考</a>
+                    <a name="学习备考" class="articleCount">25</a>
+                  </li>
+                  
+                                    
+                  <li onclick="pushNew('/categories#未分类')" class="categoryList">
+                    <a name="未分类" class="default-categoryNav-name">未分类</a>
+                    <a name="未分类" class="articleCount">4</a>
+                  </li>
+                  
+                </ul>
+              </div>
+            </div>
+            <!-- 个人档案 -->
+            <div class="contactNav">
+              <div class="contactNavTitle">个人档案</div>
+              <div class="contact-container">
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/qqLogo.png" />
+                  <span class="contact-name">contact via email</span>
+                </a>
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/gmailLogo.png" />
+                  <span class="contact-name">help@gor*eln.top</span>
+                </a>
+                <a class="contact-item" href="https://gorpeln.blog.csdn.net" target="_blank">
+                  <img src="/assets/img/csdnLogo.png" />
+                  <span class="contact-name">gorpeln.blog.csdn.net</span>
+                </a>
+                <a class="contact-item" href="/about" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="contact-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 友情链接 -->
+            <div class="friendlinkNav" id="friendlinkNav">
+              <div class="friendlinkNavTitle">友情链接</div>
+              <div class="friend-container">
+                
+                    
+                        <a class="friend-item" href="https://www.foreverblog.cn/blog/577.html" target="_blank">
+                          <img src="https://www.foreverblog.cn/favicon.ico" />
+                          <span class="friend-name">十年之约</span>
+                        </a>
+                    
+                
+                    
+                        <a class="friend-item" href="https://www.travellings.cn/go.html" target="_blank">
+                          <img src="https://list.travellings.cn/favicon.ico" />
+                          <span class="friend-name">开往-友链接力</span>
+                        </a>
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                <a class="friend-item" href="/links" target="_blank">
+                  <img src="/assets/img/list_more.png" />
+                  <span class="friend-name">更多...</span>
+                </a>
+              </div>
+            </div>
+            <!-- 日历 -->
+            <div class="calendarNav" id="card-calendar">
+              <div class="calendar-inner">
+                <div id="calendar-area-left">
+                  <div id="calendar-week">-</div>
+                  <div id="calendar-date">-</div>
+                  <div id="calendar-solar">-</div>
+                  <div id="calendar-lunar">-</div>
+                </div>
+
+                <div id="calendar-area-right">
+                  <div id="calendar-main"></div>
+                </div>
+              </div>
+            </div>
+            <!-- 节日提醒 -->
+            <div class="countdownNav" id="countdownNav">
+              <div class="card-widget card-countdown">
+                <div class="item-content">
+                  <div class="cd-count-left">
+                    <span class="cd-text">距离</span>
+                    <span class="cd-name" id="eventName">节日</span>
+                    <span class="cd-time" id="daysUntil">00</span>
+                    <span class="cd-date" id="eventDate">
+                      
+                      1970-01-01
+                    </span>
+                  </div>
+                  <div id="countRight" class="cd-count-right">
+                    <div id="countRight" class="cd-count-right">
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">今日</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本周</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本月</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                      <div class="cd-count-item">
+                        <div class="cd-item-name">本年</div>
+                        <div class="cd-item-progress"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 网站资讯 -->
+            <div class="siteInfoNav" id="siteInfoNav">
+              <div class="navTitle">网站资讯</div>
+              <ul>
+                <li>
+                  <p>文章数目</p>
+                  <p>272</p>
+                </li>
+                <li>
+                  <p>本站总字数</p>
+                  <p>139.8k</p>
+                </li>
+                <li>
+                  <p>已运行时间</p>
+                  <p id="runtime">加载中...</p>
+                </li>
+                <li>
+                  <p>最近更新时间</p>
+                  <p id="current-date" data-value="2026-11-28 16:13:09 +0800">
+                    2026/11/28
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <!-- 文章目录 -->
+            <div id="toc" class="customCatalog"></div>
+          </div>
+          <!-- 页面详情 -->
+          <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 box-shadow aside2" onclick="hiddenQRCode()">
+            <div class="page-content" id="pjax"><div class="post">
+    <header class="post-header">
+        <h1 class="post-title">第13章 - 监控过程组</h1>
+        <div class="info">
+            时间：
+            <text style="padding-top: 0;margin-right:2em;">2026-09-26</text>
+            分类：
+            <a class="item-date tags-a" href="/categories.html#学习备考" target="_blank">
+                学习备考
+            </a>
+            <text style="margin-right:2em;"></text>
+            标签：
+            
+            <span class="index-post-tag">
+                
+                
+                <a class="pjaxlink" href="/tags#软考" target="_blank">软考</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#技术" target="_blank">技术</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#考试" target="_blank">考试</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#五大过程组" target="_blank">五大过程组</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#十大管理" target="_blank">十大管理</a>
+                /
+                
+                
+                <a class="pjaxlink" href="/tags#49过程" target="_blank">49过程</a>
+                
+                
+            </span>
+            
+        </div>
+    </header>
+    <article class="post-content">
+        <h3 id="项目管理知识领域">项目管理知识领域</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>知识领域</th>
+      <th>启动过程组</th>
+      <th>规划过程组</th>
+      <th>执行过程组</th>
+      <th>监控过程组</th>
+      <th>收尾过程组</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>项目整合管理</td>
+      <td>1.制定项目章程</td>
+      <td>2.制订项目管理计划</td>
+      <td>3.指导与管理项目工作<br />4.管理项目知识</td>
+      <td>5.监控项目工作<br />6.实施整体变更控制</td>
+      <td>7.结束项目或阶段</td>
+    </tr>
+    <tr>
+      <td>项目范围管理</td>
+      <td> </td>
+      <td>1.规划范围管理<br />2.收集需求<br />3.定义范围<br />4.创建WBS</td>
+      <td> </td>
+      <td>5.确认范围<br />6.控制范围</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>项目进度管理</td>
+      <td> </td>
+      <td>1.规划进度管理<br />2.定义活动<br />3.排列活动顺序<br />4.估算活动持续时间<br />5.制定进度计划</td>
+      <td> </td>
+      <td>6.控制进度</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>项目成本管理</td>
+      <td> </td>
+      <td>1.规划成本管理<br />2.估算成本<br />3.制定预算</td>
+      <td> </td>
+      <td>4.控制成本</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>项目质量管理</td>
+      <td> </td>
+      <td>1.规划质量管理</td>
+      <td>2.管理质量</td>
+      <td>3.控制质量</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>项目资源管理</td>
+      <td> </td>
+      <td>1.规划资源管理<br />2.估算活动资源</td>
+      <td>3.获取资源<br />4.建设团队<br />5.管理团队</td>
+      <td>6.控制资源</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>项目沟通管理</td>
+      <td> </td>
+      <td>1.规划沟通管理</td>
+      <td>2.管理沟通</td>
+      <td>3.监督沟通</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>项目风险管理</td>
+      <td> </td>
+      <td>1.规划风险管理<br />2.识别风险<br />3.实施定性风险管理<br />4.实施定量风险管理<br />5.规划风险应对</td>
+      <td>6.实施风险应对</td>
+      <td>7.监督风险</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>项目采购管理</td>
+      <td> </td>
+      <td>1.规划采购管理</td>
+      <td>2.实施采购</td>
+      <td>3.控制采购</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>项目干系人管理</td>
+      <td>1.识别干系人</td>
+      <td>2.规划干系人参与</td>
+      <td>3.管理干系人参与</td>
+      <td>4.监督干系人参与</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="监控过程组">监控过程组</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>过程组</th>
+      <th>目的</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>监控过程组</td>
+      <td>定期监督和计量项目绩效以及时<code class="language-plaintext highlighter-rouge">发现实际情况与项目管理计划之间的偏差</code>，对预知可能出现的问题制定预防措施，以及控制变更。监控过程组不仅监视和控制某一过程组正在进行的工作，而且还监视和控制整个项目的成果。</td>
+      <td>持续的监督使项目团队和其他干系人得以洞察项目的健康状况，并识别需要格外注意的方面。</td>
+    </tr>
+    <tr>
+      <td>包括12个过程</td>
+      <td>监控过程组包含：项目范围管理中的”确认范围”和”控制范围”；项目进度管理中的”控制进度”；项目成本管理中的”控制成本”；项目质量管理中的”控制质量”；项目资源管理中的”控制资源”；项目沟通管理中的”监督沟通”；项目风险管理中的”监督风险”；项目采购管理中的”控制采购”；项目干系人管理中的”监督干系人参与”；项目整合管理中的”监控项目工作”、”实施整体变更控制”。</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong><code class="language-plaintext highlighter-rouge">监督</code></strong>是<code class="language-plaintext highlighter-rouge">收集项目绩效数据</code>，<code class="language-plaintext highlighter-rouge">计算绩效指标</code>，并<code class="language-plaintext highlighter-rouge">报告和发布绩效信息</code>。<br />
+<strong><code class="language-plaintext highlighter-rouge">控制</code></strong>是<code class="language-plaintext highlighter-rouge">比较实际绩效与计划绩效，分析偏差</code>，<code class="language-plaintext highlighter-rouge">评估趋势以改进过程</code>，<code class="language-plaintext highlighter-rouge">评价可选方案</code>，并<code class="language-plaintext highlighter-rouge">建议必要的纠正措施</code>。</p>
+
+<p>监控过程组需要开展以下11类工作</p>
+<ul>
+  <li>(1)把执行情况和计划进行比较，分析项目绩效(包括范围绩效、进度绩效、成本绩效和质量绩效)，识别和量化绩效的偏差。</li>
+  <li>(2)分析偏差的程度和原因，并预测未来绩效。</li>
+  <li>(3) 基于分析和预测结果(如果超出了控制临界值)，提出变更请求，包括纠正措施、缺陷补救措施建议、计划修改建议和预防措施建议。</li>
+  <li>(4)根据变更管理计划的规定，对变更请求进行综合评审，做出批准、否决或搁置等决定。</li>
+  <li>(5)除了为实现项目的既定目标而管理项目变更，还要从确保项目继续符合商业需要的高度来管理项目变更，提出修改项目目标的变更请求，并报变更控制委员会审批。</li>
+  <li>(6)及时查看和处理随同项目执行而记录的问题日志中的各种问题，最小化这些问题对项目的不利影响。</li>
+  <li>(7)及时检查已完成的可交付成果的质量，并及时验收质量合格的可交付成果，确保项目可交付成果能够满足项目要求，实现组织变革和创造商业价值。</li>
+  <li>(8)监控团队成员和干系人对项目的参与情况，确保有利于项目成功。</li>
+  <li>(9)监控项目采购活动，确保采购工作有利于项目目标的实现。</li>
+  <li>(10)既要监控单个项目风险，又要监控整体项目风险，还要监控风险管理工作的有效性，以便降低对项目目标的威胁，提高实现项目目标的机会。</li>
+  <li>(11)不断总结经验教训，以便持续改进。</li>
+</ul>
+
+<h3 id="131-控制质量">13.1 控制质量</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目质量管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3.控制质量</td>
+      <td>为了评估绩效，确保项目输出完整、正确，并满足客户期望，而监督和记录质量管理活动执行结果的过程</td>
+      <td>用可靠的数据来证明项目已经达到发起人或客户的验收标准【整个项目期间开展】</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>在<code class="language-plaintext highlighter-rouge">敏捷或适应型</code>项目中，控制质量活动可能由<code class="language-plaintext highlighter-rouge">所有团队成员</code>在<code class="language-plaintext highlighter-rouge">整个项目生命周期</code>中执行； <br />
+在<code class="language-plaintext highlighter-rouge">瀑布或预测型</code>项目中，控制质量活动由<code class="language-plaintext highlighter-rouge">特定团队成员</code>在<code class="language-plaintext highlighter-rouge">特定时间点或者项目或阶段快结束时</code>执行。</p>
+
+<h4 id="1310控制质量的ito">13.1.0控制质量的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・质量管理计划<br />2.项目文件<br /> ・经验教训登记册<br /> ・质量测量指标<br /> ・测试与评估文件<br />3.批准的变更请求<br />4.可交付成果<br />5.工作绩效数据<br />6.事业环境因素<br />7.组织过程资产</td>
+      <td>1.数据收集<br /> ・核对单<br /> ・核查表<br /> ・统计抽样<br /> ・问卷调查<br />2.数据分析<br /> ・绩效审查<br /> ・根本原因分析<br />3.检查<br />4.测试/产品评估<br />5.数据表现<br /> ・因果图<br /> ・控制图<br /> ・直方图<br /> ・散点图<br />6.会议</td>
+      <td>1.质量控制测量结果<br />2.核实的可交付成果<br />3.工作绩效信息<br />4.变更请求<br />5.项目管理计划更新<br />6.项目文件更新<br /> ・经验教训登记册<br /> ・测试与评估文件</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="1311主要输入">13.1.1主要输入</h4>
+
+<ol>
+  <li>
+    <p><strong>项目管理计划</strong>
+可用于控制质量的项目管理计划组件是质量管理计划，质量管理计划定义了如何在项目中开展质量控制。</p>
+  </li>
+  <li><strong>项目文件</strong>
+    <ul>
+      <li>经验教训登记册：在项目早期的经验教训可以运用到后期阶段，以改进质量控制。</li>
+      <li>质量测量指标：专用于描述项目或产品属性，以及控制质量过程将如何验证符合程度。</li>
+      <li>测试与评估文件：用于评估质量目标的实现程度。</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>批准的变更请求</strong>
+完成局部变更时，如果步骤不完整或不正确，可能会导致不一致和延迟。批准的变更请求的实施须核实，并需要确认完整性、正确性以及是否重新测试。</p>
+  </li>
+  <li>
+    <p><strong>可交付成果</strong>
+在某一过程、阶段或项目完成时，必须产出的任何独特并可核实的产品、成果或服务能力。作为指导与管理项目工作过程的输出的可交付成果将得到检查，并与项目范围说明书定义的验收标准作比较。</p>
+  </li>
+  <li><strong><code class="language-plaintext highlighter-rouge">工作绩效数据</code></strong>
+工作绩效数据包括产品状态数据，例如观察结果、质量测量指标、技术绩效测量数据，以及关于进度绩效和成本绩效的项目质量信息。</li>
+</ol>
+
+<h4 id="1312主要工具与技术">13.1.2主要工具与技术</h4>
+
+<ol>
+  <li><strong>数据收集</strong>
+    <ul>
+      <li><strong><code class="language-plaintext highlighter-rouge">核对单</code></strong>：有助于以结构化的方式管理控制质量活动。
+        <ul>
+          <li><img src="https://img.gorpeln.top/rk/sipm/sipm_13_001.png" alt="核对单" /></li>
+        </ul>
+      </li>
+      <li><strong><code class="language-plaintext highlighter-rouge">核查表</code></strong>：计数表，用于合理排列各种事项，以便有效地收集关于潜在质量问题的有用数据。在开展检查以识别缺陷时，用核查表收集属性数据就特别方便。
+        <ul>
+          <li><img src="https://img.gorpeln.top/rk/sipm/sipm_13_002.png" alt="核查表" /></li>
+        </ul>
+      </li>
+      <li><strong><code class="language-plaintext highlighter-rouge">统计抽样</code></strong>：从目标总体中选取部分样本用于检查。抽样的频率和规模应在规划质量管理过程中确定。</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">问卷调查</code></strong>：可用于在部署产品或服务之后收集关于客户满意度的数据。</li>
+    </ul>
+  </li>
+  <li><strong>数据分析</strong>
+    <ul>
+      <li><strong><code class="language-plaintext highlighter-rouge">绩效审查</code></strong>：针对实际结果，测量、比较和分析规划质量管理过程中定义的质量测量指标。</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">根本原因分析</code></strong>：用于识别缺陷成因。</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>检查</strong>：是指检验工作产品，以确定是否符合书面标准。检查可在任何层面上进行。可以检查单个活动的成果，也可以检查项目的最终产品。检查也可称为审查、同行审查、审计或巡检等，检查也可用于确认缺陷补救。</p>
+  </li>
+  <li>
+    <p><strong>测试/产品评估</strong>
+ 测试是一种有组织的、结构化的调查，旨在根据项目需求提供有关被测产品或服务质量的客观信息。测试的目的是找出产品或服务中存在的错误、缺陷、漏洞或其他不合规问题。用于评估各项需求的测试的类型、数量和程度是项目质量计划的一部分。具体取决于项目的性质、时间、预算或其他制约因素。</p>
+
+    <p>测试可以贯穿于整个项目。可以在项目的不同组成部分完成时进行，也可以在项目结束(即交付最终可交付成果)时进行。早期测试有助于识别不合规问题，帮助减少修补不合规组件的成本。</p>
+
+    <p>软件测试可能包括单元测试、集成测试、黑盒测试、白盒测试、接口测试、回归测试、α测试等；<br />
+ 硬件开发中，测试可能包括环境应力筛选、老化测试、系统测试等。</p>
+  </li>
+  <li><strong>数据表现</strong>
+    <ul>
+      <li><strong><code class="language-plaintext highlighter-rouge">因果图</code></strong>：用于识别质量缺陷和错误可能造成的结果。</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">控制图</code></strong>：用于确定一个过程是否稳定，或者是否具有可预测的绩效。规格上限和下限是根据要求制定的，反映了可允许的最大值和最小值。项目经理和干系人可基于计算出的控制界限，识别须采取纠正措施的检查点，以预防不在控制界限内的绩效。控制图可用于监测各种类型的输出变量。虽然控制图最常用来跟踪批量生产中的重复性活动，但也可用来监测成本与进度偏差、产量、范围变更频率或其他管理工作成果，以便帮助确定项目管理过程是否受控。
+        <ul>
+          <li><img src="https://img.gorpeln.top/rk/sipm/sipm_13_003.png" alt="控制图" /></li>
+        </ul>
+      </li>
+      <li><strong><code class="language-plaintext highlighter-rouge">直方图</code></strong>：可按来源或组成部分展示缺陷数量。</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">散点图</code></strong>：可在一支轴上展示计划的绩效，在另一支轴上展示实际绩效。</li>
+    </ul>
+  </li>
+  <li><strong>会议</strong></li>
+</ol>
+
+<h4 id="1313主要输出">13.1.3主要输出</h4>
+
+<ol>
+  <li>
+    <p><strong>质量控制测量结果</strong>：是对质量控制活动结果的书面记录，应以质量管理计划所确定的格式加以记录。</p>
+  </li>
+  <li><strong><code class="language-plaintext highlighter-rouge">核实的可交付成果</code></strong>：开展控制质量过程的结果是核实的可交付成果，后者又是确认范围过程的一项输入，以便正式验收。
+    <ul>
+      <li><img src="https://img.gorpeln.top/rk/sipm/sipm_13_004.png" alt="可交付成果" /></li>
+    </ul>
+  </li>
+  <li>
+    <p><strong><code class="language-plaintext highlighter-rouge">工作绩效信息</code></strong></p>
+  </li>
+  <li><strong><code class="language-plaintext highlighter-rouge">变更请求</code></strong></li>
+</ol>
+
+<h3 id="132-确认范围">13.2 确认范围</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目范围管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5.确认范围</td>
+      <td>正式验收已完成的项目可交付成果的过程</td>
+      <td>①使验收过程具有客观性；②通过确认每个可交付成果来提高最终产品、服务或成果获得验收的可能性 【整个项目期间定期开展】</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>确认范围的关键内容</strong></p>
+<ol>
+  <li><strong>确认范围的步骤</strong>：<code class="language-plaintext highlighter-rouge">确认范围应该贯穿项目的始终</code>。确认范围过程与控制质量过程的不同之处在于，<code class="language-plaintext highlighter-rouge">前者关注可交付成果的验收</code>，而<code class="language-plaintext highlighter-rouge">后者关注可交付成果的正确性及是否满足质量要求</code>。<code class="language-plaintext highlighter-rouge">控制质量过程通常先于确认范围过程，但二者也可同时进行</code>。确认范围的一般步骤如下：
+    <ul>
+      <li>①确定需要进行范围确认的<code class="language-plaintext highlighter-rouge">时间</code>；</li>
+      <li>②识别范围确认需要哪些<code class="language-plaintext highlighter-rouge">投入</code>；</li>
+      <li>③确定范围正式<code class="language-plaintext highlighter-rouge">被接受的标准和要素</code>；</li>
+      <li>④确定范围确认<code class="language-plaintext highlighter-rouge">会议的组织步骤</code>；</li>
+      <li>⑤组织范围确认<code class="language-plaintext highlighter-rouge">会议</code>。</li>
+    </ul>
+  </li>
+  <li><strong>确认范围时需要检查的问题</strong>：项目干系人进行范围确认时，一般需要检查以下6个方面的问题：
+    <ul>
+      <li>(1)可交付成果<code class="language-plaintext highlighter-rouge">是否是确定的、可确认的</code>。</li>
+      <li>(2)每个可交付成果<code class="language-plaintext highlighter-rouge">是否有明确的里程碑</code>，里程碑是否有明确的、可辨别的事件，例如，客户的书面认可等。</li>
+      <li>(3)<code class="language-plaintext highlighter-rouge">是否有明确的质量标准</code>。</li>
+      <li>(4)<code class="language-plaintext highlighter-rouge">审核和承诺是否有清晰的表达</code>。</li>
+      <li>(5)项目范围<code class="language-plaintext highlighter-rouge">是否覆盖了需要完成的产品或服务的所有活动</code>，有没有遗漏或错误。</li>
+      <li>(6)项目范围的<code class="language-plaintext highlighter-rouge">风险是否太高</code>：管理层是否能够降低风险发生时对项目的影响。</li>
+    </ul>
+  </li>
+  <li><strong>干系人关注点的不同</strong>
+    <ul>
+      <li><strong>管理层关注<code class="language-plaintext highlighter-rouge">项目范围</code></strong>：是指范围对项目的进度、资金和资源的影响，这些因素是否超过了组织承受范围，<code class="language-plaintext highlighter-rouge">是否在投入产出上具有合理性</code>。</li>
+      <li><strong>客户关注<code class="language-plaintext highlighter-rouge">产品范围</code></strong>：关心项目的<code class="language-plaintext highlighter-rouge">可交付成果是否足够完成产品或服务</code>；在项目中，客户往往有在当前版本中加入所有功能和特征的意愿，这对于项目来说是一种潜在的风险，会给组织和客户带来危害和损失。</li>
+      <li><strong>项目管理人员主要关注<code class="language-plaintext highlighter-rouge">项目制约因素</code></strong>：关心项目可交付成果是否足够和必须完成，时间、资金和资源是否足够，主要的潜在风险和预备解决的方法。</li>
+      <li><strong>项目团队人员主要关注<code class="language-plaintext highlighter-rouge">项目范围中自己参与的元素和负责的元素</code></strong>：通过定义范围中的时间检查自己的工作时间是否足够，自己在项目范围中是否有多项工作。</li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="1320确认范围的ito">13.2.0确认范围的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・范围管理计划<br /> ・需求管理计划<br /> ・范围基准<br />2.项目文件<br /> ・需求文件<br /> ・需求跟踪矩阵<br /> ・质量报告<br /> ・经验教训登记册<br />3.核实的可交付成果<br />4.工作绩效数据</td>
+      <td>1.检查<br />2.决策</td>
+      <td>1.验收的可交付成果<br />2.工作绩效信息<br />3.变更请求<br />4.项目文件更新<br /> ・经验教训登记册</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="1321主要输入">13.2.1主要输入</h4>
+
+<ol>
+  <li>
+    <p><strong>项目管理计划</strong>
+确认范围过程使用的项目管理计划组件主要包括：范围管理计划、需求管理计划和范围基准等。</p>
+  </li>
+  <li><strong>项目文件</strong>
+    <ul>
+      <li>需求文件：将需求与实际结果比较，以决定是否有必要进行变更，采取纠正措施或预防措施。</li>
+      <li>需求跟踪矩阵：含有与需求相关的信息，包括如何确认需求。</li>
+      <li>质量报告：该报告内容可包括由团队管理或需上报的全部质量保证事项、改进建议，以及在控制质量过程中发现的情况的概述。在验收产品之前，需要查看所有这些内容。</li>
+      <li>经验教训登记册：在项目期获得的经验教训可以运用到后期阶段，以提高验收可交付成果的效率与效果。</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>核实的可交付成果</strong>
+核实的可交付成果是指已经完成，并被控制质量过程检查为正确的可交付成果。</p>
+  </li>
+  <li><strong>工作绩效数据</strong>
+工作绩效数据可能包括符合需求的程度、不一致的数量、不一致的严重性或在某时间段内开展确认的次数。</li>
+</ol>
+
+<h4 id="1322主要输出">13.2.2主要输出</h4>
+
+<ol>
+  <li>
+    <p><strong><code class="language-plaintext highlighter-rouge">验收的可交付成果</code></strong>
+符合验收标准的可交付成果应该由客户或发起人正式签字批准。应该从客户或发起人那里获得正式文件，证明干系人对项目可交付成果的正式验收。</p>
+  </li>
+  <li>
+    <p><strong>工作绩效信息</strong>
+工作绩效信息包括项目进展信息，例如，哪些可交付成果已经被验收，哪些未通过验收以及原因。这些信息应该被记录下来并传递给干系人。</p>
+  </li>
+</ol>
+
+<blockquote>
+  <p>可交付成果的变化过程：<br />
+指导与管理项目工作 → 可交付成果 → 控制质量 → 核实的可交付成果 → 确认范围 → 验收的可交付成果 → 结束项目或阶段 → 最终的产品服务或成果。</p>
+</blockquote>
+
+<h3 id="133-控制范围">13.3 控制范围</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目范围管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>6.控制范围</td>
+      <td>监督项目和产品的范围状态，管理范围基准变更的过程</td>
+      <td>在整个项目期间保持对范围基准的维护</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>确保所有变更请求、推荐的纠正措施或预防措施都通过实施整体变更控制过程进行处理。在变更实际发生时，也需要采用控制范围过程来管理这些变更。控制范围过程应该与其他项目管理知识领域的控制过程协调开展。未经控制的产品或项目范围的扩大(未对时间、成本和资源做相应调整)被称为<strong><code class="language-plaintext highlighter-rouge">范围蔓延</code></strong>。</p>
+
+<h4 id="1330控制范围的ito">13.3.0控制范围的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・范围管理计划<br /> ・需求管理计划<br /> ・变更管理计划<br /> ・配置管理计划<br /> ・范围基准<br /> ・绩效测量基准<br />2.项目文件<br /> ・经验教训登记册<br /> ・需求文件<br /> ・需求跟踪矩阵<br />3.工作绩效数据<br />4.事业环境因素<br />5.组织过程资产</td>
+      <td>1.数据分析<br /> ・偏差分析<br /> ・趋势分析</td>
+      <td>1.工作绩效信息<br />2.变更请求<br />3.项目管理计划更新<br />4.项目文件更新</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="1331主要输入">13.3.1主要输入</h4>
+
+<ol>
+  <li>
+    <p><strong>项目管理计划</strong>
+控制范围过程使用的项目管理计划组件主要包括：范围管理计划、需求管理计划、变更管理计划、配置管理计划、范围基准和绩效测量基准等。</p>
+  </li>
+  <li>
+    <p><strong>项目文件</strong>
+可作为控制范围过程输入的项目文件主要包括：经验教训登记册、需求文件和需求跟踪矩阵等。</p>
+  </li>
+  <li>
+    <p><strong>工作绩效数据</strong>
+工作绩效数据可能包括收到的变更请求的数量，接受的变更请求的数量或者核实、确认和完成的可交付成果的数量。</p>
+  </li>
+</ol>
+
+<h4 id="1332主要输出">13.3.2主要输出</h4>
+
+<ol>
+  <li><strong>工作绩效信息</strong>
+控制范围过程产生的工作绩效信息是有关项目和产品范围实施情况(对照范围基准)的、相互关联且与各种背景相结合的信息，包括收到的变更的分类、识别的范围偏差和原因、偏差对进度和成本的影响，以及对将来范围绩效的预测。</li>
+</ol>
+
+<h3 id="134-控制进度">13.4 控制进度</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目进度管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>6.控制进度</td>
+      <td>监督项目状态，以更新项目进度和管理进度基准变更的过程</td>
+      <td>维护进度基准</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>控制进度作为实施整体变更控制过程的一部分，关注内容包括：</p>
+<ul>
+  <li>①判断项目进度的当前<code class="language-plaintext highlighter-rouge">状态</code>；</li>
+  <li>②对引起进度变更的因素施加影响；</li>
+  <li>③重新考虑必要的<code class="language-plaintext highlighter-rouge">进度储备</code>；</li>
+  <li>④判断项目进度<code class="language-plaintext highlighter-rouge">是否已经发生变更</code>；</li>
+  <li>⑤在变更实际发生时对其进行<code class="language-plaintext highlighter-rouge">管理</code>。</li>
+</ul>
+
+<p>如果采用敏捷方法，控制进度要关注如下内容：</p>
+<ul>
+  <li>通过比较上一个时间周期中已交付并验收的工作总量与已完成的工作估算值，来判断项目进度的当前状态；</li>
+  <li>实施回顾性审查(定期审查，记录经验教训)，以便纠正与改进过程；</li>
+  <li>剩余工作计划(未完项)重新进行优先级排序；</li>
+  <li>确定每次迭代时间(约定的工作周期持续时间，通常是两周或一个月)内可交付成果的生成、核实和验收的速度；</li>
+  <li>确定项目进度已经发生变更；</li>
+  <li>在变更实际发生时对其进行管理。</li>
+</ul>
+
+<p>将工作外包时，定期向承包商和供应商了解里程碑的状态更新是确保工作按商定进度进行的一种途径，有助于确保进度受控。同时，应执行进度状态评审和巡检，确保承包商报告准确且完整。</p>
+
+<h4 id="1340控制进度的ito">13.4.0控制进度的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・进度管理计划<br /> ・进度基准<br /> ・范围基准<br /> ・绩效测量基准<br />2.项目文件<br /> ・经验教训登记册<br /> ・项目日历<br /> ・项目进度计划<br /> ・资源日历<br /> ・进度数据<br />3.工作绩效数据<br />4.事业环境因素<br />5.组织过程资产</td>
+      <td>1.数据分析<br /> ・挣值分析<br /> ・迭代燃尽图<br /> ・绩效审查<br /> ・趋势分析<br /> ・偏差分析<br /> ・假设情景分析<br />2.关键路径法<br />3.资源优化<br />4.提前量和滞后量<br />5.进度压缩<br />6.项目管理信息系统</td>
+      <td>1.工作绩效信息<br />2.进度预测<br />3.变更请求<br />4.项目管理计划更新<br />5.项目文件更新</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="1341主要输入">13.4.1主要输入</h4>
+
+<ol>
+  <li>
+    <p><strong>项目管理计划</strong>
+控制进度过程使用的项目管理计划组件主要包括：进度管理计划、进度基准、范围基准和绩效测量基准等。</p>
+  </li>
+  <li>
+    <p><strong>项目文件</strong>
+可作为控制进度过程输入的项目文件主要包括：经验教训登记册、项目日历、项目进度计划、资源日历和进度数据等。</p>
+  </li>
+  <li>
+    <p><strong>工作绩效数据</strong>
+工作绩效数据包含关于项目状态的数据，例如哪些活动已经开始，它们的进展如何(如实际持续时间、剩余持续时间和实际完成百分比)，哪些活动已经完成。</p>
+  </li>
+</ol>
+
+<h4 id="1342主要工具与技术">13.4.2主要工具与技术</h4>
+
+<ol>
+  <li><strong>数据分析</strong>
+    <ul>
+      <li><strong><code class="language-plaintext highlighter-rouge">挣值分析</code></strong>：进度绩效测量指标(如进度偏差(SV)和进度绩效指数(SPI))用于评价偏离初始进度基准的程度。</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">迭代燃尽图</code></strong>：用于追踪迭代未完项中尚待完成的工作。它分析与理想燃尽图的偏差。可使用预测趋势线来预测迭代结束时可能出现的偏差，以及在迭代期间应采取的合理行动。燃尽图中先用对角线表示理想的燃尽情况，再每天画出实际剩余工作，最后基于剩余工作计算出趋势线以预测完成情况。
+        <ul>
+          <li><img src="https://img.gorpeln.top/rk/sipm/sipm_13_005.png" alt="迭代燃尽图" /></li>
+        </ul>
+      </li>
+      <li><strong><code class="language-plaintext highlighter-rouge">绩效审查</code></strong>：根据进度基准测量、对比和分析进度绩效，如实际开始和完成日期、已完成百分比以及当前工作的剩余持续时间。</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">趋势分析</code></strong>：检查项目绩效随时间的变化情况，以确定绩效是在改善还是在恶化。</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">偏差分析</code></strong>：关注实际开始和完成日期与计划的偏离，实际持续时间与计划的差异，以及浮动时间的偏差。</li>
+      <li><strong><code class="language-plaintext highlighter-rouge">假设情景分析</code></strong>： 基于项目风险管理过程的输出，对各种不同的情景进行评估，促使进度模型符合项目管理计划和批准的基准。</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>关键路径法</strong>：检查关键路径的进展情况有助于确定项目进度状态。关键路径上的偏差将对项目的结束日期产生直接影响。评估次关键路径上的活动的进展情况，有助于识别进度风险。</p>
+  </li>
+  <li>
+    <p><strong>资源优化</strong>：资源优化技术是在同时考虑资源可用性和项目时间的情况下，对活动和活动所需资源进行的进度规划。</p>
+  </li>
+  <li>
+    <p><strong>提前量和滞后量</strong>：在网络分析中调整提前量与滞后量，设法使进度滞后的项目活动赶上计划。</p>
+  </li>
+  <li><strong>进度压缩</strong>：采用进度压缩技术使进度落后的项目活动赶上计划，可以对剩余工作使用快速跟进或赶工方法。</li>
+</ol>
+
+<p>缩短活动的工期的方法：</p>
+<ul>
+  <li>①<code class="language-plaintext highlighter-rouge">赶工</code>，<code class="language-plaintext highlighter-rouge">投入更多的资源或增加工作时间，以缩短关键活动的工期</code>。</li>
+  <li>②<code class="language-plaintext highlighter-rouge">快速跟进</code>，<code class="language-plaintext highlighter-rouge">并行施工，以缩短关键路径的长度</code>。</li>
+  <li>③<code class="language-plaintext highlighter-rouge">使用高素质的资源或经验更丰富的人员</code>。</li>
+  <li>④<code class="language-plaintext highlighter-rouge">(在甲方同意的基础上)减小活动范围或降低活动要求</code>。</li>
+  <li>⑤<code class="language-plaintext highlighter-rouge">改进方法或技术，以提高生产效率</code>。</li>
+  <li>⑥<code class="language-plaintext highlighter-rouge">加强质量管理，及时发现问题，减少返工，从而缩短工期</code>。</li>
+</ul>
+
+<h4 id="1343主要输出">13.4.3主要输出</h4>
+
+<ol>
+  <li>
+    <p><strong>工作绩效信息</strong>：工作绩效信息包括与进度基准相比较的项目工作执行情况。</p>
+  </li>
+  <li>
+    <p><strong>进度预测</strong>：进度预测指根据已有的信息和知识，对项目未来的情况和事件进行的估算或预计。</p>
+  </li>
+  <li>
+    <p><strong>变更请求</strong></p>
+  </li>
+  <li>
+    <p><strong>项目管理计划更新</strong></p>
+  </li>
+  <li>
+    <p><strong>项目文件更新</strong></p>
+  </li>
+</ol>
+
+<h3 id="135-控制成本">13.5 控制成本</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目成本管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>4.控制成本</td>
+      <td>监督项目状态，以更新项目成本，管理成本基准变更的过程</td>
+      <td>维护成本基准</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>项目成本控制的目标包括：</p>
+<ul>
+  <li>①对造成成本基准变更的因素<code class="language-plaintext highlighter-rouge">施加影响</code>；</li>
+  <li>②确保所有变更请求都得到<code class="language-plaintext highlighter-rouge">及时处理</code>；</li>
+  <li>③当变更实际发生时，<code class="language-plaintext highlighter-rouge">管理变更</code>；</li>
+  <li>④确保成本支出<code class="language-plaintext highlighter-rouge">不超过批准的资金限额</code>，既不超出按时段、WBS组件和活动分配的限额，也不超出项目总限额；</li>
+  <li>⑤监督成本绩效，<code class="language-plaintext highlighter-rouge">找出并分析与成本基准间的偏差</code>；</li>
+  <li>⑥对照资金支出，<code class="language-plaintext highlighter-rouge">监督工作绩效</code>；</li>
+  <li>⑦<code class="language-plaintext highlighter-rouge">防止</code>在成本或资源使用报告中出现<code class="language-plaintext highlighter-rouge">未经批准的变更</code>；</li>
+  <li>⑧向干系人<code class="language-plaintext highlighter-rouge">报告所有</code>经批准的<code class="language-plaintext highlighter-rouge">变更及其相关成本</code>；</li>
+  <li>⑨设法把预期的<code class="language-plaintext highlighter-rouge">成本超支控制在可接受的范围内</code>等。</li>
+</ul>
+
+<h4 id="1350控制成本的ito">13.5.0控制成本的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・成本管理计划<br /> ・成本基准<br /> ・绩效测量基准<br />2.项目文件<br /> ・经验教训登记册<br />3.项目资金需求<br />4.工作绩效数据<br />5.事业环境因素<br />6.组织过程资产</td>
+      <td>1.数据分析<br /> ・挣值分析<br /> ・偏差分析<br /> ・趋势分析<br /> ・储备分析<br />2.完工尚需绩效指数(TCPI)<br />3.项目管理信息系统</td>
+      <td>1.工作绩效信息<br />2.成本预测<br />3.变更请求<br />4.项目管理计划更新<br />5.项目文件更新<br /> ・假设日志<br /> ・成本估算<br /> ・经验教训登记册<br /> ・风险登记册</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="1351主要输入">13.5.1主要输入</h4>
+
+<ol>
+  <li>
+    <p><strong>项目管理计划</strong>
+控制成本过程使用的项目管理计划组件主要包括：成本管理计划、成本基准和绩效测量基准等。</p>
+  </li>
+  <li>
+    <p><strong>项目文件</strong>
+可作为控制成本过程输入的项目文件是经验教训登记册，在项目早期获得的经验教训可以运用到后期阶段，以改进成本控制。</p>
+  </li>
+  <li>
+    <p><strong>项目资金需求</strong>：包括预计支出及预计债务。</p>
+  </li>
+  <li>
+    <p><strong>工作绩效数据</strong>：包含项目状态的数据，例如哪些成本已批准、发生、支付和开具发票。</p>
+  </li>
+</ol>
+
+<h4 id="1352主要工具与技术">13.5.2主要工具与技术</h4>
+
+<ol>
+  <li>
+    <p><strong>数据分析</strong>：挣值分析、偏差分析、趋势分析、储备分析。</p>
+  </li>
+  <li>
+    <p><strong>完工尚需绩效指数(TCPI)</strong></p>
+  </li>
+  <li>
+    <p><strong>项目管理信息系统</strong>：项目管理信息系统常用于监测PV、EV和AC这三个EVA指标，绘制趋势图，并预测最终项目结果的可能区间。</p>
+  </li>
+</ol>
+
+<h4 id="1353主要输出">13.5.3主要输出</h4>
+
+<ol>
+  <li>
+    <p><strong>工作绩效信息</strong>：工作绩效信息包括有关项目工作实施情况的信息(对照成本基准)，可以在工作包层级和控制账户层级上评估已执行的工作和工作成本方面的偏差。</p>
+  </li>
+  <li>
+    <p><strong>成本预测</strong></p>
+  </li>
+  <li>
+    <p><strong>变更请求</strong></p>
+  </li>
+  <li>
+    <p><strong>项目管理计划更新</strong></p>
+  </li>
+  <li>
+    <p><strong>项目文件更新</strong></p>
+  </li>
+</ol>
+
+<h3 id="136-控制资源">13.6 控制资源</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目资源管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>6.控制资源</td>
+      <td>确保按计划为项目分配实物资源，以及根据资源使用情况监督资源绩效，并在必要时采取纠正措施的过程</td>
+      <td>确保资源可用，并分配到正确的时间点【整个项目期间开展】</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>控制资源过程应在所有项目阶段和整个项目生命周期期间持续开展，且适时、适地和适量地分配和释放资源，使项目能够持续进行。控制资源过程重点关注<code class="language-plaintext highlighter-rouge">实物资源</code>。</p>
+
+<p>控制资源过程关注：</p>
+<ul>
+  <li>①监督资源支出；</li>
+  <li>②及时识别和处理资源缺乏/剩余情况；</li>
+  <li>③确保根据计划和项目需求使用并释放资源；</li>
+  <li>④出现资源相关问题时通知相应干系人；</li>
+  <li>⑤影响可以导致资源使用变更的因素；</li>
+  <li>⑥在变更实际发生时对其进行管理等。</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">进度基准或成本基准的任何变更</code>，都必须经过实施整体变更控制过程的<code class="language-plaintext highlighter-rouge">审批</code>。</p>
+
+<h4 id="1360控制资源的ito">13.6.0控制资源的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・资源管理计划<br />2.项目文件<br /> ・问题日志<br /> ・经验教训登记册<br /> ・物质资源分配单<br /> ・项目进度计划<br /> ・资源分解结构<br /> ・资源需求<br /> ・风险登记册<br />3.工作绩效数据<br />4.协议<br />5.事业环境因素<br />6.组织过程资产</td>
+      <td>1.数据分析<br /> ・备选方案分析<br /> ・绩效审查<br />2.问题解决<br />3.谈判<br />4.项目管理信息系统</td>
+      <td>1.工作绩效信息<br />2.变更请求<br />3.项目管理计划更新<br /> ・进度基准<br /> ・成本基准<br />4.项目文件更新<br /> ・假设日志<br /> ・经验教训登记册<br /> ・物质资源分配单<br /> ・风险登记册</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="1361主要输入">13.6.1主要输入</h4>
+
+<ol>
+  <li>
+    <p><strong>项目管理计划</strong>
+可用于控制资源的项目管理计划组件是资源管理计划，资源管理计划为如何使用、控制和最终释放实物资源提供指南。</p>
+  </li>
+  <li>
+    <p><strong>项目文件</strong>
+可作为控制资源过程输入的项目文件主要包括：问题日志、经验教训登记册、物质资源分配单、项目进度计划、资源分解结构、资源需求和风险登记册等。</p>
+  </li>
+  <li>
+    <p><strong>工作绩效数据</strong>
+工作绩效数据包含有关项目状态的数据，例如已使用的资源的数量和类型。</p>
+  </li>
+  <li>
+    <p><strong>协议</strong></p>
+  </li>
+</ol>
+
+<h3 id="137-监督沟通">13.7 监督沟通</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目沟通管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3.监督沟通</td>
+      <td>确保满足项目及其干系人的信息需求的过程</td>
+      <td>按沟通管理计划和干系人参与计划的要求优化信息传递流程【整个项目期间开展】</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="1370监督沟通的ito">13.7.0监督沟通的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・资源管理计划<br /> ・沟通管理计划<br /> ・干系人参与计划<br />2.项目文件<br /> ・问题日志<br /> ・经验教训登记册<br /> ・项目沟通记录<br />3.工作绩效数据<br />4.事业环境因素<br />5.组织过程资产</td>
+      <td>1.专家判断<br />2.项目管理信息系统<br />3.数据表现<br /> ・干系人参与度评估矩阵<br />4.人际关系与团队技能<br /> ・观察/交谈<br />5.会议</td>
+      <td>1.工作绩效信息<br />2.变更请求<br />3.项目管理计划更新<br />4.项目文件更新<br /> ・问题日志<br /> ・经验教训登记册<br /> ・沟通管理计划<br /> ・干系人登记册<br /> ・干系人参与计划</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="1371主要输入">13.7.1主要输入</h4>
+
+<ol>
+  <li>
+    <p><strong>项目管理计划</strong>
+监督沟通过程使用的项目管理计划组件主要包括：资源管理计划、沟通管理计划、干系人参与计划等。</p>
+  </li>
+  <li>
+    <p><strong>项目文件</strong>
+可作为监督沟通过程输入的项目文件主要包括：问题日志、经验教训登记册和项目沟通记录等。</p>
+  </li>
+  <li>
+    <p><strong>工作绩效数据</strong>
+工作绩效数据包含关于已开展的沟通类型和数量的数据。</p>
+  </li>
+</ol>
+
+<h3 id="138-监督风险">13.8 监督风险</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目风险管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>7.监督风险</td>
+      <td>在整个项目期间，监督商定的风险应对计划的实施、跟踪已识别风险、识别和分析新风险，以及评估风险管理有效性的过程</td>
+      <td>使项目决策都基于关于整体项目风险和单个项目风险的当前信息 【整个项目期间开展】</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>监督风险过程采用项目执行期间生成的绩效信息，以确定：</p>
+<ul>
+  <li>①实施的风险应对是否有效；</li>
+  <li>②整体项目风险级别是否已改变；</li>
+  <li>③已识别单个项目风险的状态是否已改变；</li>
+  <li>④是否出现新的单个项目风险；</li>
+  <li>⑤风险管理方法是否依然适用；</li>
+  <li>⑥项目假设条件是否仍然成立；</li>
+  <li>⑦风险管理政策和程序是否已得到遵守；</li>
+  <li>⑧成本或进度应急储备是否需要修改；</li>
+  <li>⑨项目策略是否仍然有效等。</li>
+</ul>
+
+<h4 id="1380监督风险的ito">13.8.0监督风险的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・风险管理计划<br />2.项目文件<br /> ・问题日志<br /> ・经验教训登记册<br /> ・风险登记册<br /> ・风险报告<br />3.工作绩效数据<br />4.工作绩效报告<br />5.事业环境因素<br />6.组织过程资产</td>
+      <td>1.数据分析<br /> ・技术绩效分析<br /> ・储备分析<br />2.审计<br />3.会议</td>
+      <td>1.工作绩效信息<br />2.变更请求<br />3.项目文件更新<br /> ・经验教训登记册<br /> ・风险登记册<br /> ・风险报告<br />4.组织过程资产更新</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="1381主要输入">13.8.1主要输入</h4>
+
+<ol>
+  <li>
+    <p><strong>项目管理计划</strong>
+监督风险过程使用的项目管理计划的组件是风险管理计划。</p>
+  </li>
+  <li>
+    <p><strong>项目文件</strong>
+可作为监督风险过程输入的项目文件主要包括：问题日志、经验教训登记册、风险登记册 和风险报告等。</p>
+  </li>
+  <li>
+    <p><strong>工作绩效数据</strong>
+工作绩效数据包含关于项目状态的信息，例如，已实施的风险应对措施、已发生的风险、仍活跃及已关闭的风险。</p>
+  </li>
+  <li>
+    <p><strong>工作绩效报告</strong>
+工作绩效报告通过分析绩效测量结果得出，能够提供关于项目工作绩效的信息，包括偏差分析结果、挣值数据和预测数据。监督与绩效相关的风险时，需要使用这些信息。</p>
+  </li>
+</ol>
+
+<h4 id="1382主要工具与技术">13.8.2主要工具与技术</h4>
+
+<ol>
+  <li><strong>数据分析</strong>
+    <ul>
+      <li><strong>技术绩效分析</strong>：把项目执行期间<code class="language-plaintext highlighter-rouge">所取得的技术成果</code>与<code class="language-plaintext highlighter-rouge">取得相关技术成果的计划</code>进行比较。它要求定义关于技术绩效的客观的、量化的测量指标，以便据此比较实际结果与计划要求。技术绩效测量指标可能包括处理时间、缺陷数量和储存容量等。</li>
+      <li><strong>储备分析</strong>：在项目的任一时点比较<code class="language-plaintext highlighter-rouge">剩余应急储备与剩余风险量</code>，从而<code class="language-plaintext highlighter-rouge">确定剩余储备是否仍然合理</code>。可以用各种图形(如燃尽图)来显示应急储备的消耗情况。</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>审计</strong>：风险审计可用于评估风险管理过程的有效性。风险审计可以在<code class="language-plaintext highlighter-rouge">日常项目审查会和风险审查会上开展</code>，团队<code class="language-plaintext highlighter-rouge">也可以召开专门的风险审计会</code>。</p>
+  </li>
+  <li><strong>会议</strong>：应该定期安排风险审查，来检查和记录风险应对在处理整体项目风险和已识别单个项目风险方面的有效性。</li>
+</ol>
+
+<h4 id="1383主要输出">13.8.3主要输出</h4>
+
+<ol>
+  <li><strong>工作绩效信息</strong>
+工作绩效信息是经过比较单个风险的实际发生情况和预计发生情况，所得到的关于项目风险管理执行绩效的信息。它可以说明风险应对规划和应对实施过程的有效性。</li>
+</ol>
+
+<h3 id="139-控制采购">13.9 控制采购</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目采购管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3.控制采购</td>
+      <td>管理采购关系、监督合同绩效、实施变更和关闭采购的过程</td>
+      <td>确保买卖双方履行法律协议，满足项目需求【在整个项目期间开展】</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>对于有多个供应商的较大项目，合同管理的一个重要方面就是管理各个供应商之间的沟通。鉴于其法律意义，很多组织都将合同管理视为独立于项目的一种组织职能。虽然<code class="language-plaintext highlighter-rouge">采购管理员</code>可以是项目团队成员，但通常<code class="language-plaintext highlighter-rouge">还应向另一部门的合同管理经理报告</code>。</p>
+
+<p><code class="language-plaintext highlighter-rouge">控制采购的质量，包括采购审计的独立性和可信度，是采购系统可靠性的关键决定因素</code>。组织的道德规范、内部法律顾问和外部法律咨询，包括持续的反腐计划，都有助于实现适当的采购控制。在控制采购过程中，需要开展财务管理工作，包括监督向卖方付款。</p>
+
+<p>在合同收尾前，<code class="language-plaintext highlighter-rouge">若双方达成共识，可以根据协议中的变更控制条款，随时对协议进行修改</code>。通常要<code class="language-plaintext highlighter-rouge">书面记录</code>对协议的修改。</p>
+
+<p>合同管理活动可能包括以下5个方面：</p>
+<ul>
+  <li>(1)收集数据和管理项目记录，包括维护对实体和财务绩效的详细记录，以及建立可测量的采购绩效指标；</li>
+  <li>(2)完善采购计划和进度计划；</li>
+  <li>(3)建立与采购相关的项目数据的收集、分析和报告机制，并为组织编制定期报告；</li>
+  <li>(4)监督采购环境，以便引导或调整实施；</li>
+  <li>(5)向卖方付款。</li>
+</ul>
+
+<h4 id="1390控制采购的ito">13.9.0控制采购的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・采购管理计划<br />2.项目文件<br /> ・假设日志<br /> ・经验教训登记册<br /> ・风险登记册<br />3.协议<br />4.采购文档<br />5.工作绩效数据<br />6.事业环境因素<br />7.组织过程资产</td>
+      <td>1.专家判断<br />2.索赔管理<br />3.数据分析<br /> ・绩效审查<br /> ・挣值分析<br /> ・趋势分析<br />4.检查<br />5.审计</td>
+      <td>1.采购关闭<br />2.工作绩效信息<br />3.变更请求<br />4.项目管理计划更新<br />5.项目文件更新<br />6.组织过程资产更新</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="1391主要输入">13.9.1主要输入</h4>
+
+<ol>
+  <li>
+    <p><strong>项目管理计划</strong></p>
+  </li>
+  <li>
+    <p><strong>项目文件</strong></p>
+  </li>
+  <li>
+    <p><strong>协议</strong></p>
+  </li>
+  <li>
+    <p><strong>采购文档</strong>：包含用于管理采购过程的<code class="language-plaintext highlighter-rouge">完整支持性记录，包括工作说明书、支付信息、承包商工作绩效信息、计划、图纸和其他往来函件</code>。</p>
+  </li>
+  <li>
+    <p><strong>工作绩效数据</strong>
+工作绩效数据包含与项目状态有关的卖方数据，例如，技术绩效，已启动、进展中或已结束的活动，已产生或投入的成本。工作绩效数据还可能包括已向卖方付款的情况。</p>
+  </li>
+</ol>
+
+<h4 id="1392主要工具与技术">13.9.2主要工具与技术</h4>
+
+<ol>
+  <li>
+    <p><strong>专家判断</strong></p>
+  </li>
+  <li>
+    <p><strong>索赔管理</strong>：在整个合同生命周期中，通常会按照合同条款对索赔进行记录、处理、监督和管理。如果合同双方无法自行解决索赔问题，则可能不得不按合同中规定的程序，用替代争议解决方法(ADR)去处理。<code class="language-plaintext highlighter-rouge">谈判是解决所有索赔和争议的首选方法</code>。</p>
+  </li>
+  <li><strong>数据分析</strong>
+    <ul>
+      <li><strong>绩效审查</strong>：对照协议，对质量、资源、进度和成本绩效进行测量、比较和分析，以审查合同工作的绩效。</li>
+      <li><strong>挣值分析</strong>：计算进度和成本偏差，以及进度和成本绩效指数，以确定偏离目标的程度。</li>
+      <li><strong>趋势分析</strong>：可用于编制关于成本绩效的完工估算(EAC)，以确定绩效是正在改善还是恶化。</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>检查</strong>：是指对承包商正在执行的工作进行结构化审查，可能涉及对可交付成果的简单审查或对工作本身的实地审查。【<code class="language-plaintext highlighter-rouge">是甲方对乙方可交付成果的检查</code>】</p>
+  </li>
+  <li><strong>审计</strong>：是对采购过程的结构化审查。应该在采购合同中明确规定与审计有关的权利和义务。买卖双方的项目经理都应该关注审计结果，以便对项目进行必要的调整。【<code class="language-plaintext highlighter-rouge">甲方对自己整个采购过程的审计</code>】</li>
+</ol>
+
+<h4 id="1393主要输出">13.9.3主要输出</h4>
+
+<ol>
+  <li><strong>采购关闭</strong>：买方通常通过其授权的采购管理员，向卖方发出合同已经完成的正式书面通知。关于正式关闭采购的要求，通常已在合同条款和条件中规定，包括在采购管理计划中。一般而言，这些要求包括：
+    <ul>
+      <li>已按时按质按技术要求<code class="language-plaintext highlighter-rouge">交付全部</code>可交付成果；</li>
+      <li>没有未决索赔或发票，全部最终<code class="language-plaintext highlighter-rouge">款项己付清</code>。</li>
+      <li>项目管理团队应该在<code class="language-plaintext highlighter-rouge">关闭采购之前</code>批准所有的可交付成果。</li>
+    </ul>
+  </li>
+  <li><strong>工作绩效信息</strong>
+工作绩效信息是卖方正在履行的工作的绩效情况，包括与合同要求相比较的可交付成果完成情况和技术绩效达成情况，以及与SOW预算相比较的已完工工作的成本产生和认可情况。</li>
+</ol>
+
+<h3 id="1310-监督干系人参与">13.10 监督干系人参与</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目干系人管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>4.监督干系人参与</td>
+      <td>监督项目干系人的关系，并通过修订参与策略和计划来引导干系人合理参与项目的过程</td>
+      <td>监督干系人参与活动的效率和效果【整个项目期间定期开展】</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="13100监督干系人参与的ito">13.10.0监督干系人参与的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・资源管理计划<br /> ・沟通管理计划<br /> ・干系人参与计划<br />2.项目文件<br /> ・风险登记册<br /> ・干系人登记册<br /> ・问题日志<br /> ・项目沟通记录<br /> ・经验教训登记册<br />3.工作绩效数据<br />4.事业环境因素<br />5.组织过程资产</td>
+      <td>1.数据分析<br /> ・备选方案分析<br /> ・根本原因分析<br /> ・干系人分析<br />2.决策<br /> ・多标准决策分析<br /> ・投票<br />3.数据表现<br /> ・干系人参与度评估矩阵<br />4.沟通技能<br /> ・反馈<br /> ・演示<br />5.人际关系与团队技能<br /> ・积极倾听<br /> ・文化意识<br /> ・领导力<br /> ・人际交往<br /> ・政策意识<br />6.会议</td>
+      <td>1.工作绩效信息<br />2.变更请求<br />3.项目管理计划更新<br />4.项目文件更新<br /> ・问题日志<br /> ・经验教训登记册<br /> ・干系人登记册<br /> ・干系人参与计划</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="13101主要输入">13.10.1主要输入</h4>
+
+<ol>
+  <li><strong>项目管理计划</strong>
+    <ul>
+      <li>资源管理计划：确定了对团队成员的管理方法。</li>
+      <li>沟通管理计划：描述了适用于项目干系人的沟通计划和策略。</li>
+      <li>干系人参与计划：定义了管理干系人需求和期望的计划。</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>项目文件</strong>
+风险登记册、干系人登记册、问题日志、项目沟通记录、经验教训登记册。</p>
+  </li>
+  <li><strong>工作绩效数据</strong>
+工作绩效数据包含项目状态数据，如哪些干系人支持项目，他们的参与水平和类型。</li>
+</ol>
+
+<h4 id="13102主要工具与技术">13.10.2主要工具与技术</h4>
+
+<ol>
+  <li><strong>数据分析</strong>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">备选方案分析</code>：在干系人参与效果没有达到期望要求时，应该开展备选方案分析，评估应对偏差的各种备选方案。</li>
+      <li><code class="language-plaintext highlighter-rouge">根本原因分析</code>：开展根本原因分析，确定干系人参与未达预期效果的根本原因。</li>
+      <li><code class="language-plaintext highlighter-rouge">干系人分析</code>：确定干系人群体和个人在项目任何特定时间的状态。</li>
+    </ul>
+  </li>
+  <li><strong>决策</strong>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">多标准决策分析</code>：考察干系人成功参与项目的标准，并根据其优先级排序和加权，识别出最适当的选项。</li>
+      <li><code class="language-plaintext highlighter-rouge">投票</code>：通过投票选出应对干系人参与水平偏差的最佳方案。</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>数据表现</strong>：干系人参与度评估矩阵。跟踪每个干系人参与水平的变化，对干系人参与加以监督。</p>
+  </li>
+  <li><strong>沟通技能</strong>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">反馈</code>：用于确保发送给干系人的信息被接收和理解。</li>
+      <li><code class="language-plaintext highlighter-rouge">演示</code>：为干系人提供清晰的信息。</li>
+    </ul>
+  </li>
+  <li><strong>人际关系与团队技能</strong>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">积极倾听</code>：通过积极倾听，减少理解错误和沟通错误。</li>
+      <li><code class="language-plaintext highlighter-rouge">文化意识</code>：文化意识和文化敏感性有助于项目经理分析干系人和团队成员的文化差异和文化需求，并对沟通进行规划。</li>
+      <li><code class="language-plaintext highlighter-rouge">领导力</code>：成功的干系人参与，需要强有力的领导技能，以传递愿景并激励干系人支持项目工作和成果。</li>
+      <li><code class="language-plaintext highlighter-rouge">人际交往</code>：通过人际交往了解关于干系人参与水平。</li>
+      <li><code class="language-plaintext highlighter-rouge">政策意识</code>：有助于理解组织战略，理解谁能行使权力和施加影响，以及培养与这些干系人沟通的能力。</li>
+    </ul>
+  </li>
+  <li><strong>会议</strong></li>
+</ol>
+
+<h4 id="13103主要输出">13.10.3主要输出</h4>
+
+<ol>
+  <li><strong>工作绩效信息</strong>
+工作绩效信息包括与干系人参与状态有关的信息，例如，干系人对项目的当前支持水平，以及与干系人参与度评估矩阵、干系人立方体或其他工具所确定的期望参与水平相比较的结果。</li>
+</ol>
+
+<h3 id="1311-监控项目工作">13.11 监控项目工作</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目整合管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5.监控项目工作</td>
+      <td>跟踪、审查和报告整体项目进展，以实现项目目标的过程</td>
+      <td>①收集、测量、评估各过程的数据和结果；②通过成本和进度预测，让干系人了解项目的未来状态【整个项目期间开展】</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">监督</code>是贯穿于整个项目的项目管理活动之一，包括收集、测量和分析测量结果，以及预测趋势，以便推动过程改进。<br />
+<code class="language-plaintext highlighter-rouge">控制</code>包括制定纠正或预防措施或重新规划，并跟踪行动计划的实施过程，以确保它们能有效解决问题。</p>
+
+<p>监控项目工作过程主要关注：</p>
+<ul>
+  <li>①把项目的实际绩效与项目管理计划进行比较；</li>
+  <li>②定期评估项目绩效，决定是否需要采取纠正或预防措施，并推荐必要的措施；</li>
+  <li>③检查单个项目风险的状态；</li>
+  <li>④在整个项目期间，维护一个准确且及时更新的信息库，以反映产品及文件的情况；</li>
+  <li>⑤为状态报告、进展测量和预测提供信息；</li>
+  <li>⑥做出预测，以更新当前的成本与进度信息；</li>
+  <li>⑦监督已批准变更的实施情况；</li>
+  <li>⑧如果项目是项目集的一部分，还应向项目集管理层报告项目进展和状态；</li>
+  <li>⑨确保项目与商业需求保持一致等。</li>
+</ul>
+
+<h4 id="13110监控项目工作的ito">13.11.0监控项目工作的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・任何组件<br />2.项目文件<br /> ・假设日志<br /> ・估算依据<br /> ・成本预测<br /> ・问题日志<br /> ・经验教训登记册<br /> ・里程碑清单<br /> ・质量报告<br /> ・风险登记册<br /> ・风险报告<br /> ・进度预测<br />3.工作绩效信息<br />4.协议<br />5.事业环境因素<br />6.组织过程资产</td>
+      <td>1.专家判断<br />2.数据分析<br /> ・偏差分析<br /> ・趋势分析<br /> ・挣值分析<br /> ・储备分析<br />3.决策<br /> ・投票<br />4.会议</td>
+      <td>1.工作绩效报告<br />2.变更请求<br />3.项目管理计划更新<br />4.项目文件更新<br /> ・经验教训登记册</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="13111主要输入">13.11.1主要输入</h4>
+
+<ol>
+  <li>
+    <p><strong>项目管理计划</strong>
+监控项目工作包括查看项目的各个方面。项目管理计划的任一组成部分都可作为监控项目工作过程的输入。</p>
+  </li>
+  <li>
+    <p><strong>项目文件</strong>
+可用于监控项目工作过程输入的项目文件主要包括：假设日志、估算依据、成本预测、问题日志、经验教训登记册、里程碑清单、质量报告、风险登记册、风险报告 和进度预测等。</p>
+  </li>
+  <li>
+    <p><strong><code class="language-plaintext highlighter-rouge">工作绩效信息</code></strong>
+在工作执行过程中收集工作绩效数据，再交由控制过程做进一步分析。</p>
+  </li>
+  <li>
+    <p><strong>协议</strong></p>
+  </li>
+</ol>
+
+<h4 id="13112主要工具与技术">13.11.2主要工具与技术</h4>
+
+<ol>
+  <li><strong>数据分析</strong>：
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">备选方案分析</code>：用于在出现偏差时选择要执行的纠正措施或纠正措施和预防措施的组合</li>
+      <li><code class="language-plaintext highlighter-rouge">成本效益分析</code>：有助于出现偏差时确定最节约成本的纠正措施</li>
+      <li><code class="language-plaintext highlighter-rouge">挣值分析</code>：对范围、进度和成本绩效进行了综合分析</li>
+      <li><code class="language-plaintext highlighter-rouge">根本原因分析</code>：关注识别问题的主要原因，它可用于识别出现偏差的原因以及项目经理为达成项目目标应重点关注的领域</li>
+      <li><code class="language-plaintext highlighter-rouge">趋势分析</code>：根据以往结果预测未来绩效，它可以预测项目的进度延误，提前让项目经理意识到，按照既定趋势发展，后期进度可能出现的问题。应该在足够早的项目时间进行趋势分析，使项目团队有时间分析和纠正任何异常。可以根据趋势分析的结果，提出必要的预防措施建议</li>
+      <li><code class="language-plaintext highlighter-rouge">偏差分析</code>：审查目标绩效与实际绩效之间的差异（或偏差），可涉及持续时间估算，可以在每个知识领域，针对特定变量开展偏差分析</li>
+    </ul>
+  </li>
+  <li><strong>决策</strong>：投票可以包括用下列方法进行决策：一致同意、大多数同意或相对多数原则。</li>
+</ol>
+
+<h4 id="13113主要输出">13.11.3主要输出</h4>
+
+<ol>
+  <li>
+    <p><strong><code class="language-plaintext highlighter-rouge">工作绩效报告</code></strong>： 基于工作绩效信息，以实体或电子形式编制形成工作绩效报告，以制定决策、采取行动或引起关注。根据项目沟通管理计划，通过沟通过程向项目干系人发送工作绩效报告。</p>
+
+    <p><img src="https://img.gorpeln.top/rk/sipm/sipm_13_006.png" alt="工作绩效报告" /></p>
+
+    <p>工作绩效报告的内容一般包括<code class="language-plaintext highlighter-rouge">状态报告和进展报告</code>。工作绩效报告可以包含<code class="language-plaintext highlighter-rouge">挣值图表和信息、趋势线和预测、储备燃尽图、缺陷直方图、合同绩效信息和风险情况概述</code>。工作绩效报告可以表示为<code class="language-plaintext highlighter-rouge">引起关注、制定决策和采取行动的仪表盘、大型可见图表、任务板、燃烧图</code>等形式。</p>
+    <ul>
+      <li>(1)<strong><code class="language-plaintext highlighter-rouge">仪表盘</code></strong>：仪表盘是以<code class="language-plaintext highlighter-rouge">电子方式收集信息</code>并生成描述状态的图表，允许对数据进行深入分析，用于提供高层级的概要信息，对于超出既定临界值的任何度量指标，辅助使用文本进行解释。仪表盘包括<code class="language-plaintext highlighter-rouge">信号灯图</code>(也称为RAG图，其中RAG是红、黄、绿的英文缩写)、<code class="language-plaintext highlighter-rouge">横道图</code>、<code class="language-plaintext highlighter-rouge">饼状图</code>和<code class="language-plaintext highlighter-rouge">控制图</code>。</li>
+      <li>(2)<strong><code class="language-plaintext highlighter-rouge">大型可见图表</code>(BVC，<code class="language-plaintext highlighter-rouge">信息发射源</code>)</strong>：是一种<code class="language-plaintext highlighter-rouge">可见的实物展示工具</code>，可向组织内成员提供度量信息和结果，支持及时的知识共享。BVC不局限在进度工具或报告工具中发布信息，更多时候会在人们很容易看到的地方发布信息，BVC应该易于更新且经常更新。一般而言，BVC不是电子生成的，而是<code class="language-plaintext highlighter-rouge">手动维护</code>的，因此通常是”低科技高触感”。</li>
+      <li>(3)<strong><code class="language-plaintext highlighter-rouge">任务板</code></strong>：任务板通过直观看板方式，显示已准备就绪并可以开始(待办)的工作、正在进行和已完成的工作，是对计划工作的可视化表示，可以帮助项目成员随时了解各项任务的状态。可以用不同颜色的便利贴代表不同类型的工作。</li>
+      <li>
+        <p>(4)<strong><code class="language-plaintext highlighter-rouge">燃烧图</code>(燃起图/燃尽图)</strong>：用于显示项目团队的”速度”，此”速度”可度量项目的生产率。燃起图可以对照计划，跟踪已完成的工作量；燃尽图可以显示剩余工作(例如采用适应型方法的项目中的故事点)的数量或已减少的风险的数量。</p>
+      </li>
+      <li><img src="https://img.gorpeln.top/rk/sipm/sipm_13_007.png" alt="工作绩效报告图" /></li>
+      <li><img src="https://img.gorpeln.top/rk/sipm/sipm_13_008.png" alt="工作绩效报告图" /></li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="1312-实施整体变更控制">13.12 实施整体变更控制</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目整合管理过程</th>
+      <th>过程定义</th>
+      <th>主要作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>6.实施整体变更控制</td>
+      <td>审查所有变更请求，管理对可交付成果、组织过程资产、项目文件和项目管理计划的变更，并对变更处理结果进行沟通的过程</td>
+      <td>确保对项目中已记录在案的变更做出综合评审。如果不考虑变更对整体项目目标或计划的影响就开展变更，往往会加剧整体项目风险【整个项目期间开展。】</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>实施整体变更控制过程<code class="language-plaintext highlighter-rouge">贯穿项目始终</code>，<code class="language-plaintext highlighter-rouge">项目经理对此承担最终责任</code>。变更请求可能影响项目范围、产品范围以及任一项目管理计划组件或任一项目文件。在整个项目生命周期的<code class="language-plaintext highlighter-rouge">任何时间</code>，参与项目的<code class="language-plaintext highlighter-rouge">任何干系人都可以提出变更请求</code>。</p>
+
+<p>在基准确定之前，变更无须正式受控、实施整体变更控制过程。<code class="language-plaintext highlighter-rouge">一旦确定了项目基准，就必须通过实施整体变更控制过程</code>来处理变更请求。尽管变更可以<code class="language-plaintext highlighter-rouge">口头提出</code>，但所有变更请求都<code class="language-plaintext highlighter-rouge">必须以书面形式记录</code>，并纳入变更管理和(或)配置管理系统中。</p>
+
+<p>在批准变更之前，可能需要了解变更对进度的影响和对成本的影响。在变更请求可能影响任一项目基准的情况下，都需要开展正式的整体变更控制过程。每项记录在案的<code class="language-plaintext highlighter-rouge">变更请求都必须由一位责任人批准、推迟或否决</code>，<code class="language-plaintext highlighter-rouge">这个责任人通常是项目发起人或项目经理</code>。应该在项目管理计划或组织程序中指定这位责任人，必要时应该由CCB（变更控制委员会）来开展实施整体变更控制过程。变更请求得到批准后，可能需要新编(或修订)成本估算、活动排序、进度日期、资源需求和(或)风险应对方案分析，这些变更可能会对项目管理计划和其他项目文件进行调整。</p>
+
+<p>配置控制和变更控制的关注点不同：配置控制重点关注可交付成果及各个过程的技术规范，而变更控制则重点关注识别、记录、批准或否决对项目文件、可交付成果或基准的变更。</p>
+
+<p>变更控制工具需要支持的配置管理活动包括：识别配置项、记录并报告配置项状态、进行配置项核实与审计等。<br />
+变更控制工具还需要支持的变更管理活动包括：识别变更、记录变更、做出变更决定和跟踪变更等。</p>
+
+<h4 id="13120实施整体变更控制的ito">13.12.0实施整体变更控制的ITO</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入</th>
+      <th>工具与技术</th>
+      <th>输出</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.项目管理计划<br /> ・变更管理计划<br /> ・配置管理计划<br /> ・范围基准<br /> ・进度基准<br /> ・成本基准<br />2.项目文件<br /> ・估算依据<br />3.工作绩效报告<br />4.变更请求<br />5.事业环境因素<br />6.组织过程资产</td>
+      <td>1.专家判断<br />2.变更控制工具<br />3.数据分析<br /> ・成本效益分析<br />4.决策<br /> ・多标准决策分析<br />5.会议</td>
+      <td>1.批准的变更请求<br />2.项目管理计划更新<br />3.项目文件更新</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="13121主要输入">13.12.1主要输入</h4>
+
+<ol>
+  <li>
+    <p><strong>项目管理计划</strong></p>
+  </li>
+  <li>
+    <p><strong>项目文件</strong></p>
+  </li>
+  <li>
+    <p><strong>工作绩效报告</strong></p>
+  </li>
+  <li>
+    <p><strong>变更请求</strong>
+ 变更请求可能包含<code class="language-plaintext highlighter-rouge">纠正措施、预防措施、缺陷补救</code>，以及针对正式受控的项目文件或可交付成果的更新。变更可能影响项目基准，也可能不影响项目基准，变更决定通常由项目经理做决策。</p>
+
+    <p>对于会影响项目基准的变更，通常应该在变更请求中说明执行变更的成本、所需的计划日期修改、资源需求以及相关的风险。这种变更应由CCB (如有)和客户或发起人审批，除非他们本身就是CCB的成员。只有经批准的变更才能纳入修改后的基准。</p>
+  </li>
+</ol>
+
+<h4 id="13122主要输出">13.12.2主要输出</h4>
+
+<ol>
+  <li><strong>批准的变更请求</strong>：由项目经理、CCB或指定的团队成员，根据变更管理计划处理变更请求，做出批准、推迟或否决的决定。批准的变更请求应通过指导与管理项目工作过程加以实施。对于推迟或否决的变更请求，应通知提出变更请求的个人或小组。</li>
+</ol>
+
+<p><code class="language-plaintext highlighter-rouge">变更程序</code>(背诵)</p>
+<ul>
+  <li>(1)<code class="language-plaintext highlighter-rouge">变更申请</code></li>
+  <li>(2)<code class="language-plaintext highlighter-rouge">对变更的初审</code></li>
+  <li>(3)<code class="language-plaintext highlighter-rouge">变更方案论证</code></li>
+  <li>(4)<code class="language-plaintext highlighter-rouge">变更审查</code></li>
+  <li>(5)<code class="language-plaintext highlighter-rouge">发出通知并实施</code></li>
+  <li>(6)<code class="language-plaintext highlighter-rouge">实施监控</code></li>
+  <li>(7)<code class="language-plaintext highlighter-rouge">效果评估</code></li>
+  <li>(8)<code class="language-plaintext highlighter-rouge">变更收尾</code></li>
+</ul>
+
+
+        
+    </article>
+</div>
+<div class="copyright">
+    
+    <div class="custom-font">最后编辑于：2026-11-17</div>
+    
+    <div class="custom-font">本文链接：<a href="/sipme/17904138247" class='articleLink'>https://gorpeln.top/sipme/17904138247</a></div>
+    <div class="custom-font">如有任何知识产权、版权问题或理论错误，还请指正。转载请附上原文出处链接。</div>
+</div>
+</div>
+<div class="prevandnext">
+    
+    <div>
+        <span class="custom-font">上一篇 ：</span><a href="/sipme/17903431817" title="第12章 - 执行过程组" class="custom-font" target="_blank">第12章 - 执行过程组</a>
+    </div>
+    
+    
+    <div>
+        <span class="custom-font">下一篇 ：</span><a href="/sipme/17905156767" title="第14章 - 收尾过程组" class="custom-font" target="_blank">第14章 - 收尾过程组</a>
+    </div>
+    
+</div>
+<div class="livere waline-box">
+    <div id="waline"></div>
+</div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右边栏 二维码、主题、返回顶部 -->
+    <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+      <div class="themeModel" id="themeModel"></div>
+      <div class="qrcode" id="qrcodeBtn" onclick="createQrcode('/sipme/17904138247')"></div>
+      <div class="qrcodeImg" id="qrcode"></div>
+      <div id="backtotop"><a href="#"><div class="bttbg"></div></a></div>
+    </div>
+
+    <!-- search  搜索 -->
+    <div class="cb-search-tool" id="cb-close-btn">
+        <input type="text" class="form-control cb-search-content" id="cb-search-content" style="position: fixed; top: 6em" placeholder="文章标题 日期 标签" />
+    </div>
+    <!-- 手机菜单 mune -->
+     <header class="site-header-menu">
+  <ul class="menuNav">
+    <li class="menuBtn" style="border-top: 0 solid #aaa">
+      <i class="fas fa-stream fa-fw" style="color: white; font-size: 14px; font-weight: 400"></i>
+      <ul class="sub-nav">
+        <li style="border-radius: 8px 8px 0 0"><a href="/"><i class="fas fa-home fa-fw"></i>首页</a></li>
+        <li><a href="/archives"><i class="fas fa-archive fa-fw"></i>归档</a></li>
+        <li><a href="/nav"><i class="fas fa-globe-asia fa-fw"></i>导航</a></li>
+        <li><a href="/links"><i class="fas fa-comment-dots fa-fw"></i>友链</a></li>
+        <li><a href="/about"><i class="fas fa-user fa-fw"></i>关于</a></li>
+        <li><div id="themeModelOfmobile"><i class="fas fa-moon fa-fw"></i>黑夜</div></li>
+        <li><a href="https://www.travellings.cn/go.html" class="safe-item-auto-load"><i class="fas fa-subway fa-fw"></i>开往</a></li>
+        <li style="border-radius: 0 0 8px 8px"><a id="cb-search-btn-two" class="safe-item-auto-load"><i class="fas fa-search fa-fw"></i>搜索</a></li>
+      </ul>
+    </li>
+  </ul>
+</header>
+ 
+    <!-- footer -->
+    <footer class="site-footer">
+
+    <div class="img-container">
+        <img src="https://img.gorpeln.top/p/footer_girl.png" class="girlImg" alt="底部图片">
+    </div>
+    <div id="htmer_time" class="runTime" onmouseover="over(this)" onmouseout="out(this)" onclick="clickHandler(this)">隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本</div>
+    <div class="footerDes">
+        <div class="post-margin">
+            ©2015 - <text id="currentYear"></text> gorpeln 版权所有 ·
+            <a href="http://beian.miit.gov.cn/" class="footer-item">
+                <img src="/assets/img/footer_beian.png" style="height: 16px" class="footerImg" />京ICP备2021024484号-2
+            </a>
+            ·
+            <a target=" _blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202004694" class="footer-item">
+                <img src="/assets/img/footer_gonganbeian.png" style="height: 16px" class="footerImg" />京公网安备11011202004694号
+            </a>
+            ·
+            <a target="_blank" href="https://icp.gov.moe/?keyword=20240031" class="footer-item">
+                萌ICP备20240031号
+            </a>
+            ·
+            <a target="_blank" href="/record" class="footer-item">V4.11.74</a>
+        </div>
+    </div>
+</footer>
+    
+    
+</body>
+
+<!-- js_include -->
+<script type="text/javascript" src="/assets/js/jquery.js"></script>
+<script type="text/javascript" src="/assets/js/bootstrap.js"></script>
+<script type="text/javascript" src="/assets/js/jquery.pjax.js"></script>
+<script type="text/javascript" src="/assets/js/prettify/prettify.js"></script>
+<script type="text/javascript" src="/assets/js/stickUp.min.js"></script>
+<script type="text/javascript" src="/assets/js/main.js"></script>
+<script type="text/javascript" src="/assets/js/search/bootstrap3-typeahead.min.js"></script>
+<!-- 目录 -->
+<script type="text/javascript" src="/assets/js/toc.js"></script>
+<!-- 安全跳转页面 -->
+<script type="text/javascript" src="/assets/js/safe.js"></script>
+<!--  樱花背景 -->
+<!-- <script type="text/javascript" src="/assets/js/sakura.js"></script> -->
+<!--  丝带背景 -->
+<script size="150" alpha="0.3" zindex="-2" src="/assets/js/ribbon.min.js"></script>
+<!-- search 搜索 -->
+<script type="text/javascript" src="/assets/js/search/cb-search.js"></script>
+
+
+<!-- 农历库，必须在calendar.js前面！ -->
+<script src="/assets/js/lunar.min.js"></script>
+<script src="/assets/js/calendar.js"></script>
+
+
+
+
+<!-- 动态显示网站运行时间 -->
+<script>
+    document.getElementById('currentYear') && (document.getElementById('currentYear').textContent = new Date().getFullYear());
+
+    function siteTime(startDateStr) {
+        const now = new Date();
+
+        // 解析起始时间
+        const start = new Date(startDateStr);
+
+        // 检查是否是合法的时间格式
+        if (isNaN(start.getTime())) {
+            console.error("Invalid start date:", startDateStr);
+            document.getElementById('htmer_time').innerHTML = "时间计算出错，请检查配置。";
+            return;
+        }
+
+        // 计算年份差
+        let diffYears = now.getFullYear() - start.getFullYear();
+
+        // 构造今年对应的纪念日时间点（精确到小时/分/秒）
+        const anniversaryThisYear = new Date(start);
+        anniversaryThisYear.setFullYear(now.getFullYear());
+
+        // 如果还没到今年的纪念日时间点，则减去一年
+        if (now < anniversaryThisYear) {
+            diffYears--;
+        }
+
+        // 根据年份差确定要比较的起始周年时间
+        const anniversaryTargetYear = new Date(start);
+        anniversaryTargetYear.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+        // 计算周年之后的时间差（毫秒）
+        const timeDiff = now - anniversaryTargetYear;
+
+        // 时间单位（毫秒）
+        const daysInMs = 1000 * 60 * 60 * 24;
+        const hoursInMs = 1000 * 60 * 60;
+        const minutesInMs = 1000 * 60;
+
+        // 计算天、小时、分、秒
+        const diffDays = Math.floor(timeDiff / daysInMs);
+        const diffHours = Math.floor((timeDiff % daysInMs) / hoursInMs);
+        const diffMinutes = Math.floor((timeDiff % hoursInMs) / minutesInMs);
+        const diffSeconds = Math.floor((timeDiff % minutesInMs) / 1000);
+
+        // 更新页面内容
+        document.getElementById('htmer_time').innerHTML =
+            `本站已安全运行：${diffYears} 年 ${diffDays} 天 ${diffHours} 时 ${diffMinutes} 分 ${diffSeconds} 秒&nbsp;&nbsp;`;
+
+        // 每秒更新一次
+        setTimeout(() => siteTime(startDateStr), 1000);
+    }   
+
+    const startDate = "2015-08-23 09:00:00 +0800"; 
+    siteTime(startDate);
+</script>
+<!-- 网站运行时间事件 -->
+<script>
+    function over(obj) {
+        obj.innerHTML ="隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本";
+    }
+
+    function out(obj) {}
+
+    function clickHandler() {
+        // 跳转到指定的URL
+        window.location.href = "/article/17265361548";
+    }
+</script>
+<!-- 控制台输出 -->
+<script>
+    var HoldLog = console.log;
+    console.log = function() {};
+    let nowDate = new Date();
+    queueMicrotask(() => {
+        const Log = function() {
+            HoldLog.apply(console, arguments);
+        };
+        console.log = Log;
+
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客名称%c gorpeln的个人博客 - gorpeln",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博客链接%c https://gorpeln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c联系方式%c help@gor*eln.top",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c博主寄语%c 趁年轻，做自己想做的！",
+                "line-height:24px;",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+        setTimeout(
+            Log.bind(
+                console,
+                "%c版本号 %c V4.11.74",
+                "",
+                "color:#6666cc;line-height:22px;font-size:12px;",
+            ),
+        );
+
+        const loadTime = Math.round(performance.now() * 100) / 100 / 1000;
+        const formattedLoadTime = loadTime.toFixed(2) + "s";
+        setTimeout(
+            Log.bind(
+                console,
+                `%c页面加载消耗了: %c${formattedLoadTime}`,
+                "",
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+            ),
+        );
+
+        const hitKey = "hit";
+        let hitCount = localStorage.getItem(hitKey) ?
+            parseInt(localStorage.getItem(hitKey)) :
+            0;
+        hitCount++;
+        localStorage.setItem(hitKey, hitCount);
+        setTimeout(
+            Log.bind(
+                console,
+                `这是你第 %c${hitCount}%c 次在本站打开控制台，你想知道什么秘密吗 ～_～`,
+                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
+                "",
+            ),
+        );
+        setTimeout(
+            console.warn.bind(
+                console,
+                "%c NCC2-036 %c 调用前置摄像头拍照成功，你现在正处于监控中...",
+                "color:white; background-color:#d9534f;border-radius: 2px;line-height:16px;",
+                "",
+            ),
+        );
+    });
+</script>
+<!-- 自定义快捷键 -->
+<script>
+    const SCROLL_OFFSET = 500;          // 定义滚动距离底部的偏移量
+    const SCROLL_DURATION = 500;        // 定义滚动动画的持续时间
+    const DOUBLE_CLICK_THRESHOLD = 300; // 定义双击的时间阈值（毫秒）
+
+    // 创建一个映射，用于存储按键与目标操作之间的关系
+    const keyToActionMap = {
+        p: () => window.open("/p", "_blank"),                   // 双击p在新标签页打开p页面
+        t: () => window.open("/tool", "_blank"),                // 双击t在新标签页打开tool页面
+        f: () => window.open("/article/14402966023", "_blank"), // 双击打开 Hello World 格式 页面
+        h: () => window.open("/", "_blank"),                    // 双击打开 首页
+        ArrowDown: scrollToBottom,                              // 双击向下箭头滑动页面最底部
+        ArrowUp: scrollToTop,                                   // 双击向上箭头滑动页面最顶部部
+    };
+
+    // 存储上一次按键的时间戳和按键标识符
+    let lastKeyPress = {};
+
+    document.addEventListener("keydown", function(event) {
+        const keyPressed = event.key;
+        const lowerCaseKey = keyPressed.toLowerCase();
+        const currentKey = keyToActionMap.hasOwnProperty(keyPressed) ?
+            keyPressed :
+            lowerCaseKey;
+
+        if (keyToActionMap.hasOwnProperty(currentKey)) {
+            const now = Date.now();
+            const previousTime = lastKeyPress[currentKey] || 0;
+            const timeDifference = now - previousTime;
+
+            if (timeDifference < DOUBLE_CLICK_THRESHOLD && timeDifference > 0) {
+                keyToActionMap[currentKey]();
+                lastKeyPress[currentKey] = 0;
+            } else {
+                lastKeyPress[currentKey] = now;
+            }
+        }
+    });
+
+    // 定义滚动到页面底部的函数
+    function scrollToBottom() {
+        const start = window.scrollY;
+        const end = document.body.scrollHeight - SCROLL_OFFSET;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+
+    // 定义滚动到页面顶部的函数
+    function scrollToTop() {
+        const start = window.scrollY;
+        const end = 0;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+            const currentScroll = start + (end - start) * progress;
+            window.scrollTo(0, currentScroll);
+
+            if (progress < 1) {
+                window.requestAnimationFrame(scrollStep);
+            }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+</script>
+<!-- 渲染数学公式 -->
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [
+                ['$', '$'],
+                ['\\(', '\\)']
+            ],
+            displayMath: [
+                ['$$', '$$'],
+                ['\\[', '\\]']
+            ]
+        }
+    };
+</script>
+<script type="text/javascript" src="/assets/js/mathjax/tex-mml-chtml.js"></script>
+<!-- 网站分析 -->
+<!-- 百度统计 -->
+<script>
+// 先拦截卸载事件绑定，再加载百度统计
+(function () {
+  const originAddEvt = window.addEventListener;
+  window.addEventListener = function (type) {
+    if (type === 'beforeunload' || type === 'unload') return;
+    return originAddEvt.apply(this, arguments);
+  };
+  Object.defineProperty(window, 'onbeforeunload', { set: () => {} });
+})();
+
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f6f6caffb2365e545b75821d5d116c62";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+<!-- 百度自动收录 -->
+<script>
+  (function(){
+      var bp = document.createElement('script');
+      var curProtocol = window.location.protocol.split(':')[0];
+      if (curProtocol === 'https') {
+          bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      }
+      else {
+          bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+      }
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(bp, s);
+  })();
+</script>
+
+<!-- 头条自动收录 -->
+<script>
+  (function(){
+  var el = document.createElement("script");
+  el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?1e00c552c856203cd30ebe459d7b7f2f0fbac7661d05e8193da5880b90f3b4d119d1c501ebd3301f5e2290626f5b53d078c8250527fa0dfd9783a026ff3cf719";
+  el.id = "ttzz";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(el, s);
+  })(window)
+</script>
+<!-- 防镜像 -->
+
+<script>
+   function _0x17aa(){var _0x39ef1b=['left','removeChild','9999','alert-message','flexWrap','port','center','div','appendChild','200FeByLO','className','YmxvZy4yMDIwOTAueHl6','30px','569272slRPwH','parentNode','393071MMVoWd','overflow','add','replace','includes','0.1','警告：你当前浏览的页面非官方页面，可能存在有害信息！将在5秒后为你跳转至官方页面进行浏览！','alignItems','width','transform','whiteSpace','hostname','height','margin','567541SsolIH','YmxvZy5nb3JwZWxuLnRvcA==','location','fontSize','background','position','top','30MixXDM','80px','100%','aHR0cHM6Ly9nb3JwZWxuLnRvcA==','hidden','style','zIndex','classList','d3d3LmdvcnBlbG4udG9w','flex','808318iwlhfR','none','Z29ycGVsbi50b3A=','110%','body','25mwMKir','2799NfnTJp','justifyContent','color','opacity','753306DnApFK','MTI3LjAuMC4xOjQwMDA=','fade-out','3352TvwIlh','-5%','nowrap','248372ThEblC'];_0x17aa=function(){return _0x39ef1b;};return _0x17aa();}function _0x50c9(_0x3af4d2,_0x112676){var _0x17aa91=_0x17aa();return _0x50c9=function(_0x50c9ec,_0x458073){_0x50c9ec=_0x50c9ec-0x159;var _0x43c326=_0x17aa91[_0x50c9ec];return _0x43c326;},_0x50c9(_0x3af4d2,_0x112676);}(function(_0xda0fba,_0x406113){var _0x2fc09c=_0x50c9,_0x4fbebc=_0xda0fba();while(!![]){try{var _0x472f1b=parseInt(_0x2fc09c(0x161))/0x1+parseInt(_0x2fc09c(0x172))/0x2+parseInt(_0x2fc09c(0x17c))/0x3+parseInt(_0x2fc09c(0x182))/0x4*(parseInt(_0x2fc09c(0x177))/0x5)+-parseInt(_0x2fc09c(0x168))/0x6*(parseInt(_0x2fc09c(0x192))/0x7)+-parseInt(_0x2fc09c(0x17f))/0x8*(-parseInt(_0x2fc09c(0x178))/0x9)+-parseInt(_0x2fc09c(0x18c))/0xa*(parseInt(_0x2fc09c(0x190))/0xb);if(_0x472f1b===_0x406113)break;else _0x4fbebc['push'](_0x4fbebc['shift']());}catch(_0x88247d){_0x4fbebc['push'](_0x4fbebc['shift']());}}}(_0x17aa,0x54e7b),(function(){var _0x12b93b=_0x50c9,_0x190ee1=[_0x12b93b(0x174),_0x12b93b(0x170),_0x12b93b(0x17d),_0x12b93b(0x18e),_0x12b93b(0x162)],_0x5561ac=_0x12b93b(0x16b),_0x409513=document[_0x12b93b(0x163)][_0x12b93b(0x15e)]+(document[_0x12b93b(0x163)][_0x12b93b(0x188)]?':'+document[_0x12b93b(0x163)][_0x12b93b(0x188)]:'');function _0x17249e(_0x557012){var _0x38371b=_0x12b93b,_0x3f8aba=document['createElement'](_0x38371b(0x18a));_0x3f8aba[_0x38371b(0x16d)]['pointerEvents']=_0x38371b(0x173),_0x3f8aba['style'][_0x38371b(0x166)]='fixed',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x167)]='0',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x183)]=_0x38371b(0x180),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15b)]=_0x38371b(0x175),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15f)]=_0x38371b(0x16a),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x16e)]=_0x38371b(0x185),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x17b)]=_0x38371b(0x197),_0x3f8aba['style'][_0x38371b(0x165)]='transparent',_0x3f8aba['style'][_0x38371b(0x193)]=_0x38371b(0x16c),_0x3f8aba['style']['display']=_0x38371b(0x171),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x179)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15a)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x187)]='wrap';var _0x4bfe75=document['createElement']('div');_0x4bfe75['innerText']=_0x557012,_0x4bfe75['style'][_0x38371b(0x17a)]='black',_0x4bfe75['style'][_0x38371b(0x164)]=_0x38371b(0x18f),_0x4bfe75[_0x38371b(0x16d)][_0x38371b(0x15c)]='rotate(-30deg)',_0x4bfe75['style'][_0x38371b(0x15d)]=_0x38371b(0x181),_0x4bfe75['style'][_0x38371b(0x160)]=_0x38371b(0x169);for(var _0x3bc1f2=0x0;_0x3bc1f2<0x64;_0x3bc1f2++){_0x3f8aba[_0x38371b(0x18b)](_0x4bfe75['cloneNode'](!![]));}document[_0x38371b(0x176)][_0x38371b(0x18b)](_0x3f8aba);}function _0x51aeaf(_0x136cd9){var _0x294086=_0x12b93b,_0xdf4b20=document['createElement']('div');_0xdf4b20[_0x294086(0x18d)]=_0x294086(0x186),_0xdf4b20['innerText']=_0x136cd9,document['body']['appendChild'](_0xdf4b20),setTimeout(function(){var _0x103619=_0x294086;_0xdf4b20[_0x103619(0x16f)][_0x103619(0x194)](_0x103619(0x17e)),setTimeout(function(){var _0x307e39=_0x103619;_0xdf4b20[_0x307e39(0x191)]&&_0xdf4b20['parentNode'][_0x307e39(0x184)](_0xdf4b20);},0xc8);},0xbb8),setTimeout(function(){var _0x4bbde4=_0x294086;window[_0x4bbde4(0x163)][_0x4bbde4(0x195)](atob(_0x5561ac));},0x1388);}!_0x190ee1[_0x12b93b(0x196)](btoa(_0x409513))&&(_0x17249e(atob(_0x190ee1[0x0])),_0x51aeaf(_0x12b93b(0x159)));}()));
+</script>
+<!-- 移动端 菜单 menu -->
+<script>
+    $(function () {
+      // 点击菜单项时显示/隐藏子菜单
+      $(".menuNav>li").click(function () {
+        var submenu = $(this).children("ul");
+        submenu.slideToggle(300);
+      });
+
+      // 点击页面其他区域时隐藏子菜单
+      $(document).click(function (event) {
+        var target = $(event.target);
+        if (!target.closest(".menuNav").length) {
+          $(".menuNav ul").slideUp(300);
+        }
+      });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 定义滚动动画的持续时间
+      const SCROLL_DURATION = 500;
+
+      function scrollToPosition(end) {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+          const currentScroll = start + (end - start) * progress;
+          window.scrollTo(0, currentScroll);
+
+          if (progress < 1) {
+            window.requestAnimationFrame(scrollStep);
+          }
+        }
+
+        window.requestAnimationFrame(scrollStep);
+      }
+
+      const menuNav = document.querySelector(".menuNav");
+      let startY = 0;
+
+      if (menuNav) {
+        menuNav.addEventListener("touchstart", function (event) {
+          startY = event.touches[0].clientY;
+        });
+
+        menuNav.addEventListener("touchend", function (event) {
+          const endY = event.changedTouches[0].clientY;
+          const deltaY = endY - startY;
+
+          if (deltaY < 0) {
+            // 向上滑动
+            scrollToPosition(0);
+          } else if (deltaY > 0) {
+            // 向下滑动
+            scrollToPosition(document.body.scrollHeight);
+          }
+        });
+      }
+    });
+</script>
+
+
+  <!-- waline 评论 -->
+  <!-- post、works、links、about、record -->
+  <script type="module">
+    // 中文默认
+        const locale = {
+          placeholder: '快来评论吧~',
+          sofa: '评论区空空如也~喵呜呜呜~',
+          more: '加载更多...',
+          preview: '预览',
+          emoji: '表情',
+          uploadImage: '上传图片',
+          seconds: '秒前',
+          minutes: '分钟前',
+          hours: '小时前',
+          days: '天前',
+          now: '刚刚',
+          uploading: '正在上传',
+          login: '登录(可选)',
+          logout: '退出',
+          admin: '博主',
+          sticky: '置顶',
+          word: '字',
+          wordHint: '评论字数应在 $0 到 $1 字之间！\n当前字数：$2',
+          anonymous: '匿名',
+          level0: '潜水',
+          level1: '冒泡',
+          level2: '吐槽',
+          level3: '活跃',
+          level4: '话痨',
+          level5: '传说',
+          gif: '表情包',
+          gifSearchPlaceholder: '搜索表情包',
+          profile: '个人资料',
+          approved: '通过',
+          waiting: '待审核',
+          spam: '垃圾',
+          unsticky: '取消置顶',
+          oldest: '按倒序',
+          latest: '按正序',
+          hottest: '按热度',
+          reactionTitle: '你认为这篇文章怎么样？',
+        };
+
+        // import { init } from '/assets/js/waline.js';
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+
+       init({
+            el: '#waline',
+            serverURL: 'https://waline.202090.xyz', //https://waline.202090.xyz
+            lang: 'zh-CN',
+            pageview: true, // 浏览量统计
+            comment: true, // 评论数统计
+            meta: ['nick', 'mail', 'link'],     // 评论者相关属性，默认['nick', 'mail', 'link'],
+            requiredMeta: ['nick', 'mail'],     // 设置评论者属性必填项，默认[]（即匿名）
+            pageSize: 10,
+            copyright: true, // 是否显示页脚版权信息
+            login: 'enable',  // 登录模式状态，默认值enable，force可以强制登录
+            // locale,
+            reaction: true,// 文章评分
+            devtool: false, // 禁用 Source Map
+            avatar: 'gravatar',
+            avatarCDN: 'https://www.gravatar.com/avatar',
+            mathjax: false, //关闭 LaTeX 公式解析
+            noRss: true,
+            imageUploader: (file) => {
+                const formData = new FormData();
+                formData.append('smfile', file);
+                return fetch('https://api.sm.ms/v2/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'd85fb434-fee6-517c-e317-55a4185854f7' // 需要在 sm.ms 后台获取
+                    },
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if (res.code === 'success') return res.data.url;
+                    throw new Error(res.messages);
+                });
+            } // 测试中，还没有配置好
+        });
+
+
+      window.onload = function() {
+        var nick_input = document.getElementById("wl-nick");
+        if (nick_input) {
+          nick_input.placeholder = "昵称/QQ号（必填）";
+        }
+
+        var mail_input = document.getElementById("wl-mail");
+        if (mail_input) {
+          mail_input.placeholder = "邮箱（必填）";
+        }
+
+        var link_input = document.getElementById("wl-link");
+        if (link_input) {
+          link_input.placeholder = "网址（可选）";
+        }
+
+      };
+</script>
+
+
+
+
+
+<!-- 页面跳转 -->
+<script>
+  function pushNew(path) {
+      if (path == '/') {
+          window.location.href = path;
+      } else {
+          window.open(path);
+      }
+  }
+
+  const postUrls = [
+       
+        
+          "/article/17923219777",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+        
+          "/ipt/17776331427",
+         
+       
+        
+          "/article/17754788856",
+         
+       
+        
+          "/article/17728808438",
+         
+       
+        
+          "/article/17711167178",
+         
+       
+        
+          "/article/17687280368",
+         
+       
+        
+          "/article/17657167928",
+         
+       
+        
+          "/article/17644183553",
+         
+       
+        
+          "/article/17594958674",
+         
+       
+        
+          "/article/17592227011",
+         
+       
+        
+          "/article/17577220915",
+         
+       
+        
+          "/article/17559116027",
+         
+       
+        
+          "/article/17529840977",
+         
+       
+        
+          "/article/17529840360",
+         
+       
+        
+          "/article/17499800077",
+         
+       
+        
+          "/article/17491980488",
+         
+       
+        
+          "/article/17486910472",
+         
+       
+         
+       
+        
+          "/article/17460739947",
+         
+       
+        
+          "/article/17456663587",
+         
+       
+        
+          "/article/17426995265",
+         
+       
+        
+          "/article/17384679236",
+         
+       
+        
+          "/article/17372028582",
+         
+       
+        
+          "/article/17347677826",
+         
+       
+        
+          "/article/17347663476",
+         
+       
+        
+          "/article/17347655378",
+         
+       
+        
+          "/article/17310530239",
+         
+       
+         
+       
+        
+          "/article/17280983368",
+         
+       
+        
+          "/article/17265361548",
+         
+       
+        
+          "/article/17245056864",
+         
+       
+        
+          "/article/17202356559",
+         
+       
+        
+          "/article/17196724432",
+         
+       
+        
+          "/article/17146497169",
+         
+       
+        
+          "/article/17123887436",
+         
+       
+        
+          "/article/17113627324",
+         
+       
+        
+          "/article/17094338798",
+         
+       
+        
+          "/article/17087779433",
+         
+       
+        
+          "/article/17049566482",
+         
+       
+        
+          "/article/17040105944",
+         
+       
+        
+          "/article/17016025546",
+         
+       
+        
+          "/article/16990919984",
+         
+       
+        
+          "/article/16962230954",
+         
+       
+        
+          "/article/16959932733",
+         
+       
+        
+          "/article/16927632006",
+         
+       
+        
+          "/article/16895899334",
+         
+       
+        
+          "/article/16874238349",
+         
+       
+        
+          "/article/16829158558",
+         
+       
+        
+          "/article/16827504397",
+         
+       
+        
+          "/article/16786112870",
+         
+       
+        
+          "/article/16755875711",
+         
+       
+        
+          "/article/16726547033",
+         
+       
+        
+          "/article/16718726252",
+         
+       
+        
+          "/article/16682372627",
+         
+       
+        
+          "/article/16651247353",
+         
+       
+        
+          "/article/16621400624",
+         
+       
+        
+          "/article/16610720911",
+         
+       
+        
+          "/article/16577323953",
+         
+       
+        
+          "/article/16542416251",
+         
+       
+        
+          "/article/16516610954",
+         
+       
+        
+          "/article/16514594954",
+         
+       
+        
+          "/article/16491590954",
+         
+       
+        
+          "/article/16489862954",
+         
+       
+        
+          "/article/16489790954",
+         
+       
+        
+          "/article/16489168044",
+         
+       
+        
+          "/article/16440529320",
+         
+       
+        
+          "/article/16410066714",
+         
+       
+        
+          "/article/16235525192",
+         
+       
+        
+          "/article/16202019892",
+         
+       
+        
+          "/article/16199142732",
+         
+       
+        
+          "/article/16175510629",
+         
+       
+        
+          "/article/16168523139",
+         
+       
+        
+          "/article/16132790510",
+         
+       
+        
+          "/article/16131808742",
+         
+       
+        
+          "/article/16096373020",
+         
+       
+        
+          "/article/16088892195",
+         
+       
+        
+          "/article/16043955947",
+         
+       
+        
+          "/article/16017022152",
+         
+       
+        
+          "/article/16005868715",
+         
+       
+        
+          "/article/15987505965",
+         
+       
+        
+          "/article/15981552003",
+         
+       
+         
+       
+         
+       
+        
+          "/article/15937625033",
+         
+       
+        
+          "/article/15932337513",
+         
+       
+        
+          "/article/15931534585",
+         
+       
+        
+          "/article/15884027619",
+         
+       
+        
+          "/article/15862323579",
+         
+       
+        
+          "/article/15861494710",
+         
+       
+        
+          "/article/15860813363",
+         
+       
+        
+          "/article/15854795957",
+         
+       
+        
+          "/article/15846874151",
+         
+       
+        
+          "/article/15821713417",
+         
+       
+        
+          "/article/15805392787",
+         
+       
+        
+          "/article/15788283058",
+         
+       
+        
+          "/article/15786589400",
+         
+       
+        
+          "/article/15778684175",
+         
+       
+        
+          "/article/15776115840",
+         
+       
+        
+          "/article/15733745781",
+         
+       
+        
+          "/article/15713829999",
+         
+       
+        
+          "/article/15713825459",
+         
+       
+        
+          "/article/15700906142",
+         
+       
+        
+          "/article/15692409843",
+         
+       
+        
+          "/article/15664680297",
+         
+       
+        
+          "/article/15662012632",
+         
+       
+        
+          "/article/15632033519",
+         
+       
+        
+          "/article/15623480718",
+         
+       
+        
+          "/article/15618778699",
+         
+       
+        
+          "/article/15612663893",
+         
+       
+        
+          "/article/15611722666",
+         
+       
+        
+          "/article/15605697133",
+         
+       
+        
+          "/article/15599710733",
+         
+       
+        
+          "/article/15589479418",
+         
+       
+        
+          "/article/15583474979",
+         
+       
+        
+          "/article/15575387722",
+         
+       
+        
+          "/article/15573877312",
+         
+       
+        
+          "/article/15549830140",
+         
+       
+        
+          "/article/15547100706",
+         
+       
+        
+          "/article/15526269575",
+         
+       
+        
+          "/article/15524857215",
+         
+       
+        
+          "/article/15515973239",
+         
+       
+        
+          "/article/15501213244",
+         
+       
+        
+          "/article/15500354146",
+         
+       
+        
+          "/article/15495225362",
+         
+       
+        
+          "/article/15493658365",
+         
+       
+        
+          "/article/15474431442",
+         
+       
+        
+          "/article/15462756619",
+         
+       
+        
+          "/article/15438182232",
+         
+       
+        
+          "/article/15429884147",
+         
+       
+        
+          "/article/15421638259",
+         
+       
+        
+          "/article/15419058710",
+         
+       
+        
+          "/article/15405204060",
+         
+       
+        
+          "/article/15394160033",
+         
+       
+        
+          "/article/15393512853",
+         
+       
+        
+          "/article/15389885669",
+         
+       
+        
+          "/article/15385436862",
+         
+       
+        
+          "/article/15368306590",
+         
+       
+        
+          "/article/15361983047",
+         
+       
+        
+          "/article/15359479766",
+         
+       
+        
+          "/article/15334663054",
+         
+       
+        
+          "/article/15326844122",
+         
+       
+        
+          "/article/15326844120",
+         
+       
+        
+          "/article/15324985037",
+         
+       
+        
+          "/article/15288656748",
+         
+       
+        
+          "/article/15288536422",
+         
+       
+        
+          "/article/15261978139",
+         
+       
+        
+          "/article/15228363519",
+         
+       
+        
+          "/article/15226027614",
+         
+       
+        
+          "/article/15215990385",
+         
+       
+        
+          "/article/15209452183",
+         
+       
+        
+          "/article/15204862561",
+         
+       
+        
+          "/article/15178011950",
+         
+       
+        
+          "/article/15166860457",
+         
+       
+        
+          "/article/15153005416",
+         
+       
+        
+          "/article/15136989613",
+         
+       
+        
+          "/article/15119562214",
+         
+       
+        
+          "/article/15115957926",
+         
+       
+        
+          "/article/15090326823",
+         
+       
+        
+          "/article/15077042074",
+         
+       
+        
+          "/article/15076490854",
+         
+       
+        
+          "/article/15064370822",
+         
+       
+        
+          "/article/15034734259",
+         
+       
+        
+          "/article/15006512926",
+         
+       
+        
+          "/article/14985344961",
+         
+       
+        
+          "/article/14973389134",
+         
+       
+        
+          "/article/14970863549",
+         
+       
+        
+          "/article/14968977690",
+         
+       
+        
+          "/article/14957851016",
+         
+       
+        
+          "/article/14922464812",
+         
+       
+        
+          "/article/14906012630",
+         
+       
+        
+          "/article/14903507538",
+         
+       
+        
+          "/article/14896376367",
+         
+       
+        
+          "/article/14882587810",
+         
+       
+        
+          "/article/14875801742",
+         
+       
+        
+          "/article/14873067700",
+         
+       
+        
+          "/article/14872573275",
+         
+       
+        
+          "/article/14863391315",
+         
+       
+        
+          "/article/14861973259",
+         
+       
+        
+          "/article/14776665877",
+         
+       
+        
+          "/article/14743559444",
+         
+       
+        
+          "/article/14696000759",
+         
+       
+        
+          "/article/14669248561",
+         
+       
+        
+          "/article/14457584631",
+         
+       
+        
+          "/article/14439563950",
+         
+       
+        
+          "/article/14427478333",
+         
+       
+        
+          "/article/14411221175",
+         
+       
+        
+          "/article/14404771043",
+         
+       
+        
+          "/article/14402966023",
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+       
+         
+      
+  ];
+
+  function pushRandom() {
+      const randomIndex = Math.floor(Math.random() * postUrls.length);
+      const randomUrl = postUrls[randomIndex];
+      window.open(randomUrl);
+  }
+</script>
+<!-- 目录 -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+      const toc = document.getElementById('toc');
+      const siteInfoNav = document.getElementById('siteInfoNav');
+      const aside1 = document.querySelector('.col-md-3.col-lg-3.hidden-xs.hidden-sm.aside1');
+
+      function updateTocWidth() {
+          const aside1Width = aside1.offsetWidth;
+          const style = window.getComputedStyle(aside1);
+          const paddingLeft = parseInt(style.paddingLeft, 10);
+          const paddingRight = parseInt(style.paddingRight, 10);
+          const actualWidth = aside1Width - paddingLeft - paddingRight;
+          toc.style.width = actualWidth + 'px';
+      }
+
+      // 初始设置 toc 宽度
+      updateTocWidth();
+
+      // 监听页面滚动事件
+      window.addEventListener('scroll', function () {
+          const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+          const siteInfoNavStyle = window.getComputedStyle(siteInfoNav);
+          const marginTop = parseInt(siteInfoNavStyle.marginTop, 10);
+          const tocTop = siteInfoNav.offsetTop + siteInfoNav.offsetHeight;
+
+          if (scrollTop >= tocTop + marginTop*2 ) {
+              toc.classList.add('fixed');
+          } else {
+              toc.classList.remove('fixed');
+          }
+      });
+
+      // 监听窗口 resize 事件，更新 toc 宽度
+      window.addEventListener('resize', function () {
+          updateTocWidth();
+      });
+  });
+</script>
+<script>
+  $(document).ready(function() {
+      $("#toc").toc({
+          noBackToTopLinks: true,
+          title: "",
+          minimumHeaders: 3,
+          headers: "h1, h2, h3, h4, h5, h6",
+          listType: "ul", // values: [ol|ul]
+          showEffect: "fadeIn", // values: [show|slideDown|fadeIn|none]
+          showSpeed: "0", // set to 0 to deactivate effect  | slow
+          classes: {
+              list: "",
+              item: "",
+          },
+          highlightOnScroll: true,
+          highlightOffset: 100,
+      });
+  });
+  // $("#toc").css("display", "block");
+</script>
+<!-- 二维码 -->
+<script type="text/javascript" src="/assets/js/qrcode.js"></script>
+<script>
+  // 生成二维码
+  var qrcode = new QRCode(document.getElementById("qrcode"), {
+      width: 150,
+      height: 150
+  });
+
+  function createQrcode(url) {
+
+      qrcode.makeCode('https://gorpeln.top' + url);
+
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      } else {
+          qrcodeImg.style.display = 'block';
+      }
+  }
+
+  // 隐藏二维码
+  function hiddenQRCode() {
+      var qrcodeImg = document.getElementById('qrcode');
+      if (qrcodeImg.style.display == 'block') {
+          qrcodeImg.style.display = 'none';
+          qrcode.clear();
+      }
+  }
+</script>
+<!-- 博客更新时间 左边栏 -->
+<script>
+  var value = document
+      .getElementById("current-date")
+      .getAttribute("data-value");
+  console.log(value); // 输出：hello
+  // 创建一个表示给定日期和时间的 Date 对象
+  var givenDate = new Date(value);
+
+  // 获取当前时间的 Date 对象
+  var currentDate = new Date();
+
+  // 获取前一天的时间
+  var previousDate = new Date(currentDate);
+  previousDate.setDate(currentDate.getDate() - 7);
+
+  // 获取年、月、日
+  var year = currentDate.getFullYear();
+  var month = currentDate.getMonth() + 1; // 月份从 0 开始，需要加 1
+  var day = previousDate.getDate();
+
+  // 比较给定日期和当前日期
+  if (givenDate < previousDate) {
+      // 将日期显示在页面上
+      var dateElement = document.getElementById("current-date");
+      dateElement.textContent = year + "/" + month + "/" + day;
+  }
+</script>
+<!-- rss 添加声音 -->
+<script>
+  $(document).ready(function() {
+      $(".rss-subscribe").click(function(event) {
+          // 阻止事件冒泡，防止点击div时触发a标签的点击事件
+          event.stopPropagation();
+
+          // 播放音频
+          var audio = new Audio("https://img.gorpeln.top/media/cat.mp3");
+          audio.play();
+      });
+  });
+</script>
+<!-- 博客运行时间 左边栏 -->
+<script>
+  const startDateStr = "2015-08-23 09:00:00 +0800";
+
+  // 获取显示元素
+  const runtimeElement = document.getElementById("runtime");
+
+  function updateRuntime() {
+      const now = new Date();
+      const start = new Date(startDateStr);
+
+      if (isNaN(start.getTime())) {
+          runtimeElement.textContent = "Error";
+          return;
+      }
+
+      let fullYears = now.getFullYear() - start.getFullYear();
+
+      // 构造当前年的纪念日时间点
+      const anniversaryThisYear = new Date(start);
+      anniversaryThisYear.setFullYear(now.getFullYear());
+
+      if (now < anniversaryThisYear) {
+          fullYears--; // 如果还没到今年的纪念时间点，则减一年
+      }
+
+      // 构建实际应比较的起始时间
+      const targetAnniversary = new Date(start);
+      targetAnniversary.setFullYear(
+          now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1)
+      );
+
+      // 计算从 targetAnniversary 到 now 的毫秒差，并转成天数
+      const diffMs = now - targetAnniversary;
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      // 更新页面内容
+      runtimeElement.textContent = `${fullYears}年${days}天`;
+  }
+
+  // 初始化一次
+  updateRuntime();
+
+  // 每 24 小时更新一次（可选）
+  setTimeout(() => {
+      updateRuntime();
+      setInterval(updateRuntime, 24 * 60 * 60 * 1000); // 每天更新一次
+  }, getNextMidnight() - new Date());
+
+  // 辅助函数：获取今天午夜的时间戳
+  function getNextMidnight() {
+      const now = new Date();
+      const nextMidnight = new Date(now);
+      nextMidnight.setHours(24, 0, 0, 0);
+      return nextMidnight;
+  }
+</script>
+<!-- 主题切换 -->
+<script src="/assets/js/themeToggle.js"></script>
+<!-- 节假日 左边栏 -->
+<script src="/assets/js/countdown.js"></script>
+
+
+</html>
