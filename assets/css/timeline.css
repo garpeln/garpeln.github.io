@@ -1,3 +1,6 @@
+/*
+ * timeline.css —— 时间轴样式，用于 /record（博客成长记录）页。
+ */
 <style>
 #timeline * {
   -webkit-font-smoothing: antialiased;

@@ -1,47 +1,38 @@
-document.addEventListener("DOMContentLoaded", function() {
-    // 检查是否有黑夜模式的设置
+/**
+ * 黑夜模式切换
+ * ------------------------------------------------------------------
+ * 使用方：
+ *   - _layouts/default.html  桌面右栏 #themeModel、移动端菜单 #themeModelOfmobile
+ *   - 独立页面（404 / nav / notes / login / resume / p / go-wild 等）也会引入
+ * 因此这里所有元素都必须先判空：独立页面通常没有 #themeModel，
+ * 旧版直接访问 classList 会抛 TypeError，导致后续绑定全部失效。
+ * 状态存在 localStorage 的 darkMode 键，值只有 'enabled' / 'disabled'。
+ */
+document.addEventListener("DOMContentLoaded", function () {
     var darkMode = localStorage.getItem('darkMode');
 
-    // 初始化主题
+    var themeToggleButton = document.getElementById('themeModel');            // 桌面版按钮
+    var themeOfMobileToggleButton = document.getElementById('themeModelOfmobile'); // 移动版按钮
+
+    // 记忆偏好：页面渲染时就套用（default.html 的头部还有一段更早执行的同样逻辑，避免闪白）
     if (darkMode === 'enabled') {
         document.body.classList.add('dark-mode');
+        if (themeToggleButton) themeToggleButton.classList.add('themeModelLight');
     }
 
-    // 获取桌面版主题切换按钮
-    var themeToggleButton = document.getElementById('themeModel');
-
-    // 获取移动版主题切换按钮
-    var themeOfMobileToggleButton = document.getElementById('themeModelOfmobile');
-
-    // 定义一个函数来切换主题
     function toggleTheme() {
-        if (document.body.classList.contains('dark-mode')) {
-            document.body.classList.remove('dark-mode');
-            localStorage.setItem('darkMode', 'disabled');
-            themeToggleButton.classList.remove('themeModelLight');
-        } else {
-            document.body.classList.add('dark-mode');
-            localStorage.setItem('darkMode', 'enabled');
-            themeToggleButton.classList.add('themeModelLight');
+        var isDark = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+
+        if (themeToggleButton) {
+            themeToggleButton.classList.toggle('themeModelLight', isDark);
         }
     }
 
-
-    // 根据存储的 darkMode 设置按钮的初始样式
-    if (darkMode === 'enabled') {
-        themeToggleButton.classList.add('themeModelLight');
-    } else {
-        themeToggleButton.classList.remove('themeModelLight');
-    }
-
-
-    // 如果桌面版主题切换按钮存在，则添加点击事件监听器
     if (themeToggleButton) {
         themeToggleButton.addEventListener('click', toggleTheme);
     }
-    // 如果移动版主题切换按钮存在，则添加点击事件监听器
     if (themeOfMobileToggleButton) {
         themeOfMobileToggleButton.addEventListener('click', toggleTheme);
     }
-
 });

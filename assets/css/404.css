@@ -1,3 +1,6 @@
+/*
+ * 404.css —— 404 页面的自定义样式（配 404.min.css 里内联的 Bootstrap 2 基础样式使用）。
+ */
 @import url("https://fonts.googleapis.com/css?family=Nunito+Sans");
 :root {
   --blue: #0e0620;

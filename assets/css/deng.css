@@ -1,3 +1,7 @@
+/*
+ * deng.css —— 首页春节灯笼动画（结构见 _layouts/default.html 的 #lanterns）。
+ * 只在节日区间内显示，区间由 _config.yml 的 festival.lantern 控制。
+ */
 .deng-box {
 	position: fixed;
 	top: -40px;

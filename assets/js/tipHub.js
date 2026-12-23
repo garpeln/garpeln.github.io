@@ -1,3 +1,10 @@
+/**
+ * 轻量 toast 提示（不依赖任何库）
+ * ------------------------------------------------------------------
+ * 用法：TipHub.show('提示文案', 2000)   // 第二个参数是显示时长（毫秒）
+ * 样式：.tip-hub 定义在 assets/css/tipHub.css
+ * 使用页面：/links /nav /notes /resume
+ */
 // tipHub.js
 
 class TipHub {

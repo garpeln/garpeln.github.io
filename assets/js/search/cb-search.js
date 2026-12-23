@@ -1,3 +1,10 @@
+/**
+ * 站内搜索（双击 Ctrl 或点击侧栏“搜索”唤起）
+ * ------------------------------------------------------------------
+ * 数据源：/other/cb-search.json（由 _pages/other/cb-search.json 生成，包含标题/日期/标签）
+ * 依赖：jquery + bootstrap3-typeahead（先加载）
+ * 交互细节：Esc 关闭、回车跳第一条、输入时按标题模糊匹配
+ */
  $(document).ready(function() {
      var time1 = 0;
      var show = false;

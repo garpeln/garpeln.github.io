@@ -29,9 +29,88 @@
     </ul>
 </body>
 <script src="../assets/js/themeToggle.js"></script>
-
+<!--
+  防镜像脚本
+  ------------------------------------------------------------------
+  作用：判断当前访问域名是否属于本站。如果被其他域名整站镜像，
+  会在页面上铺满水印、弹出警告条，并在 5 秒后自动跳到官方域名。
+  维护方式：换域名 / 加临时预览域名时，只需要改下面 ALLOWED_HOSTS 数组。
+  说明：旧版本这里是混淆过的代码，行为相同但无法维护，已重写为可读版本。
+-->
 <script>
-   function _0x17aa(){var _0x39ef1b=['left','removeChild','9999','alert-message','flexWrap','port','center','div','appendChild','200FeByLO','className','YmxvZy4yMDIwOTAueHl6','30px','569272slRPwH','parentNode','393071MMVoWd','overflow','add','replace','includes','0.1','警告：你当前浏览的页面非官方页面，可能存在有害信息！将在5秒后为你跳转至官方页面进行浏览！','alignItems','width','transform','whiteSpace','hostname','height','margin','567541SsolIH','YmxvZy5nb3JwZWxuLnRvcA==','location','fontSize','background','position','top','30MixXDM','80px','100%','aHR0cHM6Ly9nb3JwZWxuLnRvcA==','hidden','style','zIndex','classList','d3d3LmdvcnBlbG4udG9w','flex','808318iwlhfR','none','Z29ycGVsbi50b3A=','110%','body','25mwMKir','2799NfnTJp','justifyContent','color','opacity','753306DnApFK','MTI3LjAuMC4xOjQwMDA=','fade-out','3352TvwIlh','-5%','nowrap','248372ThEblC'];_0x17aa=function(){return _0x39ef1b;};return _0x17aa();}function _0x50c9(_0x3af4d2,_0x112676){var _0x17aa91=_0x17aa();return _0x50c9=function(_0x50c9ec,_0x458073){_0x50c9ec=_0x50c9ec-0x159;var _0x43c326=_0x17aa91[_0x50c9ec];return _0x43c326;},_0x50c9(_0x3af4d2,_0x112676);}(function(_0xda0fba,_0x406113){var _0x2fc09c=_0x50c9,_0x4fbebc=_0xda0fba();while(!![]){try{var _0x472f1b=parseInt(_0x2fc09c(0x161))/0x1+parseInt(_0x2fc09c(0x172))/0x2+parseInt(_0x2fc09c(0x17c))/0x3+parseInt(_0x2fc09c(0x182))/0x4*(parseInt(_0x2fc09c(0x177))/0x5)+-parseInt(_0x2fc09c(0x168))/0x6*(parseInt(_0x2fc09c(0x192))/0x7)+-parseInt(_0x2fc09c(0x17f))/0x8*(-parseInt(_0x2fc09c(0x178))/0x9)+-parseInt(_0x2fc09c(0x18c))/0xa*(parseInt(_0x2fc09c(0x190))/0xb);if(_0x472f1b===_0x406113)break;else _0x4fbebc['push'](_0x4fbebc['shift']());}catch(_0x88247d){_0x4fbebc['push'](_0x4fbebc['shift']());}}}(_0x17aa,0x54e7b),(function(){var _0x12b93b=_0x50c9,_0x190ee1=[_0x12b93b(0x174),_0x12b93b(0x170),_0x12b93b(0x17d),_0x12b93b(0x18e),_0x12b93b(0x162)],_0x5561ac=_0x12b93b(0x16b),_0x409513=document[_0x12b93b(0x163)][_0x12b93b(0x15e)]+(document[_0x12b93b(0x163)][_0x12b93b(0x188)]?':'+document[_0x12b93b(0x163)][_0x12b93b(0x188)]:'');function _0x17249e(_0x557012){var _0x38371b=_0x12b93b,_0x3f8aba=document['createElement'](_0x38371b(0x18a));_0x3f8aba[_0x38371b(0x16d)]['pointerEvents']=_0x38371b(0x173),_0x3f8aba['style'][_0x38371b(0x166)]='fixed',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x167)]='0',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x183)]=_0x38371b(0x180),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15b)]=_0x38371b(0x175),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15f)]=_0x38371b(0x16a),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x16e)]=_0x38371b(0x185),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x17b)]=_0x38371b(0x197),_0x3f8aba['style'][_0x38371b(0x165)]='transparent',_0x3f8aba['style'][_0x38371b(0x193)]=_0x38371b(0x16c),_0x3f8aba['style']['display']=_0x38371b(0x171),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x179)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15a)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x187)]='wrap';var _0x4bfe75=document['createElement']('div');_0x4bfe75['innerText']=_0x557012,_0x4bfe75['style'][_0x38371b(0x17a)]='black',_0x4bfe75['style'][_0x38371b(0x164)]=_0x38371b(0x18f),_0x4bfe75[_0x38371b(0x16d)][_0x38371b(0x15c)]='rotate(-30deg)',_0x4bfe75['style'][_0x38371b(0x15d)]=_0x38371b(0x181),_0x4bfe75['style'][_0x38371b(0x160)]=_0x38371b(0x169);for(var _0x3bc1f2=0x0;_0x3bc1f2<0x64;_0x3bc1f2++){_0x3f8aba[_0x38371b(0x18b)](_0x4bfe75['cloneNode'](!![]));}document[_0x38371b(0x176)][_0x38371b(0x18b)](_0x3f8aba);}function _0x51aeaf(_0x136cd9){var _0x294086=_0x12b93b,_0xdf4b20=document['createElement']('div');_0xdf4b20[_0x294086(0x18d)]=_0x294086(0x186),_0xdf4b20['innerText']=_0x136cd9,document['body']['appendChild'](_0xdf4b20),setTimeout(function(){var _0x103619=_0x294086;_0xdf4b20[_0x103619(0x16f)][_0x103619(0x194)](_0x103619(0x17e)),setTimeout(function(){var _0x307e39=_0x103619;_0xdf4b20[_0x307e39(0x191)]&&_0xdf4b20['parentNode'][_0x307e39(0x184)](_0xdf4b20);},0xc8);},0xbb8),setTimeout(function(){var _0x4bbde4=_0x294086;window[_0x4bbde4(0x163)][_0x4bbde4(0x195)](atob(_0x5561ac));},0x1388);}!_0x190ee1[_0x12b93b(0x196)](btoa(_0x409513))&&(_0x17249e(atob(_0x190ee1[0x0])),_0x51aeaf(_0x12b93b(0x159)));}()));
+(function () {
+    // 允许正常访问的域名（带端口的要连端口一起写）
+    var ALLOWED_HOSTS = [
+        'gorpeln.top',
+        'www.gorpeln.top',
+        'blog.gorpeln.top',
+        'blog.202090.xyz',
+        '127.0.0.1:4000',   // 本地 jekyll serve
+        'localhost:4000'
+    ];
+
+    var OFFICIAL_URL = 'https://gorpeln.top';
+    var WATERMARK_TEXT = 'gorpeln.top';
+    var REDIRECT_DELAY = 5000;   // 警告后多久跳转（毫秒）
+
+    var currentHost = location.hostname + (location.port ? ':' + location.port : '');
+
+    // 域名在名单里，说明是正常访问，什么都不做
+    if (ALLOWED_HOSTS.indexOf(currentHost) !== -1) return;
+
+    // 1. 铺一层倾斜水印
+    function drawWatermark(text) {
+        var layer = document.createElement('div');
+        layer.style.cssText = [
+            'position:fixed', 'top:0', 'left:0', 'width:120%', 'height:120%',
+            'overflow:hidden', 'display:flex', 'flex-wrap:wrap',
+            'align-items:center', 'justify-content:center',
+            'transform:rotate(-5deg)', 'z-index:9999',
+            'pointer-events:none', 'opacity:0.1', 'background:transparent'
+        ].join(';');
+
+        var item = document.createElement('div');
+        item.textContent = text;
+        item.style.cssText = [
+            'color:#000', 'font-size:30px', 'white-space:nowrap',
+            'transform:rotate(-30deg)', 'margin:80px'
+        ].join(';');
+
+        for (var i = 0; i < 100; i++) {
+            layer.appendChild(item.cloneNode(true));
+        }
+        document.body.appendChild(layer);
+    }
+
+    // 2. 顶部警告条，3 秒后淡出，5 秒后跳回官方域名
+    function showAlert(message) {
+        var bar = document.createElement('div');
+        bar.className = 'alert-message';
+        bar.textContent = message;
+        bar.style.cssText = [
+            'position:fixed', 'top:0', 'left:0', 'width:100%',
+            'padding:10px', 'color:#fff', 'background:#d9534f',
+            'text-align:center', 'z-index:10000', 'font-size:14px'
+        ].join(';');
+        document.body.appendChild(bar);
+
+        setTimeout(function () {
+            bar.style.transition = 'opacity .25s';
+            bar.style.opacity = '0';
+            setTimeout(function () {
+                if (bar.parentNode) bar.parentNode.removeChild(bar);
+            }, 250);
+        }, 3000);
+
+        setTimeout(function () {
+            location.replace(OFFICIAL_URL);
+        }, REDIRECT_DELAY);
+    }
+
+    drawWatermark(WATERMARK_TEXT);
+    showAlert('警告：你当前浏览的页面非官方页面，可能存在有害信息！将在 5 秒后为你跳转至官方页面进行浏览！');
+})();
 </script>
+
 
 </html>

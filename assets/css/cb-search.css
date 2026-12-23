@@ -1,3 +1,6 @@
+/*
+ * cb-search.css —— 站内搜索弹层与输入框样式（配合 assets/js/search/cb-search.js）。
+ */
         @media screen and (min-width: 768px) {
             .dropdown-menu {
                 position: relative;

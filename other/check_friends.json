@@ -50,7 +50,7 @@
     },
     {
       "name": "萌ICP备",
-      "avatar": "https://icp.gov.moe/favicon.ico",
+      "avatar": "https://icp.gov.moe/images/gov.svg",
       "descr": "萌友网站联萌！",
       "status": 2,
       "siteshot": "",
@@ -116,7 +116,7 @@
       "name": "文西小记",
       "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1685001992&s=640",
       "descr": "简单传递美好",
-      "status": 4,
+      "status": 3,
       "siteshot": "",
       "link": "https://aizni.cn/links.html"
     },
@@ -209,14 +209,6 @@
       "link": "https://liuqingwushui.top/links.html"
     },
     {
-      "name": "四分钟博客",
-      "avatar": "https://www.4min.top/avatar.png",
-      "descr": "坚持努力，分享快乐",
-      "status": 3,
-      "siteshot": "",
-      "link": "https://www.4min.top/links"
-    },
-    {
       "name": "Highlight",
       "avatar": "https://image-1309076403.cos.ap-beijing.myqcloud.com/typecho5059c83219745250bda9c94ed48c02ce_1.jpg",
       "descr": "记录生活点滴！",
@@ -225,5 +217,5 @@
       "link": "https://wanglin.blog/index.php/200.html"
     }
   ],
-  "length": 28
+  "length": 27
 }

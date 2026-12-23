@@ -1,3 +1,10 @@
+/**
+ * 「时光本」App 宣传页（/notes）专用脚本
+ * ------------------------------------------------------------------
+ * 职责：根据 UA 判断平台（iOS / Android / 微信），决定“下载”按钮跳 App Store、
+ *       跳测试版说明页、还是弹出“请在浏览器中打开”的提示。
+ * 只在 _pages/notes.html 引入，其它页面不会加载。
+ */
 $(function() {
     var isAndroid = window.navigator.userAgent.toLowerCase().indexOf('android') > -1 || window.navigator.userAgent.toLowerCase().indexOf('adr') > -1;
     var isiOS = !!window.navigator.userAgent.toLowerCase().match(/\(i[^;]+;( u;)? cpu.+mac os x/);

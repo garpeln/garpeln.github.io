@@ -1,24 +1,42 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
+<!--
+  全站 <head>：只被 _layouts/default.html 引入一次。
+  title / keywords / description / canonical / Open Graph 统一来自 head_other.html，
+  这里只负责“套 default 布局的页面”额外需要的样式表、站点验证与统计脚本。
+  注意：本文件自带 <head> 标签，引入位置必须在 <html> 之后、<body> 之前。
+-->
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
-    <title>gorpeln的个人博客 - gorpeln</title>
-    <meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享" />
-    <meta name="description" content="gorpeln的个人博客（https://gorpeln.top/）是一个追求简洁、高效，专注记录生活点滴、分享技术成长、共享实用资源的个人优秀博客！趁年轻，做自己想做的！欢迎你来这里交流互动，一起探索精彩世界，开启知识与心灵的非凡旅程。">
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="canonical" href="/page/12/">
-    <link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="/feed.xml" />
-    <!-- Open Graph -->
-    <meta name="author" content="gorpeln">
-    <meta property="og:title" content="gorpeln的个人博客 - gorpeln">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="/page/12/">
-    <meta property="og:description" content="gorpeln的个人博客（https://gorpeln.top/）是一个追求简洁、高效，专注记录生活点滴、分享技术成长、共享实用资源的个人优秀博客！趁年轻，做自己想做的！欢迎你来这里交流互动，一起探索精彩世界，开启知识与心灵的非凡旅程。">
-    <meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
-    <meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
-    <!-- 样式表 -->
+    <!--
+  公共 head 片段（只有 meta，不含 <head> 标签）
+  ------------------------------------------------------------------
+  被两类页面共用：
+    1) _layouts/default.html 先引入 _includes/head.html（那里再套上样式表与统计脚本）
+    2) 不套 default 布局的独立页面：404、nav、notes、resume、login、p、go-wild、tools/list 等
+  所以：站点标题、关键词、描述、OG 卡片这类“所有页面都要有”的 meta 改这一处即可。
+  各独立页面自己的 <style>、额外 css 直接写在本文件被引入的位置之后。
+-->
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+<title>gorpeln的个人博客 - gorpeln</title>
+<meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享" />
+<meta name="description" content="gorpeln的个人博客（https://gorpeln.top/）是一个追求简洁、高效，专注记录生活点滴、分享技术成长、共享实用资源的个人优秀博客！趁年轻，做自己想做的！欢迎你来这里交流互动，一起探索精彩世界，开启知识与心灵的非凡旅程。">
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="canonical" href="https://gorpeln.top/page/12/" />
+<link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="https://gorpeln.top/feed.xml" />
+
+<!-- Open Graph（社交平台分享卡片信息） -->
+<meta name="author" content="gorpeln">
+<meta property="og:title" content="gorpeln的个人博客 - gorpeln">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gorpeln.top/page/12/">
+<meta property="og:description" content="gorpeln的个人博客（https://gorpeln.top/）是一个追求简洁、高效，专注记录生活点滴、分享技术成长、共享实用资源的个人优秀博客！趁年轻，做自己想做的！欢迎你来这里交流互动，一起探索精彩世界，开启知识与心灵的非凡旅程。">
+<meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+<meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+
+
+    <!-- 样式表：全部为本地文件，不依赖外网 CDN -->
     <link rel="stylesheet" href="/assets/css/bootstrap.css">
     <link rel="stylesheet" href="/assets/css/main.css">
     <link rel="stylesheet" href="/assets/js/prettify/prettify.css">
@@ -28,39 +46,42 @@
     <link rel="stylesheet" href="/assets/css/waline.css">
     <link rel="stylesheet" href="/assets/css/deng.css">
 
-    <!-- 站点验证 -->
-    <!-- <meta name="baidu-site-verification" content="codeva-ecAQzAyzAH" /> -->
+    <!-- 搜索引擎/平台站点验证（删掉对应 meta 即放弃该平台验证） -->
     <meta name="google-site-verification" content="NHkkNJPy6eQF4_7HqhTiaf9rttREYHhSZ73TbHQtCSQ" />
     <meta name="bytedance-verification-code" content="jggixz6LOxpGdFP9NnX2" />
     <meta name="shenma-site-verification" content="53874434c2c9ca0abf46059648dd5bc8_1768723034">
 
-    <!-- 分析追踪 -->
+    <!-- Umami 访问统计（自建在 umami.202090.xyz） -->
     <script async src="https://umami.202090.xyz/4080547E-5575-D430-4F85-93518B7BFD1A" data-website-id="f8a549ac-991b-4c33-a0e3-509dc7fe1c2b"></script>
+
+    <!-- 页面级开关：front matter 写 noindex: true 即不参与收录 -->
     
 </head>
+
 <body>
+    <!-- 顶部阅读进度条（宽度由 main.js 根据滚动比例设置） -->
     <div id="percentageCounter" class="percentageCounter"></div>
 
+    <!-- 黑夜模式：在样式生效前就把 class 加上，避免刷新时白屏闪烁 -->
     <script>
-          (function () {
-            var darkMode = localStorage.getItem("darkMode");
-            if (darkMode === "enabled") {
-              document.body.classList.add("dark-mode");
-            }
-          })();
+      (function () {
+        if (localStorage.getItem("darkMode") === "enabled") {
+          document.body.classList.add("dark-mode");
+        }
+      })();
     </script>
 
     <div class="content">
       <div class="container">
         <div class="row">
-          <!-- 左侧栏 -->
+          <!-- ==================== 左侧栏 ==================== -->
           <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
-            <!-- 个人信息 -->
+            <!-- 个人信息卡片：头像、昵称、简介、文章/分类/标签计数 -->
             <div class="profile box-shadow center">
               <div class="overlay"></div>
               <div class="center gavatar">
                 <a href="/" class="profile_gavatar">
-                  <img class="circle" src="/assets/img/logo.png" />
+                  <img class="circle" src="/assets/img/logo.png" alt="风未止" />
                   <div class="light-sweep"></div>
                 </a>
               </div>
@@ -91,12 +112,13 @@
                 </div>
               </div>
               <div class="rss-subscribe">
-                <a target="_blank" href="/feed.xml">
+                <a target="_blank" href="/feed.xml" rel="noopener">
                     <i class="fas fa-rss" style="padding-right: 5px"></i>RSS
                 </a>
               </div>
             </div>
-            <!-- 博客公告 -->
+
+            <!-- 博客公告（当前隐藏，需要时把 style="display: none" 去掉即可） -->
             <div class="siteNav" style="display: none">
               <div class="noticeTitle">
                 <i class="fas fa-bullhorn fa-shake"></i> 公告
@@ -105,7 +127,8 @@
                 欢迎访问 gorpeln's Blog ，如有任何问题可以随时联系我！
               </div>
             </div>
-            <!-- 博客导航 -->
+
+            <!-- 博客导航：点击后由页面底部的 pushNew() 打开 -->
             <div class="siteNav">
               <div class="navTitle">博客导航</div>
               <ul>
@@ -115,14 +138,17 @@
                 <li onclick="pushNew('/nav')">
                   <a><i class="fas fa-globe-asia fa-fw"></i>导航</a>
                 </li>
+                
+                
+                
                 <li onclick="pushNew('/works')">
                   <a><i class="fab fa-git-square fa-fw"></i>项目</a>
-                  <span class="articleCount">4 </span>
+                  <span class="articleCount">40</span>
                 </li>
                 
                 <li onclick="pushNew('/links')">
                   <a><i class="fas fa-comment-dots fa-fw"></i>友链</a>
-                  <span class="articleCount">28 </span>
+                  <span class="articleCount">27</span>
                 </li>
                 <li onclick="pushNew('/about')">
                   <a><i class="fas fa-user fa-fw"></i>关于</a>
@@ -140,55 +166,56 @@
                 </li>
               </ul>
             </div>
-            <!-- 文章分类 -->
+
+            <!-- 文章分类：数据来自 _data/categories.yml，计数取自 site.categories -->
             <div class="categoryNav">
               <div class="categoryNavTitle">文章分类</div>
               <div>
                 <ul>
                   
-                                    
+                  
                   <li onclick="pushNew('/categories#开发笔记')" class="categoryList">
                     <a name="开发笔记" class="default-categoryNav-name">开发笔记</a>
                     <a name="开发笔记" class="articleCount">73</a>
                   </li>
                   
-                                    
+                  
                   <li onclick="pushNew('/categories#产品设计')" class="categoryList">
                     <a name="产品设计" class="default-categoryNav-name">产品设计</a>
                     <a name="产品设计" class="articleCount">16</a>
                   </li>
                   
-                                    
+                  
                   <li onclick="pushNew('/categories#程序人生')" class="categoryList">
                     <a name="程序人生" class="default-categoryNav-name">程序人生</a>
                     <a name="程序人生" class="articleCount">21</a>
                   </li>
                   
-                                    
+                  
                   <li onclick="pushNew('/categories#个人博客')" class="categoryList">
                     <a name="个人博客" class="default-categoryNav-name">个人博客</a>
                     <a name="个人博客" class="articleCount">37</a>
                   </li>
                   
-                                    
+                  
                   <li onclick="pushNew('/categories#工具教程')" class="categoryList">
                     <a name="工具教程" class="default-categoryNav-name">工具教程</a>
                     <a name="工具教程" class="articleCount">29</a>
                   </li>
                   
-                                    
+                  
                   <li onclick="pushNew('/categories#生活随笔')" class="categoryList">
                     <a name="生活随笔" class="default-categoryNav-name">生活随笔</a>
                     <a name="生活随笔" class="articleCount">7</a>
                   </li>
                   
-                                    
+                  
                   <li onclick="pushNew('/categories#学习备考')" class="categoryList">
                     <a name="学习备考" class="default-categoryNav-name">学习备考</a>
                     <a name="学习备考" class="articleCount">25</a>
                   </li>
                   
-                                    
+                  
                   <li onclick="pushNew('/categories#未分类')" class="categoryList">
                     <a name="未分类" class="default-categoryNav-name">未分类</a>
                     <a name="未分类" class="articleCount">4</a>
@@ -197,43 +224,45 @@
                 </ul>
               </div>
             </div>
-            <!-- 个人档案 -->
+
+            <!-- 个人档案：QQ / 邮箱 / CSDN / 更多 -->
             <div class="contactNav">
               <div class="contactNavTitle">个人档案</div>
               <div class="contact-container">
                 <a class="contact-item" href="/" target="_blank">
-                  <img src="/assets/img/qqLogo.png" />
+                  <img src="/assets/img/qqLogo.png" alt="QQ" />
                   <span class="contact-name">contact via email</span>
                 </a>
                 <a class="contact-item" href="/" target="_blank">
-                  <img src="/assets/img/gmailLogo.png" />
+                  <img src="/assets/img/gmailLogo.png" alt="邮箱" />
                   <span class="contact-name">help@gor*eln.top</span>
                 </a>
-                <a class="contact-item" href="https://gorpeln.blog.csdn.net" target="_blank">
-                  <img src="/assets/img/csdnLogo.png" />
+                <a class="contact-item" href="https://gorpeln.blog.csdn.net" target="_blank" rel="noopener">
+                  <img src="/assets/img/csdnLogo.png" alt="CSDN" />
                   <span class="contact-name">gorpeln.blog.csdn.net</span>
                 </a>
                 <a class="contact-item" href="/about" target="_blank">
-                  <img src="/assets/img/list_more.png" />
+                  <img src="/assets/img/list_more.png" alt="更多" />
                   <span class="contact-name">更多...</span>
                 </a>
               </div>
             </div>
-            <!-- 友情链接 -->
+
+            <!-- 友情链接：只展示 _data/links.yml 中 global: true 的站点 -->
             <div class="friendlinkNav" id="friendlinkNav">
               <div class="friendlinkNavTitle">友情链接</div>
               <div class="friend-container">
                 
                     
-                        <a class="friend-item" href="https://www.foreverblog.cn/blog/577.html" target="_blank">
-                          <img src="https://www.foreverblog.cn/favicon.ico" />
+                        <a class="friend-item" href="https://www.foreverblog.cn/blog/577.html" target="_blank" rel="noopener">
+                          <img src="https://www.foreverblog.cn/favicon.ico" alt="十年之约" loading="lazy" />
                           <span class="friend-name">十年之约</span>
                         </a>
                     
                 
                     
-                        <a class="friend-item" href="https://www.travellings.cn/go.html" target="_blank">
-                          <img src="https://list.travellings.cn/favicon.ico" />
+                        <a class="friend-item" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">
+                          <img src="https://list.travellings.cn/favicon.ico" alt="开往-友链接力" loading="lazy" />
                           <span class="friend-name">开往-友链接力</span>
                         </a>
                     
@@ -292,21 +321,14 @@
                 
                     
                 
-                    
-                
-                    
-                
-                    
-                
-                    
-                
                 <a class="friend-item" href="/links" target="_blank">
-                  <img src="/assets/img/list_more.png" />
+                  <img src="/assets/img/list_more.png" alt="更多友链" loading="lazy" />
                   <span class="friend-name">更多...</span>
                 </a>
               </div>
             </div>
-            <!-- 日历 -->
+
+            <!-- 日历卡片：内容由 assets/js/calendar.js + lunar.min.js 渲染 -->
             <div class="calendarNav" id="card-calendar">
               <div class="calendar-inner">
                 <div id="calendar-area-left">
@@ -321,7 +343,8 @@
                 </div>
               </div>
             </div>
-            <!-- 节日提醒 -->
+
+            <!-- 节日倒计时：内容由 assets/js/countdown.js 动态生成，容器留空即可 -->
             <div class="countdownNav" id="countdownNav">
               <div class="card-widget card-countdown">
                 <div class="item-content">
@@ -329,35 +352,14 @@
                     <span class="cd-text">距离</span>
                     <span class="cd-name" id="eventName">节日</span>
                     <span class="cd-time" id="daysUntil">00</span>
-                    <span class="cd-date" id="eventDate">
-                      
-                      1970-01-01
-                    </span>
+                    <span class="cd-date" id="eventDate">--</span>
                   </div>
-                  <div id="countRight" class="cd-count-right">
-                    <div id="countRight" class="cd-count-right">
-                      <div class="cd-count-item">
-                        <div class="cd-item-name">今日</div>
-                        <div class="cd-item-progress"></div>
-                      </div>
-                      <div class="cd-count-item">
-                        <div class="cd-item-name">本周</div>
-                        <div class="cd-item-progress"></div>
-                      </div>
-                      <div class="cd-count-item">
-                        <div class="cd-item-name">本月</div>
-                        <div class="cd-item-progress"></div>
-                      </div>
-                      <div class="cd-count-item">
-                        <div class="cd-item-name">本年</div>
-                        <div class="cd-item-progress"></div>
-                      </div>
-                    </div>
-                  </div>
+                  <div id="countRight" class="cd-count-right"></div>
                 </div>
               </div>
             </div>
-            <!-- 网站资讯 -->
+
+            <!-- 网站资讯：文章数、总字数、运行时长、最近更新时间 -->
             <div class="siteInfoNav" id="siteInfoNav">
               <div class="navTitle">网站资讯</div>
               <ul>
@@ -367,7 +369,7 @@
                 </li>
                 <li>
                   <p>本站总字数</p>
-                  <p>140.0k</p>
+                  <p>140.1k</p>
                 </li>
                 <li>
                   <p>已运行时间</p>
@@ -375,19 +377,22 @@
                 </li>
                 <li>
                   <p>最近更新时间</p>
-                  <p id="current-date" data-value="2026-12-23 19:55:16 +0800">
-                    2026/12/23
-                  </p>
+                  <!-- 取本次构建时间，构建完成的时间点即站点最后一次更新 -->
+                  <p title="2026-12-23 20:05:17">2026/12/23</p>
                 </li>
               </ul>
             </div>
-            <!-- 文章目录 -->
+
+            <!-- 文章目录：由 toc.js 根据正文标题生成 -->
             <div id="toc" class="customCatalog"></div>
           </div>
-          <!-- 页面详情 -->
+
+          <!-- ==================== 正文区域 ==================== -->
           <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 box-shadow aside2" onclick="hiddenQRCode()">
-            <div class="page-content" id="pjax"><div>
-    <!-- 置顶文章 -->
+            <div class="page-content" id="pjax">
+
+<div>
+    <!-- ==================== 置顶文章 ==================== -->
     
     
     
@@ -939,7 +944,8 @@
     
     
     
-    <!-- 普通文章 -->
+
+    <!-- ==================== 普通文章列表 ==================== -->
     
     
     
@@ -953,7 +959,7 @@
                 时间：
                 <text style="padding-top: 0;margin-right:2em;">2019-05-27</text>
                 分类：
-                <a class="item-date tags-a" href="/categories.html#程序人生" target="_blank">
+                <a class="item-date tags-a" href="/categories#程序人生" target="_blank">
                     程序人生
                 </a>
                 <text style="margin-right:2em;"></text>
@@ -962,19 +968,35 @@
                 <span class="index-post-tag">
                     
                     
-                     <a class="pjaxlink" href="/tags#编程感悟" target="_blank">编程感悟</a>
-                         /   
                     
-                     <a class="pjaxlink" href="/tags#程序员" target="_blank">程序员</a>
-                         /   
+                    <a class="pjaxlink" href="/tags#编程感悟" target="_blank">编程感悟</a>
+                    /
                     
-                     <a class="pjaxlink" href="/tags#学习思考" target="_blank">学习思考</a>
-                            
                     
-                     
                     
-                      </span>  </div>  
-            <div class="contentAbstract">这篇回答并不是讲述在生活中程序员如何买苹果，而是以买苹果为例说明程序员如何解决问题。程序员需要对问题进行透彻的分析，理清其涉及的所有细节，预测可能发生的所有意外与非意外的情况，列出解决方案的所有步骤，以及对解决方案进行尽量全面的测试。而这些正是编程难的地方。任何一点遗漏都会成为bug，轻则导致挨骂，重则导致经济损失甚至危害安全
+                    
+                    <a class="pjaxlink" href="/tags#程序员" target="_blank">程序员</a>
+                    /
+                    
+                    
+                    
+                    
+                    <a class="pjaxlink" href="/tags#学习思考" target="_blank">学习思考</a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </span>
+                
+            </div>
+            
+                
+                <div class="contentAbstract">这篇回答并不是讲述在生活中程序员如何买苹果，而是以买苹果为例说明程序员如何解决问题。程序员需要对问题进行透彻的分析，理清其涉及的所有细节，预测可能发生的所有意外与非意外的情况，列出解决方案的所有步骤，以及对解决方案进行尽量全面的测试。而这些正是编程难的地方。任何一点遗漏都会成为bug，轻则导致挨骂，重则导致经济损失甚至危害安全
 
 普通人：
 我今天要买一斤苹果。
@@ -985,7 +1007,7 @@
 因为我只喜欢红富士苹果，所以我只买红富士苹果。
 我能接受的最高价格是 10 元 / 斤。
 正常...</div>
-            
+                
             
         </div>
         <div style="height:25px;width:100%;margin-top:5px;margin-bottom:5px">
@@ -1007,7 +1029,7 @@
                 时间：
                 <text style="padding-top: 0;margin-right:2em;">2019-05-20</text>
                 分类：
-                <a class="item-date tags-a" href="/categories.html#开发笔记" target="_blank">
+                <a class="item-date tags-a" href="/categories#开发笔记" target="_blank">
                     开发笔记
                 </a>
                 <text style="margin-right:2em;"></text>
@@ -1016,19 +1038,35 @@
                 <span class="index-post-tag">
                     
                     
-                     <a class="pjaxlink" href="/tags#H5" target="_blank">H5</a>
-                         /   
                     
-                     <a class="pjaxlink" href="/tags#网页游戏" target="_blank">网页游戏</a>
-                         /   
+                    <a class="pjaxlink" href="/tags#H5" target="_blank">H5</a>
+                    /
                     
-                     <a class="pjaxlink" href="/tags#小游戏" target="_blank">小游戏</a>
-                            
                     
-                     
                     
-                      </span>  </div>  
-            <div class="contentAbstract">玩法
+                    
+                    <a class="pjaxlink" href="/tags#网页游戏" target="_blank">网页游戏</a>
+                    /
+                    
+                    
+                    
+                    
+                    <a class="pjaxlink" href="/tags#小游戏" target="_blank">小游戏</a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </span>
+                
+            </div>
+            
+                
+                <div class="contentAbstract">玩法
 
   点击小圆点，围住小猫。
   你点击一次，小猫走一次。
@@ -1038,7 +1076,7 @@
 赢游戏小技巧
 　　刚开始玩的时候觉得很难赢，静下心来仔细想想，算法肯定是按照离边界的最短距离路线来移动小猫，这么一来甚至可以给小猫挖坑，游戏难度瞬间就下来了~。 
 　　一开始算法应该是随机选一个方向，为了更容易赢，我们可以落子在 四边中最少子的，最边缘的那部分。接着看小猫移动方向，然后在小猫前进方向的最边缘，能有多远离离多远落子，注意别把它的活路堵死，留一个出个...</div>
-            
+                
             
         </div>
         <div style="height:25px;width:100%;margin-top:5px;margin-bottom:5px">
@@ -1060,7 +1098,7 @@
                 时间：
                 <text style="padding-top: 0;margin-right:2em;">2019-05-11</text>
                 分类：
-                <a class="item-date tags-a" href="/categories.html#产品设计" target="_blank">
+                <a class="item-date tags-a" href="/categories#产品设计" target="_blank">
                     产品设计
                 </a>
                 <text style="margin-right:2em;"></text>
@@ -1069,19 +1107,35 @@
                 <span class="index-post-tag">
                     
                     
-                     <a class="pjaxlink" href="/tags#红包算法" target="_blank">红包算法</a>
-                         /   
                     
-                     <a class="pjaxlink" href="/tags#随机算法" target="_blank">随机算法</a>
-                         /   
+                    <a class="pjaxlink" href="/tags#红包算法" target="_blank">红包算法</a>
+                    /
                     
-                     <a class="pjaxlink" href="/tags#营销活动" target="_blank">营销活动</a>
-                            
                     
-                     
                     
-                      </span>  </div>  
-            <div class="contentAbstract">微信是采用什么样的算法做到的？简单百度了下，目前尚未有官方的说明。
+                    
+                    <a class="pjaxlink" href="/tags#随机算法" target="_blank">随机算法</a>
+                    /
+                    
+                    
+                    
+                    
+                    <a class="pjaxlink" href="/tags#营销活动" target="_blank">营销活动</a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </span>
+                
+            </div>
+            
+                
+                <div class="contentAbstract">微信是采用什么样的算法做到的？简单百度了下，目前尚未有官方的说明。
 
 我按照自己的逻辑尝试了下，这个算法需要满足以下几点要求：
 
@@ -1099,7 +1153,7 @@ N=1
   
 N=2 
 为保证第二个红包可以正常发出...</div>
-            
+                
             
         </div>
         <div style="height:25px;width:100%;margin-top:5px;margin-bottom:5px">
@@ -1121,7 +1175,7 @@ N=2
                 时间：
                 <text style="padding-top: 0;margin-right:2em;">2019-05-09</text>
                 分类：
-                <a class="item-date tags-a" href="/categories.html#产品设计" target="_blank">
+                <a class="item-date tags-a" href="/categories#产品设计" target="_blank">
                     产品设计
                 </a>
                 <text style="margin-right:2em;"></text>
@@ -1130,19 +1184,35 @@ N=2
                 <span class="index-post-tag">
                     
                     
-                     <a class="pjaxlink" href="/tags#抽奖算法" target="_blank">抽奖算法</a>
-                         /   
                     
-                     <a class="pjaxlink" href="/tags#随机逻辑" target="_blank">随机逻辑</a>
-                         /   
+                    <a class="pjaxlink" href="/tags#抽奖算法" target="_blank">抽奖算法</a>
+                    /
                     
-                     <a class="pjaxlink" href="/tags#活动设计" target="_blank">活动设计</a>
-                            
                     
-                     
                     
-                      </span>  </div>  
-            <div class="contentAbstract">目标
+                    
+                    <a class="pjaxlink" href="/tags#随机逻辑" target="_blank">随机逻辑</a>
+                    /
+                    
+                    
+                    
+                    
+                    <a class="pjaxlink" href="/tags#活动设计" target="_blank">活动设计</a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </span>
+                
+            </div>
+            
+                
+                <div class="contentAbstract">目标
 
   奖品尽量在活动期间被平均分布（不要在活动一开始就被抽完）
   大奖尽量在后面才被抽中
@@ -1156,7 +1226,7 @@ N=2
 
 分析
 要让奖品平均分布在活动...</div>
-            
+                
             
         </div>
         <div style="height:25px;width:100%;margin-top:5px;margin-bottom:5px">
@@ -1178,7 +1248,7 @@ N=2
                 时间：
                 <text style="padding-top: 0;margin-right:2em;">2019-04-11</text>
                 分类：
-                <a class="item-date tags-a" href="/categories.html#开发笔记" target="_blank">
+                <a class="item-date tags-a" href="/categories#开发笔记" target="_blank">
                     开发笔记
                 </a>
                 <text style="margin-right:2em;"></text>
@@ -1187,19 +1257,35 @@ N=2
                 <span class="index-post-tag">
                     
                     
-                     <a class="pjaxlink" href="/tags#WOW.js" target="_blank">WOW.js</a>
-                         /   
                     
-                     <a class="pjaxlink" href="/tags#滚动动画" target="_blank">滚动动画</a>
-                         /   
+                    <a class="pjaxlink" href="/tags#WOW.js" target="_blank">WOW.js</a>
+                    /
                     
-                     <a class="pjaxlink" href="/tags#网页动效" target="_blank">网页动效</a>
-                            
                     
-                     
                     
-                      </span>  </div>  
-            <div class="contentAbstract">WOW.js支持多种动画效果，让你的页面滚动效果更加有趣。
+                    
+                    <a class="pjaxlink" href="/tags#滚动动画" target="_blank">滚动动画</a>
+                    /
+                    
+                    
+                    
+                    
+                    <a class="pjaxlink" href="/tags#网页动效" target="_blank">网页动效</a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </span>
+                
+            </div>
+            
+                
+                <div class="contentAbstract">WOW.js支持多种动画效果，让你的页面滚动效果更加有趣。
 
 WOW.js 依赖 animate.css，所以它支持 animate.css 多达 60 多种的动画效果，能满足你的各种需求。
 
@@ -1211,7 +1297,7 @@ WOW.js 使用了 querySelectorAll 方法，IE 低版本会报错，支持IE10+�
 &lt;link rel="stylesheet" href="css/animate.min.css"&gt;
 
 2、HT...</div>
-            
+                
             
         </div>
         <div style="height:25px;width:100%;margin-top:5px;margin-bottom:5px">
@@ -1233,7 +1319,7 @@ WOW.js 使用了 querySelectorAll 方法，IE 低版本会报错，支持IE10+�
                 时间：
                 <text style="padding-top: 0;margin-right:2em;">2019-04-08</text>
                 分类：
-                <a class="item-date tags-a" href="/categories.html#工具教程" target="_blank">
+                <a class="item-date tags-a" href="/categories#工具教程" target="_blank">
                     工具教程
                 </a>
                 <text style="margin-right:2em;"></text>
@@ -1242,19 +1328,35 @@ WOW.js 使用了 querySelectorAll 方法，IE 低版本会报错，支持IE10+�
                 <span class="index-post-tag">
                     
                     
-                     <a class="pjaxlink" href="/tags#macOS" target="_blank">macOS</a>
-                         /   
                     
-                     <a class="pjaxlink" href="/tags#Shell" target="_blank">Shell</a>
-                         /   
+                    <a class="pjaxlink" href="/tags#macOS" target="_blank">macOS</a>
+                    /
                     
-                     <a class="pjaxlink" href="/tags#批量重命名" target="_blank">批量重命名</a>
-                            
                     
-                     
                     
-                      </span>  </div>  
-            <div class="contentAbstract">新建一个FormatConver.sh文件，写入下面代码，打开终端，把脚本文件拖进来，然后空格在后面写上参数，即可。
+                    
+                    <a class="pjaxlink" href="/tags#Shell" target="_blank">Shell</a>
+                    /
+                    
+                    
+                    
+                    
+                    <a class="pjaxlink" href="/tags#批量重命名" target="_blank">批量重命名</a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </span>
+                
+            </div>
+            
+                
+                <div class="contentAbstract">新建一个FormatConver.sh文件，写入下面代码，打开终端，把脚本文件拖进来，然后空格在后面写上参数，即可。
 
   参数说明：
 
@@ -1263,7 +1365,7 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
 
   用法示例：将桌面gorpeln文件夹中的txt文件后缀统一修改为bat
 终端输入：/Users/gorpeln/Desktop/FormatConver.sh /Users/gorpe...</div>
-            
+                
             
         </div>
         <div style="height:25px;width:100%;margin-top:5px;margin-bottom:5px">
@@ -1285,7 +1387,7 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
                 时间：
                 <text style="padding-top: 0;margin-right:2em;">2019-03-15</text>
                 分类：
-                <a class="item-date tags-a" href="/categories.html#产品设计" target="_blank">
+                <a class="item-date tags-a" href="/categories#产品设计" target="_blank">
                     产品设计
                 </a>
                 <text style="margin-right:2em;"></text>
@@ -1294,23 +1396,39 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
                 <span class="index-post-tag">
                     
                     
-                     <a class="pjaxlink" href="/tags#iOS" target="_blank">iOS</a>
-                         /   
                     
-                     <a class="pjaxlink" href="/tags#应用签名" target="_blank">应用签名</a>
-                         /   
+                    <a class="pjaxlink" href="/tags#iOS" target="_blank">iOS</a>
+                    /
                     
-                     <a class="pjaxlink" href="/tags#证书" target="_blank">证书</a>
-                            
                     
-                     
                     
-                      </span>  </div>  
-            <div class="contentAbstract">iOS 签名机制挺复杂，各种证书，Provisioning Profile，entitlements，CertificateSigningRequest，p12，AppID，概念一堆，也很容易出错，本文尝试从原理出发，一步步推出为什么会有这么多概念，希望能有助于理解 iOS App 签名的原理和流程。
+                    
+                    <a class="pjaxlink" href="/tags#应用签名" target="_blank">应用签名</a>
+                    /
+                    
+                    
+                    
+                    
+                    <a class="pjaxlink" href="/tags#证书" target="_blank">证书</a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </span>
+                
+            </div>
+            
+                
+                <div class="contentAbstract">iOS 签名机制挺复杂，各种证书，Provisioning Profile，entitlements，CertificateSigningRequest，p12，AppID，概念一堆，也很容易出错，本文尝试从原理出发，一步步推出为什么会有这么多概念，希望能有助于理解 iOS App 签名的原理和流程。
 
 目的
 先来看看苹果的签名机制是为了做什么。在 iOS 出来之前，在主流操作系统(Mac/Windows/Linux)上开发和运行软件是不需要签名的，软件随便从哪里下载都能运行，导致平台对第...</div>
-            
+                
             
         </div>
         <div style="height:25px;width:100%;margin-top:5px;margin-bottom:5px">
@@ -1332,7 +1450,7 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
                 时间：
                 <text style="padding-top: 0;margin-right:2em;">2019-03-13</text>
                 分类：
-                <a class="item-date tags-a" href="/categories.html#产品设计" target="_blank">
+                <a class="item-date tags-a" href="/categories#产品设计" target="_blank">
                     产品设计
                 </a>
                 <text style="margin-right:2em;"></text>
@@ -1341,24 +1459,39 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
                 <span class="index-post-tag">
                     
                     
-                     <a class="pjaxlink" href="/tags#网络优化" target="_blank">网络优化</a>
-                         /   
                     
-                     <a class="pjaxlink" href="/tags#网络优化" target="_blank">网络优化</a>
-                         /   
+                    <a class="pjaxlink" href="/tags#网络优化" target="_blank">网络优化</a>
+                    /
                     
-                     <a class="pjaxlink" href="/tags#App性能" target="_blank">App性能</a>
-                            
                     
-                      </span>  </div>  
-            <div class="contentAbstract">一般开发一个 APP，会直接调用系统提供的网络请求接口去服务端请求数据，再针对返回的数据进行一些处理，或者使用AFNetworking/OKHttp这样的网络库，管理好请求线程和队列，再自动做一些数据解析，就结束了。
+                    
+                    
+                    <a class="pjaxlink" href="/tags#网络优化" target="_blank">网络优化</a>
+                    /
+                    
+                    
+                    
+                    
+                    <a class="pjaxlink" href="/tags#App性能" target="_blank">App性能</a>
+                    
+                    
+                    
+                    
+                    
+                    
+                </span>
+                
+            </div>
+            
+                
+                <div class="contentAbstract">一般开发一个 APP，会直接调用系统提供的网络请求接口去服务端请求数据，再针对返回的数据进行一些处理，或者使用AFNetworking/OKHttp这样的网络库，管理好请求线程和队列，再自动做一些数据解析，就结束了。
 
 但对于一些大型 APP，还会想针对网络的一些问题进行进一步优化，包括：
 
 　　1、速度：网络请求的速度怎样能进一步提升？
 　　2、弱网：移动端网络环境随时变化，经常出现网络连接很不稳定可用性差的情况，怎样在这种情况下最大限度最快地成功请求？
 　　3、安全：怎样防止被第三方窃...</div>
-            
+                
             
         </div>
         <div style="height:25px;width:100%;margin-top:5px;margin-bottom:5px">
@@ -1380,7 +1513,7 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
                 时间：
                 <text style="padding-top: 0;margin-right:2em;">2019-03-03</text>
                 分类：
-                <a class="item-date tags-a" href="/categories.html#开发笔记" target="_blank">
+                <a class="item-date tags-a" href="/categories#开发笔记" target="_blank">
                     开发笔记
                 </a>
                 <text style="margin-right:2em;"></text>
@@ -1389,19 +1522,35 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
                 <span class="index-post-tag">
                     
                     
-                     <a class="pjaxlink" href="/tags#iOS" target="_blank">iOS</a>
-                         /   
                     
-                     <a class="pjaxlink" href="/tags#Runtime" target="_blank">Runtime</a>
-                         /   
+                    <a class="pjaxlink" href="/tags#iOS" target="_blank">iOS</a>
+                    /
                     
-                     <a class="pjaxlink" href="/tags#私有属性" target="_blank">私有属性</a>
-                            
                     
-                     
                     
-                      </span>  </div>  
-            <div class="contentAbstract">三种方式供你选择
+                    
+                    <a class="pjaxlink" href="/tags#Runtime" target="_blank">Runtime</a>
+                    /
+                    
+                    
+                    
+                    
+                    <a class="pjaxlink" href="/tags#私有属性" target="_blank">私有属性</a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </span>
+                
+            </div>
+            
+                
+                <div class="contentAbstract">三种方式供你选择
 
 
   通过KVC来设置
@@ -1416,7 +1565,7 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
 @interface PrivateVariablesClass ()
 @property (nonatomic, assign) NSInteger priviteNum;
 @property (nonatomic, strong) UI...</div>
-            
+                
             
         </div>
         <div style="height:25px;width:100%;margin-top:5px;margin-bottom:5px">
@@ -1438,7 +1587,7 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
                 时间：
                 <text style="padding-top: 0;margin-right:2em;">2019-02-14</text>
                 分类：
-                <a class="item-date tags-a" href="/categories.html#工具教程" target="_blank">
+                <a class="item-date tags-a" href="/categories#工具教程" target="_blank">
                     工具教程
                 </a>
                 <text style="margin-right:2em;"></text>
@@ -1447,24 +1596,40 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
                 <span class="index-post-tag">
                     
                     
-                     <a class="pjaxlink" href="/tags#macOS" target="_blank">macOS</a>
-                         /   
                     
-                     <a class="pjaxlink" href="/tags#SublimeText" target="_blank">SublimeText</a>
-                         /   
+                    <a class="pjaxlink" href="/tags#macOS" target="_blank">macOS</a>
+                    /
                     
-                     <a class="pjaxlink" href="/tags#编辑器" target="_blank">编辑器</a>
-                            
                     
-                     
                     
-                      </span>  </div>  
-            <div class="contentAbstract">Sublime Text：一款具有代码高亮、语法提示、自动完成且反应快速的编辑器软件，不仅具有华丽的界面，还支持插件扩展机制，用她来写代码，绝对是一种享受。相比于难于上手的Vim，浮肿沉重的Eclipse，VS，即便体积轻巧迅速启动的Editplus、Notepad++，在SublimeText面前大略显失色，无疑这款性感无比的编辑器是Coding和Writing最佳的选择，没有之一。
+                    
+                    <a class="pjaxlink" href="/tags#SublimeText" target="_blank">SublimeText</a>
+                    /
+                    
+                    
+                    
+                    
+                    <a class="pjaxlink" href="/tags#编辑器" target="_blank">编辑器</a>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </span>
+                
+            </div>
+            
+                
+                <div class="contentAbstract">Sublime Text：一款具有代码高亮、语法提示、自动完成且反应快速的编辑器软件，不仅具有华丽的界面，还支持插件扩展机制，用她来写代码，绝对是一种享受。相比于难于上手的Vim，浮肿沉重的Eclipse，VS，即便体积轻巧迅速启动的Editplus、Notepad++，在SublimeText面前大略显失色，无疑这款性感无比的编辑器是Coding和Writing最佳的选择，没有之一。
 
 安装
 官网：http://www.sublimetext.com/3  选择对应的版本，点击下载安装
 ...</div>
-            
+                
             
         </div>
         <div style="height:25px;width:100%;margin-top:5px;margin-bottom:5px">
@@ -1474,52 +1639,85 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
     
     
     
-    <!-- 分页 -->
-    <!-- 分页链接 -->
+
+    <!-- ==================== 分页 ==================== -->
+    <!--
+  首页分页条（只在 index.html 底部引入）
+  ------------------------------------------------------------------
+  依赖 jekyll-paginate 提供的 paginator 变量：
+    paginator.page / total_pages / previous_page / next_page / posts
+  修复记录：旧版把容器收尾标签写在了 else 分支内部，导致多页时 box_paginator 不闭合，
+  这里重写成“一个 if 两个分支、容器始终闭合”的写法，并去掉重复的 class 属性。
+-->
 <div class="box_paginator">
     <div class="btn-groups">
         
+            <!-- 首页 -->
             
                 <a href="/" class="btn-outline-paginator">首页</a>
             
-            <!-- 如果有前一页的页号 -->
+
+            <!-- 上一页 -->
             
-                <!-- 如果前一页的页号是1 -->
                 
                     <a href="/page/11" class="btn-outline-paginator"><i class="far fa-angle-double-left"></i></a>
                 
             
+
+            <!-- 页码窗口：始终最多显示 5 个，靠近末尾时窗口自动左移 -->
+            
+            
+            
+            
+            
+            
+            
+
             
                 
+                    <a href="/page/10" class="btn-outline-paginator">10</a>
                 
+            
                 
+                    <a href="/page/11" class="btn-outline-paginator">11</a>
                 
-                <a href="/page/10" class="btn-outline-paginator">10</a>
-                <a href="/page/11" class="btn-outline-paginator">11</a>
-                <a class="active-paginator btn-outline-paginator">12</a>
+            
+                
+                    <a class="active-paginator btn-outline-paginator">12</a>
+                
+            
                 
                     <a href="/page/13" class="btn-outline-paginator">13</a>
                 
+            
                 
                     <a href="/page/14" class="btn-outline-paginator">14</a>
                 
             
- 
+
+            <!-- 下一页 / 末页 -->
             
                 <a href="/page/13" class="btn-outline-paginator"><i class="far fa-angle-double-right"></i></a>
                 <a href="/page/19" class="btn-outline-paginator">末页</a>
             
-                <a class="btn-outline-paginator disable-paginator totalCount-paginator">第12页 / 共19页</a>
-        <!-- 只有一页的情况 -->
+
+            <a class="btn-outline-paginator disable-paginator totalCount-paginator">第12页 / 共19页</a>
+
         
+    </div>
 </div>
+
+</div>
+
+<!-- 首页补一个 h1，供搜索引擎识别站点主题（页面上不可见） -->
 <h1 style="display:none;">gorpeln的个人博客 - gorpeln</h1>
 </div>
           </div>
         </div>
       </div>
     </div>
-    <!-- 右边栏 二维码、主题、返回顶部 -->
+
+    <!-- 右边栏：主题切换、二维码、返回顶部 -->
     <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
       <div class="themeModel" id="themeModel"></div>
       <div class="qrcode" id="qrcodeBtn" onclick="createQrcode('/page/12/')"></div>
@@ -1527,12 +1725,19 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
       <div id="backtotop"><a href="#"><div class="bttbg"></div></a></div>
     </div>
 
-    <!-- search  搜索 -->
+    <!-- 搜索框：默认隐藏，双击 Ctrl 或点击侧栏“搜索”唤起（见 cb-search.js） -->
     <div class="cb-search-tool" id="cb-close-btn">
         <input type="text" class="form-control cb-search-content" id="cb-search-content" style="position: fixed; top: 6em" placeholder="文章标题 日期 标签" />
     </div>
-    <!-- 手机菜单 mune -->
-     <header class="site-header-menu">
+
+    <!-- 移动端菜单 -->
+    <!--
+  移动端右上角折叠菜单（PC 端由 CSS 隐藏，不显示）
+  ------------------------------------------------------------------
+  菜单项按需增删；开往/搜索这类外链或按钮类入口用 class="safe-item-auto-load"，
+  该类名在 safe.js 的白名单里，不会被外链拦截跳转页面。
+-->
+<header class="site-header-menu">
   <ul class="menuNav">
     <li class="menuBtn" style="border-top: 0 solid #aaa">
       <i class="fas fa-stream fa-fw" style="color: white; font-size: 14px; font-weight: 400"></i>
@@ -1543,32 +1748,45 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
         <li><a href="/links"><i class="fas fa-comment-dots fa-fw"></i>友链</a></li>
         <li><a href="/about"><i class="fas fa-user fa-fw"></i>关于</a></li>
         <li><div id="themeModelOfmobile"><i class="fas fa-moon fa-fw"></i>黑夜</div></li>
+        
+        
         <li><a href="https://www.travellings.cn/go.html" class="safe-item-auto-load"><i class="fas fa-subway fa-fw"></i>开往</a></li>
         <li style="border-radius: 0 0 8px 8px"><a id="cb-search-btn-two" class="safe-item-auto-load"><i class="fas fa-search fa-fw"></i>搜索</a></li>
       </ul>
     </li>
   </ul>
 </header>
- 
-    <!-- footer -->
-    <footer class="site-footer">
+
+    <!-- 页脚：备案信息、运行时间、版本号 -->
+    <!--
+  全站页脚
+  ------------------------------------------------------------------
+  1) 底部小人图片、运行时间（内容与每秒刷新逻辑在 js_include.html 的 siteTime）
+  2) 版权行：年份区间、作者、备案号（数据来自 _config.yml 的 blog_footer 段）
+  3) 版本号取自 _data/version.yml，点击进入 /record 查看更新记录
+  备案信息属于合规内容，删除前请确认当地要求。
+-->
+<footer class="site-footer">
 
     <div class="img-container">
-        <img src="https://img.gorpeln.top/p/footer_girl.png" class="girlImg" alt="底部图片">
+        <img src="https://img.gorpeln.top/p/footer_girl.png" class="girlImg" alt="页脚装饰图" loading="lazy">
     </div>
+
+    <!-- 鼠标移入会闪现彩蛋文案（over/out/clickHandler 在 js_include.html 里定义） -->
     <div id="htmer_time" class="runTime" onmouseover="over(this)" onmouseout="out(this)" onclick="clickHandler(this)">隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本</div>
+
     <div class="footerDes">
         <div class="post-margin">
             ©2015 - <text id="currentYear"></text> gorpeln 版权所有 ·
-            <a href="http://beian.miit.gov.cn/" class="footer-item">
-                <img src="/assets/img/footer_beian.png" style="height: 16px" class="footerImg" />京ICP备2021024484号-2
+            <a href="http://beian.miit.gov.cn/" class="footer-item" target="_blank" rel="noopener">
+                <img src="/assets/img/footer_beian.png" style="height: 16px" class="footerImg" alt="ICP备案" />京ICP备2021024484号-2
             </a>
             ·
-            <a target=" _blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202004694" class="footer-item">
-                <img src="/assets/img/footer_gonganbeian.png" style="height: 16px" class="footerImg" />京公网安备11011202004694号
+            <a target="_blank" rel="noopener" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202004694" class="footer-item">
+                <img src="/assets/img/footer_gonganbeian.png" style="height: 16px" class="footerImg" alt="公安备案" />京公网安备11011202004694号
             </a>
             ·
-            <a target="_blank" href="https://icp.gov.moe/?keyword=20240031" class="footer-item">
+            <a target="_blank" rel="noopener" href="https://icp.gov.moe/?keyword=20240031" class="footer-item">
                 萌ICP备20240031号
             </a>
             ·
@@ -1576,11 +1794,30 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
         </div>
     </div>
 </footer>
-    
-    
-</body>
 
-<!-- js_include -->
+
+    
+
+    <!-- 全站脚本与统计（jQuery、Bootstrap、pjax、MathJax、Waline 等都从这里引入） -->
+    <!--
+  全站脚本汇总：由 _layouts/default.html 在 </body> 之前引入一次。
+  顺序不能随意调整，尤其是：
+    - jquery 必须在所有 $(...) 之前
+    - lunar.min.js 必须在 calendar.js 之前
+    - prettify.js 必须在 main.js 之前（main.js 会调用 prettyPrint()）
+  ------------------------------------------------------------------
+  包含的内容依次是：
+    1. 第三方库（jQuery / Bootstrap / pjax / prettify / stickUp / typeahead / toc）
+    2. 业务脚本（main.js 主交互、safe.js 外链拦截、cb-search 搜索、ribbon 背景）
+    3. 日历（lunar + calendar）
+    4. 行内脚本：运行时长、页脚彩蛋、控制台彩蛋、快捷键、MathJax 配置
+    5. 统计（analysis）与防镜像（mirroring）
+    6. 移动端菜单交互
+    7. 评论（Waline，仅在文章页与指定页面加载）
+    8. 成长记录页（/record）专用脚本
+-->
+
+<!-- ============ 1. 第三方库 ============ -->
 <script type="text/javascript" src="/assets/js/jquery.js"></script>
 <script type="text/javascript" src="/assets/js/bootstrap.js"></script>
 <script type="text/javascript" src="/assets/js/jquery.pjax.js"></script>
@@ -1588,208 +1825,133 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
 <script type="text/javascript" src="/assets/js/stickUp.min.js"></script>
 <script type="text/javascript" src="/assets/js/main.js"></script>
 <script type="text/javascript" src="/assets/js/search/bootstrap3-typeahead.min.js"></script>
-<!-- 目录 -->
 <script type="text/javascript" src="/assets/js/toc.js"></script>
-<!-- 安全跳转页面 -->
+
+<!-- ============ 2. 业务脚本 ============ -->
+<!-- 外链安全跳转：非白名单域名先跳 /go-wild 提示页（白名单在 safe.js 里改） -->
 <script type="text/javascript" src="/assets/js/safe.js"></script>
-<!--  樱花背景 -->
-<!-- <script type="text/javascript" src="/assets/js/sakura.js"></script> -->
-<!--  丝带背景 -->
+<!-- 丝带背景（不需要可整行删除） -->
 <script size="150" alpha="0.3" zindex="-2" src="/assets/js/ribbon.min.js"></script>
-<!-- search 搜索 -->
+<!-- 站内搜索：双击 Ctrl 唤起，数据来自 /other/cb-search.json -->
 <script type="text/javascript" src="/assets/js/search/cb-search.js"></script>
 
-
-<!-- 农历库，必须在calendar.js前面！ -->
+<!-- ============ 3. 日历 ============ -->
+<!-- 农历库必须在 calendar.js 之前加载，否则日历渲染会报错 -->
 <script src="/assets/js/lunar.min.js"></script>
 <script src="/assets/js/calendar.js"></script>
 
-
-
-
-<!-- 动态显示网站运行时间 -->
+<!-- ============ 4. 行内脚本 ============ -->
+<!-- 页脚“本站已安全运行 X 年 X 天 X 时 X 分 X 秒”，每秒自增 -->
 <script>
     document.getElementById('currentYear') && (document.getElementById('currentYear').textContent = new Date().getFullYear());
 
     function siteTime(startDateStr) {
         const now = new Date();
-
-        // 解析起始时间
         const start = new Date(startDateStr);
 
-        // 检查是否是合法的时间格式
         if (isNaN(start.getTime())) {
-            console.error("Invalid start date:", startDateStr);
-            document.getElementById('htmer_time').innerHTML = "时间计算出错，请检查配置。";
+            console.error("博客起始时间格式有误:", startDateStr);
+            const el = document.getElementById('htmer_time');
+            if (el) el.innerHTML = "时间计算出错，请检查 _config.yml 的 blog_start_date。";
             return;
         }
 
-        // 计算年份差
         let diffYears = now.getFullYear() - start.getFullYear();
 
-        // 构造今年对应的纪念日时间点（精确到小时/分/秒）
+        // 今年的纪念日（精确到时分秒），还没到就把整年数减一
         const anniversaryThisYear = new Date(start);
         anniversaryThisYear.setFullYear(now.getFullYear());
-
-        // 如果还没到今年的纪念日时间点，则减去一年
         if (now < anniversaryThisYear) {
             diffYears--;
         }
 
-        // 根据年份差确定要比较的起始周年时间
         const anniversaryTargetYear = new Date(start);
         anniversaryTargetYear.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
 
-        // 计算周年之后的时间差（毫秒）
         const timeDiff = now - anniversaryTargetYear;
-
-        // 时间单位（毫秒）
         const daysInMs = 1000 * 60 * 60 * 24;
         const hoursInMs = 1000 * 60 * 60;
         const minutesInMs = 1000 * 60;
 
-        // 计算天、小时、分、秒
         const diffDays = Math.floor(timeDiff / daysInMs);
         const diffHours = Math.floor((timeDiff % daysInMs) / hoursInMs);
         const diffMinutes = Math.floor((timeDiff % hoursInMs) / minutesInMs);
         const diffSeconds = Math.floor((timeDiff % minutesInMs) / 1000);
 
-        // 更新页面内容
-        document.getElementById('htmer_time').innerHTML =
-            `本站已安全运行：${diffYears} 年 ${diffDays} 天 ${diffHours} 时 ${diffMinutes} 分 ${diffSeconds} 秒&nbsp;&nbsp;`;
+        const el = document.getElementById('htmer_time');
+        if (el) {
+            el.innerHTML = `本站已安全运行：${diffYears} 年 ${diffDays} 天 ${diffHours} 时 ${diffMinutes} 分 ${diffSeconds} 秒&nbsp;&nbsp;`;
+        }
 
-        // 每秒更新一次
         setTimeout(() => siteTime(startDateStr), 1000);
-    }   
+    }
 
-    const startDate = "2015-08-23 09:00:00 +0800"; 
-    siteTime(startDate);
+    siteTime("2015-08-23 09:00:00 +0800");
 </script>
-<!-- 网站运行时间事件 -->
+
+<!-- 页脚彩蛋：鼠标移入时显示 _config.yml 里的 hidden_corner 文案，点击跳到指定文章 -->
 <script>
     function over(obj) {
-        obj.innerHTML ="隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本";
+        obj.innerHTML = "隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本";
     }
 
     function out(obj) {}
 
     function clickHandler() {
-        // 跳转到指定的URL
         window.location.href = "/article/17265361548";
     }
 </script>
-<!-- 控制台输出 -->
+
+<!-- 控制台彩蛋：默认屏蔽所有 console.log，页面加载完成后再放行并打印站点信息 -->
 <script>
     var HoldLog = console.log;
     console.log = function() {};
-    let nowDate = new Date();
     queueMicrotask(() => {
         const Log = function() {
             HoldLog.apply(console, arguments);
         };
         console.log = Log;
 
-        setTimeout(
-            Log.bind(
-                console,
-                "%c博客名称%c gorpeln的个人博客 - gorpeln",
-                "line-height:24px;",
-                "color:#6666cc;line-height:22px;font-size:12px;",
-            ),
-        );
-        setTimeout(
-            Log.bind(
-                console,
-                "%c博客链接%c https://gorpeln.top",
-                "line-height:24px;",
-                "color:#6666cc;line-height:22px;font-size:12px;",
-            ),
-        );
-        setTimeout(
-            Log.bind(
-                console,
-                "%c联系方式%c help@gor*eln.top",
-                "line-height:24px;",
-                "color:#6666cc;line-height:22px;font-size:12px;",
-            ),
-        );
-        setTimeout(
-            Log.bind(
-                console,
-                "%c博主寄语%c 趁年轻，做自己想做的！",
-                "line-height:24px;",
-                "color:#6666cc;line-height:22px;font-size:12px;",
-            ),
-        );
-        setTimeout(
-            Log.bind(
-                console,
-                "%c版本号 %c V4.11.80",
-                "",
-                "color:#6666cc;line-height:22px;font-size:12px;",
-            ),
-        );
+        setTimeout(Log.bind(console, "%c博客名称%c gorpeln的个人博客 - gorpeln", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c博客链接%c https://gorpeln.top", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c联系方式%c help@gor*eln.top", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c博主寄语%c 趁年轻，做自己想做的！", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c版本号 %c V4.11.80", "", "color:#6666cc;line-height:22px;font-size:12px;"));
 
-        const loadTime = Math.round(performance.now() * 100) / 100 / 1000;
-        const formattedLoadTime = loadTime.toFixed(2) + "s";
-        setTimeout(
-            Log.bind(
-                console,
-                `%c页面加载消耗了: %c${formattedLoadTime}`,
-                "",
-                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
-            ),
-        );
+        const loadTime = (Math.round(performance.now() * 100) / 100 / 1000).toFixed(2) + "s";
+        setTimeout(Log.bind(console, `%c页面加载消耗了: %c${loadTime}`, "", "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;"));
 
+        // 本地记录打开控制台的次数（仅存浏览器，不涉及隐私）
         const hitKey = "hit";
-        let hitCount = localStorage.getItem(hitKey) ?
-            parseInt(localStorage.getItem(hitKey)) :
-            0;
-        hitCount++;
+        let hitCount = parseInt(localStorage.getItem(hitKey) || "0", 10) + 1;
         localStorage.setItem(hitKey, hitCount);
-        setTimeout(
-            Log.bind(
-                console,
-                `这是你第 %c${hitCount}%c 次在本站打开控制台，你想知道什么秘密吗 ～_～`,
-                "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;",
-                "",
-            ),
-        );
-        setTimeout(
-            console.warn.bind(
-                console,
-                "%c NCC2-036 %c 调用前置摄像头拍照成功，你现在正处于监控中...",
-                "color:white; background-color:#d9534f;border-radius: 2px;line-height:16px;",
-                "",
-            ),
-        );
+        setTimeout(Log.bind(console, `这是你第 %c${hitCount}%c 次在本站打开控制台，你想知道什么秘密吗 ～_～`, "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;", ""));
+        setTimeout(console.warn.bind(console, "%c NCC2-036 %c 调用前置摄像头拍照成功，你现在正处于监控中...", "color:white; background-color:#d9534f;border-radius: 2px;line-height:16px;", ""));
     });
 </script>
-<!-- 自定义快捷键 -->
-<script>
-    const SCROLL_OFFSET = 500;          // 定义滚动距离底部的偏移量
-    const SCROLL_DURATION = 500;        // 定义滚动动画的持续时间
-    const DOUBLE_CLICK_THRESHOLD = 300; // 定义双击的时间阈值（毫秒）
 
-    // 创建一个映射，用于存储按键与目标操作之间的关系
+<!-- 双击快捷键：p=公开页 / t=工具页 / f=格式说明 / h=首页，双击上下方向键=滚到顶/底 -->
+<script>
+    const SCROLL_OFFSET = 500;          // 滚到底部时预留的距离
+    const SCROLL_DURATION = 500;        // 滚动动画时长（毫秒）
+    const DOUBLE_CLICK_THRESHOLD = 300; // 双击判定阈值（毫秒）
+
+    // 按键 -> 动作 映射，新增快捷键在这里加一行即可
     const keyToActionMap = {
-        p: () => window.open("/p", "_blank"),                   // 双击p在新标签页打开p页面
-        t: () => window.open("/tool", "_blank"),                // 双击t在新标签页打开tool页面
-        f: () => window.open("/article/14402966023", "_blank"), // 双击打开 Hello World 格式 页面
-        h: () => window.open("/", "_blank"),                    // 双击打开 首页
-        ArrowDown: scrollToBottom,                              // 双击向下箭头滑动页面最底部
-        ArrowUp: scrollToTop,                                   // 双击向上箭头滑动页面最顶部部
+        p: () => window.open("/p", "_blank", "noopener"),
+        t: () => window.open("/tool", "_blank", "noopener"),
+        f: () => window.open("/article/14402966023", "_blank", "noopener"),
+        h: () => window.open("/", "_blank", "noopener"),
+        ArrowDown: scrollToBottom,
+        ArrowUp: scrollToTop,
     };
 
-    // 存储上一次按键的时间戳和按键标识符
     let lastKeyPress = {};
 
     document.addEventListener("keydown", function(event) {
         const keyPressed = event.key;
         const lowerCaseKey = keyPressed.toLowerCase();
-        const currentKey = keyToActionMap.hasOwnProperty(keyPressed) ?
-            keyPressed :
-            lowerCaseKey;
+        const currentKey = keyToActionMap.hasOwnProperty(keyPressed) ? keyPressed : lowerCaseKey;
 
         if (keyToActionMap.hasOwnProperty(currentKey)) {
             const now = Date.now();
@@ -1805,66 +1967,59 @@ arg0:指定路径。arg1:需要查找并且替换的文件名后缀不要有点�
         }
     });
 
-    // 定义滚动到页面底部的函数
     function scrollToBottom() {
         const start = window.scrollY;
         const end = document.body.scrollHeight - SCROLL_OFFSET;
         const startTime = performance.now();
 
         function scrollStep(timestamp) {
-            const elapsed = timestamp - startTime;
-            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
-            const currentScroll = start + (end - start) * progress;
-            window.scrollTo(0, currentScroll);
-
-            if (progress < 1) {
-                window.requestAnimationFrame(scrollStep);
-            }
+            const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+            window.scrollTo(0, start + (end - start) * progress);
+            if (progress < 1) window.requestAnimationFrame(scrollStep);
         }
 
         window.requestAnimationFrame(scrollStep);
     }
 
-    // 定义滚动到页面顶部的函数
     function scrollToTop() {
         const start = window.scrollY;
-        const end = 0;
         const startTime = performance.now();
 
         function scrollStep(timestamp) {
-            const elapsed = timestamp - startTime;
-            const progress = Math.min(elapsed / SCROLL_DURATION, 1);
-            const currentScroll = start + (end - start) * progress;
-            window.scrollTo(0, currentScroll);
-
-            if (progress < 1) {
-                window.requestAnimationFrame(scrollStep);
-            }
+            const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+            window.scrollTo(0, start * (1 - progress));
+            if (progress < 1) window.requestAnimationFrame(scrollStep);
         }
 
         window.requestAnimationFrame(scrollStep);
     }
 </script>
-<!-- 渲染数学公式 -->
+
+<!-- MathJax 公式渲染：改行内/块级公式定界符就在这里改 -->
 <script>
     MathJax = {
         tex: {
-            inlineMath: [
-                ['$', '$'],
-                ['\\(', '\\)']
-            ],
-            displayMath: [
-                ['$$', '$$'],
-                ['\\[', '\\]']
-            ]
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
         }
     };
 </script>
 <script type="text/javascript" src="/assets/js/mathjax/tex-mml-chtml.js"></script>
-<!-- 网站分析 -->
+
+<!-- ============ 5. 统计与防镜像 ============ -->
+
+<!--
+  访问统计与搜索引擎收录推送
+  ------------------------------------------------------------------
+  1) 百度统计：站点 id 写死在下面的 hm.js?<id> 里，换号需同步修改
+  2) 百度自动收录：主动把新链接推给百度
+  3) 头条搜索自动收录
+  这三个脚本都会阻塞首屏，如不需要可整段删除；删掉后不影响页面功能。
+-->
 <!-- 百度统计 -->
 <script>
-// 先拦截卸载事件绑定，再加载百度统计
+// 百度统计会绑定 beforeunload，导致浏览器“离开页面”确认弹窗增多；
+// 这里先屏蔽卸载类事件绑定，再加载统计脚本。
 (function () {
   const originAddEvt = window.addEventListener;
   window.addEventListener = function (type) {
@@ -1883,7 +2038,6 @@ var _hmt = _hmt || [];
 })();
 </script>
 
-
 <!-- 百度自动收录 -->
 <script>
   (function(){
@@ -1891,8 +2045,7 @@ var _hmt = _hmt || [];
       var curProtocol = window.location.protocol.split(':')[0];
       if (curProtocol === 'https') {
           bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
-      }
-      else {
+      } else {
           bp.src = 'http://push.zhanzhang.baidu.com/push.js';
       }
       var s = document.getElementsByTagName("script")[0];
@@ -1910,24 +2063,102 @@ var _hmt = _hmt || [];
   s.parentNode.insertBefore(el, s);
   })(window)
 </script>
-<!-- 防镜像 -->
 
+<!--
+  防镜像脚本
+  ------------------------------------------------------------------
+  作用：判断当前访问域名是否属于本站。如果被其他域名整站镜像，
+  会在页面上铺满水印、弹出警告条，并在 5 秒后自动跳到官方域名。
+  维护方式：换域名 / 加临时预览域名时，只需要改下面 ALLOWED_HOSTS 数组。
+  说明：旧版本这里是混淆过的代码，行为相同但无法维护，已重写为可读版本。
+-->
 <script>
-   function _0x17aa(){var _0x39ef1b=['left','removeChild','9999','alert-message','flexWrap','port','center','div','appendChild','200FeByLO','className','YmxvZy4yMDIwOTAueHl6','30px','569272slRPwH','parentNode','393071MMVoWd','overflow','add','replace','includes','0.1','警告：你当前浏览的页面非官方页面，可能存在有害信息！将在5秒后为你跳转至官方页面进行浏览！','alignItems','width','transform','whiteSpace','hostname','height','margin','567541SsolIH','YmxvZy5nb3JwZWxuLnRvcA==','location','fontSize','background','position','top','30MixXDM','80px','100%','aHR0cHM6Ly9nb3JwZWxuLnRvcA==','hidden','style','zIndex','classList','d3d3LmdvcnBlbG4udG9w','flex','808318iwlhfR','none','Z29ycGVsbi50b3A=','110%','body','25mwMKir','2799NfnTJp','justifyContent','color','opacity','753306DnApFK','MTI3LjAuMC4xOjQwMDA=','fade-out','3352TvwIlh','-5%','nowrap','248372ThEblC'];_0x17aa=function(){return _0x39ef1b;};return _0x17aa();}function _0x50c9(_0x3af4d2,_0x112676){var _0x17aa91=_0x17aa();return _0x50c9=function(_0x50c9ec,_0x458073){_0x50c9ec=_0x50c9ec-0x159;var _0x43c326=_0x17aa91[_0x50c9ec];return _0x43c326;},_0x50c9(_0x3af4d2,_0x112676);}(function(_0xda0fba,_0x406113){var _0x2fc09c=_0x50c9,_0x4fbebc=_0xda0fba();while(!![]){try{var _0x472f1b=parseInt(_0x2fc09c(0x161))/0x1+parseInt(_0x2fc09c(0x172))/0x2+parseInt(_0x2fc09c(0x17c))/0x3+parseInt(_0x2fc09c(0x182))/0x4*(parseInt(_0x2fc09c(0x177))/0x5)+-parseInt(_0x2fc09c(0x168))/0x6*(parseInt(_0x2fc09c(0x192))/0x7)+-parseInt(_0x2fc09c(0x17f))/0x8*(-parseInt(_0x2fc09c(0x178))/0x9)+-parseInt(_0x2fc09c(0x18c))/0xa*(parseInt(_0x2fc09c(0x190))/0xb);if(_0x472f1b===_0x406113)break;else _0x4fbebc['push'](_0x4fbebc['shift']());}catch(_0x88247d){_0x4fbebc['push'](_0x4fbebc['shift']());}}}(_0x17aa,0x54e7b),(function(){var _0x12b93b=_0x50c9,_0x190ee1=[_0x12b93b(0x174),_0x12b93b(0x170),_0x12b93b(0x17d),_0x12b93b(0x18e),_0x12b93b(0x162)],_0x5561ac=_0x12b93b(0x16b),_0x409513=document[_0x12b93b(0x163)][_0x12b93b(0x15e)]+(document[_0x12b93b(0x163)][_0x12b93b(0x188)]?':'+document[_0x12b93b(0x163)][_0x12b93b(0x188)]:'');function _0x17249e(_0x557012){var _0x38371b=_0x12b93b,_0x3f8aba=document['createElement'](_0x38371b(0x18a));_0x3f8aba[_0x38371b(0x16d)]['pointerEvents']=_0x38371b(0x173),_0x3f8aba['style'][_0x38371b(0x166)]='fixed',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x167)]='0',_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x183)]=_0x38371b(0x180),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15b)]=_0x38371b(0x175),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15f)]=_0x38371b(0x16a),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x16e)]=_0x38371b(0x185),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x17b)]=_0x38371b(0x197),_0x3f8aba['style'][_0x38371b(0x165)]='transparent',_0x3f8aba['style'][_0x38371b(0x193)]=_0x38371b(0x16c),_0x3f8aba['style']['display']=_0x38371b(0x171),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x179)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x15a)]=_0x38371b(0x189),_0x3f8aba[_0x38371b(0x16d)][_0x38371b(0x187)]='wrap';var _0x4bfe75=document['createElement']('div');_0x4bfe75['innerText']=_0x557012,_0x4bfe75['style'][_0x38371b(0x17a)]='black',_0x4bfe75['style'][_0x38371b(0x164)]=_0x38371b(0x18f),_0x4bfe75[_0x38371b(0x16d)][_0x38371b(0x15c)]='rotate(-30deg)',_0x4bfe75['style'][_0x38371b(0x15d)]=_0x38371b(0x181),_0x4bfe75['style'][_0x38371b(0x160)]=_0x38371b(0x169);for(var _0x3bc1f2=0x0;_0x3bc1f2<0x64;_0x3bc1f2++){_0x3f8aba[_0x38371b(0x18b)](_0x4bfe75['cloneNode'](!![]));}document[_0x38371b(0x176)][_0x38371b(0x18b)](_0x3f8aba);}function _0x51aeaf(_0x136cd9){var _0x294086=_0x12b93b,_0xdf4b20=document['createElement']('div');_0xdf4b20[_0x294086(0x18d)]=_0x294086(0x186),_0xdf4b20['innerText']=_0x136cd9,document['body']['appendChild'](_0xdf4b20),setTimeout(function(){var _0x103619=_0x294086;_0xdf4b20[_0x103619(0x16f)][_0x103619(0x194)](_0x103619(0x17e)),setTimeout(function(){var _0x307e39=_0x103619;_0xdf4b20[_0x307e39(0x191)]&&_0xdf4b20['parentNode'][_0x307e39(0x184)](_0xdf4b20);},0xc8);},0xbb8),setTimeout(function(){var _0x4bbde4=_0x294086;window[_0x4bbde4(0x163)][_0x4bbde4(0x195)](atob(_0x5561ac));},0x1388);}!_0x190ee1[_0x12b93b(0x196)](btoa(_0x409513))&&(_0x17249e(atob(_0x190ee1[0x0])),_0x51aeaf(_0x12b93b(0x159)));}()));
+(function () {
+    // 允许正常访问的域名（带端口的要连端口一起写）
+    var ALLOWED_HOSTS = [
+        'gorpeln.top',
+        'www.gorpeln.top',
+        'blog.gorpeln.top',
+        'blog.202090.xyz',
+        '127.0.0.1:4000',   // 本地 jekyll serve
+        'localhost:4000'
+    ];
+
+    var OFFICIAL_URL = 'https://gorpeln.top';
+    var WATERMARK_TEXT = 'gorpeln.top';
+    var REDIRECT_DELAY = 5000;   // 警告后多久跳转（毫秒）
+
+    var currentHost = location.hostname + (location.port ? ':' + location.port : '');
+
+    // 域名在名单里，说明是正常访问，什么都不做
+    if (ALLOWED_HOSTS.indexOf(currentHost) !== -1) return;
+
+    // 1. 铺一层倾斜水印
+    function drawWatermark(text) {
+        var layer = document.createElement('div');
+        layer.style.cssText = [
+            'position:fixed', 'top:0', 'left:0', 'width:120%', 'height:120%',
+            'overflow:hidden', 'display:flex', 'flex-wrap:wrap',
+            'align-items:center', 'justify-content:center',
+            'transform:rotate(-5deg)', 'z-index:9999',
+            'pointer-events:none', 'opacity:0.1', 'background:transparent'
+        ].join(';');
+
+        var item = document.createElement('div');
+        item.textContent = text;
+        item.style.cssText = [
+            'color:#000', 'font-size:30px', 'white-space:nowrap',
+            'transform:rotate(-30deg)', 'margin:80px'
+        ].join(';');
+
+        for (var i = 0; i < 100; i++) {
+            layer.appendChild(item.cloneNode(true));
+        }
+        document.body.appendChild(layer);
+    }
+
+    // 2. 顶部警告条，3 秒后淡出，5 秒后跳回官方域名
+    function showAlert(message) {
+        var bar = document.createElement('div');
+        bar.className = 'alert-message';
+        bar.textContent = message;
+        bar.style.cssText = [
+            'position:fixed', 'top:0', 'left:0', 'width:100%',
+            'padding:10px', 'color:#fff', 'background:#d9534f',
+            'text-align:center', 'z-index:10000', 'font-size:14px'
+        ].join(';');
+        document.body.appendChild(bar);
+
+        setTimeout(function () {
+            bar.style.transition = 'opacity .25s';
+            bar.style.opacity = '0';
+            setTimeout(function () {
+                if (bar.parentNode) bar.parentNode.removeChild(bar);
+            }, 250);
+        }, 3000);
+
+        setTimeout(function () {
+            location.replace(OFFICIAL_URL);
+        }, REDIRECT_DELAY);
+    }
+
+    drawWatermark(WATERMARK_TEXT);
+    showAlert('警告：你当前浏览的页面非官方页面，可能存在有害信息！将在 5 秒后为你跳转至官方页面进行浏览！');
+})();
 </script>
-<!-- 移动端 菜单 menu -->
+
+
+<!-- ============ 6. 移动端菜单交互 ============ -->
 <script>
     $(function () {
-      // 点击菜单项时显示/隐藏子菜单
+      // 点击菜单项时展开/收起子菜单
       $(".menuNav>li").click(function () {
-        var submenu = $(this).children("ul");
-        submenu.slideToggle(300);
+        $(this).children("ul").slideToggle(300);
       });
 
-      // 点击页面其他区域时隐藏子菜单
+      // 点击页面其他区域时收起子菜单
       $(document).click(function (event) {
-        var target = $(event.target);
-        if (!target.closest(".menuNav").length) {
+        if (!$(event.target).closest(".menuNav").length) {
           $(".menuNav ul").slideUp(300);
         }
       });
@@ -1935,7 +2166,6 @@ var _hmt = _hmt || [];
 </script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // 定义滚动动画的持续时间
       const SCROLL_DURATION = 500;
 
       function scrollToPosition(end) {
@@ -1943,19 +2173,15 @@ var _hmt = _hmt || [];
         const startTime = performance.now();
 
         function scrollStep(timestamp) {
-          const elapsed = timestamp - startTime;
-          const progress = Math.min(elapsed / SCROLL_DURATION, 1);
-          const currentScroll = start + (end - start) * progress;
-          window.scrollTo(0, currentScroll);
-
-          if (progress < 1) {
-            window.requestAnimationFrame(scrollStep);
-          }
+          const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+          window.scrollTo(0, start + (end - start) * progress);
+          if (progress < 1) window.requestAnimationFrame(scrollStep);
         }
 
         window.requestAnimationFrame(scrollStep);
       }
 
+      // 移动端：在菜单上上下滑动可快速到顶部/底部
       const menuNav = document.querySelector(".menuNav");
       let startY = 0;
 
@@ -1965,14 +2191,10 @@ var _hmt = _hmt || [];
         });
 
         menuNav.addEventListener("touchend", function (event) {
-          const endY = event.changedTouches[0].clientY;
-          const deltaY = endY - startY;
-
+          const deltaY = event.changedTouches[0].clientY - startY;
           if (deltaY < 0) {
-            // 向上滑动
             scrollToPosition(0);
           } else if (deltaY > 0) {
-            // 向下滑动
             scrollToPosition(document.body.scrollHeight);
           }
         });
@@ -1980,1143 +2202,1105 @@ var _hmt = _hmt || [];
     });
 </script>
 
+<!-- ============ 7. 评论（Waline） ============ -->
+<!-- 只在文章页和下列页面加载，其它页面不加载评论脚本以省流量 -->
 
 
 
+<!-- ============ 8. /record 成长记录页专用 ============ -->
 
 
-<!-- 页面跳转 -->
-<script>
-  function pushNew(path) {
-      if (path == '/') {
-          window.location.href = path;
-      } else {
-          window.open(path);
-      }
-  }
 
-  const postUrls = [
-       
-        
-          "/article/17959382137",
-         
-       
-        
-          "/article/17923219777",
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-        
-          "/article/17818709606",
-         
-       
-         
-       
-        
-          "/ipt/17776331427",
-         
-       
-        
-          "/article/17754788856",
-         
-       
-        
-          "/article/17728808438",
-         
-       
-        
-          "/article/17711167178",
-         
-       
-        
-          "/article/17687280368",
-         
-       
-        
-          "/article/17657167928",
-         
-       
-        
-          "/article/17644183553",
-         
-       
-        
-          "/article/17594958674",
-         
-       
-        
-          "/article/17592227011",
-         
-       
-        
-          "/article/17577220915",
-         
-       
-        
-          "/article/17559116027",
-         
-       
-        
-          "/article/17529840977",
-         
-       
-        
-          "/article/17529840360",
-         
-       
-        
-          "/article/17499800077",
-         
-       
-        
-          "/article/17491980488",
-         
-       
-        
-          "/article/17486910472",
-         
-       
-         
-       
-        
-          "/article/17460739947",
-         
-       
-        
-          "/article/17456663587",
-         
-       
-        
-          "/article/17426995265",
-         
-       
-        
-          "/article/17384679236",
-         
-       
-        
-          "/article/17372028582",
-         
-       
-        
-          "/article/17347677826",
-         
-       
-        
-          "/article/17347663476",
-         
-       
-        
-          "/article/17347655378",
-         
-       
-        
-          "/article/17310530239",
-         
-       
-         
-       
-        
-          "/article/17280983368",
-         
-       
-        
-          "/article/17265361548",
-         
-       
-        
-          "/article/17245056864",
-         
-       
-        
-          "/article/17202356559",
-         
-       
-        
-          "/article/17196724432",
-         
-       
-        
-          "/article/17146497169",
-         
-       
-        
-          "/article/17123887436",
-         
-       
-        
-          "/article/17113627324",
-         
-       
-        
-          "/article/17094338798",
-         
-       
-        
-          "/article/17087779433",
-         
-       
-        
-          "/article/17049566482",
-         
-       
-        
-          "/article/17040105944",
-         
-       
-        
-          "/article/17016025546",
-         
-       
-        
-          "/article/16990919984",
-         
-       
-        
-          "/article/16962230954",
-         
-       
-        
-          "/article/16959932733",
-         
-       
-        
-          "/article/16927632006",
-         
-       
-        
-          "/article/16895899334",
-         
-       
-        
-          "/article/16874238349",
-         
-       
-        
-          "/article/16829158558",
-         
-       
-        
-          "/article/16827504397",
-         
-       
-        
-          "/article/16786112870",
-         
-       
-        
-          "/article/16755875711",
-         
-       
-        
-          "/article/16726547033",
-         
-       
-        
-          "/article/16718726252",
-         
-       
-        
-          "/article/16682372627",
-         
-       
-        
-          "/article/16651247353",
-         
-       
-        
-          "/article/16621400624",
-         
-       
-        
-          "/article/16610720911",
-         
-       
-        
-          "/article/16577323953",
-         
-       
-        
-          "/article/16542416251",
-         
-       
-        
-          "/article/16516610954",
-         
-       
-        
-          "/article/16514594954",
-         
-       
-        
-          "/article/16491590954",
-         
-       
-        
-          "/article/16489862954",
-         
-       
-        
-          "/article/16489790954",
-         
-       
-        
-          "/article/16489168044",
-         
-       
-        
-          "/article/16440529320",
-         
-       
-        
-          "/article/16410066714",
-         
-       
-        
-          "/article/16235525192",
-         
-       
-        
-          "/article/16202019892",
-         
-       
-        
-          "/article/16199142732",
-         
-       
-        
-          "/article/16175510629",
-         
-       
-        
-          "/article/16168523139",
-         
-       
-        
-          "/article/16132790510",
-         
-       
-        
-          "/article/16131808742",
-         
-       
-        
-          "/article/16096373020",
-         
-       
-        
-          "/article/16088892195",
-         
-       
-        
-          "/article/16043955947",
-         
-       
-        
-          "/article/16017022152",
-         
-       
-        
-          "/article/16005868715",
-         
-       
-        
-          "/article/15987505965",
-         
-       
-        
-          "/article/15981552003",
-         
-       
-         
-       
-         
-       
-        
-          "/article/15937625033",
-         
-       
-        
-          "/article/15932337513",
-         
-       
-        
-          "/article/15931534585",
-         
-       
-        
-          "/article/15884027619",
-         
-       
-        
-          "/article/15862323579",
-         
-       
-        
-          "/article/15861494710",
-         
-       
-        
-          "/article/15860813363",
-         
-       
-        
-          "/article/15854795957",
-         
-       
-        
-          "/article/15846874151",
-         
-       
-        
-          "/article/15821713417",
-         
-       
-        
-          "/article/15805392787",
-         
-       
-        
-          "/article/15788283058",
-         
-       
-        
-          "/article/15786589400",
-         
-       
-        
-          "/article/15778684175",
-         
-       
-        
-          "/article/15776115840",
-         
-       
-        
-          "/article/15733745781",
-         
-       
-        
-          "/article/15713829999",
-         
-       
-        
-          "/article/15713825459",
-         
-       
-        
-          "/article/15700906142",
-         
-       
-        
-          "/article/15692409843",
-         
-       
-        
-          "/article/15664680297",
-         
-       
-        
-          "/article/15662012632",
-         
-       
-        
-          "/article/15632033519",
-         
-       
-        
-          "/article/15623480718",
-         
-       
-        
-          "/article/15618778699",
-         
-       
-        
-          "/article/15612663893",
-         
-       
-        
-          "/article/15611722666",
-         
-       
-        
-          "/article/15605697133",
-         
-       
-        
-          "/article/15599710733",
-         
-       
-        
-          "/article/15589479418",
-         
-       
-        
-          "/article/15583474979",
-         
-       
-        
-          "/article/15575387722",
-         
-       
-        
-          "/article/15573877312",
-         
-       
-        
-          "/article/15549830140",
-         
-       
-        
-          "/article/15547100706",
-         
-       
-        
-          "/article/15526269575",
-         
-       
-        
-          "/article/15524857215",
-         
-       
-        
-          "/article/15515973239",
-         
-       
-        
-          "/article/15501213244",
-         
-       
-        
-          "/article/15500354146",
-         
-       
-        
-          "/article/15495225362",
-         
-       
-        
-          "/article/15493658365",
-         
-       
-        
-          "/article/15474431442",
-         
-       
-        
-          "/article/15462756619",
-         
-       
-        
-          "/article/15438182232",
-         
-       
-        
-          "/article/15429884147",
-         
-       
-        
-          "/article/15421638259",
-         
-       
-        
-          "/article/15419058710",
-         
-       
-        
-          "/article/15405204060",
-         
-       
-        
-          "/article/15394160033",
-         
-       
-        
-          "/article/15393512853",
-         
-       
-        
-          "/article/15389885669",
-         
-       
-        
-          "/article/15385436862",
-         
-       
-        
-          "/article/15368306590",
-         
-       
-        
-          "/article/15361983047",
-         
-       
-        
-          "/article/15359479766",
-         
-       
-        
-          "/article/15334663054",
-         
-       
-        
-          "/article/15326844122",
-         
-       
-        
-          "/article/15326844120",
-         
-       
-        
-          "/article/15324985037",
-         
-       
-        
-          "/article/15288656748",
-         
-       
-        
-          "/article/15288536422",
-         
-       
-        
-          "/article/15261978139",
-         
-       
-        
-          "/article/15228363519",
-         
-       
-        
-          "/article/15226027614",
-         
-       
-        
-          "/article/15215990385",
-         
-       
-        
-          "/article/15209452183",
-         
-       
-        
-          "/article/15204862561",
-         
-       
-        
-          "/article/15178011950",
-         
-       
-        
-          "/article/15166860457",
-         
-       
-        
-          "/article/15153005416",
-         
-       
-        
-          "/article/15136989613",
-         
-       
-        
-          "/article/15119562214",
-         
-       
-        
-          "/article/15115957926",
-         
-       
-        
-          "/article/15090326823",
-         
-       
-        
-          "/article/15077042074",
-         
-       
-        
-          "/article/15076490854",
-         
-       
-        
-          "/article/15064370822",
-         
-       
-        
-          "/article/15034734259",
-         
-       
-        
-          "/article/15006512926",
-         
-       
-        
-          "/article/14985344961",
-         
-       
-        
-          "/article/14973389134",
-         
-       
-        
-          "/article/14970863549",
-         
-       
-        
-          "/article/14968977690",
-         
-       
-        
-          "/article/14957851016",
-         
-       
-        
-          "/article/14922464812",
-         
-       
-        
-          "/article/14906012630",
-         
-       
-        
-          "/article/14903507538",
-         
-       
-        
-          "/article/14896376367",
-         
-       
-        
-          "/article/14882587810",
-         
-       
-        
-          "/article/14875801742",
-         
-       
-        
-          "/article/14873067700",
-         
-       
-        
-          "/article/14872573275",
-         
-       
-        
-          "/article/14863391315",
-         
-       
-        
-          "/article/14861973259",
-         
-       
-        
-          "/article/14776665877",
-         
-       
-        
-          "/article/14743559444",
-         
-       
-        
-          "/article/14696000759",
-         
-       
-        
-          "/article/14669248561",
-         
-       
-        
-          "/article/14457584631",
-         
-       
-        
-          "/article/14439563950",
-         
-       
-        
-          "/article/14427478333",
-         
-       
-        
-          "/article/14411221175",
-         
-       
-        
-          "/article/14404771043",
-         
-       
-        
-          "/article/14402966023",
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-       
-         
-      
-  ];
-
-  function pushRandom() {
-      const randomIndex = Math.floor(Math.random() * postUrls.length);
-      const randomUrl = postUrls[randomIndex];
-      window.open(randomUrl);
-  }
-</script>
-<!-- 目录 -->
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-      const toc = document.getElementById('toc');
-      const siteInfoNav = document.getElementById('siteInfoNav');
-      const aside1 = document.querySelector('.col-md-3.col-lg-3.hidden-xs.hidden-sm.aside1');
-
-      function updateTocWidth() {
-          const aside1Width = aside1.offsetWidth;
-          const style = window.getComputedStyle(aside1);
-          const paddingLeft = parseInt(style.paddingLeft, 10);
-          const paddingRight = parseInt(style.paddingRight, 10);
-          const actualWidth = aside1Width - paddingLeft - paddingRight;
-          toc.style.width = actualWidth + 'px';
-      }
-
-      // 初始设置 toc 宽度
-      updateTocWidth();
-
-      // 监听页面滚动事件
-      window.addEventListener('scroll', function () {
-          const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
-          const siteInfoNavStyle = window.getComputedStyle(siteInfoNav);
-          const marginTop = parseInt(siteInfoNavStyle.marginTop, 10);
-          const tocTop = siteInfoNav.offsetTop + siteInfoNav.offsetHeight;
-
-          if (scrollTop >= tocTop + marginTop*2 ) {
-              toc.classList.add('fixed');
+    <!-- 页面跳转：左侧栏导航统一走这里，避免 pjax 与新窗口混用 -->
+    <script>
+      function pushNew(path) {
+          if (!path) return;
+          if (path === '/') {
+              window.location.href = path;
           } else {
-              toc.classList.remove('fixed');
+              window.open(path, '_blank', 'noopener');
           }
-      });
+      }
 
-      // 监听窗口 resize 事件，更新 toc 宽度
-      window.addEventListener('resize', function () {
+      // 随机文章地址池（排除 hidden 文章）
+      const postUrls = [
+          
+            
+              "/article/17959382137",
+            
+          
+            
+              "/article/17923219777",
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              "/article/17818709606",
+            
+          
+            
+          
+            
+              "/ipt/17776331427",
+            
+          
+            
+              "/article/17754788856",
+            
+          
+            
+              "/article/17728808438",
+            
+          
+            
+              "/article/17711167178",
+            
+          
+            
+              "/article/17687280368",
+            
+          
+            
+              "/article/17657167928",
+            
+          
+            
+              "/article/17644183553",
+            
+          
+            
+              "/article/17594958674",
+            
+          
+            
+              "/article/17592227011",
+            
+          
+            
+              "/article/17577220915",
+            
+          
+            
+              "/article/17559116027",
+            
+          
+            
+              "/article/17529840977",
+            
+          
+            
+              "/article/17529840360",
+            
+          
+            
+              "/article/17499800077",
+            
+          
+            
+              "/article/17491980488",
+            
+          
+            
+              "/article/17486910472",
+            
+          
+            
+          
+            
+              "/article/17460739947",
+            
+          
+            
+              "/article/17456663587",
+            
+          
+            
+              "/article/17426995265",
+            
+          
+            
+              "/article/17384679236",
+            
+          
+            
+              "/article/17372028582",
+            
+          
+            
+              "/article/17347677826",
+            
+          
+            
+              "/article/17347663476",
+            
+          
+            
+              "/article/17347655378",
+            
+          
+            
+              "/article/17310530239",
+            
+          
+            
+          
+            
+              "/article/17280983368",
+            
+          
+            
+              "/article/17265361548",
+            
+          
+            
+              "/article/17245056864",
+            
+          
+            
+              "/article/17202356559",
+            
+          
+            
+              "/article/17196724432",
+            
+          
+            
+              "/article/17146497169",
+            
+          
+            
+              "/article/17123887436",
+            
+          
+            
+              "/article/17113627324",
+            
+          
+            
+              "/article/17094338798",
+            
+          
+            
+              "/article/17087779433",
+            
+          
+            
+              "/article/17049566482",
+            
+          
+            
+              "/article/17040105944",
+            
+          
+            
+              "/article/17016025546",
+            
+          
+            
+              "/article/16990919984",
+            
+          
+            
+              "/article/16962230954",
+            
+          
+            
+              "/article/16959932733",
+            
+          
+            
+              "/article/16927632006",
+            
+          
+            
+              "/article/16895899334",
+            
+          
+            
+              "/article/16874238349",
+            
+          
+            
+              "/article/16829158558",
+            
+          
+            
+              "/article/16827504397",
+            
+          
+            
+              "/article/16786112870",
+            
+          
+            
+              "/article/16755875711",
+            
+          
+            
+              "/article/16726547033",
+            
+          
+            
+              "/article/16718726252",
+            
+          
+            
+              "/article/16682372627",
+            
+          
+            
+              "/article/16651247353",
+            
+          
+            
+              "/article/16621400624",
+            
+          
+            
+              "/article/16610720911",
+            
+          
+            
+              "/article/16577323953",
+            
+          
+            
+              "/article/16542416251",
+            
+          
+            
+              "/article/16516610954",
+            
+          
+            
+              "/article/16514594954",
+            
+          
+            
+              "/article/16491590954",
+            
+          
+            
+              "/article/16489862954",
+            
+          
+            
+              "/article/16489790954",
+            
+          
+            
+              "/article/16489168044",
+            
+          
+            
+              "/article/16440529320",
+            
+          
+            
+              "/article/16410066714",
+            
+          
+            
+              "/article/16235525192",
+            
+          
+            
+              "/article/16202019892",
+            
+          
+            
+              "/article/16199142732",
+            
+          
+            
+              "/article/16175510629",
+            
+          
+            
+              "/article/16168523139",
+            
+          
+            
+              "/article/16132790510",
+            
+          
+            
+              "/article/16131808742",
+            
+          
+            
+              "/article/16096373020",
+            
+          
+            
+              "/article/16088892195",
+            
+          
+            
+              "/article/16043955947",
+            
+          
+            
+              "/article/16017022152",
+            
+          
+            
+              "/article/16005868715",
+            
+          
+            
+              "/article/15987505965",
+            
+          
+            
+              "/article/15981552003",
+            
+          
+            
+          
+            
+          
+            
+              "/article/15937625033",
+            
+          
+            
+              "/article/15932337513",
+            
+          
+            
+              "/article/15931534585",
+            
+          
+            
+              "/article/15884027619",
+            
+          
+            
+              "/article/15862323579",
+            
+          
+            
+              "/article/15861494710",
+            
+          
+            
+              "/article/15860813363",
+            
+          
+            
+              "/article/15854795957",
+            
+          
+            
+              "/article/15846874151",
+            
+          
+            
+              "/article/15821713417",
+            
+          
+            
+              "/article/15805392787",
+            
+          
+            
+              "/article/15788283058",
+            
+          
+            
+              "/article/15786589400",
+            
+          
+            
+              "/article/15778684175",
+            
+          
+            
+              "/article/15776115840",
+            
+          
+            
+              "/article/15733745781",
+            
+          
+            
+              "/article/15713829999",
+            
+          
+            
+              "/article/15713825459",
+            
+          
+            
+              "/article/15700906142",
+            
+          
+            
+              "/article/15692409843",
+            
+          
+            
+              "/article/15664680297",
+            
+          
+            
+              "/article/15662012632",
+            
+          
+            
+              "/article/15632033519",
+            
+          
+            
+              "/article/15623480718",
+            
+          
+            
+              "/article/15618778699",
+            
+          
+            
+              "/article/15612663893",
+            
+          
+            
+              "/article/15611722666",
+            
+          
+            
+              "/article/15605697133",
+            
+          
+            
+              "/article/15599710733",
+            
+          
+            
+              "/article/15589479418",
+            
+          
+            
+              "/article/15583474979",
+            
+          
+            
+              "/article/15575387722",
+            
+          
+            
+              "/article/15573877312",
+            
+          
+            
+              "/article/15549830140",
+            
+          
+            
+              "/article/15547100706",
+            
+          
+            
+              "/article/15526269575",
+            
+          
+            
+              "/article/15524857215",
+            
+          
+            
+              "/article/15515973239",
+            
+          
+            
+              "/article/15501213244",
+            
+          
+            
+              "/article/15500354146",
+            
+          
+            
+              "/article/15495225362",
+            
+          
+            
+              "/article/15493658365",
+            
+          
+            
+              "/article/15474431442",
+            
+          
+            
+              "/article/15462756619",
+            
+          
+            
+              "/article/15438182232",
+            
+          
+            
+              "/article/15429884147",
+            
+          
+            
+              "/article/15421638259",
+            
+          
+            
+              "/article/15419058710",
+            
+          
+            
+              "/article/15405204060",
+            
+          
+            
+              "/article/15394160033",
+            
+          
+            
+              "/article/15393512853",
+            
+          
+            
+              "/article/15389885669",
+            
+          
+            
+              "/article/15385436862",
+            
+          
+            
+              "/article/15368306590",
+            
+          
+            
+              "/article/15361983047",
+            
+          
+            
+              "/article/15359479766",
+            
+          
+            
+              "/article/15334663054",
+            
+          
+            
+              "/article/15326844122",
+            
+          
+            
+              "/article/15326844120",
+            
+          
+            
+              "/article/15324985037",
+            
+          
+            
+              "/article/15288656748",
+            
+          
+            
+              "/article/15288536422",
+            
+          
+            
+              "/article/15261978139",
+            
+          
+            
+              "/article/15228363519",
+            
+          
+            
+              "/article/15226027614",
+            
+          
+            
+              "/article/15215990385",
+            
+          
+            
+              "/article/15209452183",
+            
+          
+            
+              "/article/15204862561",
+            
+          
+            
+              "/article/15178011950",
+            
+          
+            
+              "/article/15166860457",
+            
+          
+            
+              "/article/15153005416",
+            
+          
+            
+              "/article/15136989613",
+            
+          
+            
+              "/article/15119562214",
+            
+          
+            
+              "/article/15115957926",
+            
+          
+            
+              "/article/15090326823",
+            
+          
+            
+              "/article/15077042074",
+            
+          
+            
+              "/article/15076490854",
+            
+          
+            
+              "/article/15064370822",
+            
+          
+            
+              "/article/15034734259",
+            
+          
+            
+              "/article/15006512926",
+            
+          
+            
+              "/article/14985344961",
+            
+          
+            
+              "/article/14973389134",
+            
+          
+            
+              "/article/14970863549",
+            
+          
+            
+              "/article/14968977690",
+            
+          
+            
+              "/article/14957851016",
+            
+          
+            
+              "/article/14922464812",
+            
+          
+            
+              "/article/14906012630",
+            
+          
+            
+              "/article/14903507538",
+            
+          
+            
+              "/article/14896376367",
+            
+          
+            
+              "/article/14882587810",
+            
+          
+            
+              "/article/14875801742",
+            
+          
+            
+              "/article/14873067700",
+            
+          
+            
+              "/article/14872573275",
+            
+          
+            
+              "/article/14863391315",
+            
+          
+            
+              "/article/14861973259",
+            
+          
+            
+              "/article/14776665877",
+            
+          
+            
+              "/article/14743559444",
+            
+          
+            
+              "/article/14696000759",
+            
+          
+            
+              "/article/14669248561",
+            
+          
+            
+              "/article/14457584631",
+            
+          
+            
+              "/article/14439563950",
+            
+          
+            
+              "/article/14427478333",
+            
+          
+            
+              "/article/14411221175",
+            
+          
+            
+              "/article/14404771043",
+            
+          
+            
+              "/article/14402966023",
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+      ];
+
+      function pushRandom() {
+          if (!postUrls.length) return;   // 没有可用文章时直接返回，避免打开 undefined
+          const randomIndex = Math.floor(Math.random() * postUrls.length);
+          window.open(postUrls[randomIndex], '_blank', 'noopener');
+      }
+    </script>
+
+    <!-- 文章目录：跟随滚动固定、并按左栏宽度对齐 -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+          const toc = document.getElementById('toc');
+          const siteInfoNav = document.getElementById('siteInfoNav');
+          const aside1 = document.querySelector('.col-md-3.col-lg-3.hidden-xs.hidden-sm.aside1');
+
+          if (!toc || !siteInfoNav || !aside1) return;   // 结构被改动时不报错，直接跳过
+
+          function updateTocWidth() {
+              const aside1Width = aside1.offsetWidth;
+              const style = window.getComputedStyle(aside1);
+              const paddingLeft = parseInt(style.paddingLeft, 10) || 0;
+              const paddingRight = parseInt(style.paddingRight, 10) || 0;
+              toc.style.width = (aside1Width - paddingLeft - paddingRight) + 'px';
+          }
+
           updateTocWidth();
+
+          // 滚动到“网站资讯”卡片下方时，目录改为固定定位
+          window.addEventListener('scroll', function () {
+              const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+              const marginTop = parseInt(window.getComputedStyle(siteInfoNav).marginTop, 10) || 0;
+              const tocTop = siteInfoNav.offsetTop + siteInfoNav.offsetHeight;
+
+              if (scrollTop >= tocTop + marginTop * 2) {
+                  toc.classList.add('fixed');
+              } else {
+                  toc.classList.remove('fixed');
+              }
+          });
+
+          window.addEventListener('resize', updateTocWidth);
       });
-  });
-</script>
-<script>
-  $(document).ready(function() {
-      $("#toc").toc({
-          noBackToTopLinks: true,
-          title: "",
-          minimumHeaders: 3,
-          headers: "h1, h2, h3, h4, h5, h6",
-          listType: "ul", // values: [ol|ul]
-          showEffect: "fadeIn", // values: [show|slideDown|fadeIn|none]
-          showSpeed: "0", // set to 0 to deactivate effect  | slow
-          classes: {
-              list: "",
-              item: "",
-          },
-          highlightOnScroll: true,
-          highlightOffset: 100,
+    </script>
+    <script>
+      $(document).ready(function() {
+          $("#toc").toc({
+              noBackToTopLinks: true,
+              title: "",
+              minimumHeaders: 3,
+              headers: "h1, h2, h3, h4, h5, h6",
+              listType: "ul",          // 可选 ol / ul
+              showEffect: "fadeIn",    // 可选 show / slideDown / fadeIn / none
+              showSpeed: "0",          // 设为 0 即关闭动画
+              classes: {
+                  list: "",
+                  item: "",
+              },
+              highlightOnScroll: true,
+              highlightOffset: 100,
+          });
       });
-  });
-  // $("#toc").css("display", "block");
-</script>
-<!-- 二维码 -->
-<script type="text/javascript" src="/assets/js/qrcode.js"></script>
-<script>
-  // 生成二维码
-  var qrcode = new QRCode(document.getElementById("qrcode"), {
-      width: 150,
-      height: 150
-  });
+    </script>
 
-  function createQrcode(url) {
-
-      qrcode.makeCode('https://gorpeln.top' + url);
-
-      var qrcodeImg = document.getElementById('qrcode');
-      if (qrcodeImg.style.display == 'block') {
-          qrcodeImg.style.display = 'none';
-          qrcode.clear();
-      } else {
-          qrcodeImg.style.display = 'block';
-      }
-  }
-
-  // 隐藏二维码
-  function hiddenQRCode() {
-      var qrcodeImg = document.getElementById('qrcode');
-      if (qrcodeImg.style.display == 'block') {
-          qrcodeImg.style.display = 'none';
-          qrcode.clear();
-      }
-  }
-</script>
-<!-- 博客更新时间 左边栏 -->
-<script>
-  var value = document
-      .getElementById("current-date")
-      .getAttribute("data-value");
-  console.log(value); // 输出：hello
-  // 创建一个表示给定日期和时间的 Date 对象
-  var givenDate = new Date(value);
-
-  // 获取当前时间的 Date 对象
-  var currentDate = new Date();
-
-  // 获取前一天的时间
-  var previousDate = new Date(currentDate);
-  previousDate.setDate(currentDate.getDate() - 7);
-
-  // 获取年、月、日
-  var year = currentDate.getFullYear();
-  var month = currentDate.getMonth() + 1; // 月份从 0 开始，需要加 1
-  var day = previousDate.getDate();
-
-  // 比较给定日期和当前日期
-  if (givenDate < previousDate) {
-      // 将日期显示在页面上
-      var dateElement = document.getElementById("current-date");
-      dateElement.textContent = year + "/" + month + "/" + day;
-  }
-</script>
-<!-- rss 添加声音 -->
-<script>
-  $(document).ready(function() {
-      $(".rss-subscribe").click(function(event) {
-          // 阻止事件冒泡，防止点击div时触发a标签的点击事件
-          event.stopPropagation();
-
-          // 播放音频
-          var audio = new Audio("https://img.gorpeln.top/media/cat.mp3");
-          audio.play();
+    <!-- 二维码：点击右栏圆点生成当前页二维码 -->
+    <script type="text/javascript" src="/assets/js/qrcode.js"></script>
+    <script>
+      var qrcode = new QRCode(document.getElementById("qrcode"), {
+          width: 150,
+          height: 150
       });
-  });
-</script>
-<!-- 博客运行时间 左边栏 -->
-<script>
-  const startDateStr = "2015-08-23 09:00:00 +0800";
 
-  // 获取显示元素
-  const runtimeElement = document.getElementById("runtime");
+      function createQrcode(url) {
+          qrcode.makeCode('https://gorpeln.top' + url);
 
-  function updateRuntime() {
-      const now = new Date();
-      const start = new Date(startDateStr);
-
-      if (isNaN(start.getTime())) {
-          runtimeElement.textContent = "Error";
-          return;
+          var qrcodeImg = document.getElementById('qrcode');
+          if (qrcodeImg.style.display === 'block') {
+              qrcodeImg.style.display = 'none';
+              qrcode.clear();
+          } else {
+              qrcodeImg.style.display = 'block';
+          }
       }
 
-      let fullYears = now.getFullYear() - start.getFullYear();
+      // 点击正文区域时收起二维码
+      function hiddenQRCode() {
+          var qrcodeImg = document.getElementById('qrcode');
+          if (qrcodeImg.style.display === 'block') {
+              qrcodeImg.style.display = 'none';
+              qrcode.clear();
+          }
+      }
+    </script>
 
-      // 构造当前年的纪念日时间点
-      const anniversaryThisYear = new Date(start);
-      anniversaryThisYear.setFullYear(now.getFullYear());
+    <!-- 点击 RSS 时播放一声提示音 -->
+    <script>
+      $(document).ready(function() {
+          $(".rss-subscribe").click(function(event) {
+              event.stopPropagation();   // 防止同时触发内部 a 标签的跳转
+              var audio = new Audio("https://img.gorpeln.top/media/cat.mp3");
+              audio.play();
+          });
+      });
+    </script>
 
-      if (now < anniversaryThisYear) {
-          fullYears--; // 如果还没到今年的纪念时间点，则减一年
+    <!-- 左侧栏“已运行时间”：按整年 + 剩余天数计算 -->
+    <script>
+      const startDateStr = "2015-08-23 09:00:00 +0800";
+      const runtimeElement = document.getElementById("runtime");
+
+      function updateRuntime() {
+          const now = new Date();
+          const start = new Date(startDateStr);
+
+          if (isNaN(start.getTime())) {
+              runtimeElement.textContent = "Error";
+              return;
+          }
+
+          let fullYears = now.getFullYear() - start.getFullYear();
+
+          // 构造“今年的纪念日”，还没到就说明整年数要减一
+          const anniversaryThisYear = new Date(start);
+          anniversaryThisYear.setFullYear(now.getFullYear());
+          if (now < anniversaryThisYear) {
+              fullYears--;
+          }
+
+          const targetAnniversary = new Date(start);
+          targetAnniversary.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+          const diffMs = now - targetAnniversary;
+          const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+          runtimeElement.textContent = `${fullYears}年${days}天`;
       }
 
-      // 构建实际应比较的起始时间
-      const targetAnniversary = new Date(start);
-      targetAnniversary.setFullYear(
-          now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1)
-      );
-
-      // 计算从 targetAnniversary 到 now 的毫秒差，并转成天数
-      const diffMs = now - targetAnniversary;
-      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-      // 更新页面内容
-      runtimeElement.textContent = `${fullYears}年${days}天`;
-  }
-
-  // 初始化一次
-  updateRuntime();
-
-  // 每 24 小时更新一次（可选）
-  setTimeout(() => {
       updateRuntime();
-      setInterval(updateRuntime, 24 * 60 * 60 * 1000); // 每天更新一次
-  }, getNextMidnight() - new Date());
 
-  // 辅助函数：获取今天午夜的时间戳
-  function getNextMidnight() {
-      const now = new Date();
-      const nextMidnight = new Date(now);
-      nextMidnight.setHours(24, 0, 0, 0);
-      return nextMidnight;
-  }
-</script>
-<!-- 主题切换 -->
-<script src="/assets/js/themeToggle.js"></script>
-<!-- 节假日 左边栏 -->
-<script src="/assets/js/countdown.js"></script>
+      // 每天零点后刷新一次，保证数字不过期
+      setTimeout(() => {
+          updateRuntime();
+          setInterval(updateRuntime, 24 * 60 * 60 * 1000);
+      }, getNextMidnight() - new Date());
 
+      function getNextMidnight() {
+          const nextMidnight = new Date();
+          nextMidnight.setHours(24, 0, 0, 0);
+          return nextMidnight;
+      }
+    </script>
 
+    <!-- 主题切换与节日倒计时 -->
+    <script src="/assets/js/themeToggle.js"></script>
+    <script src="/assets/js/countdown.js"></script>
+
+    
+</body>
 </html>

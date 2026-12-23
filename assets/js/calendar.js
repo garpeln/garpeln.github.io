@@ -1,3 +1,11 @@
+/**
+ * 左侧栏日历卡片
+ * ------------------------------------------------------------------
+ * 依赖：lunar.min.js（农历数据，必须在自己的脚本之前加载）
+ * 输出：_layouts/default.html 里 #calendar-week / #calendar-date / #calendar-solar /
+ *       #calendar-lunar / #calendar-main 这几个节点
+ * 时区：内部按北京时间（UTC+8）计算，换时区要改下面的 8 * 3600000
+ */
 function renderCalendar() {
   const calendar = document.getElementById("card-calendar");
   if (!calendar) return;

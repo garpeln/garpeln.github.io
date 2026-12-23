@@ -1,3 +1,6 @@
+/*
+ * spin.css —— 加载转圈动画，用于 /login 页的按钮状态。
+ */
 @keyframes spinner-line-fade-more {
   0%, 100% {
     opacity: 0; /* minimum opacity */

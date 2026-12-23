@@ -1,3 +1,7 @@
+/*
+ * mynav.css —— /nav 导航页专用（卡片网格布局）
+ * 只在 _pages/nav.html 引入。
+ */
 body {
     font-family: Helvetica Neue, Microsoft Yahei;
     margin: 0;

@@ -1,27 +1,37 @@
+
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 
 <head>
-    <!-- public head -->
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
-	<title>404 - 哎呀，这个页面不见了 - gorpeln's Blog</title>
-	<meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享" />
-	<meta name="description" content="这里是『 gorpeln's Blog 』的 404 页面，无论读者是因为输错网址，还是链接跳转失误来到这里，都能轻松找到重回正轨的方向，开启新的浏览之旅。">
-	<link rel="shortcut icon" href="/favicon.ico" />
-	<link rel="canonical" href="/404">
-	<link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="/feed.xml" />
-	<!-- Open Graph -->
-	<meta name="author" content="gorpeln">
-	<meta property="og:title" content="404 - 哎呀，这个页面不见了 | gorpeln's Blog">
-	<meta property="og:type" content="website">
-	<meta property="og:url" content="/404">
-	<meta property="og:description" content="这里是『 gorpeln's Blog 』的 404 页面，无论读者是因为输错网址，还是链接跳转失误来到这里，都能轻松找到重回正轨的方向，开启新的浏览之旅。">
-	<meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
-	<meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+    <!--
+  公共 head 片段（只有 meta，不含 <head> 标签）
+  ------------------------------------------------------------------
+  被两类页面共用：
+    1) _layouts/default.html 先引入 _includes/head.html（那里再套上样式表与统计脚本）
+    2) 不套 default 布局的独立页面：404、nav、notes、resume、login、p、go-wild、tools/list 等
+  所以：站点标题、关键词、描述、OG 卡片这类“所有页面都要有”的 meta 改这一处即可。
+  各独立页面自己的 <style>、额外 css 直接写在本文件被引入的位置之后。
+-->
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+<title>404 - 哎呀，这个页面不见了 - gorpeln's Blog</title>
+<meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享" />
+<meta name="description" content="这里是『 gorpeln's Blog 』的 404 页面，无论读者是因为输错网址，还是链接跳转失误来到这里，都能轻松找到重回正轨的方向，开启新的浏览之旅。">
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="canonical" href="https://gorpeln.top/404" />
+<link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="https://gorpeln.top/feed.xml" />
 
-	<!-- private head -->
+<!-- Open Graph（社交平台分享卡片信息） -->
+<meta name="author" content="gorpeln">
+<meta property="og:title" content="404 - 哎呀，这个页面不见了 | gorpeln's Blog">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gorpeln.top/404">
+<meta property="og:description" content="这里是『 gorpeln's Blog 』的 404 页面，无论读者是因为输错网址，还是链接跳转失误来到这里，都能轻松找到重回正轨的方向，开启新的浏览之旅。">
+<meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+<meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+
     <link rel="stylesheet" href="../assets/css/404.min.css">
     <link rel="stylesheet" href="../assets/css/404.css">
 </head>

@@ -1,3 +1,11 @@
+/**
+ * 左侧栏“节日倒计时 + 今日/本周/本月/本年进度”
+ * ------------------------------------------------------------------
+ * 数据：下面的 config.events 手工维护（按日期升序写，取第一个还没到的节日）
+ *       每年年底记得往后补下一年度的节日
+ * 输出：default.html 中的 #eventName / #eventDate / #daysUntil / #countRight
+ * 触发：DOMContentLoaded 与 pjax:complete 两个时机都会初始化一次
+ */
 const CountdownTimer = (() => {
     const config = {
         events: [

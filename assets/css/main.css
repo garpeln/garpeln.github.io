@@ -1,3 +1,19 @@
+/*
+ * main.css —— 全站主样式（体积最大，改动前先确认选择器归属）
+ * ==================================================================
+ * 主要内容（按文中注释顺序）：
+ *   1. FontAwesome 字体声明 + CSS 变量（浅色/黑夜两套配色，:root 与 .dark-mode）
+ *   2. 全局排版、容器、左右两栏布局（.content / .container / .aside1 / .aside2）
+ *   3. 左侧栏卡片：个人信息 .profile、导航 .siteNav、分类 .categoryNav、
+ *      个人档案 .contactNav、友链 .friendlinkNav、日历 .calendarNav、
+ *      倒计时 .countdownNav、网站资讯 .siteInfoNav、文章目录 #toc
+ *   4. 右侧栏：主题切换 .themeModel、二维码 .qrcode、返回顶部 #backtotop
+ *   5. 首页文章卡片 .postbox、文章页 .post、版权 .copyright、上下篇 .prevandnext
+ *   6. 搜索弹层、移动端菜单 .menuNav、公告 .notice、节日灯笼 .deng
+ *   7. 黑夜模式适配（大量 body.dark-mode 前缀规则）
+ *   8. 响应式断点（媒体查询集中在文件后半部分）
+ * 注意：本项目没有使用 Sass，所有样式是手写 CSS；新增样式建议追加到文件末尾并注明用途。
+ */
 @font-face {
     font-family: FontAwesomePro;
     src: url("/assets/fontawesome-pro/webfonts/fa-regular-400");

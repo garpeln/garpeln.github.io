@@ -1,27 +1,37 @@
+
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 
 <head>
-    <!-- public head -->
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
-	<title>gorpeln的导航 - gorpeln's Blog</title>
-	<meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享" />
-	<meta name="description" content="这里是『 gorpeln's Blog 』的导航页面，整合了个人博客、个人网盘、个人项目、时光本、个人主页、评论管理、站点统计分析、站点状态、友链文章、实验室、全站导航、个人简历、政策协议等常用链接，极大地方便读者快速访问所需内容，同时读者可以在该页面给博主打赏。">
-	<link rel="shortcut icon" href="/favicon.ico" />
-	<link rel="canonical" href="/nav">
-	<link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="/feed.xml" />
-	<!-- Open Graph -->
-	<meta name="author" content="gorpeln">
-	<meta property="og:title" content="gorpeln的导航 | gorpeln's Blog">
-	<meta property="og:type" content="website">
-	<meta property="og:url" content="/nav">
-	<meta property="og:description" content="这里是『 gorpeln's Blog 』的导航页面，整合了个人博客、个人网盘、个人项目、时光本、个人主页、评论管理、站点统计分析、站点状态、友链文章、实验室、全站导航、个人简历、政策协议等常用链接，极大地方便读者快速访问所需内容，同时读者可以在该页面给博主打赏。">
-	<meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
-	<meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+    <!--
+  公共 head 片段（只有 meta，不含 <head> 标签）
+  ------------------------------------------------------------------
+  被两类页面共用：
+    1) _layouts/default.html 先引入 _includes/head.html（那里再套上样式表与统计脚本）
+    2) 不套 default 布局的独立页面：404、nav、notes、resume、login、p、go-wild、tools/list 等
+  所以：站点标题、关键词、描述、OG 卡片这类“所有页面都要有”的 meta 改这一处即可。
+  各独立页面自己的 <style>、额外 css 直接写在本文件被引入的位置之后。
+-->
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+<title>gorpeln的导航 - gorpeln's Blog</title>
+<meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享" />
+<meta name="description" content="这里是『 gorpeln's Blog 』的导航页面，整合了个人博客、个人网盘、个人项目、时光本、个人主页、评论管理、站点统计分析、站点状态、友链文章、实验室、全站导航、个人简历、政策协议等常用链接，极大地方便读者快速访问所需内容，同时读者可以在该页面给博主打赏。">
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="canonical" href="https://gorpeln.top/nav" />
+<link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="https://gorpeln.top/feed.xml" />
 
-	<!-- private head -->
+<!-- Open Graph（社交平台分享卡片信息） -->
+<meta name="author" content="gorpeln">
+<meta property="og:title" content="gorpeln的导航 | gorpeln's Blog">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gorpeln.top/nav">
+<meta property="og:description" content="这里是『 gorpeln's Blog 』的导航页面，整合了个人博客、个人网盘、个人项目、时光本、个人主页、评论管理、站点统计分析、站点状态、友链文章、实验室、全站导航、个人简历、政策协议等常用链接，极大地方便读者快速访问所需内容，同时读者可以在该页面给博主打赏。">
+<meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+<meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+
     <link rel="stylesheet" href="../assets/css/main.css">
     <link rel="stylesheet" href="../assets/css/mynav.css">
     <link rel="stylesheet" href="/assets/css/tipHub.css">

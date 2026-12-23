@@ -1,3 +1,11 @@
+/**
+ * 文章目录插件（基于 jquery）
+ * ------------------------------------------------------------------
+ * 来源：ghiculescu/jekyll-table-of-contents 的改造版
+ * 用法：$("#toc").toc({...})  参数见下方 defaults
+ * 改造点：增加了滚动高亮（highlightOnScroll），对应 CSS 类 .toc-active
+ * 生效条件：正文标题数量 >= minimumHeaders（默认 3 个），否则目录容器会被隐藏
+ */
 // https://github.com/ghiculescu/jekyll-table-of-contents
 
 (function($) {

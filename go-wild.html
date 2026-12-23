@@ -1,27 +1,37 @@
+
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 
 <head>
-    <!-- public head -->
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
-	<title>安全提醒 - gorpeln's Blog</title>
-	<meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享" />
-	<meta name="description" content="这里是『 gorpeln's Blog 』的安全提醒页面，是博主为读者筑牢的安全防线，页面清晰醒目地提醒您注意网络安全风险，以简洁明了的语言告知陌生链接可能潜藏的恶意软件、钓鱼欺诈等隐患。同时，提供详细的安全访问建议，引导您谨慎抉择，避免因误点链接遭受信息泄露、设备受损等不良后果，全方位守护您的上网安全，让读者在网络世界安心遨游。">
-	<link rel="shortcut icon" href="/favicon.ico" />
-	<link rel="canonical" href="/go-wild">
-	<link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="/feed.xml" />
-	<!-- Open Graph -->
-	<meta name="author" content="gorpeln">
-	<meta property="og:title" content="安全提醒 | gorpeln's Blog">
-	<meta property="og:type" content="website">
-	<meta property="og:url" content="/go-wild">
-	<meta property="og:description" content="这里是『 gorpeln's Blog 』的安全提醒页面，是博主为读者筑牢的安全防线，页面清晰醒目地提醒您注意网络安全风险，以简洁明了的语言告知陌生链接可能潜藏的恶意软件、钓鱼欺诈等隐患。同时，提供详细的安全访问建议，引导您谨慎抉择，避免因误点链接遭受信息泄露、设备受损等不良后果，全方位守护您的上网安全，让读者在网络世界安心遨游。">
-	<meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
-	<meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+    <!--
+  公共 head 片段（只有 meta，不含 <head> 标签）
+  ------------------------------------------------------------------
+  被两类页面共用：
+    1) _layouts/default.html 先引入 _includes/head.html（那里再套上样式表与统计脚本）
+    2) 不套 default 布局的独立页面：404、nav、notes、resume、login、p、go-wild、tools/list 等
+  所以：站点标题、关键词、描述、OG 卡片这类“所有页面都要有”的 meta 改这一处即可。
+  各独立页面自己的 <style>、额外 css 直接写在本文件被引入的位置之后。
+-->
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+<title>安全提醒 - gorpeln's Blog</title>
+<meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享" />
+<meta name="description" content="这里是『 gorpeln's Blog 』的安全提醒页面，是博主为读者筑牢的安全防线，页面清晰醒目地提醒您注意网络安全风险，以简洁明了的语言告知陌生链接可能潜藏的恶意软件、钓鱼欺诈等隐患。同时，提供详细的安全访问建议，引导您谨慎抉择，避免因误点链接遭受信息泄露、设备受损等不良后果，全方位守护您的上网安全，让读者在网络世界安心遨游。">
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="canonical" href="https://gorpeln.top/go-wild" />
+<link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="https://gorpeln.top/feed.xml" />
 
-	<!-- private head -->
+<!-- Open Graph（社交平台分享卡片信息） -->
+<meta name="author" content="gorpeln">
+<meta property="og:title" content="安全提醒 | gorpeln's Blog">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gorpeln.top/go-wild">
+<meta property="og:description" content="这里是『 gorpeln's Blog 』的安全提醒页面，是博主为读者筑牢的安全防线，页面清晰醒目地提醒您注意网络安全风险，以简洁明了的语言告知陌生链接可能潜藏的恶意软件、钓鱼欺诈等隐患。同时，提供详细的安全访问建议，引导您谨慎抉择，避免因误点链接遭受信息泄露、设备受损等不良后果，全方位守护您的上网安全，让读者在网络世界安心遨游。">
+<meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+<meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+
     <style>
     :root {
 
@@ -260,24 +270,30 @@
     </div>
 </body>
 <script>
+// 从 URL 的 target 参数（base64）解出真实地址。
+// 说明：safe.js 会把 base64 直接拼进链接，但只要用户手改地址栏就可能带进非法字符串，
+// atob 遇到非 base64 内容会抛异常，所以这里必须 try/catch，否则整个页面脚本会中断。
 const params = new URLSearchParams(window.location.search);
 const encodedTarget = params.get('target');
-const target = atob(encodedTarget ? encodedTarget : "aHR0cHM6Ly9nb3JwZWxuLnRvcA==");
+const DEFAULT_TARGET = 'aHR0cHM6Ly9nb3JwZWxuLnRvcA==';   // 缺省跳首页：https://gorpeln.top
 
-if (target) {
-    document.getElementById('direct-link').href = target;
-    document.getElementById('tiaozhuan-link').textContent = '' + target;
-} else {
-    console.error('未指定重定向目标。');
+let target = '';
+try {
+    target = atob(encodedTarget || DEFAULT_TARGET);
+} catch (err) {
+    console.error('跳转地址解析失败，参数不是合法的 base64：', encodedTarget);
+    target = atob(DEFAULT_TARGET);
 }
+
+// 只允许 http/https，避免 javascript: 之类的伪协议被拼进 href
+if (!/^https?:\/\//i.test(target)) {
+    console.error('跳转地址不是 http/https，已忽略：', target);
+    target = atob(DEFAULT_TARGET);
+}
+
+document.getElementById('direct-link').href = target;
+document.getElementById('tiaozhuan-link').textContent = target;
 </script>
 <script src="../assets/js/themeToggle.js"></script>
-<!-- google ads -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2615791794700346" crossorigin="anonymous"></script>
-<!-- ads -->
-<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2615791794700346" data-ad-slot="7586073525" data-ad-format="auto" data-full-width-responsive="true"></ins>
-<script>
-(adsbygoogle = window.adsbygoogle || []).push({});
-</script>
 
 </html>
