@@ -4437,7 +4437,7 @@ if __name__ == &quot;__main__&quot;:
 document.addEventListener(&apos;DOMContentLoaded&apos;, function() {
     const elements = document.querySelectorAll(&apos;.problems-version-detail&apos;);
     elements.forEach(function(element) {
-        element.textContent = &apos;4.11.79&apos;;
+        element.textContent = &apos;4.11.80&apos;;
     });
 });       
 &lt;/script&gt;

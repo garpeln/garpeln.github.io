@@ -1,0 +1,7592 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <!-- public head -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+	<title>Public - gorpeln's Blog</title>
+	<meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享" />
+	<meta name="description" content="gorpeln的个人博客（https://gorpeln.top/）是一个追求简洁、高效，专注记录生活点滴、分享技术成长、共享实用资源的个人优秀博客！趁年轻，做自己想做的！欢迎你来这里交流互动，一起探索精彩世界，开启知识与心灵的非凡旅程。">
+	<link rel="shortcut icon" href="/favicon.ico" />
+	<link rel="canonical" href="/p">
+	<link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="/feed.xml" />
+	<!-- Open Graph -->
+	<meta name="author" content="gorpeln">
+	<meta property="og:title" content="Public | gorpeln's Blog">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="/p">
+	<meta property="og:description" content="gorpeln的个人博客（https://gorpeln.top/）是一个追求简洁、高效，专注记录生活点滴、分享技术成长、共享实用资源的个人优秀博客！趁年轻，做自己想做的！欢迎你来这里交流互动，一起探索精彩世界，开启知识与心灵的非凡旅程。">
+	<meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+	<meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+
+	<!-- private head -->
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="/assets/fontawesome-pro/css/all.css">
+    <style>
+    :root {
+
+        --background-color-light: #f2f5f6;
+        --background-color-dark: #3d3d3d;
+
+        --box-color-light: #ffffff;
+        --box-color-dark: #262626;
+
+        --subbox-color-light: #F5F7F8;
+        --subbox-color-dark: #2d2d2d;
+
+        --tiptag-color-light: #f0f0fa;
+        --tiptag-color-dark: #303033;
+
+
+        --font-title-color-light: #37374c;
+        --font-title-color-dark: #bfb9b1;
+
+        --font-des-color-light: #3d3d52;
+        --font-des-color-dark: #c5bfb7;
+
+        --font-light-dark-light: #aaaaaa;
+        --font-light-dark-dark: #5d5d5d;
+
+        --font-active-color-light: #6666cc;
+        --font-active-color-dark: #6666cc;
+    }
+
+    body {
+        background-color: var(--background-color-light);
+    }
+
+    .home {
+        margin-top: 2em;
+    }
+
+    .title {
+        color: #6666cc;
+        font-size: 16px;
+        font-weight: 300;
+        text-decoration: none;
+        margin: 0;
+        margin-right: 1em;
+        font-family: "heiti SC";
+    }
+
+    .list {
+        list-style: none;
+        margin: 0.5em 0;
+        color: #aaaaaa;
+        list-style: none;
+    }
+
+    .time {
+        font-family: "heiti SC";
+        margin-right: 1em;
+        flex-shrink: 0;
+        opacity: 0.5;
+        font-weight: 300;
+        font-size: 16px;
+    }
+
+    .categories-title {
+        color: #666666;
+        font-size: 26px;
+        text-decoration: none;
+        font-family: "heiti SC";
+        padding: 0 0 0.5em 1.5em;
+        display: flex;
+        align-items: center; /* 核心：垂直居中，实现文字中线对齐 */
+        gap: 8px; /* 替代空格，控制两者间距 */
+    }
+    .sub-title{
+        margin-left: 0.4em;
+        font-size: 15px;
+        color: #ccc;
+    }
+    @media screen and (max-width: 600px) {
+        .title {
+            /*font-size: 20px;*/
+        }
+
+        .list {
+            margin: 1em 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tag-ul {
+            padding: 0 1em;
+        }
+
+        .categories-title {
+            padding-left: 0.5em;
+
+        }
+    }
+
+
+
+    /*适配黑夜模式*/
+    body.dark-mode {
+        background-color: var(--background-color-dark);
+    }
+
+    body.dark-mode .title {
+        color: var(--font-active-color-dark);
+    }
+
+    body.dark-mode .categories-title {
+        color: var(--font-title-color-dark);
+    }
+
+    body.dark-mode .time span a{
+        color: var(--font-des-color-dark);
+    }
+    </style>
+</head>
+
+<body>
+    <script>
+    (function() {
+        var darkMode = localStorage.getItem('darkMode');
+        if (darkMode === 'enabled') {
+            document.body.classList.add('dark-mode');
+        }
+    })();
+    </script>
+    <!-- <a href="/"> <button class="btn green"><i class="fas fa-home fa-fw"></i></button> </a> -->
+    
+
+    <!-- System Integration Project Manager 系统集成项目管理工程师 -->
+    <div class="home">
+        <div class="categories-title">SIPM<span class="sub-title">系统集成项目管理工程师</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/10/11</span>
+                
+                <a class="title" href="/sipme/17917213557" target="_blank">第21节 - 计算专题（挣值计算、其他）</a>
+                <span class="time">https://blog.202090.xyz/sipme/17917213557</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/10/11</span>
+                
+                <a class="title" href="/sipme/17916942797" target="_blank">第20节 - 计算专题（单代号、双代号、六标识图、时标网络图）</a>
+                <span class="time">https://blog.202090.xyz/sipme/17916942797</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/10/07</span>
+                
+                <a class="title" href="/sipme/17913431697" target="_blank">第19节 - 计算专题（三点估算、决策树分析、沟通渠道）</a>
+                <span class="time">https://blog.202090.xyz/sipme/17913431697</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/10/06</span>
+                
+                <a class="title" href="/sipme/17912850707" target="_blank">第18章 - 职业道德规范</a>
+                <span class="time">https://blog.202090.xyz/sipme/17912850707</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/10/03</span>
+                
+                <a class="title" href="/sipme/17910422347" target="_blank">第17章 - 法律法规和标准规范</a>
+                <span class="time">https://blog.202090.xyz/sipme/17910422347</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/10/02</span>
+                
+                <a class="title" href="/sipme/17909401917" target="_blank">第16章 - 监理基础知识</a>
+                <span class="time">https://blog.202090.xyz/sipme/17909401917</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/10/01</span>
+                
+                <a class="title" href="/sipme/17908652737" target="_blank">第15章 - 组织保障</a>
+                <span class="time">https://blog.202090.xyz/sipme/17908652737</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/09/27</span>
+                
+                <a class="title" href="/sipme/17905156767" target="_blank">第14章 - 收尾过程组</a>
+                <span class="time">https://blog.202090.xyz/sipme/17905156767</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/09/26</span>
+                
+                <a class="title" href="/sipme/17904138247" target="_blank">第13章 - 监控过程组</a>
+                <span class="time">https://blog.202090.xyz/sipme/17904138247</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/09/25</span>
+                
+                <a class="title" href="/sipme/17903431817" target="_blank">第12章 - 执行过程组</a>
+                <span class="time">https://blog.202090.xyz/sipme/17903431817</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/09/13</span>
+                
+                <a class="title" href="/sipme/17893069647" target="_blank">第11章 - 规划过程组</a>
+                <span class="time">https://blog.202090.xyz/sipme/17893069647</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/09/06</span>
+                
+                <a class="title" href="/sipme/17887076257" target="_blank">第10章 - 启动过程组</a>
+                <span class="time">https://blog.202090.xyz/sipme/17887076257</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/09/05</span>
+                
+                <a class="title" href="/sipme/17886087537" target="_blank">第9章 - 项目管理概论</a>
+                <span class="time">https://blog.202090.xyz/sipme/17886087537</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/08/30</span>
+                
+                <a class="title" href="/sipme/17880800627" target="_blank">第8章 - 信息安全工程</a>
+                <span class="time">https://blog.202090.xyz/sipme/17880800627</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/08/29</span>
+                
+                <a class="title" href="/sipme/17880125027" target="_blank">第7章 - 软硬件系统集成</a>
+                <span class="time">https://blog.202090.xyz/sipme/17880125027</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/08/23</span>
+                
+                <a class="title" href="/sipme/17874830137" target="_blank">第6章 - 数据工程</a>
+                <span class="time">https://blog.202090.xyz/sipme/17874830137</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/08/22</span>
+                
+                <a class="title" href="/sipme/17873792627" target="_blank">第5章 - 软件工程</a>
+                <span class="time">https://blog.202090.xyz/sipme/17873792627</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/08/16</span>
+                
+                <a class="title" href="/sipme/17868908517" target="_blank">第4章 - 信息系统架构</a>
+                <span class="time">https://blog.202090.xyz/sipme/17868908517</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/08/15</span>
+                
+                <a class="title" href="/sipme/17867671427" target="_blank">第3章 - 信息技术服务</a>
+                <span class="time">https://blog.202090.xyz/sipme/17867671427</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/08/09</span>
+                
+                <a class="title" href="/sipme/17862774227" target="_blank">第2章 - 信息技术发展</a>
+                <span class="time">https://blog.202090.xyz/sipme/17862774227</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/08/08</span>
+                
+                <a class="title" href="/sipme/17861888627" target="_blank">第1章 - 信息化发展</a>
+                <span class="time">https://blog.202090.xyz/sipme/17861888627</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </div>
+
+    <!-- Information Processing Technician 信息处理技术员 -->
+    <div class="home">
+        <div class="categories-title">IPT<span class="sub-title">信息处理技术员</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/05/05</span>
+                
+                <a class="title" href="/ipt/17779880627" target="_blank">Excel 中高频考查函数汇总</a>
+                <span class="time">https://blog.202090.xyz/ipt/17779880627</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2026/05/01</span>
+                
+                <a class="title" href="/ipt/17776331427" target="_blank">信息处理技术员</a>
+                <span class="time">https://blog.202090.xyz/ipt/17776331427</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </div>
+    <!-- public -->
+    <div class="home">
+        <div class="categories-title">Public<span class="sub-title">常识</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/04/02</span>
+                
+                <a class="title" href="/p/35" target="_blank">杂记</a>
+                <span class="time">https://blog.202090.xyz/p/35</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/04/01</span>
+                
+                <a class="title" href="/p/32" target="_blank">中国特色社会主义</a>
+                <span class="time">https://blog.202090.xyz/p/32</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/31</span>
+                
+                <a class="title" href="/p/31" target="_blank">公文</a>
+                <span class="time">https://blog.202090.xyz/p/31</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/30</span>
+                
+                <a class="title" href="/p/30" target="_blank">近现代文学作品</a>
+                <span class="time">https://blog.202090.xyz/p/30</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/29</span>
+                
+                <a class="title" href="/p/29" target="_blank">航天、科技</a>
+                <span class="time">https://blog.202090.xyz/p/29</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/28</span>
+                
+                <a class="title" href="/p/28" target="_blank">诸子百家</a>
+                <span class="time">https://blog.202090.xyz/p/28</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/27</span>
+                
+                <a class="title" href="/p/27" target="_blank">其他法</a>
+                <span class="time">https://blog.202090.xyz/p/27</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/26</span>
+                
+                <a class="title" href="/p/26" target="_blank">法理学</a>
+                <span class="time">https://blog.202090.xyz/p/26</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/25</span>
+                
+                <a class="title" href="/p/25" target="_blank">个税法</a>
+                <span class="time">https://blog.202090.xyz/p/25</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/24</span>
+                
+                <a class="title" href="/p/24" target="_blank">行政法</a>
+                <span class="time">https://blog.202090.xyz/p/24</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/23</span>
+                
+                <a class="title" href="/p/23" target="_blank">刑法</a>
+                <span class="time">https://blog.202090.xyz/p/23</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/22</span>
+                
+                <a class="title" href="/p/22" target="_blank">民法</a>
+                <span class="time">https://blog.202090.xyz/p/22</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/21</span>
+                
+                <a class="title" href="/p/21" target="_blank">宪法</a>
+                <span class="time">https://blog.202090.xyz/p/21</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/20</span>
+                
+                <a class="title" href="/p/20" target="_blank">电影</a>
+                <span class="time">https://blog.202090.xyz/p/20</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/19</span>
+                
+                <a class="title" href="/p/19" target="_blank">中国的原始社会</a>
+                <span class="time">https://blog.202090.xyz/p/19</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/18</span>
+                
+                <a class="title" href="/p/18" target="_blank">马克思主义哲学</a>
+                <span class="time">https://blog.202090.xyz/p/18</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/17</span>
+                
+                <a class="title" href="/p/17" target="_blank">中国近现代重要战争</a>
+                <span class="time">https://blog.202090.xyz/p/17</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/16</span>
+                
+                <a class="title" href="/p/16" target="_blank">古代天文历法</a>
+                <span class="time">https://blog.202090.xyz/p/16</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/15</span>
+                
+                <a class="title" href="/p/15" target="_blank">经济</a>
+                <span class="time">https://blog.202090.xyz/p/15</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/14</span>
+                
+                <a class="title" href="/p/14" target="_blank">世界史</a>
+                <span class="time">https://blog.202090.xyz/p/14</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/13</span>
+                
+                <a class="title" href="/p/13" target="_blank">诗词、文曲</a>
+                <span class="time">https://blog.202090.xyz/p/13</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/12</span>
+                
+                <a class="title" href="/p/12" target="_blank">四大文明古国</a>
+                <span class="time">https://blog.202090.xyz/p/12</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/11</span>
+                
+                <a class="title" href="/p/11" target="_blank">民族节日</a>
+                <span class="time">https://blog.202090.xyz/p/11</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/10</span>
+                
+                <a class="title" href="/p/10" target="_blank">古代建筑</a>
+                <span class="time">https://blog.202090.xyz/p/10</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/09</span>
+                
+                <a class="title" href="/p/09" target="_blank">中医</a>
+                <span class="time">https://blog.202090.xyz/p/09</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/08</span>
+                
+                <a class="title" href="/p/08" target="_blank">书法、绘画</a>
+                <span class="time">https://blog.202090.xyz/p/08</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/07</span>
+                
+                <a class="title" href="/p/07" target="_blank">地理</a>
+                <span class="time">https://blog.202090.xyz/p/07</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/06</span>
+                
+                <a class="title" href="/p/06" target="_blank">生物、物理、化学、生活</a>
+                <span class="time">https://blog.202090.xyz/p/06</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/05</span>
+                
+                <a class="title" href="/p/05" target="_blank">古代制度</a>
+                <span class="time">https://blog.202090.xyz/p/05</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/04</span>
+                
+                <a class="title" href="/p/04" target="_blank">王侯将相</a>
+                <span class="time">https://blog.202090.xyz/p/04</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/03</span>
+                
+                <a class="title" href="/p/03" target="_blank">中国古代重要战争</a>
+                <span class="time">https://blog.202090.xyz/p/03</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/02</span>
+                
+                <a class="title" href="/p/02" target="_blank">国际组织</a>
+                <span class="time">https://blog.202090.xyz/p/02</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/03/01</span>
+                
+                <a class="title" href="/p/01" target="_blank">党史</a>
+                <span class="time">https://blog.202090.xyz/p/01</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </div>
+    <!-- base -->
+    <div class="home">
+        <div class="categories-title">Base<span class="sub-title">基础</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/02/10</span>
+                
+                <a class="title" href="/b/10" target="_blank">杂记</a>
+                <span class="time">https://blog.202090.xyz/b/10</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/02/08</span>
+                
+                <a class="title" href="/b/08" target="_blank">数字推理</a>
+                <span class="time">https://blog.202090.xyz/b/08</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/02/07</span>
+                
+                <a class="title" href="/b/07" target="_blank">真假推理详解</a>
+                <span class="time">https://blog.202090.xyz/b/07</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/02/06</span>
+                
+                <a class="title" href="/b/06" target="_blank">成语辨析</a>
+                <span class="time">https://blog.202090.xyz/b/06</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/02/06</span>
+                
+                <a class="title" href="/b/05" target="_blank">申论</a>
+                <span class="time">https://blog.202090.xyz/b/05</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/02/04</span>
+                
+                <a class="title" href="/b/04" target="_blank">数量关系</a>
+                <span class="time">https://blog.202090.xyz/b/04</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/02/03</span>
+                
+                <a class="title" href="/b/03" target="_blank">资料分析</a>
+                <span class="time">https://blog.202090.xyz/b/03</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/02/02</span>
+                
+                <a class="title" href="/b/02" target="_blank">推理判断</a>
+                <span class="time">https://blog.202090.xyz/b/02</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/02/01</span>
+                
+                <a class="title" href="/b/01" target="_blank">言语理解与表达</a>
+                <span class="time">https://blog.202090.xyz/b/01</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </div>
+    <!-- interview -->
+    <div class="home">
+        <div class="categories-title">interview<span class="sub-title">面试</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/04/04</span>
+                
+                <a class="title" href="/i/04" target="_blank">仪态</a>
+                <span class="time">https://blog.202090.xyz/i/04</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/04/03</span>
+                
+                <a class="title" href="/i/03" target="_blank">题本</a>
+                <span class="time">https://blog.202090.xyz/i/03</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/04/02</span>
+                
+                <a class="title" href="/i/02" target="_blank">素材</a>
+                <span class="time">https://blog.202090.xyz/i/02</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/04/01</span>
+                
+                <a class="title" href="/i/01" target="_blank">题型</a>
+                <span class="time">https://blog.202090.xyz/i/01</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </div>
+    <!-- iOS -->
+    <div class="home">
+        <div class="categories-title">iOS<span class="sub-title">iOS</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/01/10</span>
+                
+                <a class="title" href="/ios/10" target="_blank">杂记十</a>
+                <span class="time">https://blog.202090.xyz/ios/10</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/01/09</span>
+                
+                <a class="title" href="/ios/09" target="_blank">杂记九</a>
+                <span class="time">https://blog.202090.xyz/ios/09</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/01/08</span>
+                
+                <a class="title" href="/ios/08" target="_blank">杂记八</a>
+                <span class="time">https://blog.202090.xyz/ios/08</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/01/07</span>
+                
+                <a class="title" href="/ios/07" target="_blank">杂记七</a>
+                <span class="time">https://blog.202090.xyz/ios/07</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/01/06</span>
+                
+                <a class="title" href="/ios/06" target="_blank">杂记六</a>
+                <span class="time">https://blog.202090.xyz/ios/06</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/01/05</span>
+                
+                <a class="title" href="/ios/05" target="_blank">杂记五</a>
+                <span class="time">https://blog.202090.xyz/ios/05</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/01/04</span>
+                
+                <a class="title" href="/ios/04" target="_blank">杂记四</a>
+                <span class="time">https://blog.202090.xyz/ios/04</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/01/03</span>
+                
+                <a class="title" href="/ios/03" target="_blank">杂记三</a>
+                <span class="time">https://blog.202090.xyz/ios/03</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/01/02</span>
+                
+                <a class="title" href="/ios/02" target="_blank">杂记二</a>
+                <span class="time">https://blog.202090.xyz/ios/02</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/01/01</span>
+                
+                <a class="title" href="/ios/01" target="_blank">杂记一</a>
+                <span class="time">https://blog.202090.xyz/ios/01</span>
+                
+            </li>
+        </ul>
+        
+        
+    </div>
+
+
+    <!-- Information System Operation Administrator 信息系统运行管理员-->
+    <div class="home">
+        <div class="categories-title">ISOA<span class="sub-title">信息系统运行管理员</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/07/02</span>
+                
+                <a class="title" href="/isoa/02" target="_blank">信息系统运维的组织和管理</a>
+                <span class="time">https://blog.202090.xyz/isoa/02</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/07/01</span>
+                
+                <a class="title" href="/isoa/01" target="_blank">信息系统运维概述</a>
+                <span class="time">https://blog.202090.xyz/isoa/01</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </div>
+
+    <!-- Software Designer 软件设计师 -->
+    <div class="home">
+        <div class="categories-title">SD<span class="sub-title">软件设计师</span></div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/05/03</span>
+                
+                <a class="title" href="/sd/03" target="_blank">数据结构</a>
+                <span class="time">https://blog.202090.xyz/sd/03</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/05/02</span>
+                
+                <a class="title" href="/sd/02" target="_blank">程序设计语言基础知识</a>
+                <span class="time">https://blog.202090.xyz/sd/02</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        <ul class="tag-ul">
+            <li class="list">
+                <span class="time">2015/05/01</span>
+                
+                <a class="title" href="/sd/01" target="_blank">计算机系统知识</a>
+                <span class="time">https://blog.202090.xyz/sd/01</span>
+                
+            </li>
+        </ul>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </div>
+    
+
+    <br />
+    <br />
+    <br />
+    <br />
+</body>
+<style>
+    /* 首页按钮样式 */
+   .home-button {
+        position: fixed;
+        top: 1em;
+        right: 1em;
+        background-color: #bab5de;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        cursor: pointer;
+        opacity: 0.5;
+        transition: opacity 0.3s ease;
+    }
+
+   .home-button.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    body.dark-mode .home-button {
+        background-color: #545261;
+        color: #c9bdbd;
+    }
+</style>
+
+<a href="/">
+    <button class="home-button">
+        <i class="fas fa-home fa-fw"></i>
+    </button>
+</a>
+
+<!-- <script>
+    let timer;
+
+    window.addEventListener('scroll', function () {
+        const homeButton = document.querySelector('.home-button');
+        clearTimeout(timer);
+        homeButton.classList.add('hidden');
+
+        timer = setTimeout(() => {
+            homeButton.classList.remove('hidden');
+        }, 200);
+    });
+</script>     -->
+
+</html>
