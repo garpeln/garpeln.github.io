@@ -1,0 +1,2348 @@
+<!doctype html>
+<html lang="zh-CN">
+<!--
+  全站 <head>：只被 _layouts/default.html 引入一次。
+  title / keywords / description / canonical / Open Graph 统一来自 head_other.html，
+  这里只负责“套 default 布局的页面”额外需要的样式表、站点验证与统计脚本。
+  注意：本文件自带 <head> 标签，引入位置必须在 <html> 之后、<body> 之前。
+-->
+<head>
+    <!--
+  公共 head 片段（只有 meta，不含 <head> 标签）
+  ------------------------------------------------------------------
+  被两类页面共用：
+    1) _layouts/default.html 先引入 _includes/head.html（那里再套上样式表与统计脚本）
+    2) 不套 default 布局的独立页面：404、nav、notes、resume、login、p、go-wild、tools/list 等
+  所以：站点标题、关键词、描述、OG 卡片这类“所有页面都要有”的 meta 改这一处即可。
+  各独立页面自己的 <style>、额外 css 直接写在本文件被引入的位置之后。
+-->
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+<title>经济 - gorpeln's Blog</title>
+<meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享,其他" />
+<meta name="description" content="货币货币是一种特殊的商品。是从商品中分离出来，固定地充当一般等价物的商品。商品要满足两个条件：用于交换和劳动产品  纸币只是一种特殊的货币符号，本身并不是货币   货币的发展历程：夏商贝壳 -&gt; 秦半两 (秦） -&gt; 五铢钱 (汉武帝） -&gt; 开元通宝 (李渊） -&gt; 交子 (北宋） -&gt; 白银 (明清） 货币的职能：价值尺度和流通手段是货币的基本职能 甲流是只...">
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="canonical" href="https://gorpeln.top/p/15" />
+<link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="https://gorpeln.top/feed.xml" />
+
+<!-- Open Graph（社交平台分享卡片信息） -->
+<meta name="author" content="gorpeln">
+<meta property="og:title" content="经济 | gorpeln's Blog">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gorpeln.top/p/15">
+<meta property="og:description" content="货币货币是一种特殊的商品。是从商品中分离出来，固定地充当一般等价物的商品。商品要满足两个条件：用于交换和劳动产品  纸币只是一种特殊的货币符号，本身并不是货币   货币的发展历程：夏商贝壳 -&gt; 秦半两 (秦） -&gt; 五铢钱 (汉武帝） -&gt; 开元通宝 (李渊） -&gt; 交子 (北宋） -&gt; 白银 (明清） 货币的职能：价值尺度和流通手段是货币的基本职能 甲流是只...">
+<meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+<meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+
+
+    <!-- 样式表：全部为本地文件，不依赖外网 CDN -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/js/prettify/prettify.css">
+    <link rel="stylesheet" href="/assets/fontawesome-pro/css/all.css">
+    <link rel="stylesheet" href="/assets/css/warning.min.css">
+    <link rel="stylesheet" href="/assets/css/cb-search.css">
+    <link rel="stylesheet" href="/assets/css/waline.css">
+    <link rel="stylesheet" href="/assets/css/deng.css">
+
+    <!-- 搜索引擎/平台站点验证（删掉对应 meta 即放弃该平台验证） -->
+    <meta name="google-site-verification" content="NHkkNJPy6eQF4_7HqhTiaf9rttREYHhSZ73TbHQtCSQ" />
+    <meta name="bytedance-verification-code" content="jggixz6LOxpGdFP9NnX2" />
+    <meta name="shenma-site-verification" content="53874434c2c9ca0abf46059648dd5bc8_1768723034">
+
+    <!-- Umami 访问统计（自建在 umami.202090.xyz） -->
+    <script async src="https://umami.202090.xyz/4080547E-5575-D430-4F85-93518B7BFD1A" data-website-id="f8a549ac-991b-4c33-a0e3-509dc7fe1c2b"></script>
+
+    <!-- 页面级开关：front matter 写 noindex: true 即不参与收录 -->
+    <meta name="robots" content="noindex, nofollow">
+</head>
+
+<body>
+    <!-- 顶部阅读进度条（宽度由 main.js 根据滚动比例设置） -->
+    <div id="percentageCounter" class="percentageCounter"></div>
+
+    <!-- 黑夜模式：在样式生效前就把 class 加上，避免刷新时白屏闪烁 -->
+    <script>
+      (function () {
+        if (localStorage.getItem("darkMode") === "enabled") {
+          document.body.classList.add("dark-mode");
+        }
+      })();
+    </script>
+
+    <div class="content">
+      <div class="container">
+        <div class="row">
+          <!-- ==================== 左侧栏 ==================== -->
+          <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+            <!-- 个人信息卡片：头像、昵称、简介、文章/分类/标签计数 -->
+            <div class="profile box-shadow center">
+              <div class="overlay"></div>
+              <div class="center gavatar">
+                <a href="/" class="profile_gavatar">
+                  <img class="circle" src="/assets/img/logo.png" alt="风未止" />
+                  <div class="light-sweep"></div>
+                </a>
+              </div>
+              <div class="nickname">风未止</div>
+              <div class="center profile_desc">趁年轻，做自己想做的！</div>
+              <div class="center profile_subdesc">
+                There is no best, only better!
+                <br />
+              </div>
+              <div class="site-state">
+                <div class="site-state-item site-state-posts">
+                  <a href="/archives" target="_blank">
+                    <span class="site-state-item-count">274</span>
+                    <span class="site-state-item-name">归档</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories" target="_blank">
+                    <span class="site-state-item-count">10</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags" target="_blank">
+                    <span class="site-state-item-count">731</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              </div>
+              <div class="rss-subscribe">
+                <a target="_blank" href="/feed.xml" rel="noopener">
+                    <i class="fas fa-rss" style="padding-right: 5px"></i>RSS
+                </a>
+              </div>
+            </div>
+
+            <!-- 博客公告（当前隐藏，需要时把 style="display: none" 去掉即可） -->
+            <div class="siteNav" style="display: none">
+              <div class="noticeTitle">
+                <i class="fas fa-bullhorn fa-shake"></i> 公告
+              </div>
+              <div class="noticeDetail">
+                欢迎访问 gorpeln's Blog ，如有任何问题可以随时联系我！
+              </div>
+            </div>
+
+            <!-- 博客导航：点击后由页面底部的 pushNew() 打开 -->
+            <div class="siteNav">
+              <div class="navTitle">博客导航</div>
+              <ul>
+                <li onclick="pushNew('/')">
+                  <a><i class="fas fa-home fa-fw"></i>首页</a>
+                </li>
+                <li onclick="pushNew('/nav')">
+                  <a><i class="fas fa-globe-asia fa-fw"></i>导航</a>
+                </li>
+                
+                
+                
+                <li onclick="pushNew('/works')">
+                  <a><i class="fab fa-git-square fa-fw"></i>项目</a>
+                  <span class="articleCount">40</span>
+                </li>
+                
+                <li onclick="pushNew('/links')">
+                  <a><i class="fas fa-comment-dots fa-fw"></i>友链</a>
+                  <span class="articleCount">27</span>
+                </li>
+                <li onclick="pushNew('/about')">
+                  <a><i class="fas fa-user fa-fw"></i>关于</a>
+                </li>
+                <li onclick="pushNew('/resume')">
+                  <a><i class="fas fa-envelope-open-text fa-fw"></i>简历</a>
+                  <span class="articleCount">※</span>
+                </li>
+                <li onclick="pushRandom()">
+                  <a><i class="fas fa-random fa-fw"></i>随机</a>
+                </li>
+                <li id="cb-search-btn">
+                  <a class="search-btn"><i class="fas fa-search fa-fw"></i>搜索</a>
+                  <span class="search-tip">双击 control </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 文章分类：数据来自 _data/categories.yml，计数取自 site.categories -->
+            <div class="categoryNav">
+              <div class="categoryNavTitle">文章分类</div>
+              <div>
+                <ul>
+                  
+                  
+                  <li onclick="pushNew('/categories#开发笔记')" class="categoryList">
+                    <a name="开发笔记" class="default-categoryNav-name">开发笔记</a>
+                    <a name="开发笔记" class="articleCount">73</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#产品设计')" class="categoryList">
+                    <a name="产品设计" class="default-categoryNav-name">产品设计</a>
+                    <a name="产品设计" class="articleCount">16</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#程序人生')" class="categoryList">
+                    <a name="程序人生" class="default-categoryNav-name">程序人生</a>
+                    <a name="程序人生" class="articleCount">21</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#个人博客')" class="categoryList">
+                    <a name="个人博客" class="default-categoryNav-name">个人博客</a>
+                    <a name="个人博客" class="articleCount">37</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#工具教程')" class="categoryList">
+                    <a name="工具教程" class="default-categoryNav-name">工具教程</a>
+                    <a name="工具教程" class="articleCount">29</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#生活随笔')" class="categoryList">
+                    <a name="生活随笔" class="default-categoryNav-name">生活随笔</a>
+                    <a name="生活随笔" class="articleCount">7</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#学习备考')" class="categoryList">
+                    <a name="学习备考" class="default-categoryNav-name">学习备考</a>
+                    <a name="学习备考" class="articleCount">25</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#未分类')" class="categoryList">
+                    <a name="未分类" class="default-categoryNav-name">未分类</a>
+                    <a name="未分类" class="articleCount">4</a>
+                  </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <!-- 个人档案：QQ / 邮箱 / CSDN / 更多 -->
+            <div class="contactNav">
+              <div class="contactNavTitle">个人档案</div>
+              <div class="contact-container">
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/qqLogo.png" alt="QQ" />
+                  <span class="contact-name">contact via email</span>
+                </a>
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/gmailLogo.png" alt="邮箱" />
+                  <span class="contact-name">help@gor*eln.top</span>
+                </a>
+                <a class="contact-item" href="https://gorpeln.blog.csdn.net" target="_blank" rel="noopener">
+                  <img src="/assets/img/csdnLogo.png" alt="CSDN" />
+                  <span class="contact-name">gorpeln.blog.csdn.net</span>
+                </a>
+                <a class="contact-item" href="/about" target="_blank">
+                  <img src="/assets/img/list_more.png" alt="更多" />
+                  <span class="contact-name">更多...</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 友情链接：只展示 _data/links.yml 中 global: true 的站点 -->
+            <div class="friendlinkNav" id="friendlinkNav">
+              <div class="friendlinkNavTitle">友情链接</div>
+              <div class="friend-container">
+                
+                    
+                        <a class="friend-item" href="https://www.foreverblog.cn/blog/577.html" target="_blank" rel="noopener">
+                          <img src="https://www.foreverblog.cn/favicon.ico" alt="十年之约" loading="lazy" />
+                          <span class="friend-name">十年之约</span>
+                        </a>
+                    
+                
+                    
+                        <a class="friend-item" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">
+                          <img src="https://list.travellings.cn/favicon.ico" alt="开往-友链接力" loading="lazy" />
+                          <span class="friend-name">开往-友链接力</span>
+                        </a>
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                <a class="friend-item" href="/links" target="_blank">
+                  <img src="/assets/img/list_more.png" alt="更多友链" loading="lazy" />
+                  <span class="friend-name">更多...</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 日历卡片：内容由 assets/js/calendar.js + lunar.min.js 渲染 -->
+            <div class="calendarNav" id="card-calendar">
+              <div class="calendar-inner">
+                <div id="calendar-area-left">
+                  <div id="calendar-week">-</div>
+                  <div id="calendar-date">-</div>
+                  <div id="calendar-solar">-</div>
+                  <div id="calendar-lunar">-</div>
+                </div>
+
+                <div id="calendar-area-right">
+                  <div id="calendar-main"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 节日倒计时：内容由 assets/js/countdown.js 动态生成，容器留空即可 -->
+            <div class="countdownNav" id="countdownNav">
+              <div class="card-widget card-countdown">
+                <div class="item-content">
+                  <div class="cd-count-left">
+                    <span class="cd-text">距离</span>
+                    <span class="cd-name" id="eventName">节日</span>
+                    <span class="cd-time" id="daysUntil">00</span>
+                    <span class="cd-date" id="eventDate">--</span>
+                  </div>
+                  <div id="countRight" class="cd-count-right"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 网站资讯：文章数、总字数、运行时长、最近更新时间 -->
+            <div class="siteInfoNav" id="siteInfoNav">
+              <div class="navTitle">网站资讯</div>
+              <ul>
+                <li>
+                  <p>文章数目</p>
+                  <p>274</p>
+                </li>
+                <li>
+                  <p>本站总字数</p>
+                  <p>140.1k</p>
+                </li>
+                <li>
+                  <p>已运行时间</p>
+                  <p id="runtime">加载中...</p>
+                </li>
+                <li>
+                  <p>最近更新时间</p>
+                  <!-- 取本次构建时间，构建完成的时间点即站点最后一次更新 -->
+                  <p title="2026-12-26 17:49:45">2026/12/26</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 文章目录：由 toc.js 根据正文标题生成 -->
+            <div id="toc" class="customCatalog"></div>
+          </div>
+
+          <!-- ==================== 正文区域 ==================== -->
+          <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 box-shadow aside2" onclick="hiddenQRCode()">
+            <div class="page-content" id="pjax">
+
+<div class="post">
+    <header class="post-header">
+        <h1 class="post-title">经济</h1>
+        <div class="info">
+            时间：
+            <text style="padding-top: 0;margin-right:2em;">2015-03-15</text>
+            分类：
+            <a class="item-date tags-a" href="/categories#其他" target="_blank">
+                其他
+            </a>
+            <text style="margin-right:2em;"></text>
+            标签：
+            
+            <span class="index-post-tag">
+                
+                
+                <a class="pjaxlink" href="/tags#其他" target="_blank">其他</a>
+                
+                
+            </span>
+            
+        </div>
+    </header>
+    <article class="post-content">
+        <h3 id="货币">货币</h3>
+<p><code class="language-plaintext highlighter-rouge">货币</code>是一种特殊的商品。是从商品中分离出来，固定地充当一般等价物的商品。<br />
+<code class="language-plaintext highlighter-rouge">商品</code>要满足两个条件：用于交换和劳动产品  <br />
+<code class="language-plaintext highlighter-rouge">纸币</code>只是一种特殊的货币符号，本身并不是货币   <br />
+货币的<code class="language-plaintext highlighter-rouge">发展历程</code>：夏商贝壳 -&gt; 秦半两 <em class="color-gray">(秦）</em> -&gt; 五铢钱 <em class="color-gray">(汉武帝）</em> -&gt; 开元通宝 <em class="color-gray">(李渊）</em> -&gt; 交子 <em class="color-gray">(北宋）</em> -&gt; 白银 <em class="color-gray">(明清）</em> <br />
+货币的<code class="language-plaintext highlighter-rouge">职能</code>：<em class="color-gray">价值尺度和流通手段是货币的基本职能</em> <code class="language-plaintext highlighter-rouge">甲流是只猪</code></p>
+<ul>
+  <li>价值尺度：<em class="color-gray">标价</em></li>
+  <li>流通手段：<em class="color-gray">一手交钱，一手交货</em></li>
+  <li>支付手段：<em class="color-gray">钱货分离，提前支付或者延后支付</em></li>
+  <li>贮藏手段：<em class="color-gray">货币退出流通领域之后加以贮藏。黄金、白银、金条才是贮藏手段，纸币不作为贮藏手段</em></li>
+  <li>世界货币：<em class="color-gray">进行国际结算，美元、日元、英镑、欧元、人民币</em></li>
+</ul>
+
+<h3 id="汇率">汇率</h3>
+<p>汇率标价法</p>
+<ul>
+  <li>直接标价法：外国货币为标准：1 美元 = 7 元</li>
+  <li>间接标价法：本国货币为标准：1 元 = 0.14美元</li>
+</ul>
+
+<p>本币汇率下降，即本币贬值   <br />
+<em class="color-gray">人民币汇率下降，即人民币贬值，对应的外币就是升值  <br />
+1美元 = 7元 <br />
+1美元 = 10元  <br />
+相当于原来7元可以购买1美元的商品，现在10元才能购买1美元的商品，多花了3元，所以人民币贬值了    <br />
+人民币贬值后，钱不值钱了，不利于进口，购买同等价值的商品要花的更多，但利于出口，人民币贬值，同样外币可以购买更多人民币商品</em></p>
+
+<h3 id="通货膨胀">通货膨胀</h3>
+<p>通货膨胀：市场上流通的货币数量过多   <br />
+表现为：货币贬值和物价持续上涨  <br />
+通货膨胀的原因：</p>
+<ul>
+  <li>货币数量论：发行的货币多了</li>
+  <li>需求拉动论：社会总需求 &gt; 社会总供给</li>
+  <li>成本推动论：供给成本增加，价格上涨</li>
+</ul>
+
+<h3 id="宏观调控">宏观调控</h3>
+
+<p>调节经济用“两只手”</p>
+<ul>
+  <li>“<strong>看不见的手</strong>”是指市场的调节作用。 <em class="color-gray">(亚当斯密）</em></li>
+  <li>“<strong>看得见的手</strong>”是指国家的宏观调控。 <em class="color-gray">(凯恩斯）</em></li>
+</ul>
+
+<p>宏观调控的原因是<strong>市场失灵</strong>：市场失灵是指市场无法有效率地分配商品和劳务</p>
+<ul>
+  <li>公共产品 <em class="color-gray">(搭便车）</em></li>
+  <li>垄断</li>
+  <li>外部性：就是对别人有影响
+    <ul>
+      <li>正外部性，给别人带来了益处</li>
+      <li>负外部性，使别人利益受损了</li>
+    </ul>
+  </li>
+  <li>非对称信息：买卖双方的信息不一致，会导致“劣币驱逐良币”，“逆向选择”发生</li>
+</ul>
+
+<p>宏观调控的手段</p>
+<ul>
+  <li>经济手段，<em class="color-gray">最常用的、最重要的手段</em>
+    <ul>
+      <li>财政政策，<em class="color-gray">政府通过调整财政收入（主要是税收）和财政支出以影响社会总需求的政策</em></li>
+      <li>货币政策，<em class="color-gray">由中央银行通过调节货币供应量和信贷量来影响经济</em></li>
+    </ul>
+  </li>
+  <li>计划手段，<em class="color-gray">十四五规划</em></li>
+  <li>行政手段，<em class="color-gray">依靠行政机关采取强制性命令、指示、规定等行政手段来调节经济，如限购</em></li>
+  <li>法律手段，<em class="color-gray">国家制定和运用经济法规来调节经济，如《反垄断法》</em></li>
+</ul>
+
+<p><strong>财政政策</strong>：制定主体是政府 <br />
+基本手段：</p>
+<ul>
+  <li>税收：政府收钱 <em class="color-gray">(政府收入，市场钱会变少）</em></li>
+  <li>政府购买：指政府以消费者的身份到市场中买东西 <em class="color-gray">(政府支出，市场钱会变多）</em></li>
+  <li>政府转移性支付：指政府无偿的福利性支出如低保、退休金 <em class="color-gray">(政府支出，市场钱会变多）</em></li>
+  <li>国家预算：指国家未来的财政支出计划 <em class="color-gray">(政府支出，市场钱会变多）</em></li>
+  <li>国债：默认<em class="color-gray">建设性国债</em>
+    <ul>
+      <li>建设性国债，即政府发国债，老百姓花钱买国债，把钱给了政府，政府把钱拿去搞基础设施建设 <em class="color-gray">(政府支出，市场钱会变多）</em></li>
+      <li>减少货币流通的国债， <em class="color-gray">(政府收入，市场钱会变少）</em></li>
+    </ul>
+  </li>
+</ul>
+
+<p><strong>货币政策</strong>：制定主体是央行 <em class="color-gray">(中央银行，即中国人民银行）</em>   <br />
+基本手段：</p>
+<ul>
+  <li>货币发行量 <em class="color-gray">(供应量）</em></li>
+  <li>调整利率：存款利率和信贷利率 <em class="color-gray">(信贷量，贷款利率高，流向市场的钱就会减少）</em></li>
+  <li>存款准备金率：存款准备金率就是商业银行把多少比例的钱放在央行 <em class="color-gray">(供应量，存款准备金率高，钱就会进入央行，市场的钱就少了）</em></li>
+  <li>再贴现率：中央银行对商业银行及其他金融机构的贷款利率 <em class="color-gray">(供应量，再贴现率高，钱就会进入央行，市场的钱就少了）</em></li>
+  <li>对政府的贷款 <em class="color-gray">(信贷量，减少对政府的贷款，流向市场的钱就会减少）</em></li>
+  <li>公开市场业务：央行通过买进或卖出有价债券/有价证券（包括股票、期货、国债等） <em class="color-gray">(供应量，卖出债券，民众购买，市场上钱就会变少了）</em></li>
+</ul>
+
+<h3 id="常见经济名词">常见经济名词</h3>
+<p>需求法则、供给法则、替代品、互补品、需求价格弹性、需求收入弹性、边际效用递减规律、边际收益递减规律、机会成本、沉没成本、市场类型、外部效应、GDP、GNP、CPI、基尼系数、恩格尔系数、黑天鹅事件、灰犀牛事件、修昔底德陷阱、塔西佗陷阱、中等收入陷阱、蝴蝶效应、鳄鱼法则、鲶鱼效应、羊群效应、刺猬法则、手表定律、破窗理论、门槛效应、马太效应、鸟笼逻辑、晕轮效应、首因效应、习得性无助效应、罗森塔尔效应</p>
+
+<p><br /></p>
+
+<ul>
+  <li>需求法则：市场价格越高，需求数量越少；市场价格越低，需求数量越多</li>
+  <li>供给法则：市场价格越高，供给数量越多；市场价格越低，供给数量越少
+<br />   　　　</li>
+  <li>替代品：两种商品的功用相同或相近</li>
+  <li>互补品：两种商品必须组合在一起才能满足人们的某种需要
+<br />  　</li>
+  <li>需求价格弹性：价格的变化对需求量的影响幅度
+    <ul>
+      <li>缺乏弹性：生活必需品</li>
+      <li>富有弹性：奢侈品</li>
+    </ul>
+  </li>
+  <li>需求收入弹性：收入变动幅度所引起的需求量的变动幅度
+    <ul>
+      <li>收入增加，需求量增加幅度大：奢侈品</li>
+      <li>收入增加，需求量增加幅度小：生活必需品</li>
+      <li>收入增加，需求量反而减少：劣质品
+<br />  　</li>
+    </ul>
+  </li>
+  <li>边际效用递减规律：消费量每增加一单位所增加的满足程度，<em class="color-gray">入芝兰之室，久而不闻其香</em></li>
+  <li>边际产量（收益）递减规律：生产要素的投入增加，收益却减少了。<em class="color-gray">一个和尚挑水吃，两个和尚抬水吃，三个和尚没水吃</em>
+<br />  　</li>
+  <li>机会成本：选取某一方案而放弃另一方案所付出的代价（要有对比），<em class="color-gray">干甲事收益1000，干乙事收益500，选择做甲，那么机会成功就是500</em>。</li>
+  <li>沉没成本：付出且不可收回的成本，<em class="color-gray">吃火锅付了300，吃了两口不好吃走了，沉沉没成本就是300，覆水难收</em>
+<br />  　</li>
+  <li>市场类型
+    <ul>
+      <li>完全竞争：农产品，所有的产品都是同质的</li>
+      <li>垄断竞争：轻工业，洗发水、衣服</li>
+      <li>寡头垄断：较少的生产者把控市场，重工业，石油（中石油、中石化）、通信（联通、移动、电信）</li>
+      <li>完全垄断：公用事业，自来水、铁路，<em class="color-gray">一山不容二虎</em>
+<br />  　</li>
+    </ul>
+  </li>
+  <li>外部效应：自己做事对他人的影响，可以是积极的影响也可能是消极的
+    <ul>
+      <li>正外部性</li>
+      <li>负外部性
+<br />  　</li>
+    </ul>
+  </li>
+  <li>国内生产总值（GDP）：一个国家或地区的经济中所生产出的全部最终产品和劳务的价值
+    <ul>
+      <li>地域概念，包括中国人和外国人，中国境内的都算</li>
+      <li>关注生产的最终产品，中间环节产品不算</li>
+      <li>不算入GDP的：
+        <ul>
+          <li>自给自足的商品不计入</li>
+          <li>家务劳动不计入</li>
+          <li>二手商品不计入</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>国民生产总值（GNP）：
+    <ul>
+      <li>国籍概念，是中国国籍的都算，在外国也算</li>
+    </ul>
+  </li>
+  <li>消费者物价指数（CPI）:一定时期内城乡居民所购买的生活消费品价格和服务项目价格变动趋势和程度的相对数
+    <ul>
+      <li>CPI的<strong>增幅</strong>大于3%时我们称为通货膨胀；而当CPI的增幅大于5%时，就是严重的通货膨胀</li>
+    </ul>
+  </li>
+  <li>基尼系数：贫富差距
+    <ul>
+      <li>0.4作为收入分配差距的“警戒线”</li>
+    </ul>
+  </li>
+  <li>恩格尔系数：食品支出总额占个人消费支出总额的比重
+<br />  　</li>
+  <li>黑天鹅事件：难以预测，负面反应大的</li>
+  <li>灰犀牛事件：习以为常，没有重视的潜在危机
+<br />  　</li>
+  <li>修昔底德陷阱：新崛起的大国必然要挑战现存大国</li>
+  <li>塔西佗陷阱：公信力危机时，无论发表什么言论，社会都会给予负面评价</li>
+  <li>中等收入陷阱：经济发展方式不转变，经济将会停滞不前
+<br />   　</li>
+  <li>蝴蝶效应：连锁反应</li>
+  <li>鳄鱼法则：及时止损，不能过于贪婪</li>
+  <li>鲶鱼效应：竞争意识</li>
+  <li>羊群效应：盲目跟风</li>
+  <li>刺猬法则：合适距离</li>
+  <li>手表定律：遵循一个上级的原则</li>
+  <li>破窗理论：小的混乱和失序如果不加以控制，可能会导致更大的混乱和犯罪</li>
+  <li>门槛效应：得寸进尺</li>
+  <li>马太效应：强者越强，弱者越弱，两极分化</li>
+  <li>鸟笼逻辑：惯性思维</li>
+  <li>晕轮效应：光环效应，爱屋及乌</li>
+  <li>首因效应：第一印象</li>
+  <li>习得性无助效应：重复性的失败后的躺平</li>
+  <li>罗森塔尔效应：心理暗示的重要性         <br />
+  <br /></li>
+  <li>三次分配
+    <ul>
+      <li>初次分配，注重效率，工资</li>
+      <li>再分配，注重公平，税收、社保、转移性支付</li>
+      <li>三次分配，社会责任，慈善捐款<br />
+  <br /></li>
+    </ul>
+  </li>
+  <li>回购和逆回购
+    <ul>
+      <li>回购：先卖出再买入 <em class="color-gray">(相当于卖出）</em>，卖出证券后，会收拢流动资金</li>
+      <li>逆回购：先买入后卖出 <em class="color-gray">(相当于买入）</em>，买入证券后，市场资金会增多</li>
+      <li><em class="color-gray">回购和逆回购的主体一般为商业银行、非银行金融机构、基金公司、保险公司、央行、个人等，而不是以国家为主体的</em></li>
+    </ul>
+  </li>
+</ul>
+
+
+        
+    </article>
+</div>
+
+<!-- 版权与链接提示：last_modified_at 由 jekyll-last-modified-at 插件提供 -->
+<div class="copyright">
+    
+    <div class="custom-font">最后编辑于：2026-07-11</div>
+    
+    <div class="custom-font">本文链接：<a href="/p/15" class="articleLink">https://gorpeln.top/p/15</a></div>
+    <div class="custom-font">如有任何知识产权、版权问题或理论错误，还请指正。转载请附上原文出处链接。</div>
+</div>
+
+<!-- 上一篇 / 下一篇（Jekyll 按发布时间排序自动计算） -->
+<div class="prevandnext">
+    
+    <div>
+        <span class="custom-font">上一篇 ：</span><a href="/p/14" title="世界史" class="custom-font" target="_blank">世界史</a>
+    </div>
+    
+    
+    <div>
+        <span class="custom-font">下一篇 ：</span><a href="/p/16" title="古代天文历法" class="custom-font" target="_blank">古代天文历法</a>
+    </div>
+    
+</div>
+
+<!-- 评论容器：Waline 挂载点，脚本在 js_include.html 里按需加载 -->
+<div class="livere waline-box">
+    <div id="waline"></div>
+</div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右边栏：主题切换、二维码、返回顶部 -->
+    <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+      <div class="themeModel" id="themeModel"></div>
+      <div class="qrcode" id="qrcodeBtn" onclick="createQrcode('/p/15')"></div>
+      <div class="qrcodeImg" id="qrcode"></div>
+      <div id="backtotop"><a href="#"><div class="bttbg"></div></a></div>
+    </div>
+
+    <!-- 搜索框：默认隐藏，双击 Ctrl 或点击侧栏“搜索”唤起（见 cb-search.js） -->
+    <div class="cb-search-tool" id="cb-close-btn">
+        <input type="text" class="form-control cb-search-content" id="cb-search-content" style="position: fixed; top: 6em" placeholder="文章标题 日期 标签" />
+    </div>
+
+    <!-- 移动端菜单 -->
+    <!--
+  移动端右上角折叠菜单（PC 端由 CSS 隐藏，不显示）
+  ------------------------------------------------------------------
+  菜单项按需增删；开往/搜索这类外链或按钮类入口用 class="safe-item-auto-load"，
+  该类名在 safe.js 的白名单里，不会被外链拦截跳转页面。
+-->
+<header class="site-header-menu">
+  <ul class="menuNav">
+    <li class="menuBtn" style="border-top: 0 solid #aaa">
+      <i class="fas fa-stream fa-fw" style="color: white; font-size: 14px; font-weight: 400"></i>
+      <ul class="sub-nav">
+        <li style="border-radius: 8px 8px 0 0"><a href="/"><i class="fas fa-home fa-fw"></i>首页</a></li>
+        <li><a href="/archives"><i class="fas fa-archive fa-fw"></i>归档</a></li>
+        <li><a href="/nav"><i class="fas fa-globe-asia fa-fw"></i>导航</a></li>
+        <li><a href="/links"><i class="fas fa-comment-dots fa-fw"></i>友链</a></li>
+        <li><a href="/about"><i class="fas fa-user fa-fw"></i>关于</a></li>
+        <li><div id="themeModelOfmobile"><i class="fas fa-moon fa-fw"></i>黑夜</div></li>
+        
+        
+        <li><a href="https://www.travellings.cn/go.html" class="safe-item-auto-load"><i class="fas fa-subway fa-fw"></i>开往</a></li>
+        <li style="border-radius: 0 0 8px 8px"><a id="cb-search-btn-two" class="safe-item-auto-load"><i class="fas fa-search fa-fw"></i>搜索</a></li>
+      </ul>
+    </li>
+  </ul>
+</header>
+
+    <!-- 页脚：备案信息、运行时间、版本号 -->
+    <!--
+  全站页脚
+  ------------------------------------------------------------------
+  1) 底部小人图片、运行时间（内容与每秒刷新逻辑在 js_include.html 的 siteTime）
+  2) 版权行：年份区间、作者、备案号（数据来自 _config.yml 的 blog_footer 段）
+  3) 版本号取自 _data/version.yml，点击进入 /record 查看更新记录
+  备案信息属于合规内容，删除前请确认当地要求。
+-->
+<footer class="site-footer">
+
+    <div class="img-container">
+        <img src="https://img.gorpeln.top/p/footer_girl.png" class="girlImg" alt="页脚装饰图" loading="lazy">
+    </div>
+
+    <!-- 鼠标移入会闪现彩蛋文案（over/out/clickHandler 在 js_include.html 里定义） -->
+    <div id="htmer_time" class="runTime" onmouseover="over(this)" onmouseout="out(this)" onclick="clickHandler(this)">隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本</div>
+
+    <div class="footerDes">
+        <div class="post-margin">
+            ©2015 - <text id="currentYear"></text> gorpeln 版权所有 ·
+            <a href="http://beian.miit.gov.cn/" class="footer-item" target="_blank" rel="noopener">
+                <img src="/assets/img/footer_beian.png" style="height: 16px" class="footerImg" alt="ICP备案" />京ICP备2021024484号-2
+            </a>
+            ·
+            <a target="_blank" rel="noopener" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202004694" class="footer-item">
+                <img src="/assets/img/footer_gonganbeian.png" style="height: 16px" class="footerImg" alt="公安备案" />京公网安备11011202004694号
+            </a>
+            ·
+            <a target="_blank" rel="noopener" href="https://icp.gov.moe/?keyword=20240031" class="footer-item">
+                萌ICP备20240031号
+            </a>
+            ·
+            <a target="_blank" href="/record" class="footer-item">V4.11.84</a>
+        </div>
+    </div>
+</footer>
+
+
+    
+
+    <!-- 全站脚本与统计（jQuery、Bootstrap、pjax、MathJax、Waline 等都从这里引入） -->
+    <!--
+  全站脚本汇总：由 _layouts/default.html 在 </body> 之前引入一次。
+  顺序不能随意调整，尤其是：
+    - jquery 必须在所有 $(...) 之前
+    - lunar.min.js 必须在 calendar.js 之前
+    - prettify.js 必须在 main.js 之前（main.js 会调用 prettyPrint()）
+  ------------------------------------------------------------------
+  包含的内容依次是：
+    1. 第三方库（jQuery / Bootstrap / pjax / prettify / stickUp / typeahead / toc）
+    2. 业务脚本（main.js 主交互、safe.js 外链拦截、cb-search 搜索、ribbon 背景）
+    3. 日历（lunar + calendar）
+    4. 行内脚本：运行时长、页脚彩蛋、控制台彩蛋、快捷键、MathJax 配置
+    5. 统计（analysis）与防镜像（mirroring）
+    6. 移动端菜单交互
+    7. 评论（Waline，仅在文章页与指定页面加载）
+    8. 成长记录页（/record）专用脚本
+-->
+
+<!-- ============ 1. 第三方库 ============ -->
+<script type="text/javascript" src="/assets/js/jquery.js"></script>
+<script type="text/javascript" src="/assets/js/bootstrap.js"></script>
+<script type="text/javascript" src="/assets/js/jquery.pjax.js"></script>
+<script type="text/javascript" src="/assets/js/prettify/prettify.js"></script>
+<script type="text/javascript" src="/assets/js/stickUp.min.js"></script>
+<script type="text/javascript" src="/assets/js/main.js"></script>
+<script type="text/javascript" src="/assets/js/search/bootstrap3-typeahead.min.js"></script>
+<script type="text/javascript" src="/assets/js/toc.js"></script>
+
+<!-- ============ 2. 业务脚本 ============ -->
+<!-- 外链安全跳转：非白名单域名先跳 /go-wild 提示页（白名单在 safe.js 里改） -->
+<script type="text/javascript" src="/assets/js/safe.js"></script>
+<!-- 丝带背景（不需要可整行删除） -->
+<script size="150" alpha="0.3" zindex="-2" src="/assets/js/ribbon.min.js"></script>
+<!-- 站内搜索：双击 Ctrl 唤起，数据来自 /other/cb-search.json -->
+<script type="text/javascript" src="/assets/js/search/cb-search.js"></script>
+
+<!-- ============ 3. 日历 ============ -->
+<!-- 农历库必须在 calendar.js 之前加载，否则日历渲染会报错 -->
+<script src="/assets/js/lunar.min.js"></script>
+<script src="/assets/js/calendar.js"></script>
+
+<!-- ============ 4. 行内脚本 ============ -->
+<!-- 页脚“本站已安全运行 X 年 X 天 X 时 X 分 X 秒”，每秒自增 -->
+<script>
+    document.getElementById('currentYear') && (document.getElementById('currentYear').textContent = new Date().getFullYear());
+
+    function siteTime(startDateStr) {
+        const now = new Date();
+        const start = new Date(startDateStr);
+
+        if (isNaN(start.getTime())) {
+            console.error("博客起始时间格式有误:", startDateStr);
+            const el = document.getElementById('htmer_time');
+            if (el) el.innerHTML = "时间计算出错，请检查 _config.yml 的 blog_start_date。";
+            return;
+        }
+
+        let diffYears = now.getFullYear() - start.getFullYear();
+
+        // 今年的纪念日（精确到时分秒），还没到就把整年数减一
+        const anniversaryThisYear = new Date(start);
+        anniversaryThisYear.setFullYear(now.getFullYear());
+        if (now < anniversaryThisYear) {
+            diffYears--;
+        }
+
+        const anniversaryTargetYear = new Date(start);
+        anniversaryTargetYear.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+        const timeDiff = now - anniversaryTargetYear;
+        const daysInMs = 1000 * 60 * 60 * 24;
+        const hoursInMs = 1000 * 60 * 60;
+        const minutesInMs = 1000 * 60;
+
+        const diffDays = Math.floor(timeDiff / daysInMs);
+        const diffHours = Math.floor((timeDiff % daysInMs) / hoursInMs);
+        const diffMinutes = Math.floor((timeDiff % hoursInMs) / minutesInMs);
+        const diffSeconds = Math.floor((timeDiff % minutesInMs) / 1000);
+
+        const el = document.getElementById('htmer_time');
+        if (el) {
+            el.innerHTML = `本站已安全运行：${diffYears} 年 ${diffDays} 天 ${diffHours} 时 ${diffMinutes} 分 ${diffSeconds} 秒&nbsp;&nbsp;`;
+        }
+
+        setTimeout(() => siteTime(startDateStr), 1000);
+    }
+
+    siteTime("2015-08-23 09:00:00 +0800");
+</script>
+
+<!-- 页脚彩蛋：鼠标移入时显示 _config.yml 里的 hidden_corner 文案，点击跳到指定文章 -->
+<script>
+    function over(obj) {
+        obj.innerHTML = "隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本";
+    }
+
+    function out(obj) {}
+
+    function clickHandler() {
+        window.location.href = "/article/17265361548";
+    }
+</script>
+
+<!-- 控制台彩蛋：默认屏蔽所有 console.log，页面加载完成后再放行并打印站点信息 -->
+<script>
+    var HoldLog = console.log;
+    console.log = function() {};
+    queueMicrotask(() => {
+        const Log = function() {
+            HoldLog.apply(console, arguments);
+        };
+        console.log = Log;
+
+        setTimeout(Log.bind(console, "%c博客名称%c gorpeln的个人博客 - gorpeln", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c博客链接%c https://gorpeln.top", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c联系方式%c help@gor*eln.top", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c博主寄语%c 趁年轻，做自己想做的！", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c版本号 %c V4.11.84", "", "color:#6666cc;line-height:22px;font-size:12px;"));
+
+        const loadTime = (Math.round(performance.now() * 100) / 100 / 1000).toFixed(2) + "s";
+        setTimeout(Log.bind(console, `%c页面加载消耗了: %c${loadTime}`, "", "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;"));
+
+        // 本地记录打开控制台的次数（仅存浏览器，不涉及隐私）
+        const hitKey = "hit";
+        let hitCount = parseInt(localStorage.getItem(hitKey) || "0", 10) + 1;
+        localStorage.setItem(hitKey, hitCount);
+        setTimeout(Log.bind(console, `这是你第 %c${hitCount}%c 次在本站打开控制台，你想知道什么秘密吗 ～_～`, "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;", ""));
+        setTimeout(console.warn.bind(console, "%c NCC2-036 %c 调用前置摄像头拍照成功，你现在正处于监控中...", "color:white; background-color:#d9534f;border-radius: 2px;line-height:16px;", ""));
+    });
+</script>
+
+<!-- 双击快捷键：p=公开页 / t=工具页 / f=格式说明 / h=首页，双击上下方向键=滚到顶/底 -->
+<script>
+    const SCROLL_OFFSET = 500;          // 滚到底部时预留的距离
+    const SCROLL_DURATION = 500;        // 滚动动画时长（毫秒）
+    const DOUBLE_CLICK_THRESHOLD = 300; // 双击判定阈值（毫秒）
+
+    // 按键 -> 动作 映射，新增快捷键在这里加一行即可
+    const keyToActionMap = {
+        p: () => window.open("/p", "_blank", "noopener"),
+        t: () => window.open("/tool", "_blank", "noopener"),
+        f: () => window.open("/article/14402966023", "_blank", "noopener"),
+        h: () => window.open("/", "_blank", "noopener"),
+        ArrowDown: scrollToBottom,
+        ArrowUp: scrollToTop,
+    };
+
+    let lastKeyPress = {};
+
+    document.addEventListener("keydown", function(event) {
+        const keyPressed = event.key;
+        const lowerCaseKey = keyPressed.toLowerCase();
+        const currentKey = keyToActionMap.hasOwnProperty(keyPressed) ? keyPressed : lowerCaseKey;
+
+        if (keyToActionMap.hasOwnProperty(currentKey)) {
+            const now = Date.now();
+            const previousTime = lastKeyPress[currentKey] || 0;
+            const timeDifference = now - previousTime;
+
+            if (timeDifference < DOUBLE_CLICK_THRESHOLD && timeDifference > 0) {
+                keyToActionMap[currentKey]();
+                lastKeyPress[currentKey] = 0;
+            } else {
+                lastKeyPress[currentKey] = now;
+            }
+        }
+    });
+
+    function scrollToBottom() {
+        const start = window.scrollY;
+        const end = document.body.scrollHeight - SCROLL_OFFSET;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+            window.scrollTo(0, start + (end - start) * progress);
+            if (progress < 1) window.requestAnimationFrame(scrollStep);
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+
+    function scrollToTop() {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+            window.scrollTo(0, start * (1 - progress));
+            if (progress < 1) window.requestAnimationFrame(scrollStep);
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+</script>
+
+<!-- MathJax 公式渲染：改行内/块级公式定界符就在这里改 -->
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+    };
+</script>
+<script type="text/javascript" src="/assets/js/mathjax/tex-mml-chtml.js"></script>
+
+<!-- ============ 5. 统计与防镜像 ============ -->
+
+<!--
+  访问统计与搜索引擎收录推送
+  ------------------------------------------------------------------
+  1) 百度统计：站点 id 写死在下面的 hm.js?<id> 里，换号需同步修改
+  2) 百度自动收录：主动把新链接推给百度
+  3) 头条搜索自动收录
+  这三个脚本都会阻塞首屏，如不需要可整段删除；删掉后不影响页面功能。
+-->
+<!-- 百度统计 -->
+<script>
+// 百度统计会绑定 beforeunload，导致浏览器“离开页面”确认弹窗增多；
+// 这里先屏蔽卸载类事件绑定，再加载统计脚本。
+(function () {
+  const originAddEvt = window.addEventListener;
+  window.addEventListener = function (type) {
+    if (type === 'beforeunload' || type === 'unload') return;
+    return originAddEvt.apply(this, arguments);
+  };
+  Object.defineProperty(window, 'onbeforeunload', { set: () => {} });
+})();
+
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f6f6caffb2365e545b75821d5d116c62";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+<!-- 百度自动收录 -->
+<script>
+  (function(){
+      var bp = document.createElement('script');
+      var curProtocol = window.location.protocol.split(':')[0];
+      if (curProtocol === 'https') {
+          bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      } else {
+          bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+      }
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(bp, s);
+  })();
+</script>
+
+<!-- 头条自动收录 -->
+<script>
+  (function(){
+  var el = document.createElement("script");
+  el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?1e00c552c856203cd30ebe459d7b7f2f0fbac7661d05e8193da5880b90f3b4d119d1c501ebd3301f5e2290626f5b53d078c8250527fa0dfd9783a026ff3cf719";
+  el.id = "ttzz";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(el, s);
+  })(window)
+</script>
+
+<!--
+  防镜像脚本
+  ------------------------------------------------------------------
+  作用：判断当前访问域名是否属于本站。如果被其他域名整站镜像，
+  会在页面上铺满水印、弹出警告条，并在 5 秒后自动跳到官方域名。
+  维护方式：换域名 / 加临时预览域名时，只需要改下面 ALLOWED_HOSTS 数组。
+  说明：旧版本这里是混淆过的代码，行为相同但无法维护，已重写为可读版本。
+-->
+<script>
+(function () {
+    // 允许正常访问的域名（带端口的要连端口一起写）
+    var ALLOWED_HOSTS = [
+        'gorpeln.top',
+        'www.gorpeln.top',
+        'blog.gorpeln.top',
+        'blog.202090.xyz',
+        '127.0.0.1:4000',   // 本地 jekyll serve
+        'localhost:4000'
+    ];
+
+    var OFFICIAL_URL = 'https://gorpeln.top';
+    var WATERMARK_TEXT = 'gorpeln.top';
+    var REDIRECT_DELAY = 5000;   // 警告后多久跳转（毫秒）
+
+    var currentHost = location.hostname + (location.port ? ':' + location.port : '');
+
+    // 域名在名单里，说明是正常访问，什么都不做
+    if (ALLOWED_HOSTS.indexOf(currentHost) !== -1) return;
+
+    // 1. 铺一层倾斜水印
+    function drawWatermark(text) {
+        var layer = document.createElement('div');
+        layer.style.cssText = [
+            'position:fixed', 'top:0', 'left:0', 'width:120%', 'height:120%',
+            'overflow:hidden', 'display:flex', 'flex-wrap:wrap',
+            'align-items:center', 'justify-content:center',
+            'transform:rotate(-5deg)', 'z-index:9999',
+            'pointer-events:none', 'opacity:0.1', 'background:transparent'
+        ].join(';');
+
+        var item = document.createElement('div');
+        item.textContent = text;
+        item.style.cssText = [
+            'color:#000', 'font-size:30px', 'white-space:nowrap',
+            'transform:rotate(-30deg)', 'margin:80px'
+        ].join(';');
+
+        for (var i = 0; i < 100; i++) {
+            layer.appendChild(item.cloneNode(true));
+        }
+        document.body.appendChild(layer);
+    }
+
+    // 2. 顶部警告条，3 秒后淡出，5 秒后跳回官方域名
+    function showAlert(message) {
+        var bar = document.createElement('div');
+        bar.className = 'alert-message';
+        bar.textContent = message;
+        bar.style.cssText = [
+            'position:fixed', 'top:0', 'left:0', 'width:100%',
+            'padding:10px', 'color:#fff', 'background:#d9534f',
+            'text-align:center', 'z-index:10000', 'font-size:14px'
+        ].join(';');
+        document.body.appendChild(bar);
+
+        setTimeout(function () {
+            bar.style.transition = 'opacity .25s';
+            bar.style.opacity = '0';
+            setTimeout(function () {
+                if (bar.parentNode) bar.parentNode.removeChild(bar);
+            }, 250);
+        }, 3000);
+
+        setTimeout(function () {
+            location.replace(OFFICIAL_URL);
+        }, REDIRECT_DELAY);
+    }
+
+    drawWatermark(WATERMARK_TEXT);
+    showAlert('警告：你当前浏览的页面非官方页面，可能存在有害信息！将在 5 秒后为你跳转至官方页面进行浏览！');
+})();
+</script>
+
+
+<!-- ============ 6. 移动端菜单交互 ============ -->
+<script>
+    $(function () {
+      // 点击菜单项时展开/收起子菜单
+      $(".menuNav>li").click(function () {
+        $(this).children("ul").slideToggle(300);
+      });
+
+      // 点击页面其他区域时收起子菜单
+      $(document).click(function (event) {
+        if (!$(event.target).closest(".menuNav").length) {
+          $(".menuNav ul").slideUp(300);
+        }
+      });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const SCROLL_DURATION = 500;
+
+      function scrollToPosition(end) {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+          const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+          window.scrollTo(0, start + (end - start) * progress);
+          if (progress < 1) window.requestAnimationFrame(scrollStep);
+        }
+
+        window.requestAnimationFrame(scrollStep);
+      }
+
+      // 移动端：在菜单上上下滑动可快速到顶部/底部
+      const menuNav = document.querySelector(".menuNav");
+      let startY = 0;
+
+      if (menuNav) {
+        menuNav.addEventListener("touchstart", function (event) {
+          startY = event.touches[0].clientY;
+        });
+
+        menuNav.addEventListener("touchend", function (event) {
+          const deltaY = event.changedTouches[0].clientY - startY;
+          if (deltaY < 0) {
+            scrollToPosition(0);
+          } else if (deltaY > 0) {
+            scrollToPosition(document.body.scrollHeight);
+          }
+        });
+      }
+    });
+</script>
+
+<!-- ============ 7. 评论（Waline） ============ -->
+<!-- 只在文章页和下列页面加载，其它页面不加载评论脚本以省流量 -->
+
+
+  <!--
+  Waline 评论组件
+  ------------------------------------------------------------------
+  引入位置：_includes/js_include.html 第 7 段（文章页 + /works /links /about /record）
+  服务端地址与图床上传 token 都在 _config.yml 的 waline 段配置，不要写死在模板里。
+  说明：client 用的是 unpkg CDN 上的 @waline/client v3；如需完全离线可改成本地文件。
+-->
+<script type="module">
+    // 中文文案：想改提示语直接改这里（当前保留默认，需要时把下面 init 里的 locale 解注释）
+    const locale = {
+      placeholder: '快来评论吧~',
+      sofa: '评论区空空如也~喵呜呜呜~',
+      more: '加载更多...',
+      preview: '预览',
+      emoji: '表情',
+      uploadImage: '上传图片',
+      seconds: '秒前',
+      minutes: '分钟前',
+      hours: '小时前',
+      days: '天前',
+      now: '刚刚',
+      uploading: '正在上传',
+      login: '登录(可选)',
+      logout: '退出',
+      admin: '博主',
+      sticky: '置顶',
+      word: '字',
+      wordHint: '评论字数应在 $0 到 $1 字之间！\n当前字数：$2',
+      anonymous: '匿名',
+      level0: '潜水',
+      level1: '冒泡',
+      level2: '吐槽',
+      level3: '活跃',
+      level4: '话痨',
+      level5: '传说',
+      gif: '表情包',
+      gifSearchPlaceholder: '搜索表情包',
+      profile: '个人资料',
+      approved: '通过',
+      waiting: '待审核',
+      spam: '垃圾',
+      unsticky: '取消置顶',
+      oldest: '按倒序',
+      latest: '按正序',
+      hottest: '按热度',
+      reactionTitle: '你认为这篇文章怎么样？',
+    };
+
+    // 本地文件版本（/assets/js/waline.js）已删除，统一走 CDN
+    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+
+    const walineOptions = {
+        el: '#waline',
+        serverURL: 'https://waline.202090.xyz',
+        lang: 'zh-CN',
+        pageview: true,                       // 浏览量统计
+        comment: true,                        // 评论数统计
+        meta: ['nick', 'mail', 'link'],       // 评论者字段
+        requiredMeta: ['nick', 'mail'],       // 必填字段（匿名不允许）
+        pageSize: 10,
+        copyright: true,
+        login: 'enable',                      // enable 可选登录；force 强制登录
+        // locale,                            // 需要自定义文案时解注释
+        reaction: true,                       // 文章评分
+        devtool: false,                       // 关闭 sourcemap
+        avatar: 'gravatar',
+        avatarCDN: 'https://www.gravatar.com/avatar',
+        mathjax: false,                       // 评论里不解析 LaTeX，避免与站内 MathJax 冲突
+        noRss: true,
+    };
+
+    
+
+    init(walineOptions);
+
+    // 评论框 placeholder 定制（组件渲染完成后再改，避免拿不到节点）
+    window.addEventListener('load', function() {
+      const placeholderMap = {
+        'wl-nick': '昵称/QQ号（必填）',
+        'wl-mail': '邮箱（必填）',
+        'wl-link': '网址（可选）'
+      };
+
+      Object.keys(placeholderMap).forEach(function(id) {
+        const input = document.getElementById(id);
+        if (input) input.placeholder = placeholderMap[id];
+      });
+    });
+</script>
+
+
+
+<!-- ============ 8. /record 成长记录页专用 ============ -->
+
+
+
+    <!-- 页面跳转：左侧栏导航统一走这里，避免 pjax 与新窗口混用 -->
+    <script>
+      function pushNew(path) {
+          if (!path) return;
+          if (path === '/') {
+              window.location.href = path;
+          } else {
+              window.open(path, '_blank', 'noopener');
+          }
+      }
+
+      // 随机文章地址池（排除 hidden 文章）
+      const postUrls = [
+          
+            
+              "/article/17959382137",
+            
+          
+            
+              "/article/17923219777",
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              "/article/17818709606",
+            
+          
+            
+          
+            
+              "/ipt/17776331427",
+            
+          
+            
+              "/article/17754788856",
+            
+          
+            
+              "/article/17728808438",
+            
+          
+            
+              "/article/17711167178",
+            
+          
+            
+              "/article/17687280368",
+            
+          
+            
+              "/article/17657167928",
+            
+          
+            
+              "/article/17644183553",
+            
+          
+            
+              "/article/17594958674",
+            
+          
+            
+              "/article/17592227011",
+            
+          
+            
+              "/article/17577220915",
+            
+          
+            
+              "/article/17559116027",
+            
+          
+            
+              "/article/17529840977",
+            
+          
+            
+              "/article/17529840360",
+            
+          
+            
+              "/article/17499800077",
+            
+          
+            
+              "/article/17491980488",
+            
+          
+            
+              "/article/17486910472",
+            
+          
+            
+          
+            
+              "/article/17460739947",
+            
+          
+            
+              "/article/17456663587",
+            
+          
+            
+              "/article/17426995265",
+            
+          
+            
+              "/article/17384679236",
+            
+          
+            
+              "/article/17372028582",
+            
+          
+            
+              "/article/17347677826",
+            
+          
+            
+              "/article/17347663476",
+            
+          
+            
+              "/article/17347655378",
+            
+          
+            
+              "/article/17310530239",
+            
+          
+            
+          
+            
+              "/article/17280983368",
+            
+          
+            
+              "/article/17265361548",
+            
+          
+            
+              "/article/17245056864",
+            
+          
+            
+              "/article/17202356559",
+            
+          
+            
+              "/article/17196724432",
+            
+          
+            
+              "/article/17146497169",
+            
+          
+            
+              "/article/17123887436",
+            
+          
+            
+              "/article/17113627324",
+            
+          
+            
+              "/article/17094338798",
+            
+          
+            
+              "/article/17087779433",
+            
+          
+            
+              "/article/17049566482",
+            
+          
+            
+              "/article/17040105944",
+            
+          
+            
+              "/article/17016025546",
+            
+          
+            
+              "/article/16990919984",
+            
+          
+            
+              "/article/16962230954",
+            
+          
+            
+              "/article/16959932733",
+            
+          
+            
+              "/article/16927632006",
+            
+          
+            
+              "/article/16895899334",
+            
+          
+            
+              "/article/16874238349",
+            
+          
+            
+              "/article/16829158558",
+            
+          
+            
+              "/article/16827504397",
+            
+          
+            
+              "/article/16786112870",
+            
+          
+            
+              "/article/16755875711",
+            
+          
+            
+              "/article/16726547033",
+            
+          
+            
+              "/article/16718726252",
+            
+          
+            
+              "/article/16682372627",
+            
+          
+            
+              "/article/16651247353",
+            
+          
+            
+              "/article/16621400624",
+            
+          
+            
+              "/article/16610720911",
+            
+          
+            
+              "/article/16577323953",
+            
+          
+            
+              "/article/16542416251",
+            
+          
+            
+              "/article/16516610954",
+            
+          
+            
+              "/article/16514594954",
+            
+          
+            
+              "/article/16491590954",
+            
+          
+            
+              "/article/16489862954",
+            
+          
+            
+              "/article/16489790954",
+            
+          
+            
+              "/article/16489168044",
+            
+          
+            
+              "/article/16440529320",
+            
+          
+            
+              "/article/16410066714",
+            
+          
+            
+              "/article/16235525192",
+            
+          
+            
+              "/article/16202019892",
+            
+          
+            
+              "/article/16199142732",
+            
+          
+            
+              "/article/16175510629",
+            
+          
+            
+              "/article/16168523139",
+            
+          
+            
+              "/article/16132790510",
+            
+          
+            
+              "/article/16131808742",
+            
+          
+            
+              "/article/16096373020",
+            
+          
+            
+              "/article/16088892195",
+            
+          
+            
+              "/article/16043955947",
+            
+          
+            
+              "/article/16017022152",
+            
+          
+            
+              "/article/16005868715",
+            
+          
+            
+              "/article/15987505965",
+            
+          
+            
+              "/article/15981552003",
+            
+          
+            
+          
+            
+          
+            
+              "/article/15937625033",
+            
+          
+            
+              "/article/15932337513",
+            
+          
+            
+              "/article/15931534585",
+            
+          
+            
+              "/article/15884027619",
+            
+          
+            
+              "/article/15862323579",
+            
+          
+            
+              "/article/15861494710",
+            
+          
+            
+              "/article/15860813363",
+            
+          
+            
+              "/article/15854795957",
+            
+          
+            
+              "/article/15846874151",
+            
+          
+            
+              "/article/15821713417",
+            
+          
+            
+              "/article/15805392787",
+            
+          
+            
+              "/article/15788283058",
+            
+          
+            
+              "/article/15786589400",
+            
+          
+            
+              "/article/15778684175",
+            
+          
+            
+              "/article/15776115840",
+            
+          
+            
+              "/article/15733745781",
+            
+          
+            
+              "/article/15713829999",
+            
+          
+            
+              "/article/15713825459",
+            
+          
+            
+              "/article/15700906142",
+            
+          
+            
+              "/article/15692409843",
+            
+          
+            
+              "/article/15664680297",
+            
+          
+            
+              "/article/15662012632",
+            
+          
+            
+              "/article/15632033519",
+            
+          
+            
+              "/article/15623480718",
+            
+          
+            
+              "/article/15618778699",
+            
+          
+            
+              "/article/15612663893",
+            
+          
+            
+              "/article/15611722666",
+            
+          
+            
+              "/article/15605697133",
+            
+          
+            
+              "/article/15599710733",
+            
+          
+            
+              "/article/15589479418",
+            
+          
+            
+              "/article/15583474979",
+            
+          
+            
+              "/article/15575387722",
+            
+          
+            
+              "/article/15573877312",
+            
+          
+            
+              "/article/15549830140",
+            
+          
+            
+              "/article/15547100706",
+            
+          
+            
+              "/article/15526269575",
+            
+          
+            
+              "/article/15524857215",
+            
+          
+            
+              "/article/15515973239",
+            
+          
+            
+              "/article/15501213244",
+            
+          
+            
+              "/article/15500354146",
+            
+          
+            
+              "/article/15495225362",
+            
+          
+            
+              "/article/15493658365",
+            
+          
+            
+              "/article/15474431442",
+            
+          
+            
+              "/article/15462756619",
+            
+          
+            
+              "/article/15438182232",
+            
+          
+            
+              "/article/15429884147",
+            
+          
+            
+              "/article/15421638259",
+            
+          
+            
+              "/article/15419058710",
+            
+          
+            
+              "/article/15405204060",
+            
+          
+            
+              "/article/15394160033",
+            
+          
+            
+              "/article/15393512853",
+            
+          
+            
+              "/article/15389885669",
+            
+          
+            
+              "/article/15385436862",
+            
+          
+            
+              "/article/15368306590",
+            
+          
+            
+              "/article/15361983047",
+            
+          
+            
+              "/article/15359479766",
+            
+          
+            
+              "/article/15334663054",
+            
+          
+            
+              "/article/15326844122",
+            
+          
+            
+              "/article/15326844120",
+            
+          
+            
+              "/article/15324985037",
+            
+          
+            
+              "/article/15288656748",
+            
+          
+            
+              "/article/15288536422",
+            
+          
+            
+              "/article/15261978139",
+            
+          
+            
+              "/article/15228363519",
+            
+          
+            
+              "/article/15226027614",
+            
+          
+            
+              "/article/15215990385",
+            
+          
+            
+              "/article/15209452183",
+            
+          
+            
+              "/article/15204862561",
+            
+          
+            
+              "/article/15178011950",
+            
+          
+            
+              "/article/15166860457",
+            
+          
+            
+              "/article/15153005416",
+            
+          
+            
+              "/article/15136989613",
+            
+          
+            
+              "/article/15119562214",
+            
+          
+            
+              "/article/15115957926",
+            
+          
+            
+              "/article/15090326823",
+            
+          
+            
+              "/article/15077042074",
+            
+          
+            
+              "/article/15076490854",
+            
+          
+            
+              "/article/15064370822",
+            
+          
+            
+              "/article/15034734259",
+            
+          
+            
+              "/article/15006512926",
+            
+          
+            
+              "/article/14985344961",
+            
+          
+            
+              "/article/14973389134",
+            
+          
+            
+              "/article/14970863549",
+            
+          
+            
+              "/article/14968977690",
+            
+          
+            
+              "/article/14957851016",
+            
+          
+            
+              "/article/14922464812",
+            
+          
+            
+              "/article/14906012630",
+            
+          
+            
+              "/article/14903507538",
+            
+          
+            
+              "/article/14896376367",
+            
+          
+            
+              "/article/14882587810",
+            
+          
+            
+              "/article/14875801742",
+            
+          
+            
+              "/article/14873067700",
+            
+          
+            
+              "/article/14872573275",
+            
+          
+            
+              "/article/14863391315",
+            
+          
+            
+              "/article/14861973259",
+            
+          
+            
+              "/article/14776665877",
+            
+          
+            
+              "/article/14743559444",
+            
+          
+            
+              "/article/14696000759",
+            
+          
+            
+              "/article/14669248561",
+            
+          
+            
+              "/article/14457584631",
+            
+          
+            
+              "/article/14439563950",
+            
+          
+            
+              "/article/14427478333",
+            
+          
+            
+              "/article/14411221175",
+            
+          
+            
+              "/article/14404771043",
+            
+          
+            
+              "/article/14402966023",
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+      ];
+
+      function pushRandom() {
+          if (!postUrls.length) return;   // 没有可用文章时直接返回，避免打开 undefined
+          const randomIndex = Math.floor(Math.random() * postUrls.length);
+          window.open(postUrls[randomIndex], '_blank', 'noopener');
+      }
+    </script>
+
+    <!-- 文章目录：跟随滚动固定、并按左栏宽度对齐 -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+          const toc = document.getElementById('toc');
+          const siteInfoNav = document.getElementById('siteInfoNav');
+          const aside1 = document.querySelector('.col-md-3.col-lg-3.hidden-xs.hidden-sm.aside1');
+
+          if (!toc || !siteInfoNav || !aside1) return;   // 结构被改动时不报错，直接跳过
+
+          function updateTocWidth() {
+              const aside1Width = aside1.offsetWidth;
+              const style = window.getComputedStyle(aside1);
+              const paddingLeft = parseInt(style.paddingLeft, 10) || 0;
+              const paddingRight = parseInt(style.paddingRight, 10) || 0;
+              toc.style.width = (aside1Width - paddingLeft - paddingRight) + 'px';
+          }
+
+          updateTocWidth();
+
+          // 滚动到“网站资讯”卡片下方时，目录改为固定定位
+          window.addEventListener('scroll', function () {
+              const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+              const marginTop = parseInt(window.getComputedStyle(siteInfoNav).marginTop, 10) || 0;
+              const tocTop = siteInfoNav.offsetTop + siteInfoNav.offsetHeight;
+
+              if (scrollTop >= tocTop + marginTop * 2) {
+                  toc.classList.add('fixed');
+              } else {
+                  toc.classList.remove('fixed');
+              }
+          });
+
+          window.addEventListener('resize', updateTocWidth);
+      });
+    </script>
+    <script>
+      $(document).ready(function() {
+          $("#toc").toc({
+              noBackToTopLinks: true,
+              title: "",
+              minimumHeaders: 3,
+              headers: "h1, h2, h3, h4, h5, h6",
+              listType: "ul",          // 可选 ol / ul
+              showEffect: "fadeIn",    // 可选 show / slideDown / fadeIn / none
+              showSpeed: "0",          // 设为 0 即关闭动画
+              classes: {
+                  list: "",
+                  item: "",
+              },
+              highlightOnScroll: true,
+              highlightOffset: 100,
+          });
+      });
+    </script>
+
+    <!-- 二维码：点击右栏圆点生成当前页二维码 -->
+    <script type="text/javascript" src="/assets/js/qrcode.js"></script>
+    <script>
+      var qrcode = new QRCode(document.getElementById("qrcode"), {
+          width: 150,
+          height: 150
+      });
+
+      function createQrcode(url) {
+          qrcode.makeCode('https://gorpeln.top' + url);
+
+          var qrcodeImg = document.getElementById('qrcode');
+          if (qrcodeImg.style.display === 'block') {
+              qrcodeImg.style.display = 'none';
+              qrcode.clear();
+          } else {
+              qrcodeImg.style.display = 'block';
+          }
+      }
+
+      // 点击正文区域时收起二维码
+      function hiddenQRCode() {
+          var qrcodeImg = document.getElementById('qrcode');
+          if (qrcodeImg.style.display === 'block') {
+              qrcodeImg.style.display = 'none';
+              qrcode.clear();
+          }
+      }
+    </script>
+
+    <!-- 点击 RSS 时播放一声提示音 -->
+    <script>
+      $(document).ready(function() {
+          $(".rss-subscribe").click(function(event) {
+              event.stopPropagation();   // 防止同时触发内部 a 标签的跳转
+              var audio = new Audio("https://img.gorpeln.top/media/cat.mp3");
+              audio.play();
+          });
+      });
+    </script>
+
+    <!-- 左侧栏“已运行时间”：按整年 + 剩余天数计算 -->
+    <script>
+      const startDateStr = "2015-08-23 09:00:00 +0800";
+      const runtimeElement = document.getElementById("runtime");
+
+      function updateRuntime() {
+          const now = new Date();
+          const start = new Date(startDateStr);
+
+          if (isNaN(start.getTime())) {
+              runtimeElement.textContent = "Error";
+              return;
+          }
+
+          let fullYears = now.getFullYear() - start.getFullYear();
+
+          // 构造“今年的纪念日”，还没到就说明整年数要减一
+          const anniversaryThisYear = new Date(start);
+          anniversaryThisYear.setFullYear(now.getFullYear());
+          if (now < anniversaryThisYear) {
+              fullYears--;
+          }
+
+          const targetAnniversary = new Date(start);
+          targetAnniversary.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+          const diffMs = now - targetAnniversary;
+          const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+          runtimeElement.textContent = `${fullYears}年${days}天`;
+      }
+
+      updateRuntime();
+
+      // 每天零点后刷新一次，保证数字不过期
+      setTimeout(() => {
+          updateRuntime();
+          setInterval(updateRuntime, 24 * 60 * 60 * 1000);
+      }, getNextMidnight() - new Date());
+
+      function getNextMidnight() {
+          const nextMidnight = new Date();
+          nextMidnight.setHours(24, 0, 0, 0);
+          return nextMidnight;
+      }
+    </script>
+
+    <!-- 主题切换与节日倒计时 -->
+    <script src="/assets/js/themeToggle.js"></script>
+    <script src="/assets/js/countdown.js"></script>
+
+    
+</body>
+</html>

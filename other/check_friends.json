@@ -17,12 +17,12 @@
       "link": "https://www.travellings.cn/"
     },
     {
-      "name": "中文博客",
-      "avatar": "https://www.zhblogs.net/favicon.svg",
+      "name": "中文独立博客列表",
+      "avatar": "https://indi.blog/favicon.svg",
       "descr": "集博栈",
       "status": 2,
       "siteshot": "",
-      "link": "https://www.zhblogs.net/site/019ded7f-5828-7138-8a78-7da40cfe5d18"
+      "link": "https://indi.blog/b/1144"
     },
     {
       "name": "个站商店",
@@ -58,7 +58,7 @@
     },
     {
       "name": "BlogsClub",
-      "avatar": "https://www.blogsclub.org/usr/themes/default/favicon.png",
+      "avatar": "https://imgbed.202090.xyz/file/1798277068959_BlogsClub.png",
       "descr": " 博客俱乐部",
       "status": 2,
       "siteshot": "",
@@ -98,7 +98,7 @@
     },
     {
       "name": "会打篮球的程序猿",
-      "avatar": "http://cdn.lzhpo.com/tx.jpg",
+      "avatar": "https://imgbed.202090.xyz/file/1798277078503_lzhpo.png",
       "descr": "Talk is cheap, show me the code.",
       "status": 3,
       "siteshot": "",
@@ -210,7 +210,7 @@
     },
     {
       "name": "Highlight",
-      "avatar": "https://image-1309076403.cos.ap-beijing.myqcloud.com/typecho5059c83219745250bda9c94ed48c02ce_1.jpg",
+      "avatar": "https://imgbed.202090.xyz/file/1798277065460_Highlight.png",
       "descr": "记录生活点滴！",
       "status": 3,
       "siteshot": "",

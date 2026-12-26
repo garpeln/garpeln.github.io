@@ -1,0 +1,2599 @@
+<!doctype html>
+<html lang="zh-CN">
+<!--
+  全站 <head>：只被 _layouts/default.html 引入一次。
+  title / keywords / description / canonical / Open Graph 统一来自 head_other.html，
+  这里只负责“套 default 布局的页面”额外需要的样式表、站点验证与统计脚本。
+  注意：本文件自带 <head> 标签，引入位置必须在 <html> 之后、<body> 之前。
+-->
+<head>
+    <!--
+  公共 head 片段（只有 meta，不含 <head> 标签）
+  ------------------------------------------------------------------
+  被两类页面共用：
+    1) _layouts/default.html 先引入 _includes/head.html（那里再套上样式表与统计脚本）
+    2) 不套 default 布局的独立页面：404、nav、notes、resume、login、p、go-wild、tools/list 等
+  所以：站点标题、关键词、描述、OG 卡片这类“所有页面都要有”的 meta 改这一处即可。
+  各独立页面自己的 <style>、额外 css 直接写在本文件被引入的位置之后。
+-->
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+<title>公文 - gorpeln's Blog</title>
+<meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享,其他" />
+<meta name="description" content="公文概述概念公文是党政机关实施领导、履行职能、处理公务的具有特定效力和规范体式的文书">
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="canonical" href="https://gorpeln.top/p/31" />
+<link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="https://gorpeln.top/feed.xml" />
+
+<!-- Open Graph（社交平台分享卡片信息） -->
+<meta name="author" content="gorpeln">
+<meta property="og:title" content="公文 | gorpeln's Blog">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gorpeln.top/p/31">
+<meta property="og:description" content="公文概述概念公文是党政机关实施领导、履行职能、处理公务的具有特定效力和规范体式的文书">
+<meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+<meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+
+
+    <!-- 样式表：全部为本地文件，不依赖外网 CDN -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/js/prettify/prettify.css">
+    <link rel="stylesheet" href="/assets/fontawesome-pro/css/all.css">
+    <link rel="stylesheet" href="/assets/css/warning.min.css">
+    <link rel="stylesheet" href="/assets/css/cb-search.css">
+    <link rel="stylesheet" href="/assets/css/waline.css">
+    <link rel="stylesheet" href="/assets/css/deng.css">
+
+    <!-- 搜索引擎/平台站点验证（删掉对应 meta 即放弃该平台验证） -->
+    <meta name="google-site-verification" content="NHkkNJPy6eQF4_7HqhTiaf9rttREYHhSZ73TbHQtCSQ" />
+    <meta name="bytedance-verification-code" content="jggixz6LOxpGdFP9NnX2" />
+    <meta name="shenma-site-verification" content="53874434c2c9ca0abf46059648dd5bc8_1768723034">
+
+    <!-- Umami 访问统计（自建在 umami.202090.xyz） -->
+    <script async src="https://umami.202090.xyz/4080547E-5575-D430-4F85-93518B7BFD1A" data-website-id="f8a549ac-991b-4c33-a0e3-509dc7fe1c2b"></script>
+
+    <!-- 页面级开关：front matter 写 noindex: true 即不参与收录 -->
+    <meta name="robots" content="noindex, nofollow">
+</head>
+
+<body>
+    <!-- 顶部阅读进度条（宽度由 main.js 根据滚动比例设置） -->
+    <div id="percentageCounter" class="percentageCounter"></div>
+
+    <!-- 黑夜模式：在样式生效前就把 class 加上，避免刷新时白屏闪烁 -->
+    <script>
+      (function () {
+        if (localStorage.getItem("darkMode") === "enabled") {
+          document.body.classList.add("dark-mode");
+        }
+      })();
+    </script>
+
+    <div class="content">
+      <div class="container">
+        <div class="row">
+          <!-- ==================== 左侧栏 ==================== -->
+          <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+            <!-- 个人信息卡片：头像、昵称、简介、文章/分类/标签计数 -->
+            <div class="profile box-shadow center">
+              <div class="overlay"></div>
+              <div class="center gavatar">
+                <a href="/" class="profile_gavatar">
+                  <img class="circle" src="/assets/img/logo.png" alt="风未止" />
+                  <div class="light-sweep"></div>
+                </a>
+              </div>
+              <div class="nickname">风未止</div>
+              <div class="center profile_desc">趁年轻，做自己想做的！</div>
+              <div class="center profile_subdesc">
+                There is no best, only better!
+                <br />
+              </div>
+              <div class="site-state">
+                <div class="site-state-item site-state-posts">
+                  <a href="/archives" target="_blank">
+                    <span class="site-state-item-count">274</span>
+                    <span class="site-state-item-name">归档</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories" target="_blank">
+                    <span class="site-state-item-count">10</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags" target="_blank">
+                    <span class="site-state-item-count">731</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              </div>
+              <div class="rss-subscribe">
+                <a target="_blank" href="/feed.xml" rel="noopener">
+                    <i class="fas fa-rss" style="padding-right: 5px"></i>RSS
+                </a>
+              </div>
+            </div>
+
+            <!-- 博客公告（当前隐藏，需要时把 style="display: none" 去掉即可） -->
+            <div class="siteNav" style="display: none">
+              <div class="noticeTitle">
+                <i class="fas fa-bullhorn fa-shake"></i> 公告
+              </div>
+              <div class="noticeDetail">
+                欢迎访问 gorpeln's Blog ，如有任何问题可以随时联系我！
+              </div>
+            </div>
+
+            <!-- 博客导航：点击后由页面底部的 pushNew() 打开 -->
+            <div class="siteNav">
+              <div class="navTitle">博客导航</div>
+              <ul>
+                <li onclick="pushNew('/')">
+                  <a><i class="fas fa-home fa-fw"></i>首页</a>
+                </li>
+                <li onclick="pushNew('/nav')">
+                  <a><i class="fas fa-globe-asia fa-fw"></i>导航</a>
+                </li>
+                
+                
+                
+                <li onclick="pushNew('/works')">
+                  <a><i class="fab fa-git-square fa-fw"></i>项目</a>
+                  <span class="articleCount">40</span>
+                </li>
+                
+                <li onclick="pushNew('/links')">
+                  <a><i class="fas fa-comment-dots fa-fw"></i>友链</a>
+                  <span class="articleCount">27</span>
+                </li>
+                <li onclick="pushNew('/about')">
+                  <a><i class="fas fa-user fa-fw"></i>关于</a>
+                </li>
+                <li onclick="pushNew('/resume')">
+                  <a><i class="fas fa-envelope-open-text fa-fw"></i>简历</a>
+                  <span class="articleCount">※</span>
+                </li>
+                <li onclick="pushRandom()">
+                  <a><i class="fas fa-random fa-fw"></i>随机</a>
+                </li>
+                <li id="cb-search-btn">
+                  <a class="search-btn"><i class="fas fa-search fa-fw"></i>搜索</a>
+                  <span class="search-tip">双击 control </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 文章分类：数据来自 _data/categories.yml，计数取自 site.categories -->
+            <div class="categoryNav">
+              <div class="categoryNavTitle">文章分类</div>
+              <div>
+                <ul>
+                  
+                  
+                  <li onclick="pushNew('/categories#开发笔记')" class="categoryList">
+                    <a name="开发笔记" class="default-categoryNav-name">开发笔记</a>
+                    <a name="开发笔记" class="articleCount">73</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#产品设计')" class="categoryList">
+                    <a name="产品设计" class="default-categoryNav-name">产品设计</a>
+                    <a name="产品设计" class="articleCount">16</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#程序人生')" class="categoryList">
+                    <a name="程序人生" class="default-categoryNav-name">程序人生</a>
+                    <a name="程序人生" class="articleCount">21</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#个人博客')" class="categoryList">
+                    <a name="个人博客" class="default-categoryNav-name">个人博客</a>
+                    <a name="个人博客" class="articleCount">37</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#工具教程')" class="categoryList">
+                    <a name="工具教程" class="default-categoryNav-name">工具教程</a>
+                    <a name="工具教程" class="articleCount">29</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#生活随笔')" class="categoryList">
+                    <a name="生活随笔" class="default-categoryNav-name">生活随笔</a>
+                    <a name="生活随笔" class="articleCount">7</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#学习备考')" class="categoryList">
+                    <a name="学习备考" class="default-categoryNav-name">学习备考</a>
+                    <a name="学习备考" class="articleCount">25</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#未分类')" class="categoryList">
+                    <a name="未分类" class="default-categoryNav-name">未分类</a>
+                    <a name="未分类" class="articleCount">4</a>
+                  </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <!-- 个人档案：QQ / 邮箱 / CSDN / 更多 -->
+            <div class="contactNav">
+              <div class="contactNavTitle">个人档案</div>
+              <div class="contact-container">
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/qqLogo.png" alt="QQ" />
+                  <span class="contact-name">contact via email</span>
+                </a>
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/gmailLogo.png" alt="邮箱" />
+                  <span class="contact-name">help@gor*eln.top</span>
+                </a>
+                <a class="contact-item" href="https://gorpeln.blog.csdn.net" target="_blank" rel="noopener">
+                  <img src="/assets/img/csdnLogo.png" alt="CSDN" />
+                  <span class="contact-name">gorpeln.blog.csdn.net</span>
+                </a>
+                <a class="contact-item" href="/about" target="_blank">
+                  <img src="/assets/img/list_more.png" alt="更多" />
+                  <span class="contact-name">更多...</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 友情链接：只展示 _data/links.yml 中 global: true 的站点 -->
+            <div class="friendlinkNav" id="friendlinkNav">
+              <div class="friendlinkNavTitle">友情链接</div>
+              <div class="friend-container">
+                
+                    
+                        <a class="friend-item" href="https://www.foreverblog.cn/blog/577.html" target="_blank" rel="noopener">
+                          <img src="https://www.foreverblog.cn/favicon.ico" alt="十年之约" loading="lazy" />
+                          <span class="friend-name">十年之约</span>
+                        </a>
+                    
+                
+                    
+                        <a class="friend-item" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">
+                          <img src="https://list.travellings.cn/favicon.ico" alt="开往-友链接力" loading="lazy" />
+                          <span class="friend-name">开往-友链接力</span>
+                        </a>
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                <a class="friend-item" href="/links" target="_blank">
+                  <img src="/assets/img/list_more.png" alt="更多友链" loading="lazy" />
+                  <span class="friend-name">更多...</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 日历卡片：内容由 assets/js/calendar.js + lunar.min.js 渲染 -->
+            <div class="calendarNav" id="card-calendar">
+              <div class="calendar-inner">
+                <div id="calendar-area-left">
+                  <div id="calendar-week">-</div>
+                  <div id="calendar-date">-</div>
+                  <div id="calendar-solar">-</div>
+                  <div id="calendar-lunar">-</div>
+                </div>
+
+                <div id="calendar-area-right">
+                  <div id="calendar-main"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 节日倒计时：内容由 assets/js/countdown.js 动态生成，容器留空即可 -->
+            <div class="countdownNav" id="countdownNav">
+              <div class="card-widget card-countdown">
+                <div class="item-content">
+                  <div class="cd-count-left">
+                    <span class="cd-text">距离</span>
+                    <span class="cd-name" id="eventName">节日</span>
+                    <span class="cd-time" id="daysUntil">00</span>
+                    <span class="cd-date" id="eventDate">--</span>
+                  </div>
+                  <div id="countRight" class="cd-count-right"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 网站资讯：文章数、总字数、运行时长、最近更新时间 -->
+            <div class="siteInfoNav" id="siteInfoNav">
+              <div class="navTitle">网站资讯</div>
+              <ul>
+                <li>
+                  <p>文章数目</p>
+                  <p>274</p>
+                </li>
+                <li>
+                  <p>本站总字数</p>
+                  <p>140.1k</p>
+                </li>
+                <li>
+                  <p>已运行时间</p>
+                  <p id="runtime">加载中...</p>
+                </li>
+                <li>
+                  <p>最近更新时间</p>
+                  <!-- 取本次构建时间，构建完成的时间点即站点最后一次更新 -->
+                  <p title="2026-12-26 17:49:45">2026/12/26</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 文章目录：由 toc.js 根据正文标题生成 -->
+            <div id="toc" class="customCatalog"></div>
+          </div>
+
+          <!-- ==================== 正文区域 ==================== -->
+          <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 box-shadow aside2" onclick="hiddenQRCode()">
+            <div class="page-content" id="pjax">
+
+<div class="post">
+    <header class="post-header">
+        <h1 class="post-title">公文</h1>
+        <div class="info">
+            时间：
+            <text style="padding-top: 0;margin-right:2em;">2015-03-31</text>
+            分类：
+            <a class="item-date tags-a" href="/categories#其他" target="_blank">
+                其他
+            </a>
+            <text style="margin-right:2em;"></text>
+            标签：
+            
+            <span class="index-post-tag">
+                
+                
+                <a class="pjaxlink" href="/tags#其他" target="_blank">其他</a>
+                
+                
+            </span>
+            
+        </div>
+    </header>
+    <article class="post-content">
+        <h3 id="公文概述">公文概述</h3>
+<h4 id="概念">概念</h4>
+<p>公文是党政机关实施领导、履行职能、处理公务的具有特定效力和规范体式的文书</p>
+
+<h4 id="稿本">稿本</h4>
+<ul>
+  <li>文稿
+    <ul>
+      <li>草稿，<em class="color-gray">无法定效力</em></li>
+      <li>定稿，<em class="color-gray">有法定效力</em></li>
+    </ul>
+  </li>
+  <li>文本
+    <ul>
+      <li>正本，<em class="color-gray">定稿印完后发给其他机关，其他机关收到的就是正式实施的文本，即正本，正本有效力</em></li>
+      <li>副本 <em class="color-gray">(复印本）</em>
+        <ul>
+          <li><em class="color-gray">仅复印，无法定效力</em></li>
+          <li><em class="color-gray">加盖复印机关公章，有法定效力</em></li>
+        </ul>
+      </li>
+      <li>正本的特殊形式，<em class="color-gray">都有法定效力</em>
+        <ul>
+          <li>修订本</li>
+          <li>试行本</li>
+          <li>暂行本</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="特点">特点</h4>
+<ul>
+  <li>作者的法定性 <em class="color-gray">(公文的作者是发文机关，而不是撰稿人）</em></li>
+  <li>法定的权威性 <em class="color-gray">(公文中有需要执行的事项收文单位不能拒绝）</em></li>
+  <li>效用的现实性
+    <ul>
+      <li><em class="color-gray">(公文在现行公务活动中使用，私事不能发公文）</em></li>
+      <li><em class="color-gray">(公文具有时效性，不存在永久有效的公文）</em></li>
+    </ul>
+  </li>
+  <li>体式的规范性
+    <ul>
+      <li><em class="color-gray">(格式规范）</em></li>
+      <li><em class="color-gray">(语言表达规范，准确、简洁、庄重、严谨）</em></li>
+      <li><em class="color-gray">(表达方式规范，说明、叙述、议论）</em></li>
+    </ul>
+  </li>
+  <li>处理的程序性 <em class="color-gray">(收发、公文都要遵循流程）</em></li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">作者处理法定体式的效用</code></p>
+
+<h4 id="分类">分类</h4>
+<ul>
+  <li>根据文件来源：收文、发文</li>
+  <li>根据行文方向：上行文、下行文、平行文</li>
+  <li>根据适用范围：通用公文、专用公文 <em class="color-gray">(特定机关在特定领域使用的公文，如外交公文（国书、照会）、司法公文（起诉书、判决书、调解书）、 经济公文（经济合同）、科技公文（专利说明书））</em></li>
+  <li>根据内容性质：法规性公文、指挥性公文、知照性公文、报请性公文、记录性公文、商洽性公文 <code class="language-plaintext highlighter-rouge">记录商洽法规的报请 知照后指挥</code></li>
+</ul>
+
+<h3 id="公文的种类">公文的种类</h3>
+<h4 id="分类-1">分类</h4>
+<ul>
+  <li>决议
+    <ul>
+      <li>适用于会议讨论通过的重大决策事项</li>
+    </ul>
+  </li>
+  <li>决定
+    <ul>
+      <li>适用于对重要事项作出决策和部署</li>
+      <li><em class="color-gray">奖惩有关单位和人员（长期艰苦的工作中表现突出的）</em></li>
+      <li><em class="color-gray">变更或者撤销下级机关不适当的决定事项</em></li>
+    </ul>
+  </li>
+  <li>命令(令)
+    <ul>
+      <li>适用于公布行政法规和规章</li>
+      <li><em class="color-gray">宣布施行重大强制性措施</em></li>
+      <li><em class="color-gray">批准授予和晋升衔级</em></li>
+      <li><em class="color-gray">嘉奖有关单位和人员（在急难险重的工作任务表现突出的）</em></li>
+    </ul>
+  </li>
+  <li>公报
+    <ul>
+      <li>适用于公布重要决定或者重大事项，多以新闻形式呈现，面向社会各方面。公报的特定类型：会议公报、统计公报、联合公报</li>
+    </ul>
+  </li>
+  <li>公告
+    <ul>
+      <li>适用于向国内外宣布重要事项</li>
+      <li><em class="color-gray">也是面向社会各方面，公报有3个特定类型，而公告没有限定，重要事项都可以发公告，如 事业单位招考公告</em></li>
+    </ul>
+  </li>
+  <li>通告
+    <ul>
+      <li>适用于在一定范围内公布应当遵守或者周知的事项 <em class="color-gray">(如限定在某个省、市、县范围内）</em></li>
+      <li><em class="color-gray">(《西安市人民政府关于禁止燃放烟花爆竹的通告》 ）</em></li>
+    </ul>
+  </li>
+  <li>通知
+    <ul>
+      <li>适用于发布要求下级机关执行或周知的事项</li>
+      <li><em class="color-gray">批转（只能批转下级的公文）、转发公文（可以转发任何公文）</em></li>
+    </ul>
+  </li>
+  <li>通报
+    <ul>
+      <li>适用于表彰先进、批评错误</li>
+      <li><em class="color-gray">传达重要精神和告知重要情况，警情通报</em></li>
+    </ul>
+  </li>
+  <li>意见
+    <ul>
+      <li>适用于对重要问题提出见解和处理办法</li>
+      <li><em class="color-gray">可上、可下、可平行</em></li>
+    </ul>
+  </li>
+  <li>报告
+    <ul>
+      <li>适用于向上级机关汇报工作、反映情况，回复上级机关的询问</li>
+      <li><em class="color-gray">上级收到报告后无需回复</em></li>
+      <li><em class="color-gray">行文不受时间限制</em></li>
+      <li><em class="color-gray">报告可以一文多事，即可以同时汇报很多事情</em></li>
+    </ul>
+  </li>
+  <li>请示
+    <ul>
+      <li>适用于向上级机关请求指示、批准</li>
+      <li><em class="color-gray">上级收到报告后需要回复</em></li>
+      <li><em class="color-gray">只能事前请示</em></li>
+      <li><em class="color-gray">请示必须一文一事，同时请求很多事项上级无法回复，也不方便回复</em></li>
+    </ul>
+  </li>
+  <li>批复
+    <ul>
+      <li>适用于答复下级机关请示事项</li>
+      <li><em class="color-gray">被动性，有请示才能有批复</em></li>
+    </ul>
+  </li>
+  <li>议案
+    <ul>
+      <li>适用于各级人民政府向同级人大或人常提请审议事项</li>
+    </ul>
+  </li>
+  <li>函
+    <ul>
+      <li>适用于不相隶属机关之间商洽工作</li>
+      <li><em class="color-gray">向上级请求批准——请示；向不相隶属机关请求批准——函</em></li>
+    </ul>
+  </li>
+  <li>纪要
+    <ul>
+      <li>适用于记载会议主要情况和议定事项</li>
+    </ul>
+  </li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">决议决定命令 公报公告通告通知通报 意见报告请示批复 议案函纪要</code></p>
+
+<h4 id="易混文种">易混文种</h4>
+<ul>
+  <li>公告 &amp; 通告
+    <ul>
+      <li>公告：向国内外告知，告知社会各方面，公告范围较大</li>
+      <li>通知：在一定范围内，告知社会各方面，通知范围较小</li>
+    </ul>
+  </li>
+  <li>通告 &amp; 通知
+    <ul>
+      <li>通告：一定范围内，告知社会各方面周知或遵守</li>
+      <li>通知：要求下级机关周知或执行，批转、转发公文</li>
+    </ul>
+  </li>
+  <li>报告 &amp; 请示
+    <ul>
+      <li>报告：无需上级回复，事前、事中、事后行文，可以一文多事</li>
+      <li>请示：需要上级回复，事前行文，必须一文一事</li>
+    </ul>
+  </li>
+  <li>可用于表彰的文种
+    <ul>
+      <li>命令：急难险重工作中表现突出</li>
+      <li>决定：长期艰苦工作中表现突出</li>
+      <li>通报：树立典型，教育说理性</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="公文的行文规则">公文的行文规则</h3>
+<h4 id="行文方式">行文方式</h4>
+<ul>
+  <li>逐级行文 <em class="color-gray">向直接上级或者直接下级主送公文</em></li>
+  <li>越级行文 <em class="color-gray">下级越过直接上级向更高的上级直至中央主送公文（一般情況下应该避免）</em></li>
+  <li>多级行文 <em class="color-gray">同时向多个级别的机关主送公文（为了加快公文的传递速度）</em></li>
+  <li>直接行文 <em class="color-gray">不相隶属的机关之间互相主送公文</em></li>
+  <li>直达行文 <em class="color-gray">主送到最基层的党政机关或者传到人民群众</em></li>
+</ul>
+
+<h4 id="行文规则">行文规则</h4>
+<ul>
+  <li>基本行文规则
+    <ul>
+      <li>行文应当确有必要，讲求实效，注重针对性和可操作性</li>
+      <li>一般不得越级行文，特殊情况需要越级行文的，应当同时抄送被越过的机关</li>
+      <li>一般越级行文的情况 <code class="language-plaintext highlighter-rouge">重大紧急可多请 上级指定有争议 无需经过就检举</code>
+        <ul>
+          <li>重大紧急情况</li>
+          <li>多请未决</li>
+          <li>上级指定越级</li>
+          <li>上下级有争议</li>
+          <li>无需经过直接上级的事项</li>
+          <li>检举直接上级</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>向上级机关行文规则
+    <ul>
+      <li>上行文主送一个上级，不抄送下级</li>
+      <li>双重领导中，重大事项需经本级政府同意后才能上报主管部门；非重要事项而是部门职权范围内事项直接上报主管部门</li>
+      <li>转报下级的请示要提出倾向性意见，不转原文</li>
+      <li>请示应一文一事，报告中不夹带请示</li>
+      <li>除上级领导直接交办外，一般是机关对机关，不是个人对机关或机关对个人</li>
+      <li>受双重领导，必要时抄送另一个上级</li>
+      <li><a href="https://img.gorpeln.top/gk/public/public_31_01.png">向上级机关行文规则图</a></li>
+    </ul>
+  </li>
+  <li>向下级机关行文规则
+    <ul>
+      <li>重要下行文抄送直接上级</li>
+      <li>政府的办公厅（室）经本级政府授权，可以向下级政府发指令性公文</li>
+      <li>政府审批的事项同意后，部门行文需注明已经政府同意</li>
+      <li>部门职权范围内直接向下级部门行文</li>
+      <li>涉及多部门职权要先协商一致</li>
+      <li>向受双重领导的下级行文，必要时抄送另一个上级</li>
+      <li><a href="https://img.gorpeln.top/gk/public/public_31_02.png">向下级机关行文规则图</a></li>
+    </ul>
+  </li>
+  <li>特殊的行文规则
+    <ul>
+      <li>同级机关必要时可以联合行文；属于各自职权范围内的工作，不得联合行文 <em class="color-gray">(市教育局和市公安局可以针对某个必要问题联合行文，但是如果该问题只与市教育局有关，那么就市教育局行文就行了，不能和市公安局联合行文）</em></li>
+      <li>部门内设机构除办公厅(室)外不得对外正式行文</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="公文的格式">公文的格式</h3>
+<p>公文有三大部分包括版头、主体、版记。下面还有页码</p>
+<h4 id="版头">版头</h4>
+
+<ul>
+  <li>份号 <em class="color-gray">(非必须）</em>
+    <ul>
+      <li>第一行、顶格</li>
+      <li>是涉密公文印制份数的顺序号，一般用 6 位阿拉伯数字，涉密公文应当标注份号 <em class="color-gray">000011</em></li>
+    </ul>
+  </li>
+  <li>密级和保密期限 <em class="color-gray">(非必须）</em>
+    <ul>
+      <li>第二行、顶格</li>
+      <li>密级：绝密、机密、秘密</li>
+      <li>保密期限：默认期限，绝密30年，机密20年，秘密10年，也可以使用自定义年限</li>
+      <li>密级和保密期限中间用黑色五角星分割， <em class="color-gray">机密 ★ 1年</em></li>
+    </ul>
+  </li>
+  <li>紧急程度 <em class="color-gray">(非必须）</em>
+    <ul>
+      <li>第三行、顶格 <em class="color-gray">(如果没有份号和密级的，就显示在第一行）</em></li>
+      <li>公文：特急、加急</li>
+      <li>电报：特提、特急、加急、平急 <em class="color-gray">特急</em></li>
+    </ul>
+  </li>
+  <li>发文机关标志
+    <ul>
+      <li>顶部居中</li>
+      <li>由发文机关全称或者规范化简称 + <code class="language-plaintext highlighter-rouge">文件</code>二字组成，<code class="language-plaintext highlighter-rouge">文件</code>二字可省略</li>
+      <li>联合行文时，可以只写主办机关名称，或者所有机关都写上，主办机关排在第一位 <em class="color-gray">山东省人民政府文件</em></li>
+    </ul>
+  </li>
+  <li>发文字号
+    <ul>
+      <li>位于发文机关标志下空两行位置，居中排布</li>
+      <li>由发文机关代字、年份和发文顺序号组成。<em class="color-gray">国办发〔2020〕7号</em>
+        <ul>
+          <li>联合行文时，使用主办机关的发文字号。</li>
+          <li>年份为4位阿拉伯数字，用六角括号“〔〕”括入</li>
+          <li>发文顺序号不加<code class="language-plaintext highlighter-rouge">第</code>字，不编虚位 <em class="color-gray">(即 1 不编为 01）</em>，在阿拉伯数字后加“号”字</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>签发人 <em class="color-gray">(非必须）</em>
+    <ul>
+      <li>位于发文机关标志下空两行位置，居右空一字排布</li>
+      <li>上行文应当标注签发人姓名，由<code class="language-plaintext highlighter-rouge">签发人</code>三字加全角冒号和签发人姓名组成</li>
+      <li>如有多个签发人，签发人姓名按照发文机关的顺序从左到右、自上而下依次均匀编排，一般每行排两个姓名，回行时与上一行第一个签发人姓名对齐 <em class="color-gray">签发人：XXX</em></li>
+      <li>上行文的发文字号居左空一字编排，与最后一个签发人姓名处在同一行</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="主体">主体</h4>
+
+<ul>
+  <li>标题
+    <ul>
+      <li>样式
+        <ul>
+          <li>发文机关名称 + 关于 + 事由 + 文种 <em class="color-gray">国务院办公厅关于2021年部分节假日安排的通知</em></li>
+          <li>发文机关名称 + 文种 <em class="color-gray">国务院公告、国务院公报、XX 县人民政府通告、XX 省人民政府令，只有这四个文种可以</em></li>
+          <li>事由 + 文种 <em class="color-gray">关于2021年部分节假日安排的通知</em></li>
+          <li>文种 <em class="color-gray">公报、公告、通告 三个文种标题可以只写文种</em></li>
+        </ul>
+      </li>
+      <li>标题过长的可以回行，回行时要做到词意完整，排列样式应当使用梯形或菱形 <em class="color-gray">如 回行会后不能将国务院等完整意思内容回行成国务下一行院的形式，两行采用上短下长或上长下短，不能两行一样长，三行一般要中间行最长</em></li>
+      <li>标题中的标点符号
+        <ul>
+          <li>空格：多个发文机关 <em class="color-gray">中共中央办公厅 国务院办公厅关于印发《党政机关公文处理工作条例》的通知</em></li>
+          <li>完整标题只有一个介词“关于” <em class="color-gray">国务院办公厅<del>关于</del>转发国家发展改革委<u>关于</u>促进特色小镇规范健康发展的意见的通知</em></li>
+          <li>顿号：事由中出现并列成分 <em class="color-gray">国务院关于同意哈尔滨、大庆、齐齐哈尔高新技术产业开发区建设国家自主创新示范区的批复；多个发文机关之间用空格而不能用顿号</em></li>
+          <li>书名号：引用法律法规 <em class="color-gray">XX 省人民政府办公厅关于认真贯彻实施《政府督查工作条例》的通知</em></li>
+          <li>双引号：具有特定含义的词语 <em class="color-gray">国务院办公厅关于印发“十四五”国民健康规划的通知</em></li>
+          <li>括号：需要注释的内容 <em class="color-gray">国务院关于印发计量发展规划(2021—2035 年)的通知</em></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>主送机关
+    <ul>
+      <li>标题下空一行位置，居左顶格，回行时仍顶格，最后一个机关名称后标全角冒号。如主送机关名称过多导致公文首页不能显示正文时，应当将主送机关名称移至版记</li>
+      <li>主送机关是公文的主要受理机关，应当使用机关全称、规范化简称或者同类型机关统称</li>
+      <li>主送机关排列原则：先高后低、先外后内、党政军群，同类型用顿号，不同类型用逗号 <em class="color-gray">各省、自治区、直辖市党委和人民政府，中央和国家机关各部委，解放军各总部、各大单位，各人民团体</em></li>
+    </ul>
+  </li>
+  <li>正文
+    <ul>
+      <li>编排于主送机关名称下一行，每个自然段首行左空二字</li>
+      <li>文中结构层次序数依次可以用<code class="language-plaintext highlighter-rouge">一、</code><code class="language-plaintext highlighter-rouge">(一)</code><code class="language-plaintext highlighter-rouge">1.</code><code class="language-plaintext highlighter-rouge">(1)</code>标注 <em class="color-gray">一级标题用一、，二级标题用（一），以此类推</em></li>
+      <li>正文引用公文，先引用标题，后引用发文字号 <em class="color-gray">现将《国务院办公厅关于印发2020年政府信息公开工作要点的通知》(国办发〔2020〕22号)转发你们</em></li>
+      <li>正文的结束语：
+        <ul>
+          <li>函：特此函询</li>
+          <li>请示：当否，请批示；妥否，请批复 <em class="color-gray">请示结语用征询的语气，不能用要求或命令</em></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>附件说明
+    <ul>
+      <li>正文下空一行左空二字编排</li>
+      <li>附件说明由<code class="language-plaintext highlighter-rouge">附件</code>二字，后标全角冒号和附件名称</li>
+      <li>如有多个附件，使用阿拉伯数字标注附件顺序号，只有一个不用序列号</li>
+      <li>附件名称较长需回行时，应当与上一行附件名称的首字对齐 <em class="color-gray">附件：2019年度福建省科学技术奖获奖名单</em></li>
+    </ul>
+  </li>
+  <li>发文机关署名
+    <ul>
+      <li>署发文机关全称或者规范化简称 <em class="color-gray">山东省人民政府</em></li>
+    </ul>
+  </li>
+  <li>成文日期
+    <ul>
+      <li>公文加盖印章时，成文日期一般右空四字编排</li>
+      <li>成文日期的年、月、日用阿拉伯数字标全，月、日不编虚位 <em class="color-gray">(即 1不编为 01）</em></li>
+      <li>署 会议通过或者发文机关负责人签发的日期，联合行文时，署最后签发机关负责人签发的日期 <em class="color-gray">2012年7月1日</em></li>
+    </ul>
+  </li>
+  <li>印章
+    <ul>
+      <li>单一机关行文时，一般在成文日期之上、以成文日期为准居中编排发文机关署名，印章端正、居中下压发文机关署名和成文日期。</li>
+      <li>联合机关行文时，一般按照发文机关顺序将各发文机关署名整齐排列在相应位置，并将印章一一对应、端正、居中下压发文机关署名，最后一个印章端正、居中下压发文机关署名和成文日期，印章之间排列整齐、互不相交或相切</li>
+      <li>公文中有发文机关署名的，应当加盖发文机关印章，并与署名机关相符</li>
+      <li>普发性公文（公报、公告、通告）和电报、纪要可以不加盖印章</li>
+    </ul>
+  </li>
+  <li>附注
+    <ul>
+      <li>成文日期下一行居左空两字，加圆括号</li>
+      <li>公文印发传达范围等需要说明的事项 <em class="color-gray">（此件公开发布）</em></li>
+    </ul>
+  </li>
+  <li>附件
+    <ul>
+      <li>附件应当另面编排，并在版记之前，与公文正文一起装订</li>
+      <li>附件是公文正文的说明、补充或者参考资料</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="版记">版记</h4>
+<ul>
+  <li>抄送机关
+    <ul>
+      <li>左右各空一字编排</li>
+      <li><code class="language-plaintext highlighter-rouge">抄送</code>二字后加全角冒号和抄送机关名称，回行时与冒号后的首字对齐，最后一个抄送机关名称后标句号</li>
+      <li>抄送机关是除主送机关外需要执行或者知晓公文内容的其他机关，应当使用机关全称、规范化简称或者同类型机关统称 <em class="color-gray">抄送：XXX</em></li>
+    </ul>
+  </li>
+  <li>印发机关和印发日期
+    <ul>
+      <li>编排在末条分隔线之上，印发机关左空一字，印发日期右空一字</li>
+      <li>印发日期的年、月、日用阿拉伯数字标全，月、日不编虚位 <em class="color-gray">(即 1不编为 01）</em>，后加<code class="language-plaintext highlighter-rouge">印发</code>二字 <em class="color-gray">XXX    2012年7月1日印发</em></li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="页码">页码</h4>
+<p>公文页数顺序号，编排在公文版心下边缘之下，单页码居右空一字，双页码居左空一字</p>
+
+<p><a href="https://img.gorpeln.top/gk/public/public_31_03.png">公文格式图</a></p>
+
+<h3 id="公文的处理">公文的处理</h3>
+<h4 id="公文的拟制">公文的拟制</h4>
+<p>公文的拟制包括公文的起草、审核、签发等程序。</p>
+<ul>
+  <li>起草 <em class="color-gray">撰写公文</em></li>
+  <li>审核 <em class="color-gray">应当由发文机关办公厅(室)进行审核，经审核不宜发文的公文文稿，应当退回起草单位并说明理由</em></li>
+  <li>签发 <em class="color-gray">公文应当经本机关负责人审批签发</em></li>
+</ul>
+
+<h4 id="公文的办理">公文的办理</h4>
+<ul>
+  <li>发文办理
+    <ul>
+      <li>复核 <em class="color-gray">已经签发的公文，印发前应当对公文的审批手续、内容、文种、格式等进行复核，需作实质性修改的，应当报原签批人复审</em></li>
+      <li>登记 <em class="color-gray">对复核后的公文，应当确定发文字号、分送范围和印制份数并详细记载</em></li>
+      <li>印制 <em class="color-gray">公文印制必须确保质量和时效。涉密公文应当在符合保密要求的场所印制</em></li>
+      <li>核发 <em class="color-gray">公文印制完毕，应当对公文的文字、格式和印刷质量进行检查后分发</em></li>
+    </ul>
+  </li>
+  <li>收文办理
+    <ul>
+      <li>签收 <em class="color-gray">对收到的公文应当逐件清点，核对无误后签字或者盖章，并注明签收时间</em></li>
+      <li>登记 <em class="color-gray">对公文的主要信息和办理情况应当详细记载</em></li>
+      <li>初审 <em class="color-gray">对收到的公文应当进行初审</em></li>
+      <li>承办
+        <ul>
+          <li><em class="color-gray">拟办：工作人员提出初步办理意见，拟定方案，供领导审议</em></li>
+          <li><em class="color-gray">批办：领导对公文如何办理提出意见，做出批示</em></li>
+        </ul>
+      </li>
+      <li>传阅 <em class="color-gray">根据领导批示和工作需要将公文及时送传阅对象阅知或者批示</em></li>
+      <li>催办 <em class="color-gray">及时了解掌握公文的办理进展情况，督促承办部门按期办结</em></li>
+      <li>答复 <em class="color-gray">公文的办理结果应当及时答复来文单位，并根据需要告知相关单位</em></li>
+    </ul>
+  </li>
+  <li>公文归档
+    <ul>
+      <li><em class="color-gray">需要归档的公文及有关材料，应当根据有关档案法律法规以及机关档案管理规定，及时收集齐全、整理归档</em></li>
+      <li><em class="color-gray">两个以上机关联合办理的公文，原件由主办机关归档，相关机关保存复制件。机关负责人兼任其他机关职务的，在履行所兼职务过程中形成的公文，由其兼职机关归档</em></li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="公文的管理">公文的管理</h4>
+<ul>
+  <li>党政机关公文由文秘部门或者专人统一管理。绝密级公文应当由专人管理</li>
+  <li>复制、汇编机密级、秘密级公文，应当符合有关规定并经本机关负责人批准。绝密级公文一般不得复制、汇编，确有工作需要的，应当经发文机关或者其上级机关批准。复制、汇编的公文视同原件管理</li>
+  <li>复制件应当加盖复制机关戳记。汇编本的密级按照编入公文的最高密级标注</li>
+  <li>公文被撤销的，视为<strong>自始</strong>无效；公文被废止的，视为<strong>自废止之日</strong>起失效</li>
+</ul>
+
+
+
+        
+    </article>
+</div>
+
+<!-- 版权与链接提示：last_modified_at 由 jekyll-last-modified-at 插件提供 -->
+<div class="copyright">
+    
+    <div class="custom-font">最后编辑于：2026-07-11</div>
+    
+    <div class="custom-font">本文链接：<a href="/p/31" class="articleLink">https://gorpeln.top/p/31</a></div>
+    <div class="custom-font">如有任何知识产权、版权问题或理论错误，还请指正。转载请附上原文出处链接。</div>
+</div>
+
+<!-- 上一篇 / 下一篇（Jekyll 按发布时间排序自动计算） -->
+<div class="prevandnext">
+    
+    <div>
+        <span class="custom-font">上一篇 ：</span><a href="/p/30" title="近现代文学作品" class="custom-font" target="_blank">近现代文学作品</a>
+    </div>
+    
+    
+    <div>
+        <span class="custom-font">下一篇 ：</span><a href="/p/32" title="中国特色社会主义" class="custom-font" target="_blank">中国特色社会主义</a>
+    </div>
+    
+</div>
+
+<!-- 评论容器：Waline 挂载点，脚本在 js_include.html 里按需加载 -->
+<div class="livere waline-box">
+    <div id="waline"></div>
+</div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右边栏：主题切换、二维码、返回顶部 -->
+    <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+      <div class="themeModel" id="themeModel"></div>
+      <div class="qrcode" id="qrcodeBtn" onclick="createQrcode('/p/31')"></div>
+      <div class="qrcodeImg" id="qrcode"></div>
+      <div id="backtotop"><a href="#"><div class="bttbg"></div></a></div>
+    </div>
+
+    <!-- 搜索框：默认隐藏，双击 Ctrl 或点击侧栏“搜索”唤起（见 cb-search.js） -->
+    <div class="cb-search-tool" id="cb-close-btn">
+        <input type="text" class="form-control cb-search-content" id="cb-search-content" style="position: fixed; top: 6em" placeholder="文章标题 日期 标签" />
+    </div>
+
+    <!-- 移动端菜单 -->
+    <!--
+  移动端右上角折叠菜单（PC 端由 CSS 隐藏，不显示）
+  ------------------------------------------------------------------
+  菜单项按需增删；开往/搜索这类外链或按钮类入口用 class="safe-item-auto-load"，
+  该类名在 safe.js 的白名单里，不会被外链拦截跳转页面。
+-->
+<header class="site-header-menu">
+  <ul class="menuNav">
+    <li class="menuBtn" style="border-top: 0 solid #aaa">
+      <i class="fas fa-stream fa-fw" style="color: white; font-size: 14px; font-weight: 400"></i>
+      <ul class="sub-nav">
+        <li style="border-radius: 8px 8px 0 0"><a href="/"><i class="fas fa-home fa-fw"></i>首页</a></li>
+        <li><a href="/archives"><i class="fas fa-archive fa-fw"></i>归档</a></li>
+        <li><a href="/nav"><i class="fas fa-globe-asia fa-fw"></i>导航</a></li>
+        <li><a href="/links"><i class="fas fa-comment-dots fa-fw"></i>友链</a></li>
+        <li><a href="/about"><i class="fas fa-user fa-fw"></i>关于</a></li>
+        <li><div id="themeModelOfmobile"><i class="fas fa-moon fa-fw"></i>黑夜</div></li>
+        
+        
+        <li><a href="https://www.travellings.cn/go.html" class="safe-item-auto-load"><i class="fas fa-subway fa-fw"></i>开往</a></li>
+        <li style="border-radius: 0 0 8px 8px"><a id="cb-search-btn-two" class="safe-item-auto-load"><i class="fas fa-search fa-fw"></i>搜索</a></li>
+      </ul>
+    </li>
+  </ul>
+</header>
+
+    <!-- 页脚：备案信息、运行时间、版本号 -->
+    <!--
+  全站页脚
+  ------------------------------------------------------------------
+  1) 底部小人图片、运行时间（内容与每秒刷新逻辑在 js_include.html 的 siteTime）
+  2) 版权行：年份区间、作者、备案号（数据来自 _config.yml 的 blog_footer 段）
+  3) 版本号取自 _data/version.yml，点击进入 /record 查看更新记录
+  备案信息属于合规内容，删除前请确认当地要求。
+-->
+<footer class="site-footer">
+
+    <div class="img-container">
+        <img src="https://img.gorpeln.top/p/footer_girl.png" class="girlImg" alt="页脚装饰图" loading="lazy">
+    </div>
+
+    <!-- 鼠标移入会闪现彩蛋文案（over/out/clickHandler 在 js_include.html 里定义） -->
+    <div id="htmer_time" class="runTime" onmouseover="over(this)" onmouseout="out(this)" onclick="clickHandler(this)">隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本</div>
+
+    <div class="footerDes">
+        <div class="post-margin">
+            ©2015 - <text id="currentYear"></text> gorpeln 版权所有 ·
+            <a href="http://beian.miit.gov.cn/" class="footer-item" target="_blank" rel="noopener">
+                <img src="/assets/img/footer_beian.png" style="height: 16px" class="footerImg" alt="ICP备案" />京ICP备2021024484号-2
+            </a>
+            ·
+            <a target="_blank" rel="noopener" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202004694" class="footer-item">
+                <img src="/assets/img/footer_gonganbeian.png" style="height: 16px" class="footerImg" alt="公安备案" />京公网安备11011202004694号
+            </a>
+            ·
+            <a target="_blank" rel="noopener" href="https://icp.gov.moe/?keyword=20240031" class="footer-item">
+                萌ICP备20240031号
+            </a>
+            ·
+            <a target="_blank" href="/record" class="footer-item">V4.11.84</a>
+        </div>
+    </div>
+</footer>
+
+
+    
+
+    <!-- 全站脚本与统计（jQuery、Bootstrap、pjax、MathJax、Waline 等都从这里引入） -->
+    <!--
+  全站脚本汇总：由 _layouts/default.html 在 </body> 之前引入一次。
+  顺序不能随意调整，尤其是：
+    - jquery 必须在所有 $(...) 之前
+    - lunar.min.js 必须在 calendar.js 之前
+    - prettify.js 必须在 main.js 之前（main.js 会调用 prettyPrint()）
+  ------------------------------------------------------------------
+  包含的内容依次是：
+    1. 第三方库（jQuery / Bootstrap / pjax / prettify / stickUp / typeahead / toc）
+    2. 业务脚本（main.js 主交互、safe.js 外链拦截、cb-search 搜索、ribbon 背景）
+    3. 日历（lunar + calendar）
+    4. 行内脚本：运行时长、页脚彩蛋、控制台彩蛋、快捷键、MathJax 配置
+    5. 统计（analysis）与防镜像（mirroring）
+    6. 移动端菜单交互
+    7. 评论（Waline，仅在文章页与指定页面加载）
+    8. 成长记录页（/record）专用脚本
+-->
+
+<!-- ============ 1. 第三方库 ============ -->
+<script type="text/javascript" src="/assets/js/jquery.js"></script>
+<script type="text/javascript" src="/assets/js/bootstrap.js"></script>
+<script type="text/javascript" src="/assets/js/jquery.pjax.js"></script>
+<script type="text/javascript" src="/assets/js/prettify/prettify.js"></script>
+<script type="text/javascript" src="/assets/js/stickUp.min.js"></script>
+<script type="text/javascript" src="/assets/js/main.js"></script>
+<script type="text/javascript" src="/assets/js/search/bootstrap3-typeahead.min.js"></script>
+<script type="text/javascript" src="/assets/js/toc.js"></script>
+
+<!-- ============ 2. 业务脚本 ============ -->
+<!-- 外链安全跳转：非白名单域名先跳 /go-wild 提示页（白名单在 safe.js 里改） -->
+<script type="text/javascript" src="/assets/js/safe.js"></script>
+<!-- 丝带背景（不需要可整行删除） -->
+<script size="150" alpha="0.3" zindex="-2" src="/assets/js/ribbon.min.js"></script>
+<!-- 站内搜索：双击 Ctrl 唤起，数据来自 /other/cb-search.json -->
+<script type="text/javascript" src="/assets/js/search/cb-search.js"></script>
+
+<!-- ============ 3. 日历 ============ -->
+<!-- 农历库必须在 calendar.js 之前加载，否则日历渲染会报错 -->
+<script src="/assets/js/lunar.min.js"></script>
+<script src="/assets/js/calendar.js"></script>
+
+<!-- ============ 4. 行内脚本 ============ -->
+<!-- 页脚“本站已安全运行 X 年 X 天 X 时 X 分 X 秒”，每秒自增 -->
+<script>
+    document.getElementById('currentYear') && (document.getElementById('currentYear').textContent = new Date().getFullYear());
+
+    function siteTime(startDateStr) {
+        const now = new Date();
+        const start = new Date(startDateStr);
+
+        if (isNaN(start.getTime())) {
+            console.error("博客起始时间格式有误:", startDateStr);
+            const el = document.getElementById('htmer_time');
+            if (el) el.innerHTML = "时间计算出错，请检查 _config.yml 的 blog_start_date。";
+            return;
+        }
+
+        let diffYears = now.getFullYear() - start.getFullYear();
+
+        // 今年的纪念日（精确到时分秒），还没到就把整年数减一
+        const anniversaryThisYear = new Date(start);
+        anniversaryThisYear.setFullYear(now.getFullYear());
+        if (now < anniversaryThisYear) {
+            diffYears--;
+        }
+
+        const anniversaryTargetYear = new Date(start);
+        anniversaryTargetYear.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+        const timeDiff = now - anniversaryTargetYear;
+        const daysInMs = 1000 * 60 * 60 * 24;
+        const hoursInMs = 1000 * 60 * 60;
+        const minutesInMs = 1000 * 60;
+
+        const diffDays = Math.floor(timeDiff / daysInMs);
+        const diffHours = Math.floor((timeDiff % daysInMs) / hoursInMs);
+        const diffMinutes = Math.floor((timeDiff % hoursInMs) / minutesInMs);
+        const diffSeconds = Math.floor((timeDiff % minutesInMs) / 1000);
+
+        const el = document.getElementById('htmer_time');
+        if (el) {
+            el.innerHTML = `本站已安全运行：${diffYears} 年 ${diffDays} 天 ${diffHours} 时 ${diffMinutes} 分 ${diffSeconds} 秒&nbsp;&nbsp;`;
+        }
+
+        setTimeout(() => siteTime(startDateStr), 1000);
+    }
+
+    siteTime("2015-08-23 09:00:00 +0800");
+</script>
+
+<!-- 页脚彩蛋：鼠标移入时显示 _config.yml 里的 hidden_corner 文案，点击跳到指定文章 -->
+<script>
+    function over(obj) {
+        obj.innerHTML = "隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本";
+    }
+
+    function out(obj) {}
+
+    function clickHandler() {
+        window.location.href = "/article/17265361548";
+    }
+</script>
+
+<!-- 控制台彩蛋：默认屏蔽所有 console.log，页面加载完成后再放行并打印站点信息 -->
+<script>
+    var HoldLog = console.log;
+    console.log = function() {};
+    queueMicrotask(() => {
+        const Log = function() {
+            HoldLog.apply(console, arguments);
+        };
+        console.log = Log;
+
+        setTimeout(Log.bind(console, "%c博客名称%c gorpeln的个人博客 - gorpeln", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c博客链接%c https://gorpeln.top", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c联系方式%c help@gor*eln.top", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c博主寄语%c 趁年轻，做自己想做的！", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c版本号 %c V4.11.84", "", "color:#6666cc;line-height:22px;font-size:12px;"));
+
+        const loadTime = (Math.round(performance.now() * 100) / 100 / 1000).toFixed(2) + "s";
+        setTimeout(Log.bind(console, `%c页面加载消耗了: %c${loadTime}`, "", "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;"));
+
+        // 本地记录打开控制台的次数（仅存浏览器，不涉及隐私）
+        const hitKey = "hit";
+        let hitCount = parseInt(localStorage.getItem(hitKey) || "0", 10) + 1;
+        localStorage.setItem(hitKey, hitCount);
+        setTimeout(Log.bind(console, `这是你第 %c${hitCount}%c 次在本站打开控制台，你想知道什么秘密吗 ～_～`, "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;", ""));
+        setTimeout(console.warn.bind(console, "%c NCC2-036 %c 调用前置摄像头拍照成功，你现在正处于监控中...", "color:white; background-color:#d9534f;border-radius: 2px;line-height:16px;", ""));
+    });
+</script>
+
+<!-- 双击快捷键：p=公开页 / t=工具页 / f=格式说明 / h=首页，双击上下方向键=滚到顶/底 -->
+<script>
+    const SCROLL_OFFSET = 500;          // 滚到底部时预留的距离
+    const SCROLL_DURATION = 500;        // 滚动动画时长（毫秒）
+    const DOUBLE_CLICK_THRESHOLD = 300; // 双击判定阈值（毫秒）
+
+    // 按键 -> 动作 映射，新增快捷键在这里加一行即可
+    const keyToActionMap = {
+        p: () => window.open("/p", "_blank", "noopener"),
+        t: () => window.open("/tool", "_blank", "noopener"),
+        f: () => window.open("/article/14402966023", "_blank", "noopener"),
+        h: () => window.open("/", "_blank", "noopener"),
+        ArrowDown: scrollToBottom,
+        ArrowUp: scrollToTop,
+    };
+
+    let lastKeyPress = {};
+
+    document.addEventListener("keydown", function(event) {
+        const keyPressed = event.key;
+        const lowerCaseKey = keyPressed.toLowerCase();
+        const currentKey = keyToActionMap.hasOwnProperty(keyPressed) ? keyPressed : lowerCaseKey;
+
+        if (keyToActionMap.hasOwnProperty(currentKey)) {
+            const now = Date.now();
+            const previousTime = lastKeyPress[currentKey] || 0;
+            const timeDifference = now - previousTime;
+
+            if (timeDifference < DOUBLE_CLICK_THRESHOLD && timeDifference > 0) {
+                keyToActionMap[currentKey]();
+                lastKeyPress[currentKey] = 0;
+            } else {
+                lastKeyPress[currentKey] = now;
+            }
+        }
+    });
+
+    function scrollToBottom() {
+        const start = window.scrollY;
+        const end = document.body.scrollHeight - SCROLL_OFFSET;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+            window.scrollTo(0, start + (end - start) * progress);
+            if (progress < 1) window.requestAnimationFrame(scrollStep);
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+
+    function scrollToTop() {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+            window.scrollTo(0, start * (1 - progress));
+            if (progress < 1) window.requestAnimationFrame(scrollStep);
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+</script>
+
+<!-- MathJax 公式渲染：改行内/块级公式定界符就在这里改 -->
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+    };
+</script>
+<script type="text/javascript" src="/assets/js/mathjax/tex-mml-chtml.js"></script>
+
+<!-- ============ 5. 统计与防镜像 ============ -->
+
+<!--
+  访问统计与搜索引擎收录推送
+  ------------------------------------------------------------------
+  1) 百度统计：站点 id 写死在下面的 hm.js?<id> 里，换号需同步修改
+  2) 百度自动收录：主动把新链接推给百度
+  3) 头条搜索自动收录
+  这三个脚本都会阻塞首屏，如不需要可整段删除；删掉后不影响页面功能。
+-->
+<!-- 百度统计 -->
+<script>
+// 百度统计会绑定 beforeunload，导致浏览器“离开页面”确认弹窗增多；
+// 这里先屏蔽卸载类事件绑定，再加载统计脚本。
+(function () {
+  const originAddEvt = window.addEventListener;
+  window.addEventListener = function (type) {
+    if (type === 'beforeunload' || type === 'unload') return;
+    return originAddEvt.apply(this, arguments);
+  };
+  Object.defineProperty(window, 'onbeforeunload', { set: () => {} });
+})();
+
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f6f6caffb2365e545b75821d5d116c62";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+<!-- 百度自动收录 -->
+<script>
+  (function(){
+      var bp = document.createElement('script');
+      var curProtocol = window.location.protocol.split(':')[0];
+      if (curProtocol === 'https') {
+          bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      } else {
+          bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+      }
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(bp, s);
+  })();
+</script>
+
+<!-- 头条自动收录 -->
+<script>
+  (function(){
+  var el = document.createElement("script");
+  el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?1e00c552c856203cd30ebe459d7b7f2f0fbac7661d05e8193da5880b90f3b4d119d1c501ebd3301f5e2290626f5b53d078c8250527fa0dfd9783a026ff3cf719";
+  el.id = "ttzz";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(el, s);
+  })(window)
+</script>
+
+<!--
+  防镜像脚本
+  ------------------------------------------------------------------
+  作用：判断当前访问域名是否属于本站。如果被其他域名整站镜像，
+  会在页面上铺满水印、弹出警告条，并在 5 秒后自动跳到官方域名。
+  维护方式：换域名 / 加临时预览域名时，只需要改下面 ALLOWED_HOSTS 数组。
+  说明：旧版本这里是混淆过的代码，行为相同但无法维护，已重写为可读版本。
+-->
+<script>
+(function () {
+    // 允许正常访问的域名（带端口的要连端口一起写）
+    var ALLOWED_HOSTS = [
+        'gorpeln.top',
+        'www.gorpeln.top',
+        'blog.gorpeln.top',
+        'blog.202090.xyz',
+        '127.0.0.1:4000',   // 本地 jekyll serve
+        'localhost:4000'
+    ];
+
+    var OFFICIAL_URL = 'https://gorpeln.top';
+    var WATERMARK_TEXT = 'gorpeln.top';
+    var REDIRECT_DELAY = 5000;   // 警告后多久跳转（毫秒）
+
+    var currentHost = location.hostname + (location.port ? ':' + location.port : '');
+
+    // 域名在名单里，说明是正常访问，什么都不做
+    if (ALLOWED_HOSTS.indexOf(currentHost) !== -1) return;
+
+    // 1. 铺一层倾斜水印
+    function drawWatermark(text) {
+        var layer = document.createElement('div');
+        layer.style.cssText = [
+            'position:fixed', 'top:0', 'left:0', 'width:120%', 'height:120%',
+            'overflow:hidden', 'display:flex', 'flex-wrap:wrap',
+            'align-items:center', 'justify-content:center',
+            'transform:rotate(-5deg)', 'z-index:9999',
+            'pointer-events:none', 'opacity:0.1', 'background:transparent'
+        ].join(';');
+
+        var item = document.createElement('div');
+        item.textContent = text;
+        item.style.cssText = [
+            'color:#000', 'font-size:30px', 'white-space:nowrap',
+            'transform:rotate(-30deg)', 'margin:80px'
+        ].join(';');
+
+        for (var i = 0; i < 100; i++) {
+            layer.appendChild(item.cloneNode(true));
+        }
+        document.body.appendChild(layer);
+    }
+
+    // 2. 顶部警告条，3 秒后淡出，5 秒后跳回官方域名
+    function showAlert(message) {
+        var bar = document.createElement('div');
+        bar.className = 'alert-message';
+        bar.textContent = message;
+        bar.style.cssText = [
+            'position:fixed', 'top:0', 'left:0', 'width:100%',
+            'padding:10px', 'color:#fff', 'background:#d9534f',
+            'text-align:center', 'z-index:10000', 'font-size:14px'
+        ].join(';');
+        document.body.appendChild(bar);
+
+        setTimeout(function () {
+            bar.style.transition = 'opacity .25s';
+            bar.style.opacity = '0';
+            setTimeout(function () {
+                if (bar.parentNode) bar.parentNode.removeChild(bar);
+            }, 250);
+        }, 3000);
+
+        setTimeout(function () {
+            location.replace(OFFICIAL_URL);
+        }, REDIRECT_DELAY);
+    }
+
+    drawWatermark(WATERMARK_TEXT);
+    showAlert('警告：你当前浏览的页面非官方页面，可能存在有害信息！将在 5 秒后为你跳转至官方页面进行浏览！');
+})();
+</script>
+
+
+<!-- ============ 6. 移动端菜单交互 ============ -->
+<script>
+    $(function () {
+      // 点击菜单项时展开/收起子菜单
+      $(".menuNav>li").click(function () {
+        $(this).children("ul").slideToggle(300);
+      });
+
+      // 点击页面其他区域时收起子菜单
+      $(document).click(function (event) {
+        if (!$(event.target).closest(".menuNav").length) {
+          $(".menuNav ul").slideUp(300);
+        }
+      });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const SCROLL_DURATION = 500;
+
+      function scrollToPosition(end) {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+          const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+          window.scrollTo(0, start + (end - start) * progress);
+          if (progress < 1) window.requestAnimationFrame(scrollStep);
+        }
+
+        window.requestAnimationFrame(scrollStep);
+      }
+
+      // 移动端：在菜单上上下滑动可快速到顶部/底部
+      const menuNav = document.querySelector(".menuNav");
+      let startY = 0;
+
+      if (menuNav) {
+        menuNav.addEventListener("touchstart", function (event) {
+          startY = event.touches[0].clientY;
+        });
+
+        menuNav.addEventListener("touchend", function (event) {
+          const deltaY = event.changedTouches[0].clientY - startY;
+          if (deltaY < 0) {
+            scrollToPosition(0);
+          } else if (deltaY > 0) {
+            scrollToPosition(document.body.scrollHeight);
+          }
+        });
+      }
+    });
+</script>
+
+<!-- ============ 7. 评论（Waline） ============ -->
+<!-- 只在文章页和下列页面加载，其它页面不加载评论脚本以省流量 -->
+
+
+  <!--
+  Waline 评论组件
+  ------------------------------------------------------------------
+  引入位置：_includes/js_include.html 第 7 段（文章页 + /works /links /about /record）
+  服务端地址与图床上传 token 都在 _config.yml 的 waline 段配置，不要写死在模板里。
+  说明：client 用的是 unpkg CDN 上的 @waline/client v3；如需完全离线可改成本地文件。
+-->
+<script type="module">
+    // 中文文案：想改提示语直接改这里（当前保留默认，需要时把下面 init 里的 locale 解注释）
+    const locale = {
+      placeholder: '快来评论吧~',
+      sofa: '评论区空空如也~喵呜呜呜~',
+      more: '加载更多...',
+      preview: '预览',
+      emoji: '表情',
+      uploadImage: '上传图片',
+      seconds: '秒前',
+      minutes: '分钟前',
+      hours: '小时前',
+      days: '天前',
+      now: '刚刚',
+      uploading: '正在上传',
+      login: '登录(可选)',
+      logout: '退出',
+      admin: '博主',
+      sticky: '置顶',
+      word: '字',
+      wordHint: '评论字数应在 $0 到 $1 字之间！\n当前字数：$2',
+      anonymous: '匿名',
+      level0: '潜水',
+      level1: '冒泡',
+      level2: '吐槽',
+      level3: '活跃',
+      level4: '话痨',
+      level5: '传说',
+      gif: '表情包',
+      gifSearchPlaceholder: '搜索表情包',
+      profile: '个人资料',
+      approved: '通过',
+      waiting: '待审核',
+      spam: '垃圾',
+      unsticky: '取消置顶',
+      oldest: '按倒序',
+      latest: '按正序',
+      hottest: '按热度',
+      reactionTitle: '你认为这篇文章怎么样？',
+    };
+
+    // 本地文件版本（/assets/js/waline.js）已删除，统一走 CDN
+    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+
+    const walineOptions = {
+        el: '#waline',
+        serverURL: 'https://waline.202090.xyz',
+        lang: 'zh-CN',
+        pageview: true,                       // 浏览量统计
+        comment: true,                        // 评论数统计
+        meta: ['nick', 'mail', 'link'],       // 评论者字段
+        requiredMeta: ['nick', 'mail'],       // 必填字段（匿名不允许）
+        pageSize: 10,
+        copyright: true,
+        login: 'enable',                      // enable 可选登录；force 强制登录
+        // locale,                            // 需要自定义文案时解注释
+        reaction: true,                       // 文章评分
+        devtool: false,                       // 关闭 sourcemap
+        avatar: 'gravatar',
+        avatarCDN: 'https://www.gravatar.com/avatar',
+        mathjax: false,                       // 评论里不解析 LaTeX，避免与站内 MathJax 冲突
+        noRss: true,
+    };
+
+    
+
+    init(walineOptions);
+
+    // 评论框 placeholder 定制（组件渲染完成后再改，避免拿不到节点）
+    window.addEventListener('load', function() {
+      const placeholderMap = {
+        'wl-nick': '昵称/QQ号（必填）',
+        'wl-mail': '邮箱（必填）',
+        'wl-link': '网址（可选）'
+      };
+
+      Object.keys(placeholderMap).forEach(function(id) {
+        const input = document.getElementById(id);
+        if (input) input.placeholder = placeholderMap[id];
+      });
+    });
+</script>
+
+
+
+<!-- ============ 8. /record 成长记录页专用 ============ -->
+
+
+
+    <!-- 页面跳转：左侧栏导航统一走这里，避免 pjax 与新窗口混用 -->
+    <script>
+      function pushNew(path) {
+          if (!path) return;
+          if (path === '/') {
+              window.location.href = path;
+          } else {
+              window.open(path, '_blank', 'noopener');
+          }
+      }
+
+      // 随机文章地址池（排除 hidden 文章）
+      const postUrls = [
+          
+            
+              "/article/17959382137",
+            
+          
+            
+              "/article/17923219777",
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              "/article/17818709606",
+            
+          
+            
+          
+            
+              "/ipt/17776331427",
+            
+          
+            
+              "/article/17754788856",
+            
+          
+            
+              "/article/17728808438",
+            
+          
+            
+              "/article/17711167178",
+            
+          
+            
+              "/article/17687280368",
+            
+          
+            
+              "/article/17657167928",
+            
+          
+            
+              "/article/17644183553",
+            
+          
+            
+              "/article/17594958674",
+            
+          
+            
+              "/article/17592227011",
+            
+          
+            
+              "/article/17577220915",
+            
+          
+            
+              "/article/17559116027",
+            
+          
+            
+              "/article/17529840977",
+            
+          
+            
+              "/article/17529840360",
+            
+          
+            
+              "/article/17499800077",
+            
+          
+            
+              "/article/17491980488",
+            
+          
+            
+              "/article/17486910472",
+            
+          
+            
+          
+            
+              "/article/17460739947",
+            
+          
+            
+              "/article/17456663587",
+            
+          
+            
+              "/article/17426995265",
+            
+          
+            
+              "/article/17384679236",
+            
+          
+            
+              "/article/17372028582",
+            
+          
+            
+              "/article/17347677826",
+            
+          
+            
+              "/article/17347663476",
+            
+          
+            
+              "/article/17347655378",
+            
+          
+            
+              "/article/17310530239",
+            
+          
+            
+          
+            
+              "/article/17280983368",
+            
+          
+            
+              "/article/17265361548",
+            
+          
+            
+              "/article/17245056864",
+            
+          
+            
+              "/article/17202356559",
+            
+          
+            
+              "/article/17196724432",
+            
+          
+            
+              "/article/17146497169",
+            
+          
+            
+              "/article/17123887436",
+            
+          
+            
+              "/article/17113627324",
+            
+          
+            
+              "/article/17094338798",
+            
+          
+            
+              "/article/17087779433",
+            
+          
+            
+              "/article/17049566482",
+            
+          
+            
+              "/article/17040105944",
+            
+          
+            
+              "/article/17016025546",
+            
+          
+            
+              "/article/16990919984",
+            
+          
+            
+              "/article/16962230954",
+            
+          
+            
+              "/article/16959932733",
+            
+          
+            
+              "/article/16927632006",
+            
+          
+            
+              "/article/16895899334",
+            
+          
+            
+              "/article/16874238349",
+            
+          
+            
+              "/article/16829158558",
+            
+          
+            
+              "/article/16827504397",
+            
+          
+            
+              "/article/16786112870",
+            
+          
+            
+              "/article/16755875711",
+            
+          
+            
+              "/article/16726547033",
+            
+          
+            
+              "/article/16718726252",
+            
+          
+            
+              "/article/16682372627",
+            
+          
+            
+              "/article/16651247353",
+            
+          
+            
+              "/article/16621400624",
+            
+          
+            
+              "/article/16610720911",
+            
+          
+            
+              "/article/16577323953",
+            
+          
+            
+              "/article/16542416251",
+            
+          
+            
+              "/article/16516610954",
+            
+          
+            
+              "/article/16514594954",
+            
+          
+            
+              "/article/16491590954",
+            
+          
+            
+              "/article/16489862954",
+            
+          
+            
+              "/article/16489790954",
+            
+          
+            
+              "/article/16489168044",
+            
+          
+            
+              "/article/16440529320",
+            
+          
+            
+              "/article/16410066714",
+            
+          
+            
+              "/article/16235525192",
+            
+          
+            
+              "/article/16202019892",
+            
+          
+            
+              "/article/16199142732",
+            
+          
+            
+              "/article/16175510629",
+            
+          
+            
+              "/article/16168523139",
+            
+          
+            
+              "/article/16132790510",
+            
+          
+            
+              "/article/16131808742",
+            
+          
+            
+              "/article/16096373020",
+            
+          
+            
+              "/article/16088892195",
+            
+          
+            
+              "/article/16043955947",
+            
+          
+            
+              "/article/16017022152",
+            
+          
+            
+              "/article/16005868715",
+            
+          
+            
+              "/article/15987505965",
+            
+          
+            
+              "/article/15981552003",
+            
+          
+            
+          
+            
+          
+            
+              "/article/15937625033",
+            
+          
+            
+              "/article/15932337513",
+            
+          
+            
+              "/article/15931534585",
+            
+          
+            
+              "/article/15884027619",
+            
+          
+            
+              "/article/15862323579",
+            
+          
+            
+              "/article/15861494710",
+            
+          
+            
+              "/article/15860813363",
+            
+          
+            
+              "/article/15854795957",
+            
+          
+            
+              "/article/15846874151",
+            
+          
+            
+              "/article/15821713417",
+            
+          
+            
+              "/article/15805392787",
+            
+          
+            
+              "/article/15788283058",
+            
+          
+            
+              "/article/15786589400",
+            
+          
+            
+              "/article/15778684175",
+            
+          
+            
+              "/article/15776115840",
+            
+          
+            
+              "/article/15733745781",
+            
+          
+            
+              "/article/15713829999",
+            
+          
+            
+              "/article/15713825459",
+            
+          
+            
+              "/article/15700906142",
+            
+          
+            
+              "/article/15692409843",
+            
+          
+            
+              "/article/15664680297",
+            
+          
+            
+              "/article/15662012632",
+            
+          
+            
+              "/article/15632033519",
+            
+          
+            
+              "/article/15623480718",
+            
+          
+            
+              "/article/15618778699",
+            
+          
+            
+              "/article/15612663893",
+            
+          
+            
+              "/article/15611722666",
+            
+          
+            
+              "/article/15605697133",
+            
+          
+            
+              "/article/15599710733",
+            
+          
+            
+              "/article/15589479418",
+            
+          
+            
+              "/article/15583474979",
+            
+          
+            
+              "/article/15575387722",
+            
+          
+            
+              "/article/15573877312",
+            
+          
+            
+              "/article/15549830140",
+            
+          
+            
+              "/article/15547100706",
+            
+          
+            
+              "/article/15526269575",
+            
+          
+            
+              "/article/15524857215",
+            
+          
+            
+              "/article/15515973239",
+            
+          
+            
+              "/article/15501213244",
+            
+          
+            
+              "/article/15500354146",
+            
+          
+            
+              "/article/15495225362",
+            
+          
+            
+              "/article/15493658365",
+            
+          
+            
+              "/article/15474431442",
+            
+          
+            
+              "/article/15462756619",
+            
+          
+            
+              "/article/15438182232",
+            
+          
+            
+              "/article/15429884147",
+            
+          
+            
+              "/article/15421638259",
+            
+          
+            
+              "/article/15419058710",
+            
+          
+            
+              "/article/15405204060",
+            
+          
+            
+              "/article/15394160033",
+            
+          
+            
+              "/article/15393512853",
+            
+          
+            
+              "/article/15389885669",
+            
+          
+            
+              "/article/15385436862",
+            
+          
+            
+              "/article/15368306590",
+            
+          
+            
+              "/article/15361983047",
+            
+          
+            
+              "/article/15359479766",
+            
+          
+            
+              "/article/15334663054",
+            
+          
+            
+              "/article/15326844122",
+            
+          
+            
+              "/article/15326844120",
+            
+          
+            
+              "/article/15324985037",
+            
+          
+            
+              "/article/15288656748",
+            
+          
+            
+              "/article/15288536422",
+            
+          
+            
+              "/article/15261978139",
+            
+          
+            
+              "/article/15228363519",
+            
+          
+            
+              "/article/15226027614",
+            
+          
+            
+              "/article/15215990385",
+            
+          
+            
+              "/article/15209452183",
+            
+          
+            
+              "/article/15204862561",
+            
+          
+            
+              "/article/15178011950",
+            
+          
+            
+              "/article/15166860457",
+            
+          
+            
+              "/article/15153005416",
+            
+          
+            
+              "/article/15136989613",
+            
+          
+            
+              "/article/15119562214",
+            
+          
+            
+              "/article/15115957926",
+            
+          
+            
+              "/article/15090326823",
+            
+          
+            
+              "/article/15077042074",
+            
+          
+            
+              "/article/15076490854",
+            
+          
+            
+              "/article/15064370822",
+            
+          
+            
+              "/article/15034734259",
+            
+          
+            
+              "/article/15006512926",
+            
+          
+            
+              "/article/14985344961",
+            
+          
+            
+              "/article/14973389134",
+            
+          
+            
+              "/article/14970863549",
+            
+          
+            
+              "/article/14968977690",
+            
+          
+            
+              "/article/14957851016",
+            
+          
+            
+              "/article/14922464812",
+            
+          
+            
+              "/article/14906012630",
+            
+          
+            
+              "/article/14903507538",
+            
+          
+            
+              "/article/14896376367",
+            
+          
+            
+              "/article/14882587810",
+            
+          
+            
+              "/article/14875801742",
+            
+          
+            
+              "/article/14873067700",
+            
+          
+            
+              "/article/14872573275",
+            
+          
+            
+              "/article/14863391315",
+            
+          
+            
+              "/article/14861973259",
+            
+          
+            
+              "/article/14776665877",
+            
+          
+            
+              "/article/14743559444",
+            
+          
+            
+              "/article/14696000759",
+            
+          
+            
+              "/article/14669248561",
+            
+          
+            
+              "/article/14457584631",
+            
+          
+            
+              "/article/14439563950",
+            
+          
+            
+              "/article/14427478333",
+            
+          
+            
+              "/article/14411221175",
+            
+          
+            
+              "/article/14404771043",
+            
+          
+            
+              "/article/14402966023",
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+      ];
+
+      function pushRandom() {
+          if (!postUrls.length) return;   // 没有可用文章时直接返回，避免打开 undefined
+          const randomIndex = Math.floor(Math.random() * postUrls.length);
+          window.open(postUrls[randomIndex], '_blank', 'noopener');
+      }
+    </script>
+
+    <!-- 文章目录：跟随滚动固定、并按左栏宽度对齐 -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+          const toc = document.getElementById('toc');
+          const siteInfoNav = document.getElementById('siteInfoNav');
+          const aside1 = document.querySelector('.col-md-3.col-lg-3.hidden-xs.hidden-sm.aside1');
+
+          if (!toc || !siteInfoNav || !aside1) return;   // 结构被改动时不报错，直接跳过
+
+          function updateTocWidth() {
+              const aside1Width = aside1.offsetWidth;
+              const style = window.getComputedStyle(aside1);
+              const paddingLeft = parseInt(style.paddingLeft, 10) || 0;
+              const paddingRight = parseInt(style.paddingRight, 10) || 0;
+              toc.style.width = (aside1Width - paddingLeft - paddingRight) + 'px';
+          }
+
+          updateTocWidth();
+
+          // 滚动到“网站资讯”卡片下方时，目录改为固定定位
+          window.addEventListener('scroll', function () {
+              const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+              const marginTop = parseInt(window.getComputedStyle(siteInfoNav).marginTop, 10) || 0;
+              const tocTop = siteInfoNav.offsetTop + siteInfoNav.offsetHeight;
+
+              if (scrollTop >= tocTop + marginTop * 2) {
+                  toc.classList.add('fixed');
+              } else {
+                  toc.classList.remove('fixed');
+              }
+          });
+
+          window.addEventListener('resize', updateTocWidth);
+      });
+    </script>
+    <script>
+      $(document).ready(function() {
+          $("#toc").toc({
+              noBackToTopLinks: true,
+              title: "",
+              minimumHeaders: 3,
+              headers: "h1, h2, h3, h4, h5, h6",
+              listType: "ul",          // 可选 ol / ul
+              showEffect: "fadeIn",    // 可选 show / slideDown / fadeIn / none
+              showSpeed: "0",          // 设为 0 即关闭动画
+              classes: {
+                  list: "",
+                  item: "",
+              },
+              highlightOnScroll: true,
+              highlightOffset: 100,
+          });
+      });
+    </script>
+
+    <!-- 二维码：点击右栏圆点生成当前页二维码 -->
+    <script type="text/javascript" src="/assets/js/qrcode.js"></script>
+    <script>
+      var qrcode = new QRCode(document.getElementById("qrcode"), {
+          width: 150,
+          height: 150
+      });
+
+      function createQrcode(url) {
+          qrcode.makeCode('https://gorpeln.top' + url);
+
+          var qrcodeImg = document.getElementById('qrcode');
+          if (qrcodeImg.style.display === 'block') {
+              qrcodeImg.style.display = 'none';
+              qrcode.clear();
+          } else {
+              qrcodeImg.style.display = 'block';
+          }
+      }
+
+      // 点击正文区域时收起二维码
+      function hiddenQRCode() {
+          var qrcodeImg = document.getElementById('qrcode');
+          if (qrcodeImg.style.display === 'block') {
+              qrcodeImg.style.display = 'none';
+              qrcode.clear();
+          }
+      }
+    </script>
+
+    <!-- 点击 RSS 时播放一声提示音 -->
+    <script>
+      $(document).ready(function() {
+          $(".rss-subscribe").click(function(event) {
+              event.stopPropagation();   // 防止同时触发内部 a 标签的跳转
+              var audio = new Audio("https://img.gorpeln.top/media/cat.mp3");
+              audio.play();
+          });
+      });
+    </script>
+
+    <!-- 左侧栏“已运行时间”：按整年 + 剩余天数计算 -->
+    <script>
+      const startDateStr = "2015-08-23 09:00:00 +0800";
+      const runtimeElement = document.getElementById("runtime");
+
+      function updateRuntime() {
+          const now = new Date();
+          const start = new Date(startDateStr);
+
+          if (isNaN(start.getTime())) {
+              runtimeElement.textContent = "Error";
+              return;
+          }
+
+          let fullYears = now.getFullYear() - start.getFullYear();
+
+          // 构造“今年的纪念日”，还没到就说明整年数要减一
+          const anniversaryThisYear = new Date(start);
+          anniversaryThisYear.setFullYear(now.getFullYear());
+          if (now < anniversaryThisYear) {
+              fullYears--;
+          }
+
+          const targetAnniversary = new Date(start);
+          targetAnniversary.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+          const diffMs = now - targetAnniversary;
+          const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+          runtimeElement.textContent = `${fullYears}年${days}天`;
+      }
+
+      updateRuntime();
+
+      // 每天零点后刷新一次，保证数字不过期
+      setTimeout(() => {
+          updateRuntime();
+          setInterval(updateRuntime, 24 * 60 * 60 * 1000);
+      }, getNextMidnight() - new Date());
+
+      function getNextMidnight() {
+          const nextMidnight = new Date();
+          nextMidnight.setHours(24, 0, 0, 0);
+          return nextMidnight;
+      }
+    </script>
+
+    <!-- 主题切换与节日倒计时 -->
+    <script src="/assets/js/themeToggle.js"></script>
+    <script src="/assets/js/countdown.js"></script>
+
+    
+</body>
+</html>
