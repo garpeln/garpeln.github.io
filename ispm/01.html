@@ -1,0 +1,2881 @@
+<!doctype html>
+<html lang="zh-CN">
+<!--
+  全站 <head>：只被 _layouts/default.html 引入一次。
+  title / keywords / description / canonical / Open Graph 统一来自 head_other.html，
+  这里只负责“套 default 布局的页面”额外需要的样式表、站点验证与统计脚本。
+  注意：本文件自带 <head> 标签，引入位置必须在 <html> 之后、<body> 之前。
+-->
+<head>
+    <!--
+  公共 head 片段（只有 meta，不含 <head> 标签）
+  ------------------------------------------------------------------
+  被两类页面共用：
+    1) _layouts/default.html 先引入 _includes/head.html（那里再套上样式表与统计脚本）
+    2) 不套 default 布局的独立页面：404、nav、notes、resume、login、p、go-wild、tools/list 等
+  所以：站点标题、关键词、描述、OG 卡片这类“所有页面都要有”的 meta 改这一处即可。
+  各独立页面自己的 <style>、额外 css 直接写在本文件被引入的位置之后。
+-->
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0">
+<title>第1章 - 信息化发展 - gorpeln's Blog</title>
+<meta name="keywords" content="gorpeln,gorpeln.top,gorpeln's Blog,gpchen,gorpeln的个人博客,iOS 开发,风未止,时光本,个人博客,程序人生,技术分享,实用资源共享,高项" />
+<meta name="description" content="1.1 信息与信息化信息基础  信息不是物质，也不是能量  信息是客观世界各种事物变化和特征的反应  信息必须依附于某种载体进行传输  信息就是通过数据所提炼出的有价值的内容  数学家香农指出信息是用来消除随机不定性的东西  香农还给出了信息的定量描述，并确定了信息量的单位为比特(bit)">
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="canonical" href="https://gorpeln.top/ispm/01" />
+<link rel="alternate" type="application/rss+xml" title="gorpeln的个人博客 - gorpeln" href="https://gorpeln.top/feed.xml" />
+
+<!-- Open Graph（社交平台分享卡片信息） -->
+<meta name="author" content="gorpeln">
+<meta property="og:title" content="第1章 - 信息化发展 | gorpeln's Blog">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gorpeln.top/ispm/01">
+<meta property="og:description" content="1.1 信息与信息化信息基础  信息不是物质，也不是能量  信息是客观世界各种事物变化和特征的反应  信息必须依附于某种载体进行传输  信息就是通过数据所提炼出的有价值的内容  数学家香农指出信息是用来消除随机不定性的东西  香农还给出了信息的定量描述，并确定了信息量的单位为比特(bit)">
+<meta property="og:image" content="https://gorpeln.top/assets/img/logo.png">
+<meta property="og:site_name" content="gorpeln的个人博客 - gorpeln">
+
+
+    <!-- 样式表：全部为本地文件，不依赖外网 CDN -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/js/prettify/prettify.css">
+    <link rel="stylesheet" href="/assets/fontawesome-pro/css/all.css">
+    <link rel="stylesheet" href="/assets/css/warning.min.css">
+    <link rel="stylesheet" href="/assets/css/cb-search.css">
+    <link rel="stylesheet" href="/assets/css/waline.css">
+    <link rel="stylesheet" href="/assets/css/deng.css">
+
+    <!-- 搜索引擎/平台站点验证（删掉对应 meta 即放弃该平台验证） -->
+    <meta name="google-site-verification" content="NHkkNJPy6eQF4_7HqhTiaf9rttREYHhSZ73TbHQtCSQ" />
+    <meta name="bytedance-verification-code" content="jggixz6LOxpGdFP9NnX2" />
+    <meta name="shenma-site-verification" content="53874434c2c9ca0abf46059648dd5bc8_1768723034">
+
+    <!-- Umami 访问统计（自建在 umami.202090.xyz） -->
+    <script async src="https://umami.202090.xyz/4080547E-5575-D430-4F85-93518B7BFD1A" data-website-id="f8a549ac-991b-4c33-a0e3-509dc7fe1c2b"></script>
+
+    <!-- 页面级开关：front matter 写 noindex: true 即不参与收录 -->
+    
+</head>
+
+<body>
+    <!-- 顶部阅读进度条（宽度由 main.js 根据滚动比例设置） -->
+    <div id="percentageCounter" class="percentageCounter"></div>
+
+    <!-- 黑夜模式：在样式生效前就把 class 加上，避免刷新时白屏闪烁 -->
+    <script>
+      (function () {
+        if (localStorage.getItem("darkMode") === "enabled") {
+          document.body.classList.add("dark-mode");
+        }
+      })();
+    </script>
+
+    <div class="content">
+      <div class="container">
+        <div class="row">
+          <!-- ==================== 左侧栏 ==================== -->
+          <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+            <!-- 个人信息卡片：头像、昵称、简介、文章/分类/标签计数 -->
+            <div class="profile box-shadow center">
+              <div class="overlay"></div>
+              <div class="center gavatar">
+                <a href="/" class="profile_gavatar">
+                  <img class="circle" src="/assets/img/logo.png" alt="风未止" />
+                  <div class="light-sweep"></div>
+                </a>
+              </div>
+              <div class="nickname">风未止</div>
+              <div class="center profile_desc">趁年轻，做自己想做的！</div>
+              <div class="center profile_subdesc">
+                There is no best, only better!
+                <br />
+              </div>
+              <div class="site-state">
+                <div class="site-state-item site-state-posts">
+                  <a href="/archives" target="_blank">
+                    <span class="site-state-item-count">298</span>
+                    <span class="site-state-item-name">归档</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories" target="_blank">
+                    <span class="site-state-item-count">10</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags" target="_blank">
+                    <span class="site-state-item-count">732</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              </div>
+              <div class="rss-subscribe">
+                <a target="_blank" href="/feed.xml" rel="noopener">
+                    <i class="fas fa-rss" style="padding-right: 5px"></i>RSS
+                </a>
+              </div>
+            </div>
+
+            <!-- 博客公告（当前隐藏，需要时把 style="display: none" 去掉即可） -->
+            <div class="siteNav" style="display: none">
+              <div class="noticeTitle">
+                <i class="fas fa-bullhorn fa-shake"></i> 公告
+              </div>
+              <div class="noticeDetail">
+                欢迎访问 gorpeln's Blog ，如有任何问题可以随时联系我！
+              </div>
+            </div>
+
+            <!-- 博客导航：点击后由页面底部的 pushNew() 打开 -->
+            <div class="siteNav">
+              <div class="navTitle">博客导航</div>
+              <ul>
+                <li onclick="pushNew('/')">
+                  <a><i class="fas fa-home fa-fw"></i>首页</a>
+                </li>
+                <li onclick="pushNew('/nav')">
+                  <a><i class="fas fa-globe-asia fa-fw"></i>导航</a>
+                </li>
+                
+                
+                
+                <li onclick="pushNew('/works')">
+                  <a><i class="fab fa-git-square fa-fw"></i>项目</a>
+                  <span class="articleCount">40</span>
+                </li>
+                
+                <li onclick="pushNew('/links')">
+                  <a><i class="fas fa-comment-dots fa-fw"></i>友链</a>
+                  <span class="articleCount">27</span>
+                </li>
+                <li onclick="pushNew('/about')">
+                  <a><i class="fas fa-user fa-fw"></i>关于</a>
+                </li>
+                <li onclick="pushNew('/resume')">
+                  <a><i class="fas fa-envelope-open-text fa-fw"></i>简历</a>
+                  <span class="articleCount">※</span>
+                </li>
+                <li onclick="pushRandom()">
+                  <a><i class="fas fa-random fa-fw"></i>随机</a>
+                </li>
+                <li id="cb-search-btn">
+                  <a class="search-btn"><i class="fas fa-search fa-fw"></i>搜索</a>
+                  <span class="search-tip">双击 control </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 文章分类：数据来自 _data/categories.yml，计数取自 site.categories -->
+            <div class="categoryNav">
+              <div class="categoryNavTitle">文章分类</div>
+              <div>
+                <ul>
+                  
+                  
+                  <li onclick="pushNew('/categories#开发笔记')" class="categoryList">
+                    <a name="开发笔记" class="default-categoryNav-name">开发笔记</a>
+                    <a name="开发笔记" class="articleCount">73</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#产品设计')" class="categoryList">
+                    <a name="产品设计" class="default-categoryNav-name">产品设计</a>
+                    <a name="产品设计" class="articleCount">16</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#程序人生')" class="categoryList">
+                    <a name="程序人生" class="default-categoryNav-name">程序人生</a>
+                    <a name="程序人生" class="articleCount">21</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#个人博客')" class="categoryList">
+                    <a name="个人博客" class="default-categoryNav-name">个人博客</a>
+                    <a name="个人博客" class="articleCount">37</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#工具教程')" class="categoryList">
+                    <a name="工具教程" class="default-categoryNav-name">工具教程</a>
+                    <a name="工具教程" class="articleCount">29</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#生活随笔')" class="categoryList">
+                    <a name="生活随笔" class="default-categoryNav-name">生活随笔</a>
+                    <a name="生活随笔" class="articleCount">7</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#学习备考')" class="categoryList">
+                    <a name="学习备考" class="default-categoryNav-name">学习备考</a>
+                    <a name="学习备考" class="articleCount">49</a>
+                  </li>
+                  
+                  
+                  <li onclick="pushNew('/categories#未分类')" class="categoryList">
+                    <a name="未分类" class="default-categoryNav-name">未分类</a>
+                    <a name="未分类" class="articleCount">4</a>
+                  </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <!-- 个人档案：QQ / 邮箱 / CSDN / 更多 -->
+            <div class="contactNav">
+              <div class="contactNavTitle">个人档案</div>
+              <div class="contact-container">
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/qqLogo.png" alt="QQ" />
+                  <span class="contact-name">contact via email</span>
+                </a>
+                <a class="contact-item" href="/" target="_blank">
+                  <img src="/assets/img/gmailLogo.png" alt="邮箱" />
+                  <span class="contact-name">help@gor*eln.top</span>
+                </a>
+                <a class="contact-item" href="https://gorpeln.blog.csdn.net" target="_blank" rel="noopener">
+                  <img src="/assets/img/csdnLogo.png" alt="CSDN" />
+                  <span class="contact-name">gorpeln.blog.csdn.net</span>
+                </a>
+                <a class="contact-item" href="/about" target="_blank">
+                  <img src="/assets/img/list_more.png" alt="更多" />
+                  <span class="contact-name">更多...</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 友情链接：只展示 _data/links.yml 中 global: true 的站点 -->
+            <div class="friendlinkNav" id="friendlinkNav">
+              <div class="friendlinkNavTitle">友情链接</div>
+              <div class="friend-container">
+                
+                    
+                        <a class="friend-item" href="https://www.foreverblog.cn/blog/577.html" target="_blank" rel="noopener">
+                          <img src="https://www.foreverblog.cn/favicon.ico" alt="十年之约" loading="lazy" />
+                          <span class="friend-name">十年之约</span>
+                        </a>
+                    
+                
+                    
+                        <a class="friend-item" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">
+                          <img src="https://list.travellings.cn/favicon.ico" alt="开往-友链接力" loading="lazy" />
+                          <span class="friend-name">开往-友链接力</span>
+                        </a>
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                    
+                
+                <a class="friend-item" href="/links" target="_blank">
+                  <img src="/assets/img/list_more.png" alt="更多友链" loading="lazy" />
+                  <span class="friend-name">更多...</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 日历卡片：内容由 assets/js/calendar.js + lunar.min.js 渲染 -->
+            <div class="calendarNav" id="card-calendar">
+              <div class="calendar-inner">
+                <div id="calendar-area-left">
+                  <div id="calendar-week">-</div>
+                  <div id="calendar-date">-</div>
+                  <div id="calendar-solar">-</div>
+                  <div id="calendar-lunar">-</div>
+                </div>
+
+                <div id="calendar-area-right">
+                  <div id="calendar-main"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 节日倒计时：内容由 assets/js/countdown.js 动态生成，容器留空即可 -->
+            <div class="countdownNav" id="countdownNav">
+              <div class="card-widget card-countdown">
+                <div class="item-content">
+                  <div class="cd-count-left">
+                    <span class="cd-text">距离</span>
+                    <span class="cd-name" id="eventName">节日</span>
+                    <span class="cd-time" id="daysUntil">00</span>
+                    <span class="cd-date" id="eventDate">--</span>
+                  </div>
+                  <div id="countRight" class="cd-count-right"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 网站资讯：文章数、总字数、运行时长、最近更新时间 -->
+            <div class="siteInfoNav" id="siteInfoNav">
+              <div class="navTitle">网站资讯</div>
+              <ul>
+                <li>
+                  <p>文章数目</p>
+                  <p>298</p>
+                </li>
+                <li>
+                  <p>本站总字数</p>
+                  <p>141.5k</p>
+                </li>
+                <li>
+                  <p>已运行时间</p>
+                  <p id="runtime">加载中...</p>
+                </li>
+                <li>
+                  <p>最近更新时间</p>
+                  <!-- 取本次构建时间，构建完成的时间点即站点最后一次更新 -->
+                  <p title="2026-12-29 20:58:59">2026/12/29</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 文章目录：由 toc.js 根据正文标题生成 -->
+            <div id="toc" class="customCatalog"></div>
+          </div>
+
+          <!-- ==================== 正文区域 ==================== -->
+          <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 box-shadow aside2" onclick="hiddenQRCode()">
+            <div class="page-content" id="pjax">
+
+<div class="post">
+    <header class="post-header">
+        <h1 class="post-title">第1章 - 信息化发展</h1>
+        <div class="info">
+            时间：
+            <text style="padding-top: 0;margin-right:2em;">2026-01-01</text>
+            分类：
+            <a class="item-date tags-a" href="/categories#学习备考" target="_blank">
+                学习备考
+            </a>
+            <text style="margin-right:2em;"></text>
+            标签：
+            
+            <span class="index-post-tag">
+                
+                
+                <a class="pjaxlink" href="/tags#高项" target="_blank">高项</a>
+                
+                
+            </span>
+            
+        </div>
+    </header>
+    <article class="post-content">
+        <h3 id="11-信息与信息化">1.1 信息与信息化</h3>
+<h4 id="信息基础">信息基础</h4>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">信息不是物质，也不是能量</code></li>
+  <li>信息是客观世界各种事物变化和特征的反应</li>
+  <li>信息必须依附于某种载体进行传输</li>
+  <li>信息就是通过数据所提炼出的有价值的内容</li>
+  <li>数学家香农指出<code class="language-plaintext highlighter-rouge">信息是用来消除随机不定性的东西</code></li>
+  <li>香农还给出了信息的定量描述，并确定了信息量的单位为比特(bit)</li>
+</ul>
+
+<h4 id="信息的特征">信息的特征</h4>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">普遍性</code>：只要有事物存在，就必然存在信息。</li>
+  <li><code class="language-plaintext highlighter-rouge">客观性</code>：信息是客观现实的反应，不随人的主观意识而改变。主观信息必然要转化成客观信息。</li>
+  <li><code class="language-plaintext highlighter-rouge">无限性</code>：客观世界是无限的，反应客观世界的信息自然也是无限的。包括无限的事物产生无限的信息和有限的事物产生无限的信息。</li>
+  <li><code class="language-plaintext highlighter-rouge">动态性</code>：事物在不断变化，对应的信息也随时发生变化，不是静止不变的。</li>
+  <li><code class="language-plaintext highlighter-rouge">相对性</code>：不同的主体从一个事物中获取的信息及信息量可能是不同的。</li>
+  <li><code class="language-plaintext highlighter-rouge">依附性</code>：信息不能完全脱离物质而独立存在，任何信息都要依附于一定的载体而存在。</li>
+  <li><code class="language-plaintext highlighter-rouge">变换型</code>：信息通过处理可以实现变换或转换，使其形式和内容发生变化，以适应特定的需要。文字转成图片</li>
+  <li><code class="language-plaintext highlighter-rouge">传递性</code>：信息在时间上的传递就是存储，在空间上的传递就是转移或扩散。</li>
+  <li><code class="language-plaintext highlighter-rouge">层次性</code>：客观世界是分层次的，反映它的信息也是分层次的。个体、集体 微观、宏观</li>
+  <li><code class="language-plaintext highlighter-rouge">系统性</code>：信息可以表示为一种集合，不同类别的信息可以形成不同的整体。因此，可以形成与现实世界相对应的信息系统。</li>
+  <li><code class="language-plaintext highlighter-rouge">转化性</code>：信息的产生不能没有物质，信息的传递不能没有能量，但有效地使用信息，可以将信息转化为物质或能量。<code class="language-plaintext highlighter-rouge">物质 &lt;-&gt; 信息</code></li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">普客无动相 依变传层系 转</code></p>
+
+<h4 id="信息的质量">信息的质量</h4>
+<p>由于获取信息满足了人们消除不确定性的需求，因此<code class="language-plaintext highlighter-rouge">信息具有价值，而价值的大小决定于信息的质量</code>，这就要求信息满足一定的质量属性。信息应用的场合不同，其侧重面也不一样。<em class="color-gray">例如，对于金融信息而言，其最重要的特性是安全性；而对于经济与社会信息而言，其最重要的特性是及时性。</em></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">精确性</code>：指对事物状态描述的精准程度.</li>
+  <li><code class="language-plaintext highlighter-rouge">完整性</code>：指对事物状态描述的全面程度，完整信息应包括所有重要事实。</li>
+  <li><code class="language-plaintext highlighter-rouge">及时性</code>：指获得信息的时刻与事件发生时刻的间隔长短。昨天的天气信息不论怎样精确、完整，对指导明天的穿衣并无帮助，从这个角度出发，这个信息的价值为零。</li>
+  <li><code class="language-plaintext highlighter-rouge">可靠性</code>：指信息的来源、采集方法、传输过程是可以信任的，符合预期。</li>
+  <li><code class="language-plaintext highlighter-rouge">经济性</code>：指信息获取、传输带来的成本在可以接受的范围之内。</li>
+  <li><code class="language-plaintext highlighter-rouge">安全性</code>：指在信息的生命周期中，<code class="language-plaintext highlighter-rouge">信息可以被非授权访问的可能性越低，安全性越高</code>。</li>
+  <li><code class="language-plaintext highlighter-rouge">可验证性</code>：指信息的主要质量属性可以被证实或者证伪的程度。</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">精确完整 及时可靠 经济安全 可验证</code></p>
+
+<h4 id="信息系统及其特征了解">信息系统及其特征(了解)</h4>
+<p>以计算机为基础的信息系统可以定义为：结合管理理论和方法，应用信息技术解决管理问题，提高生产效率，为生产或信息化过程以及管理和决策提供支撑的系统。信息系统是管理模型、信息处理模型和系统实现条件的结合。</p>
+
+<p><img src="https://img.gorpeln.top/rk/sipm/sipm_1_001.png" alt="信息系统生命周期" /></p>
+
+<p>信息系统的组成部件包括<code class="language-plaintext highlighter-rouge">硬件、软件、数据库、网络、存储设备、感知设备、外设、人员</code>以及把数据处理成信息的<code class="language-plaintext highlighter-rouge">规程</code>等。从用途类型来划分，信息系统一般包括电子商务系统、事务处理系统、管理信息系统、生产制造系统、电子政务系统、决策支持系统等。</p>
+
+<h4 id="信息系统生命周期掌握">信息系统生命周期(掌握)</h4>
+<p>软件的生命周期通常包括：可行性分析与项目开发计划、需求分析、概要设计、详细设计、编码、测试、维护等阶段。</p>
+
+<p>信息系统的生命周期可以简化为：<code class="language-plaintext highlighter-rouge">系统规划（可行性分析与项目开发计划），系统分析（需求分析），系统设计（概要设计、详细设计），系统实施（编码、测试），系统运行和维护</code>等阶段。</p>
+
+<blockquote>
+  <p>信息系统生命周期(补充了解)
+4大：立项、开发、运维、消亡
+5小：系统规划、系统分析、系统设计、系统实施、运行维护
+1、立项(系统规划)：确定信息系统的发展战略，对建设新系统的要求做出分析和预测，写成可行性报告。
+2、开发</p>
+  <ul>
+    <li>系统分析：确定新系统的基本目标和逻辑功能要求，即提出新系统的逻辑模型</li>
+    <li>系统设计：具体设计实现逻辑模型的技术方案，也就是设计新系统的物理模型（系统分析阶段的任务是回答系统”做什么”的问题，而系统设计阶段要回答的问题是”怎么做”。）</li>
+    <li>系统实施：将设计的系统付诸实施的阶段
+3、系统运行和维护阶段：需要经常进行维护和评价，记录系统运行的情况
+4、消亡阶段</li>
+  </ul>
+</blockquote>
+
+<p><img src="https://img.gorpeln.top/rk/sipm/sipm_1_001.png" alt="信息系统生命周期" /></p>
+
+<h4 id="信息化内涵掌握">信息化内涵(掌握)</h4>
+<p>信息化的核心是要通过全体社会成员的共同努力，在经济和社会各个领域充分应用基于信息技术的先进社会生产工具，提高信息时代的社会生产力，并推动生产关系和上层建筑的改革，使国家的综合实力、社会的文明程度和人民的生活质量全面提升。</p>
+
+<p>信息化内涵主要包括：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">信息网络体系</code>：包括信息资源、各种信息系统、公用通信网络平台等。</li>
+  <li><code class="language-plaintext highlighter-rouge">信息产业基础</code>：包括信息科学技术研究与开发、信息装备制造、信息咨询服务等。</li>
+  <li><code class="language-plaintext highlighter-rouge">社会运行环境</code>：包括现代工农业、管理体制、政策法律、规章制度、文化教育、道德观念等生产关系与上层建筑。</li>
+  <li><code class="language-plaintext highlighter-rouge">效用积累过程</code>：包括劳动者素质、国家现代化水平和人民生活质量的不断提高，精神文明和物质文明建设不断进步等。</li>
+</ul>
+
+<h4 id="信息化体系六要素掌握">信息化体系六要素(掌握)</h4>
+<p>国家信息化体系包括<code class="language-plaintext highlighter-rouge">信息技术应用、信息资源、信息网络、信息技术和产业、信息化人才、信息化政策法规和标准规范</code>6个要素，这6个要素的关系构成了一个有机的整体。</p>
+
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">信息资源</code>，信息资源的开发和利用是国家信息化的<code class="language-plaintext highlighter-rouge">核心任务</code></li>
+  <li><code class="language-plaintext highlighter-rouge">信息网络</code>，信息网络是信息资源开发和利用的<code class="language-plaintext highlighter-rouge">基础设施</code></li>
+  <li><code class="language-plaintext highlighter-rouge">信息技术应用</code>，是指把信息技术广泛应用于经济和社会各个领域，他直接反应了效率、效果、效益。信息技术应用是信息化体系六要素中的<code class="language-plaintext highlighter-rouge">龙头</code>，是国家信息化建设的<code class="language-plaintext highlighter-rouge">主阵地</code></li>
+  <li><code class="language-plaintext highlighter-rouge">信息技术与产业</code>，是信息化的<code class="language-plaintext highlighter-rouge">物质基础</code></li>
+  <li><code class="language-plaintext highlighter-rouge">信息化人才</code>，人才是信息化的<code class="language-plaintext highlighter-rouge">成功之本</code></li>
+  <li><code class="language-plaintext highlighter-rouge">信息化政策法规和标准规范</code>，信息化政策和法规、标准、规范用于规范和协调信息化体系要素之间的关系，是国家信息化快速，有序，健康和持续发展的<code class="language-plaintext highlighter-rouge">保障</code></li>
+</ol>
+
+<p>记忆口诀：上鹰(应用)、左人(人才)、基础设施(信息网络)、核心任务(信息资源)、右龟(规范)、下鸡(技术产业)</p>
+
+<h4 id="信息化趋势了解">信息化趋势(了解)</h4>
+<h5 id="1组织信息化趋势">(1)组织信息化趋势</h5>
+<p>组织信息化除驱动和加速组织转型升级和生产力建设外，还呈现出<code class="language-plaintext highlighter-rouge">产品信息化、产业信息化、社会生活信息化和国民经济信息化</code>等趋势和方向。</p>
+
+<ul>
+  <li>产品信息化包含两层含义：①产品中各类信息比重日益增大、物质比重日益降低，其物质产品的特征向信息产品的特征迈进；②越来越多的产品中嵌入了智能化元器件，使产品具有越来越强的信息处理功能。</li>
+  <li>产业信息化指农业、工业、服务业等传统产业广泛利用信息技术，大力开发和利用信息资源，建立各种类型的产业互联网平台和网络，实现产业内各种资源、要素的优化与重组，从而实现产业的升级。</li>
+  <li>社会生活信息化指包括市场、科技、教育、军事、政务、日常生活等在内的整个社会体系采用先进的信息技术，建立各种互联网平台和网络，大力拓展人们日常生活的信息内容，丰富人们的精神生活，拓展人们的活动时空等。</li>
+  <li>国民经济信息化指在经济大系统内实现统一的信息大流动，使金融、贸易、投资、计划、营销等组成一个信息大系统，生产、流通、分配、消费等经济的四个环节通过信息进一步连成一个整体。国民经济信息化是世界各国急需实现的目标。</li>
+</ul>
+
+<h5 id="2国家信息化趋势">(2)国家信息化趋势</h5>
+<p>《国家信息化发展战略纲要》强调国家信息化发展战略总目标是建设网络强国，分”三步走”：</p>
+<ul>
+  <li>第一步到<code class="language-plaintext highlighter-rouge">2020年</code>，核心关键技术部分领域达到国际先进水平，信息产业国际竞争力大幅提升，信息化成为驱动现代化建设的先导力量；</li>
+  <li>第二步到<code class="language-plaintext highlighter-rouge">2025年</code>，建成国际领先的移动通信网络，根本改变核心关键技术受制于人的局面，实现技术先进、产业发达、应用领先、网络安全坚不可摧的战略目标，涌现一批具有强大国际竞争力的大型跨国网信企业；</li>
+  <li>第三步到<code class="language-plaintext highlighter-rouge">21世纪中叶</code>，信息化全面支撑富强民主文明和谐的社会主义现代化国家建设，网络强国地位日益巩固，在引领全球信息化发展方面有更大作为。</li>
+</ul>
+
+<p>当前，我国全面部署了”构建产业数字化转型发展体系”重大任务，明确我国信息化进入加快数字化发展、<code class="language-plaintext highlighter-rouge">建设数字中国</code>的新阶段。</p>
+
+<p>《”十四五”国家信息化规划》明确了：建设<code class="language-plaintext highlighter-rouge">泛在智联</code>的数字基础设施体系，建立高效利用的数据要素资源体系，构建释放数字生产力的创新发展体系，培育先进安全的数字产业体系，构建<code class="language-plaintext highlighter-rouge">产业数字化转型</code>发展体系，构筑共建共治共享的数字社会治理体系，打造协同高效的数字政府服务体系，构建普惠便捷的数字民生保障体系，拓展互利共赢的数字领域国际合作体系和建立健全规范有序的数字化发展治理体系等重大任务。</p>
+
+<h3 id="12-现代化基础设施掌握">1.2 现代化基础设施(掌握)</h3>
+<p>基础设施包括交通、能源、水利、物流等传统基础设施和以信息网络为核心的新型基础设施，在国家发展全局中具有战略性、基础性、先导性作用。</p>
+
+<h4 id="新型基础设施建设掌握">新型基础设施建设(掌握)</h4>
+<p>2018年召开的中央经济工作会议，首次提出”加快5G商用步伐，加强人工智能、工业互联网、物联网等新型基础设施建设”，简称”<code class="language-plaintext highlighter-rouge">新基建</code>“。”新型基础设施建设”的提法由此产生，其主要包括<code class="language-plaintext highlighter-rouge">5G基建、特高压、城际高速铁路和城际轨道交通、新能源汽车充电桩、大数据中心、人工智能、工业互联网</code>等七大领域。</p>
+
+<p>新型基础设施是以新发展理念为引领，以技术创新为驱动，以信息网络为基础，面向高质量发展需要，提供数字转型、智能升级、融合创新等服务的基础设施体系。</p>
+
+<p>新型基础设施主要包括如下三个方面。</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">信息基础设施</code>。信息基础设施主要指基于新一代信息技术演化生成的基础设施。信息基础设施包括：①以5G、物联网、工业互联网、卫星互联网为代表的通信网络基础设施；②以人工智能、云计算、区块链等为代表的新技术基础设施；③以数据中心、智能计算中心为代表的算力基础设施等。信息基础设施凸显”<code class="language-plaintext highlighter-rouge">技术新</code>“。</li>
+  <li><code class="language-plaintext highlighter-rouge">融合基础设施</code>。融合基础设施主要指深度应用互联网、大数据、人工智能等技术，支撑传统基础设施转型升级，进而形成的融合基础设施。融合基础设施包括智能交通基础设施、智慧能源基础设施等。融合基础设施重在”<code class="language-plaintext highlighter-rouge">应用新</code>“。</li>
+  <li><code class="language-plaintext highlighter-rouge">创新基础设施</code>。创新基础设施主要指支撑科学研究、技术开发、产品研制的具有公益属性的基础设施。创新基础设施包括重大科技基础设施、科教基础设施、产业技术创新基础设施等。创新基础设施强调”<code class="language-plaintext highlighter-rouge">平台新</code>“。</li>
+</ol>
+
+<h4 id="工业互联网掌握">工业互联网(掌握)</h4>
+<p>工业互联网(Industrial Internet)是<code class="language-plaintext highlighter-rouge">新一代信息通信技术与工业经济</code>深度融合的新型基础设施、应用模式和工业生态，通过对人、机、物、系统等的全面连接，构建起覆盖全产业链、全价值链的全新制造和服务体系，为工业乃至产业数字化、网络化、智能化发展提供了实现途径，是第四次工业革命的重要基石。</p>
+
+<p>工业互联网平台体系具有四大层级：它以<code class="language-plaintext highlighter-rouge">网络为基础，平台为中枢，数据为要素，安全为保障</code>。</p>
+
+<h5 id="1网络是基础">(1)网络是基础</h5>
+<p>工业互联网网络体系包括<code class="language-plaintext highlighter-rouge">网络互联、数据互通和标识解析</code>三部分。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">网络互联</code>实现要素之间的数据传输，包括企业外网和企业内网。典型技术包括传统的工业总线、工业以太网以及创新的时间敏感网络(TSN)、确定性网络、5G等技术。</li>
+  <li><code class="language-plaintext highlighter-rouge">数据互通</code>是通过对数据进行标准化描述和统一建模，实现要素之间传输信息的相互理解，数据互通涉及数据传输、数据语义语法等不同层面。</li>
+  <li><code class="language-plaintext highlighter-rouge">标识解析</code>体系实现要素的标记、管理和定位，由标识编码、标识解析系统和标识数据服务组成，通过为物料、机器、产品等物理资源和工序、软件、模型、数据等虚拟资源分配标识编码，实现物理实体和虚拟对象的逻辑定位和信息查询，支撑跨企业、跨地区、跨行业的数据共享共用。</li>
+</ul>
+
+<h5 id="2平台是中枢">(2)平台是中枢</h5>
+<p>工业互联网平台体系包括<code class="language-plaintext highlighter-rouge">边缘层、IaaS、PaaS 和SaaS</code>四个层级，相当于工业互联网的”操作系统”，它有四个主要作用:</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">数据汇聚</code>。网络层面采集的多源、异构、海量数据，传输至工业互联网平台，为深度分析和应用提供基础。</li>
+  <li><code class="language-plaintext highlighter-rouge">建模分析</code>。提供大数据、人工智能分析的算法模型和物理、化学等各类仿真工具，结合数字孪生、工业智能等技术，对海量数据挖掘分析，实现数据驱动的科学决策和智能应用。</li>
+  <li><code class="language-plaintext highlighter-rouge">知识复用</code>。将工业经验知识转化为平台上的模型库、知识库，并通过工业微服务组件方式，方便二次开发和重复调用，加速共性能力沉淀和普及。</li>
+  <li><code class="language-plaintext highlighter-rouge">应用创新</code>。面向研发设计、设备管理、企业运营、资源调度等场景，提供各类工业App、云化软件，帮助企业提质增效。</li>
+</ol>
+
+<h5 id="3数据是要素">(3)数据是要素</h5>
+<p>工业互联网数据有三个特性:</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">重要性</code>。数据是实现数字化、网络化、智能化的基础，没有数据的采集、流通、汇聚、计算、分析，各类新模式就是无源之水，数字化转型也就成为无本之木。</li>
+  <li><code class="language-plaintext highlighter-rouge">专业性</code>。工业互联网数据的价值在于分析利用，分析利用的途径必须依赖行业知识和工业机理。制造业千行百业、千差万别，每个模型、算法背后都需要长期积累和专业队伍，只有深耕细作才能发挥数据价值。</li>
+  <li><code class="language-plaintext highlighter-rouge">复杂性</code>。工业互联网运用的数据来源于”研产供销服”各环节，”人机料法环”各要素，ERP、MES、PLC等各系统，维度和复杂度远超消费互联网，面临采集困难、格式各异、分析复杂等挑战。</li>
+</ol>
+
+<h5 id="4安全是保障">(4)安全是保障</h5>
+<p>工业互联网安全体系涉及设备、控制、网络、平台、工业App、数据等多方面网络安全问题，其核心任务就是要通过监测预警、应急响应、检测评估、功能测试等手段确保工业互联网健康有序发展。与传统互联网安全相比，工业互联网安全具有三大特点：</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">涉及范围广</code>。工业互联网打破了传统工业相对封闭可信的环境，网络攻击可直达生产一线。联网设备的爆发式增长和工业互联网平台的广泛应用，使网络攻击面持续扩大。</li>
+  <li><code class="language-plaintext highlighter-rouge">造成影响大</code>。工业互联网涵盖制造业、能源等实体经济领域，一旦发生网络攻击、破坏行为，安全事件影响严重。</li>
+  <li><code class="language-plaintext highlighter-rouge">企业防护基础弱</code>。目前我国广大工业企业安全意识、防护能力仍然薄弱，整体安全保障能力有待进一步提升。</li>
+</ol>
+
+<p>工业互联网融合应用推动了一批新模式、新业态孕育兴起，提质、增效、降本、绿色、安全发展成效显著，初步形成了<code class="language-plaintext highlighter-rouge">六大类典型应用模式</code>。</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">平台化设计</code>。平台化设计是依托工业互联网平台，汇聚人员、算法、模型、任务等设计资源，实现高水平高效率的轻量化设计、并行设计、敏捷设计、交互设计和基于模型的设计，变革传统设计方式，提升研发质量和效率。</li>
+  <li><code class="language-plaintext highlighter-rouge">智能化制造</code>。智能化制造是互联网、大数据、人工智能等新一代信息技术在制造业领域加速创新应用，实现材料、设备、产品等生产要素与用户之间的在线连接和实时交互，逐步实现机器代替人工生产，智能化代表制造业未来发展的趋势。</li>
+  <li><code class="language-plaintext highlighter-rouge">网络化协同</code>。网络化协同是通过跨部门、跨层级、跨企业的数据互通和业务互联，推动供应链上的企业和合作伙伴共享客户、订单、设计、生产、经营等各类信息资源，实现网络化的协同设计、协同生产、协同服务，进而促进资源共享、能力交易以及业务优化配置等。</li>
+  <li><code class="language-plaintext highlighter-rouge">个性化定制</code>。个性化定制是面向消费者个性化需求，通过客户需求准确获取和分析、敏捷产品开发设计、柔性智能生产、精准交付服务等，实现用户在产品全生命周期中的深度参与，是以低成本、高质量和高效率的大批量生产实现产品个性化设计、生产、销售及服务的一种制造服务模式。</li>
+  <li><code class="language-plaintext highlighter-rouge">服务化延伸</code>。服务化延伸是制造与服务融合发展的新型产业形态，指的是企业从原有制造业务向价值链两端高附加值环节延伸，从以加工组装为主向 “制造+服务”转型，从单纯出售产品向出售”<code class="language-plaintext highlighter-rouge">产品+服务</code>“转变，具体包括设备健康管理、产品远程运维、设备融资租赁、分享制造、互联网金融等。</li>
+  <li><code class="language-plaintext highlighter-rouge">数字化管理</code>。数字化管理是企业通过打通核心数据链，贯通制造全场景、全过程，基于数据的广泛汇聚、集成优化和价值挖掘，优化、创新乃至重塑企业战略决策、产品研发、生产制造、经营管理、市场服务等业务活动，构建数据驱动的高效运营管理新模式。</li>
+</ol>
+
+<h4 id="车联网掌握">车联网(掌握)</h4>
+<p>车联网是新一代网络通信技术与汽车、电子、道路交通运输等领域深度融合的新兴产业形态。智能网联汽车是搭载先进的车载传感器、控制器、执行器等装置，并融合现代通信与网络技术，实现车与车、路、人、云端等智能信息交换、共享，具备复杂环境感知、智能决策、协同控制等功能，可实现”安全、高效、舒适、节能”行驶的新一代汽车。</p>
+
+<h5 id="1体系框架">1.体系框架</h5>
+<p>车联网(Internet of Vehicles, IoV)系统是一个”<code class="language-plaintext highlighter-rouge">端、管、云</code>“三层体系。</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">端系统</code>。端系统是汽车的智能传感器负责采集与获取车辆的智能信息，感知行车状态与环境；是具有车内通信、车间通信、车网通信的泛在通信终端；同时还是让汽车具备IoV寻址和网络可信标识等能力的设备。</li>
+  <li><code class="language-plaintext highlighter-rouge">管系统</code>。管系统解决车与车、车与路、车与网、车与人等的互联互通，实现车辆自组网及多种异构网络之间的通信与漫游，在功能和性能上保障实时性、可服务性与网络泛在性，同时它是公网与专网的统一体。</li>
+  <li><code class="language-plaintext highlighter-rouge">云系统</code>。车联网是一个云架构的车辆运行信息平台，它的生态链包含了ITS、物流、客货运、危特车辆、汽修汽配、汽车租赁、企事业车辆管理、汽车制造商、4S店、车管、保险、紧急救援、移动互联网等，是多源海量信息的汇聚，因此需要虚拟化、安全认证、实时交互、海量存储等云计算功能，其应用系统也是围绕车辆的数据汇聚、计算、调度、监控、管理与应用的复合体系。</li>
+</ol>
+
+<h5 id="2链接方式">2.链接方式</h5>
+<p>车联网分别是<code class="language-plaintext highlighter-rouge">车与云平台、车与车、车与路、车与人、车内设备之间</code>等全方位网络链接。</p>
+<ol>
+  <li>车与云平台间的通信是指车辆通过卫星无线通信或移动蜂窝等无线通信技术实现与车联网服务平台的信息传输，接收平台下达的控制指令，实时共享车辆数据。</li>
+  <li>车与车间的通信是指车辆与车辆之间实现信息交流与信息共享，包括车辆位置、行驶速度等车辆状态信息，可用于判断道路车流状况。</li>
+  <li>车与路间的通信是指借助地面道路固定通信设施实现车辆与道路间的信息交流，用于监测道路路面状况，引导车辆选择最佳行驶路径。</li>
+  <li>车与人间的通信是指用户可以通过Wi‑Fi、蓝牙、蜂窝等无线通信手段与车辆进行信息沟通，使用户能通过对应的移动终端设备监测并控制车辆。</li>
+  <li>车内设备间的通信是指车辆内部各设备间的信息数据传输，用于对设备状态的实时检测与运行控制，建立数字化的车内控制系统。</li>
+</ol>
+
+<h5 id="3场景应用了解">3.场景应用(了解)</h5>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">实用类场景应用</code>：例如自动碰撞通知、被盗车辆跟踪、道路救援等。</li>
+  <li><code class="language-plaintext highlighter-rouge">便捷类场景应用</code>：例如信息娱乐类服务，人们通过内置的移动热点转换技术，在车上可购买和下载歌曲、有声读物、地图等；与商家之间的互联，未来人们可以通过语音或者手势控制，利用车联网技术预定餐厅，商超购物等。</li>
+  <li><code class="language-plaintext highlighter-rouge">效率类场景应用</code>：此类应用首先是车辆系统的更新，车联网实现之后，人们无须再前往车辆服务中心，便可将车辆自动更新到最新的固件和软件。</li>
+</ul>
+
+<h3 id="13-现代化创新发展农业农村现代化掌握">1.3 现代化创新发展‑农业农村现代化(掌握)</h3>
+<p>农业现代化是用<code class="language-plaintext highlighter-rouge">现代工业装备农业</code>，用<code class="language-plaintext highlighter-rouge">现代科学技术改造农业</code>，用<code class="language-plaintext highlighter-rouge">现代管理方法管理农业</code>，用<code class="language-plaintext highlighter-rouge">现代科学文化知识提高农民素质</code>的过程。是建立高产、优质、高效农业生产体系，把农业建成具有显著经济效益、社会效益和生态效益的可持续发展的农业的过程；也是大幅度提高农业综合生产能力、不断增加农产品有效供给和农民收入的过程，同时，农业现代化又是一种手段。</p>
+
+<p><code class="language-plaintext highlighter-rouge">农业信息化</code>是农业现代化的重要技术手段。</p>
+
+<h4 id="乡村振兴战略掌握">乡村振兴战略(掌握)</h4>
+<p>聚焦数字赋能农业农村现代化建设，重点建设基础设施、发展智慧农业和建设数字乡村等方面。</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">建设基础设施</code>。一手抓新建、一手抓改造，提出推动农村千兆光网、5G、移动物联网与城市同步规划建设，提升农村宽带网络水平，推动农业生产加工和农村基础设施数字化、智能化升级。</li>
+  <li><code class="language-plaintext highlighter-rouge">发展智慧农业</code>。建立和推广应用农业农村大数据体系，推动物联网、大数据、人工智能、区块链等新一代信息技术与农业生产经营深度融合，建设一批数字田园、数字灌区和智慧农牧渔场，不断提高农业发展数字化水平，让农业资源利用更加合理、农业经营管理更加高效。</li>
+  <li><code class="language-plaintext highlighter-rouge">建设数字乡村</code>。构建线上线下相结合的乡村数字惠民便民服务体系，推进’互联网+”政务服务向农村基层延伸，深化乡村智慧社区建设，促进农村教育、医疗、文化与数字化结合，提升乡村治理和服务的智能化、精准化水平。</li>
+</ol>
+
+<h4 id="两化融合与智能制造掌握">两化融合与智能制造(掌握)</h4>
+<p>“深入实施<code class="language-plaintext highlighter-rouge">智能制造和绿色制造</code>工程，发展服务型制造新模式，推动制造业<code class="language-plaintext highlighter-rouge">高端化、智能化、绿色化</code>“是我国推动制造业优化升级的重点方向。</p>
+
+<h5 id="两化融合掌握">两化融合(掌握)</h5>
+<p>两化融合是<code class="language-plaintext highlighter-rouge">信息化和工业化</code>的高层次的深度结合，是指<code class="language-plaintext highlighter-rouge">以信息化带动工业化、以工业化促进信息化</code>，走新型工业化道路；两化融合的核心就是<code class="language-plaintext highlighter-rouge">信息化支撑，追求可持续发展模式</code>。</p>
+
+<p>信息化与工业化主要在<code class="language-plaintext highlighter-rouge">技术、产品、业务、产业</code>四个方面进行融合。</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">技术融合</code>。技术融合是指工业技术与信息技术的融合，产生新的技术，推动技术创新。例如，汽车制造技术和电子技术融合产生的汽车电子技术；工业和计算机控制技术融合产生的工业控制技术。</li>
+  <li><code class="language-plaintext highlighter-rouge">产品融合</code>。产品融合是指电子信息技术或产品渗透到产品中，增加产品的技术含量。例如，普通机床加上数控系统之后就变成了数控机床；传统家电采用了智能化技术之后就变成了智能家电；普通飞机模型增加控制芯片之后就成了遥控飞机。信息技术含量的提高使产品的附加值大大提高。</li>
+  <li><code class="language-plaintext highlighter-rouge">业务融合</code>。业务融合是指信息技术应用到企业研发设计、生产制造、经营管理、市场营销等各个环节，推动企业业务创新和管理升级。例如，计算机管理方式改变了传统手工台账，极大地提高了管理效率；信息技术应用提高了生产自动化、智能化程度，生产效率大大提高；网络营销成为一种新的市场营销方式，受众大量增加，营销成本大大降低。</li>
+  <li><code class="language-plaintext highlighter-rouge">产业衍生</code>。产业衍生是指两化融合可以催生出的新产业，形成一些新兴业态，如工业电子、工业软件、工业信息服务业。工业电子包括机械电子、汽车电子、船舶电子、航空电子等；工业软件包括工业设计软件、工业控制软件等；工业信息服务业包括工业企业B2B电子商务、工业原材料或产成品大宗交易、工业企业信息化咨询等。</li>
+</ol>
+
+<h5 id="智能制造掌握">智能制造(掌握)</h5>
+<p>智能制造(Intelligent Manufacturing, IM)是基于<code class="language-plaintext highlighter-rouge">新一代信息通信技术与先进制造技术</code>深度融合，贯穿于设计、生产、管理、服务等制造活动的各个环节，具有<code class="language-plaintext highlighter-rouge">自感知、自学习、自决策、自执行、自适应</code>等功能的新型生产方式。智能制造是一项重要的国家战略，也是各个国家推动新一代工业革命的关注焦点。</p>
+
+<p>智能制造是一种由智能机器和人类专家共同组成的人机一体化智能系统，它在制造过程中能进行智能活动，诸如分析、推理、判断、构思和决策等。</p>
+
+<p>GB/T 39116《智能制造能力成熟度模型》明确了智能制造能力建设服务覆盖的能力要素、能力域和能力子域。</p>
+<blockquote>
+  <p>图 智能制造能力域（图片占位）</p>
+
+</blockquote>
+
+<p>GB/T 39116《智能制造能力成熟度模型》还规定了企业智能制造能力在不同阶段应达到的水平。成熟度等级分为五个等级，自低向高分别是<code class="language-plaintext highlighter-rouge">一级(规划级)、二级(规范级)、三级(集成级)、四级(优化级)和五级(引领级)</code>。较高的成熟度等级涵盖了低成熟度等级的要求。</p>
+
+<blockquote>
+  <p>图1‑5 智能制造能力成熟度等级（图片占位）
+<img src="https://img.gorpeln.top/rk/ispm/ispm_1_004.png" alt="智能制造成熟度" /></p>
+</blockquote>
+
+<table>
+  <thead>
+    <tr>
+      <th>等级</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>一级（规划级）</td>
+      <td>企业应开始对实施智能制造的基础和条件进行规划，能够对核心业务活动（设计、生产、物流、销售、服务）进行流程化管理。</td>
+    </tr>
+    <tr>
+      <td>二级（规范级）</td>
+      <td>企业应采用自动化技术、信息技术手段对核心装备和业务活动等进行改造和规范，实现单一业务活动的数据共享。</td>
+    </tr>
+    <tr>
+      <td>三级（集成级）</td>
+      <td>企业应对装备、系统等开展集成，实现跨业务活动间的数据共享。</td>
+    </tr>
+    <tr>
+      <td>四级（优化级）</td>
+      <td>企业应对人员、资源、制造等进行数据挖掘，形成知识、模型等，实现对核心业务活动的精准预测和优化。</td>
+    </tr>
+    <tr>
+      <td>五级（引领级）</td>
+      <td>企业应基于模型持续驱动业务活动的优化和创新，实现产业链协同并衍生新的制造模式和商业模式。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="消费互联网掌握">消费互联网(掌握)</h4>
+<p>消费互联网是以<code class="language-plaintext highlighter-rouge">个人为用户，以日常生活为应用场景</code>的应用形式，满足消费者在互联网中的消费需求而生的互联网类型。消费互联网<code class="language-plaintext highlighter-rouge">以消费者为服务中心</code>，针对个人用户提升消费过程的体验，在人们的阅读、出行、娱乐、生活等诸多方面进行改善，让生活变得更方便、更快捷。消费互联网本质是<code class="language-plaintext highlighter-rouge">个人虚拟化，增强个人生活消费体验</code>。</p>
+
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">基本属性</code>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">媒体属性</code>：由自媒体、社会媒体以及资讯为主的门户网站。</li>
+      <li><code class="language-plaintext highlighter-rouge">产业属性</code>：由在线旅行和为消费者提供生活服务的电子商务等其他组成。</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">应用新格局</code>
+社交圈会因特定的因素而聚集，从而带来了新型网络经济，如网络商城、快递、餐饮外卖、网红带货等，成就了社交网络的消费互联网的核心地位。</li>
+</ol>
+
+<p>消费互联网不仅仅给人们带来了生活方式的变化和生活质量的提高，而且推动了社会生活的深层变革，那就是<code class="language-plaintext highlighter-rouge">"无身份社会"</code>的建立。</p>
+
+<h3 id="14-数字中国掌握">1.4 数字中国(掌握)</h3>
+<p>数字中国是新时代国家信息化发展的新战略，是满足人民日益增长的美好生活需要的新举措，是驱动引领经济高质量发展的新动力，涵盖经济、政治、文化、社会、生态等各领域信息化建设，主要包括<code class="language-plaintext highlighter-rouge">宽带中国、互联网+、大数据、云计算、人工智能、数字经济、电子政务、新型智慧城市、数字乡村</code>等内容。</p>
+
+<p>“迎接数字时代，激活<code class="language-plaintext highlighter-rouge">数据要素</code>潜能，推进<code class="language-plaintext highlighter-rouge">网络强国</code>建设，加快建设<code class="language-plaintext highlighter-rouge">数字经济、数字社会、数字政府</code>，以数字化转型整体驱动生产方式、生活方式和治理方式变革”成为了新时代我国信息化发展的主旋律。</p>
+
+<blockquote>
+  <p>图 数字中国整体框架（图片占位）</p>
+
+</blockquote>
+
+<h4 id="数字经济掌握">数字经济(掌握)</h4>
+<p>数字经济是<code class="language-plaintext highlighter-rouge">继农业经济、工业经济之后的更高级经济形态</code>。从本质上看，数字经济是一种<code class="language-plaintext highlighter-rouge">新的技术经济范式</code>，它建立在信息与通信技术的重大突破的基础上，以数字技术与实体经济融合驱动的产业梯次转型和经济创新发展的主引擎，在基础设施、生产要素、产业结构和治理结构上表现出与农业经济、工业经济显著不同的新特点。</p>
+
+<p>从整体构成上看，数字经济包括 <code class="language-plaintext highlighter-rouge">数字产业化、产业数字化、数字化治理和数据价值化</code>四个部分。
+《数字经济及其核心产业统计分类(2021)》给出了数字经济具体分类，分别是：数字产品制造业、数字产品服务业、数字技术应用业、数字要素驱动业和数字化效率提升业，其中，前4类为数字产业化部分，第5类为产业数字化部分。</p>
+
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">数字产业化</code>
+数字产业化是指为产业数字化发展提供<code class="language-plaintext highlighter-rouge">数字技术、产品、服务、基础设施和解决方案，以及完全依赖于数字技术、数据要素</code>的各类经济活动，包括电子信息制造业、电信业、软件、信息技术、互联网行业等。</li>
+</ol>
+
+<p>数字产业化发展重点包括：<code class="language-plaintext highlighter-rouge">云计算、大数据、物联网、工业互联网、区块链、人工智能、虚拟现实和增强现实</code>。</p>
+
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">产业数字化</code>
+产业数字化是指在新一代数字科技支撑和引领下，<code class="language-plaintext highlighter-rouge">以数据为关键要素，以价值释放为核心，以数据赋能为主线</code>，对产业链上下游的全要素数字化升级、转型和再造的过程。产业数字化作为实现数字经济和传统经济深度融合发展的重要途径，是新时代背景下使用数字经济发展的必由之路和战略抉择。</li>
+</ol>
+
+<p>《中华人民共和国国民经济和社会发展第十四个五年规划和2035年远景目标纲要》明确提出了<code class="language-plaintext highlighter-rouge">推进产业数字化转型，实施“上云用数赋智“行动，推动数据赋能全产业链协同转型</code>。</p>
+
+<p>产业数字化具有的典型特征包括:</p>
+<ul>
+  <li>以数字科技变革生产工具；</li>
+  <li>以数据资源为关键生产要素；</li>
+  <li>以数字内容重构产品结构；</li>
+  <li>以信息网络为市场配置纽带；</li>
+  <li>以服务平台为产业生态载体；</li>
+  <li>以数字善治为发展机制条件。</li>
+</ul>
+
+<ol>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">数字化治理</code>
+数字化治理通常指<code class="language-plaintext highlighter-rouge">依托互联网、大数据、人工智能等技术和应用，创新社会治理方法与手段</code>，优化社会治理模式，推进社会治理的科学化、精细化、高效化，助力社会治理现代化。数字化治理的核心特征是<code class="language-plaintext highlighter-rouge">全社会的数据互通、数字化全面协同与跨部门的流程再造</code>，形成<code class="language-plaintext highlighter-rouge">“用数据说话、用数据决策、用数据管理、用数据创新”</code>的治理机制。数字化治理的内涵包含：对数据的治理、运用数据进行治理、对数字融合空间进行治理。</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">数据价值化</code>
+价值化的数据是数字经济发展的关键生产要素，加快推进数据价值化进程是发展数字经济的本质要求。近年来，数据可存储、可重用、呈现爆发增长、海量集聚的特点，是实体经济数字化、网络化、智能化发展的基础性战略资源。</p>
+  </li>
+</ol>
+
+<p>数据价值化包括但不限于<code class="language-plaintext highlighter-rouge">数据采集、数据标准、数据确权、数据标注、数据定价、数据交易、数据流转、数据保护</code>等。
+数据价值化是指以<code class="language-plaintext highlighter-rouge">数据资源化</code>为起点，经历<code class="language-plaintext highlighter-rouge">数据资产化、数据资本化</code>阶段，实现数据价值化的经济过程。上述三个要素构成数据价值化的<code class="language-plaintext highlighter-rouge">“三化”框架，即数据资源化、数据资产化、数据资本化</code>。</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">数据资源化</code>：是使无序、混乱的原始数据成为有序、有使用价值的数据资源。数据资源化阶段包括通过数据采集、整理、聚合、分析等，形成可采、可见、标准、互通、可信的高质量数据资源。数据资源化是激发数据价值的基础，其本质是提升数据质量，形成数据使用价值的过程。</li>
+  <li><code class="language-plaintext highlighter-rouge">数据资产化</code>：是数据通过流通交易给使用者或者所有者带来的经济利益的过程。数据资产化是实现数据价值的核心，其本质是形成数据交换价值，初步实现数据价值的过程。</li>
+  <li><code class="language-plaintext highlighter-rouge">数据资本化</code>：主要包括两种方式，数据信贷融资与数据证券化。数据资本化是拓展数据价值的途径，其本质是实现数据要素社会化配置。</li>
+</ul>
+
+<h4 id="数字政府掌握">数字政府(掌握)</h4>
+<p>数字政府通常是指<code class="language-plaintext highlighter-rouge">以新一代信息技术为支撑</code>，以<code class="language-plaintext highlighter-rouge">“业务数据化、数据业务化”</code>为着力点，通过数据驱动重塑政务信息化管理架构、业务架构和组织架构，形成<code class="language-plaintext highlighter-rouge">“用数据决策、数据服务、数据创新”</code>的现代化治理模式。</p>
+
+<h5 id="1数字新特征">1.数字新特征</h5>
+<p>数字政府既是<code class="language-plaintext highlighter-rouge">“互联网+政务”</code>深度发展的结果，也是大数据时代政府自觉转型升级的必然，其核心目的是<code class="language-plaintext highlighter-rouge">以人为本</code>，实施路径是共创、共享、共建、共赢的生态体系。</p>
+
+<p>同时数字政府也被赋予了新的特征:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">协同化</code>：主要强调组织的互联互通，业务协同方面能实现一个跨层级、跨地域、跨部门、跨系统、跨业务的高效协同管理和服务。</li>
+  <li><code class="language-plaintext highlighter-rouge">云端化</code>：云平台是政府数字化最基本的技术要求，政务上云是促成各地各部门由分散建设向集群集约式规划与建设的演化过程，是政府整体转型的必要条件。</li>
+  <li><code class="language-plaintext highlighter-rouge">智能化</code>：智能化治理是政府应对社会治理多元参与、治理环境越发复杂、治理内容多样化趋势的关键手段。</li>
+  <li><code class="language-plaintext highlighter-rouge">数据化</code>：数据化也是现阶段数字政府建设的重点，是建立在政务数据整合共享基础上的数字化的转型。</li>
+  <li><code class="language-plaintext highlighter-rouge">动态化</code>：指数字政府是在数据驱动下动态发展不断演进的过程。</li>
+</ul>
+
+<p>数字政府建设关键词主要包括：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">共享</code>：推动政务数据共享，推进政务服务事项集成化办理。数字政府，数据先行。数据共享是提升政务服务效能的重要抓手。</li>
+  <li><code class="language-plaintext highlighter-rouge">互通</code>：国家政务服务平台持续推动与各地区、各部门政务服务业务办理系统的全面对接融合，打破地域阻隔与部门壁垒，实现更大范围内的系统互联互通，有力推动了政务服务线上线下融合互通和跨地区、跨部门、跨层级协同办理。</li>
+  <li><code class="language-plaintext highlighter-rouge">便利</code>：数字政府，利企便民。加强数字政府建设的根本目标是更好地服务企业和群众，满足人民日益增长的美好生活需要。</li>
+</ul>
+
+<h5 id="2主要内容">2.主要内容</h5>
+<p>数字政府从面向社会大众政务服务视角来看，主要内容重点体现在 <code class="language-plaintext highlighter-rouge">一网通办、跨省通办、一网统管</code></p>
+
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">一网通办</code>：企业群众办事线上只登录一次即可全网通办。</li>
+  <li><code class="language-plaintext highlighter-rouge">跨省通办</code>：申请人在办理地之外的省市提出事项申请或在本地提出办理其他省市事项申请，办理模式通常可分为全程网办、代收代办和多地联办等。</li>
+  <li><code class="language-plaintext highlighter-rouge">一网统管</code>：”一网统管”通常从城市治理突出问题出发，以城市事件为牵引，统筹管理网格，统一城市运行事项清单，构建多级城市运行“一网统管”应用体系。</li>
+</ol>
+
+<p>“一网统管”建设通常强调：<code class="language-plaintext highlighter-rouge">一网、一屏、联动、预警、创新</code>。</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">一网</code>：主要包括政务云、政务网和政务大数据中心等。</li>
+  <li><code class="language-plaintext highlighter-rouge">一屏</code>：通过对多个部门的数据进行整合，将城市运行情况充分反映出来。</li>
+  <li><code class="language-plaintext highlighter-rouge">联动</code>：畅通各级指挥体系，为跨部门，跨区域，跨层级联勤联动，高效处置提供快速响应能力。</li>
+  <li><code class="language-plaintext highlighter-rouge">预警</code>：基于多维、海量、全息数据汇集，实现城市运行体征的全量、实时掌握和智能预警。</li>
+  <li><code class="language-plaintext highlighter-rouge">创新</code>：以管理需求带动智能化建设，以信息流、数据流推动业务流程全面优化和管理创新。</li>
+</ol>
+
+<h5 id="3能力体系">3.能力体系</h5>
+<ol>
+  <li>强化经济运行大数据监测分析，提升经济调节能力。</li>
+  <li>大力推行智慧监管，提升市场监管能力。</li>
+  <li>积极推动数字化治理模式创新，提升社会管理能力。</li>
+  <li>持续优化利企便民数字化服务，提升公共服务能力。</li>
+  <li>强化动态感知和立体防控，提升生态环境保护能力。</li>
+  <li>加快推进数字机关建设，提升政务运行效能。</li>
+  <li>推进公开平台智能集约发展，提升政务公开水平。</li>
+</ol>
+
+<h4 id="数字社会掌握">数字社会(掌握)</h4>
+<h5 id="1数字民生">1.数字民生</h5>
+<p>将”人”与“公共服务“通过数字化的方式全面连接，将大幅提升社会整体服务效率和水平，实现数字民生。</p>
+
+<p>数字民生建设重点通常强调：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">普惠</code>：充分开发利用信息技术体系，扩大民生保障覆盖范围，助力普惠型民生建设，解决民生资源配置不均衡等问题。</li>
+  <li><code class="language-plaintext highlighter-rouge">赋能</code>：信息技术体系与民生的深度融合赋予了民生建设新动能，促进民生保障实效指数式增长，如“互联网+教育、互联网+养老、互联网+交通”、互联网+医疗 等。</li>
+  <li><code class="language-plaintext highlighter-rouge">利民</code>：信息技术体系创新拓展了公共服务场景，推动数字技术全面融入社会交往和日常生活新趋势，使民生服务日趋智慧化、便利化和人性化。</li>
+</ul>
+
+<h5 id="2智慧城市">2.智慧城市</h5>
+<p><code class="language-plaintext highlighter-rouge">智慧城市</code>是运用信息通信技术，有效整合各类城市管理系统，实现城市各系统间信息资源共享和业务协同，推动城市管理和服务智慧化，提升城市运行管理和公共服务水平，提高城市居民幸福感和满意度，实现可持续发展的一种<code class="language-plaintext highlighter-rouge">创新型城市</code>。</p>
+
+<blockquote>
+  <p>图1‑7 智慧城市参考基本原理图（图片占位）
+<img src="https://img.gorpeln.top/rk/ispm/ispm_1_006.png" alt="智慧城市原理" /></p>
+</blockquote>
+
+<p>智慧城市基本原理表现为:</p>
+<ol>
+  <li>强调“人民城市为人民”，以面向政府、企业、市民等主体提供智慧化的<code class="language-plaintext highlighter-rouge">服务</code>为主要模式；</li>
+  <li>重点强化<code class="language-plaintext highlighter-rouge">数据治理、数字孪生、边际决策、多元融合和态势感知</code>五个核心能力要素建设；</li>
+  <li>更加注重<code class="language-plaintext highlighter-rouge">规划设计、部署实施、运营管理、评估改进和创新发展</code>在内的智慧城市全生命周期管理；</li>
+  <li>目标旨在推动<code class="language-plaintext highlighter-rouge">城市治理、民生服务、生态宜居、产业经济、精神文明</code>五位一体的高质量发展；</li>
+  <li>持续推动城市治理体系与治理能力<code class="language-plaintext highlighter-rouge">现代化水平提升</code>。</li>
+</ol>
+
+<p>对<code class="language-plaintext highlighter-rouge">核心能力要素解释为</code>：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">数据治理</code>：围绕数据这一新的生产要素进行能力构建，包括数据责权利管控、全生命周期管理及其开发利用等。</li>
+  <li><code class="language-plaintext highlighter-rouge">数字孪生</code>：围绕现实世界与信息世界的互动融合进行能力构建，包括社会孪生、城市孪生和设备孪生等，将推动城市空间摆脱物理约束，进入数字空间。</li>
+  <li><code class="language-plaintext highlighter-rouge">边际决策</code>：基于决策算法和信息应用等进行能力构建，强化执行端的决策能力，从而达到快速反应、高效决策的效果，满足对社会发展的敏捷需求。</li>
+  <li><code class="language-plaintext highlighter-rouge">多元融合</code>：强调社会关系和社会活动的动态性及其融合的高效性等，实现服务可编排和快速集成，从而满足各项社会发展的创新需求。</li>
+  <li><code class="language-plaintext highlighter-rouge">态势感知</code>：围绕对社会状态的本质反映及模拟预测等进行能力构建，洞察可变因素与不可见因素对社会发展的影响，从而提升生活质量。</li>
+</ul>
+
+<p>可将智慧城市发展成熟度划分为<code class="language-plaintext highlighter-rouge">规划级、管理级、协同级、优化级、引领级</code>5个等级。</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">一级（规划级)</code>：应围绕智慧城市的发展进行策划，明确相关职责分工和工作机制等，初步开展数据采集和应用，确保相关活动有序开展。</li>
+  <li><code class="language-plaintext highlighter-rouge">二级（管理级)</code>：应明确智慧城市发展战略、原则、目标和实施计划等，推进城市基础设施智能化改造，多领域实现信息系统单项应用，对智慧城市全生命周期实施管理。</li>
+  <li><code class="language-plaintext highlighter-rouge">三级（协同级)</code>：应管控智慧城市各项发展目标，实施多业务、多层级、跨领域应用系统的集成，持续推进信息资源的共享与交换，推动惠民服务、城市治理、生态宜居、产业发展等的融合创新，实现跨领域的协同改进。</li>
+  <li><code class="language-plaintext highlighter-rouge">四级（优化级)</code>：应聚焦智慧城市与城市经济社会发展深度融合，基于数据与知识模型实施城市经济、社会精准化治理，推动数据要素的价值挖掘和开发利用，推进城市竞争力持续提升。</li>
+  <li><code class="language-plaintext highlighter-rouge">五级（引领级)</code>：应构建智慧城市敏捷发展能力，实现城市物理空间、社会空间、信息空间的融合演进和共生共治，引领城市集群治理联动，形成高质量发展共同体。</li>
+</ul>
+
+<h5 id="3数字乡村">3.数字乡村</h5>
+<p>数字乡村是伴随网络化、信息化和数字化在农业农村经济社会发展中的应用，以及农民现代信息技能的提高而内生的农业农村现代化发展和转型进程，既是乡村振兴的战略方向，也是建设数字中国的重要内容。</p>
+
+<h5 id="4数字生活">4.数字生活</h5>
+<p>数字生活是<code class="language-plaintext highlighter-rouge">依托互联网和一系列数字科技技术应用为基础的一种生活方式</code>，可以方便快捷地带给人们更好的生活体验和工作便利。数字生活主要体现在如下方面。</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">（1）生活工具数字化</code>。数字化生活时代，信息技术和产品成为极其重要的生活工具，人们将像享受空气、阳光、水一样享受数字化生活工具带来的舒适和便捷。根据摩尔定律和梅特卡夫定律，随着技术的不断创新与广泛扩散，其应用成本将显著下降，而其价值则显著增加。</li>
+  <li><code class="language-plaintext highlighter-rouge">（2）生活方式数字化</code>。在数字社会中，借助于数字化技术，每个人的工作、学习、消费、交往、娱乐等各种活动方式都将具有典型的数字化特征，数字家庭成为未来家庭的发展趋势。体现在工作更加弹性化和自主化；终身学习与随时随地学习成为可能；网络购物跻身主流消费方式；人际交往的范围与空间无限扩大等。</li>
+  <li><code class="language-plaintext highlighter-rouge">（3）生活内容数字化</code>。数字生活时代，人们工作、学习、消费和娱乐的内容具有典型的数字化特征。生活内容数字化体现在工作内容以创造、处理和分配信息为主；学习内容个性化；信息成为重要消费内容；娱乐内容数字化等。</li>
+</ol>
+
+<h4 id="数字生态掌握">数字生态(掌握)</h4>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">数据要素市场</code>：随着数字经济的快速发展，数据作为数字经济的关键要素，对我国经济高质量发展的重要作用日益凸显。</li>
+  <li><code class="language-plaintext highlighter-rouge">数字营商环境</code>：良好的营商环境是一个国家或地区经济软实力和综合竞争力的重要体现。</li>
+  <li><code class="language-plaintext highlighter-rouge">网络安全保护</code>：强大的网络安全产业实力是保障网络空间安全的根本和基石。</li>
+</ol>
+
+<h3 id="15-数字化转型与元宇宙掌握">1.5 数字化转型与元宇宙(掌握)</h3>
+<p>随着众多信息通信新技术的迅速发展与普及应用，信息空间成长为第三空间，并与物理空间和社会空间共同构成人类社会的三元空间。随着各领域数字化转型的发展和持续深化，元宇宙这一新概念也随之流行。元宇宙本质上是对现实世界的虚拟化、数字化过程，需要对内容生产、经济系统、用户体验以及实体世界内容等进行大量改造。</p>
+
+<h4 id="数字化转型掌握">数字化转型(掌握)</h4>
+<p>数字化转型（Digital Transformation)是建立在<code class="language-plaintext highlighter-rouge">数字化转换(Digitization)、数字化升级(Digitalization)</code>基础上，进一步<code class="language-plaintext highlighter-rouge">触及组织核心业务</code>，以新建一种业务模式为目标的<code class="language-plaintext highlighter-rouge">高层次转型</code>。</p>
+
+<h5 id="1驱动因素">1.驱动因素</h5>
+<p>(1）生产力飞升：第四次科技革命</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>序号</th>
+      <th>科学范式</th>
+      <th>描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>(1)</td>
+      <td>经验范式</td>
+      <td>它偏重于经验事实的描述和明确具体的实用性的科学研究范式。在研究方法上以归纳为主，带有较多盲目性的观测和实验。</td>
+    </tr>
+    <tr>
+      <td>(2)</td>
+      <td>理论范式</td>
+      <td>它主要指偏重理论总结和理性概括，强调较高普遍的理论认识而非直接实用意义的科学研究范式。</td>
+    </tr>
+    <tr>
+      <td>(3)</td>
+      <td>模拟范式</td>
+      <td>它是一个由数据模型构建、定量分析方法以及利用计算机来分析和解决科学问题的研究范式。</td>
+    </tr>
+    <tr>
+      <td>(4)</td>
+      <td>数据密集型研究范式</td>
+      <td>由传统的假设驱动向基于科学数据进行探索的科学方法转变而生成的科学研究范式。第四科学范式通过新型信息技术的数据洞察，从大数据中自动化挖掘实践经验、理论原理并自行开展模拟仿真，完成基于数据的自决策和自优化，这将极大地繁荣应用科学技术。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>(2）生产要素变化：数据要素的诞生</p>
+<blockquote>
+  <p>数据是与土地、劳动力、资本和技术并列的主要生产要素</p>
+</blockquote>
+
+<p>(3）信息传播效率突破：社会互联网新格局</p>
+<ul>
+  <li>社交网络信息传输具有永生性、无限性、即时性以及方向性的特征。</li>
+</ul>
+
+<p>(4)社会“智慧主体”规模：快速复制与“智能+”</p>
+<blockquote>
+  <p>社会的“智慧主体”己经不单纯是自然人，它可以是一个互联网账号、一台自动驾驶的汽车、一部智能手机，或者是工厂中的一套智能机器人。</p>
+</blockquote>
+
+<h5 id="2基本原理">2.基本原理</h5>
+<p>数字经济时代，经济与社会竞争的进一步加剧，传统发展视角下的竞争力与竞争优势的保持和增强等方法，越来越难以支撑组织的发展需求，主要体现在：<code class="language-plaintext highlighter-rouge">决策瓶颈、变革制约、知识资产流失、需求响应延迟</code>。</p>
+
+<ol>
+  <li>能力因子定义和数字化”封装”</li>
+  <li>基于”互联网+”的调度和决策
+    <blockquote>
+      <p>组织数字化转型中的难点，主要体现在：业务融合、持续坚持、文化冲突、效果判别</p>
+    </blockquote>
+  </li>
+  <li>转型控制
+    <blockquote>
+      <p>数字化转型往往不是指一个结果的表达，而是一个持续的过程</p>
+    </blockquote>
+  </li>
+</ol>
+
+<h5 id="3智慧转移">3.智慧转移</h5>
+<p>数字化转型基本原理揭示了个体智慧（知识、技能和经验等）由“自然人“个体，转移到组织智慧(计算机、信息系统等掌握的）的必要性和重要性。这种<code class="language-plaintext highlighter-rouge">“智慧转移”也称“智慧移植”</code>，需要经历系列的过程才能完成，每个组织开展此类活动的模式与方法存在差异。</p>
+
+<blockquote>
+  <p>图1‑10 智慧转移的S8D模型（图片占位）
+<img src="https://img.gorpeln.top/rk/ispm/ispm_1_007.png" alt="S8D智慧转移模型" /></p>
+</blockquote>
+
+<p>DIKW模型很好地诠释了数据、信息、知识和智慧之间的关系，并揭示了他们的转化过程与方法。S8D模型就是基于DIKW模型，构筑了<code class="language-plaintext highlighter-rouge">"智慧‑数据"、"数据‑智慧"两大过程的8个转化活动</code>。</p>
+
+<ol>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">"智慧‑数据"过程：信息化过程（体力劳动替代）</code>
+该过程通常指信息系统规划、建设、运行过程，也就是传统讲的”信息化过程”。该过程：
+①通过智慧结构化明确了业务体系层面的内容；
+②通过知识模型化定义业务活动的逻辑关系；
+③通过过程信息化（管理和工艺流程化）明确各执行操作系列要求；
+④通过数据平台化实现了数据的采集、存储和共享等。</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">"数据‑智慧"过程：智慧化过程（脑力替代）</code>
+该过程通常指数据的开发利用和资源管理的过程，即人们常说的”智慧化过程”，重点解决基于各类组织组成对象”数字关系”的”脑力替代”。该过程在大数据”筑底”后，多元化数据能够被开发利用：
+①通过对象数字化实现对各类对象的数字化表达；
+②通过孪生虚拟化完成物理对象到信息空间的映射；
+③通过架构可视化实现业务知识模型与经验沉淀的复用和创新；
+④通过计算智能化实现多元条件下的调度和决策。</p>
+  </li>
+</ol>
+
+<h5 id="4持续迭代">4.持续迭代</h5>
+<p>组织数字化转型需要在能力因子不断细化的基础上，针对能力因子的数字化转型实施迭代，可类比为整体数字化转型与局部数字转型的关系。组织每个能力因子数字化“封装”的持续迭代主要包含四项活动，即：<code class="language-plaintext highlighter-rouge">信息物理世界（也称数字孪生CPS)建设、决策能力边际化（PtoE)部署、科学社会物理赛博机制构筑（CPSS）、数字框架与信息调制（DFIM）</code>。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>活动名称</th>
+      <th>核心特征</th>
+      <th>奶茶店案例</th>
+      <th>句话记忆点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>信息物理世界(CPS)建设</td>
+      <td>实体→数字孪生；因数据采集精准及时；</td>
+      <td>冰箱装传感器，库存同步到菜单</td>
+      <td>给东西建数字替身，说清替身和别人的关系</td>
+    </tr>
+    <tr>
+      <td>决策能力边际化部署</td>
+      <td>决策权从中心下放；一线自主决策</td>
+      <td>午后销量降，自动推半价券</td>
+      <td>数据采得准又快，出事能用数据救</td>
+    </tr>
+    <tr>
+      <td>科学社会物理赛博机制构筑(CPSS)</td>
+      <td>联动人、业务、社会等；多模块协同</td>
+      <td>牛奶快没了，冰箱自动触发补货；高温天，调度库存/饮品</td>
+      <td>总部放权，一线能自己做判断；拉上所有相关方，一起灵活应对需求</td>
+    </tr>
+    <tr>
+      <td>数字框架与信息调制(DFIM)</td>
+      <td>数据标准、接口、流转规则设计</td>
+      <td>门店、仓库、外卖平台数据统一格式互通</td>
+      <td>定好数据规矩，让各系统顺畅对话</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="元宇宙掌握">元宇宙(掌握)</h4>
+<p>元宇宙(Metaverse)是一个新兴概念，是一大批技术的集成。</p>
+
+<ul>
+  <li>北京大学陈刚教授对元宇宙的定义是：<code class="language-plaintext highlighter-rouge">元宇宙是利用科技手段进行链接与创造的，与现实世界映射与交互的虚拟世界，具备新型社会体系的数字生活空间</code>。</li>
+  <li>清华大学沈阳教授对元宇宙的定义是：元宇宙是整合多种新技术而产生的新型虚实相融的互联网应用和社会形态，它基于扩展现实技术提供<code class="language-plaintext highlighter-rouge">沉浸式体验</code>，以及<code class="language-plaintext highlighter-rouge">数字孪生</code>技术生成现实世界的镜像，通过<code class="language-plaintext highlighter-rouge">区块链技术</code>搭建经济体系，将虚拟世界与现实世界在经济系统、社交系统、身份系统上密切融合，并且允许每个用户进行内容生产和编辑。</li>
+  <li>中国社会科学院学者左鹏飞从<code class="language-plaintext highlighter-rouge">时空性、真实性、独立性、连接性</code>四个方面去交叉定义元宇宙。
+    <ul>
+      <li>从时空性来看，元宇宙是一个空间维度上虚拟而时间维度上真实的数字世界;</li>
+      <li>从真实性来看，元宇宙中既有现实世界的数字化复制物，也有虚拟世界的创造物;</li>
+      <li>从独立性来看，元宇宙是一个与外部真实世界既紧密相连，又高度独立的平行空间;</li>
+      <li>从连接性来看，元宇宙是一个把网络、硬件终端和用户囊括进来的一个永续的、广覆盖的虚拟现实系统。</li>
+    </ul>
+  </li>
+</ul>
+
+<p>元宇宙的主要特征包括：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">沉浸式体验</code>：元宇宙的发展主要基于人们对互联网体验的需求，这种体验就是即时信息基础上的沉浸式体验。</li>
+  <li><code class="language-plaintext highlighter-rouge">虚拟身份</code>：人们已经拥有大量的互联网账号，未来人们在元宇宙中，随着账号内涵和外延的进一步丰富，将会发展成为一个或若干个数字身份，这种身份就是数字世界的一个或一组角色。</li>
+  <li><code class="language-plaintext highlighter-rouge">虚拟经济</code>：虚拟身份的存在就促使元宇宙具备了开展虚拟社会活动的能力，而这些活动需要一定的经济模式展开，即虚拟经济。</li>
+  <li><code class="language-plaintext highlighter-rouge">虚拟社会治理</code>：元宇宙中的经济与社会活动也需要一定的法律法规和规则的约束，就像现实世界一样，元宇宙也需要社区化的社会治理。</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">发展演进</code>
+从互联网发展的基本规律和数字化转型进程来看，元宇宙首先会在社交、娱乐和文化领域发展，形成虚拟”数字人”，逐步再向虚拟身份方向演进，形成”数字人生”，此时的元宇宙偏向个体用户需求。
+元宇宙的虚拟世界形态持续迭代，形成”数字社会治理”，实现物理空间、社会空间和信息空间三元空间的协同发展新格局。</p>
+
+
+        
+    </article>
+</div>
+
+<!-- 版权与链接提示：last_modified_at 由 jekyll-last-modified-at 插件提供 -->
+<div class="copyright">
+    
+    <div class="custom-font">最后编辑于：2026-12-28</div>
+    
+    <div class="custom-font">本文链接：<a href="/ispm/01" class="articleLink">https://gorpeln.top/ispm/01</a></div>
+    <div class="custom-font">如有任何知识产权、版权问题或理论错误，还请指正。转载请附上原文出处链接。</div>
+</div>
+
+<!-- 上一篇 / 下一篇（Jekyll 按发布时间排序自动计算） -->
+<div class="prevandnext">
+    
+    <div>
+        <span class="custom-font">上一篇 ：</span><a href="/article/17657167928" title="毫无破绽的自我批评" class="custom-font" target="_blank">毫无破绽的自我批评</a>
+    </div>
+    
+    
+    <div>
+        <span class="custom-font">下一篇 ：</span><a href="/ispm/02" title="第2章 - 信息技术发展" class="custom-font" target="_blank">第2章 - 信息技术发展</a>
+    </div>
+    
+</div>
+
+<!-- 评论容器：Waline 挂载点，脚本在 js_include.html 里按需加载 -->
+<div class="livere waline-box">
+    <div id="waline"></div>
+</div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右边栏：主题切换、二维码、返回顶部 -->
+    <div class="col-md-3 col-lg-3 hidden-xs hidden-sm aside1">
+      <div class="themeModel" id="themeModel"></div>
+      <div class="qrcode" id="qrcodeBtn" onclick="createQrcode('/ispm/01')"></div>
+      <div class="qrcodeImg" id="qrcode"></div>
+      <div id="backtotop"><a href="#"><div class="bttbg"></div></a></div>
+    </div>
+
+    <!-- 搜索框：默认隐藏，双击 Ctrl 或点击侧栏“搜索”唤起（见 cb-search.js） -->
+    <div class="cb-search-tool" id="cb-close-btn">
+        <input type="text" class="form-control cb-search-content" id="cb-search-content" style="position: fixed; top: 6em" placeholder="文章标题 日期 标签" />
+    </div>
+
+    <!-- 移动端菜单 -->
+    <!--
+  移动端右上角折叠菜单（PC 端由 CSS 隐藏，不显示）
+  ------------------------------------------------------------------
+  菜单项按需增删；开往/搜索这类外链或按钮类入口用 class="safe-item-auto-load"，
+  该类名在 safe.js 的白名单里，不会被外链拦截跳转页面。
+-->
+<header class="site-header-menu">
+  <ul class="menuNav">
+    <li class="menuBtn" style="border-top: 0 solid #aaa">
+      <i class="fas fa-stream fa-fw" style="color: white; font-size: 14px; font-weight: 400"></i>
+      <ul class="sub-nav">
+        <li style="border-radius: 8px 8px 0 0"><a href="/"><i class="fas fa-home fa-fw"></i>首页</a></li>
+        <li><a href="/archives"><i class="fas fa-archive fa-fw"></i>归档</a></li>
+        <li><a href="/nav"><i class="fas fa-globe-asia fa-fw"></i>导航</a></li>
+        <li><a href="/links"><i class="fas fa-comment-dots fa-fw"></i>友链</a></li>
+        <li><a href="/about"><i class="fas fa-user fa-fw"></i>关于</a></li>
+        <li><div id="themeModelOfmobile"><i class="fas fa-moon fa-fw"></i>黑夜</div></li>
+        
+        
+        <li><a href="https://www.travellings.cn/go.html" class="safe-item-auto-load"><i class="fas fa-subway fa-fw"></i>开往</a></li>
+        <li style="border-radius: 0 0 8px 8px"><a id="cb-search-btn-two" class="safe-item-auto-load"><i class="fas fa-search fa-fw"></i>搜索</a></li>
+      </ul>
+    </li>
+  </ul>
+</header>
+
+    <!-- 页脚：备案信息、运行时间、版本号 -->
+    <!--
+  全站页脚
+  ------------------------------------------------------------------
+  1) 底部小人图片、运行时间（内容与每秒刷新逻辑在 js_include.html 的 siteTime）
+  2) 版权行：年份区间、作者、备案号（数据来自 _config.yml 的 blog_footer 段）
+  3) 版本号取自 _data/version.yml，点击进入 /record 查看更新记录
+  备案信息属于合规内容，删除前请确认当地要求。
+-->
+<footer class="site-footer">
+
+    <div class="img-container">
+        <img src="https://img.gorpeln.top/p/footer_girl.png" class="girlImg" alt="页脚装饰图" loading="lazy">
+    </div>
+
+    <!-- 鼠标移入会闪现彩蛋文案（over/out/clickHandler 在 js_include.html 里定义） -->
+    <div id="htmer_time" class="runTime" onmouseover="over(this)" onmouseout="out(this)" onclick="clickHandler(this)">隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本</div>
+
+    <div class="footerDes">
+        <div class="post-margin">
+            ©2015 - <text id="currentYear"></text> gorpeln 版权所有 ·
+            <a href="http://beian.miit.gov.cn/" class="footer-item" target="_blank" rel="noopener">
+                <img src="/assets/img/footer_beian.png" style="height: 16px" class="footerImg" alt="ICP备案" />京ICP备2021024484号-2
+            </a>
+            ·
+            <a target="_blank" rel="noopener" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202004694" class="footer-item">
+                <img src="/assets/img/footer_gonganbeian.png" style="height: 16px" class="footerImg" alt="公安备案" />京公网安备11011202004694号
+            </a>
+            ·
+            <a target="_blank" rel="noopener" href="https://icp.gov.moe/?keyword=20240031" class="footer-item">
+                萌ICP备20240031号
+            </a>
+            ·
+            <a target="_blank" href="/record" class="footer-item">V4.11.87</a>
+        </div>
+    </div>
+</footer>
+
+
+    
+
+    <!-- 全站脚本与统计（jQuery、Bootstrap、pjax、MathJax、Waline 等都从这里引入） -->
+    <!--
+  全站脚本汇总：由 _layouts/default.html 在 </body> 之前引入一次。
+  顺序不能随意调整，尤其是：
+    - jquery 必须在所有 $(...) 之前
+    - lunar.min.js 必须在 calendar.js 之前
+    - prettify.js 必须在 main.js 之前（main.js 会调用 prettyPrint()）
+  ------------------------------------------------------------------
+  包含的内容依次是：
+    1. 第三方库（jQuery / Bootstrap / pjax / prettify / stickUp / typeahead / toc）
+    2. 业务脚本（main.js 主交互、safe.js 外链拦截、cb-search 搜索、ribbon 背景）
+    3. 日历（lunar + calendar）
+    4. 行内脚本：运行时长、页脚彩蛋、控制台彩蛋、快捷键、MathJax 配置
+    5. 统计（analysis）与防镜像（mirroring）
+    6. 移动端菜单交互
+    7. 评论（Waline，仅在文章页与指定页面加载）
+    8. 成长记录页（/record）专用脚本
+-->
+
+<!-- ============ 1. 第三方库 ============ -->
+<script type="text/javascript" src="/assets/js/jquery.js"></script>
+<script type="text/javascript" src="/assets/js/bootstrap.js"></script>
+<script type="text/javascript" src="/assets/js/jquery.pjax.js"></script>
+<script type="text/javascript" src="/assets/js/prettify/prettify.js"></script>
+<script type="text/javascript" src="/assets/js/stickUp.min.js"></script>
+<script type="text/javascript" src="/assets/js/main.js"></script>
+<script type="text/javascript" src="/assets/js/search/bootstrap3-typeahead.min.js"></script>
+<script type="text/javascript" src="/assets/js/toc.js"></script>
+
+<!-- ============ 2. 业务脚本 ============ -->
+<!-- 外链安全跳转：非白名单域名先跳 /go-wild 提示页（白名单在 safe.js 里改） -->
+<script type="text/javascript" src="/assets/js/safe.js"></script>
+<!-- 丝带背景（不需要可整行删除） -->
+<script size="150" alpha="0.3" zindex="-2" src="/assets/js/ribbon.min.js"></script>
+<!-- 站内搜索：双击 Ctrl 唤起，数据来自 /other/cb-search.json -->
+<script type="text/javascript" src="/assets/js/search/cb-search.js"></script>
+
+<!-- ============ 3. 日历 ============ -->
+<!-- 农历库必须在 calendar.js 之前加载，否则日历渲染会报错 -->
+<script src="/assets/js/lunar.min.js"></script>
+<script src="/assets/js/calendar.js"></script>
+
+<!-- ============ 4. 行内脚本 ============ -->
+<!-- 页脚“本站已安全运行 X 年 X 天 X 时 X 分 X 秒”，每秒自增 -->
+<script>
+    document.getElementById('currentYear') && (document.getElementById('currentYear').textContent = new Date().getFullYear());
+
+    function siteTime(startDateStr) {
+        const now = new Date();
+        const start = new Date(startDateStr);
+
+        if (isNaN(start.getTime())) {
+            console.error("博客起始时间格式有误:", startDateStr);
+            const el = document.getElementById('htmer_time');
+            if (el) el.innerHTML = "时间计算出错，请检查 _config.yml 的 blog_start_date。";
+            return;
+        }
+
+        let diffYears = now.getFullYear() - start.getFullYear();
+
+        // 今年的纪念日（精确到时分秒），还没到就把整年数减一
+        const anniversaryThisYear = new Date(start);
+        anniversaryThisYear.setFullYear(now.getFullYear());
+        if (now < anniversaryThisYear) {
+            diffYears--;
+        }
+
+        const anniversaryTargetYear = new Date(start);
+        anniversaryTargetYear.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+        const timeDiff = now - anniversaryTargetYear;
+        const daysInMs = 1000 * 60 * 60 * 24;
+        const hoursInMs = 1000 * 60 * 60;
+        const minutesInMs = 1000 * 60;
+
+        const diffDays = Math.floor(timeDiff / daysInMs);
+        const diffHours = Math.floor((timeDiff % daysInMs) / hoursInMs);
+        const diffMinutes = Math.floor((timeDiff % hoursInMs) / minutesInMs);
+        const diffSeconds = Math.floor((timeDiff % minutesInMs) / 1000);
+
+        const el = document.getElementById('htmer_time');
+        if (el) {
+            el.innerHTML = `本站已安全运行：${diffYears} 年 ${diffDays} 天 ${diffHours} 时 ${diffMinutes} 分 ${diffSeconds} 秒&nbsp;&nbsp;`;
+        }
+
+        setTimeout(() => siteTime(startDateStr), 1000);
+    }
+
+    siteTime("2015-08-23 09:00:00 +0800");
+</script>
+
+<!-- 页脚彩蛋：鼠标移入时显示 _config.yml 里的 hidden_corner 文案，点击跳到指定文章 -->
+<script>
+    function over(obj) {
+        obj.innerHTML = "隐秘的角落：gorpeln,gorpeln的个人博客,冠鹏,gpchen,风未止,风未止的个人博客,个人博客,iOS,时光本";
+    }
+
+    function out(obj) {}
+
+    function clickHandler() {
+        window.location.href = "/article/17265361548";
+    }
+</script>
+
+<!-- 控制台彩蛋：默认屏蔽所有 console.log，页面加载完成后再放行并打印站点信息 -->
+<script>
+    var HoldLog = console.log;
+    console.log = function() {};
+    queueMicrotask(() => {
+        const Log = function() {
+            HoldLog.apply(console, arguments);
+        };
+        console.log = Log;
+
+        setTimeout(Log.bind(console, "%c博客名称%c gorpeln的个人博客 - gorpeln", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c博客链接%c https://gorpeln.top", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c联系方式%c help@gor*eln.top", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c博主寄语%c 趁年轻，做自己想做的！", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c版本号 %c V4.11.87", "", "color:#6666cc;line-height:22px;font-size:12px;"));
+
+        const loadTime = (Math.round(performance.now() * 100) / 100 / 1000).toFixed(2) + "s";
+        setTimeout(Log.bind(console, `%c页面加载消耗了: %c${loadTime}`, "", "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;"));
+
+        // 本地记录打开控制台的次数（仅存浏览器，不涉及隐私）
+        const hitKey = "hit";
+        let hitCount = parseInt(localStorage.getItem(hitKey) || "0", 10) + 1;
+        localStorage.setItem(hitKey, hitCount);
+        setTimeout(Log.bind(console, `这是你第 %c${hitCount}%c 次在本站打开控制台，你想知道什么秘密吗 ～_～`, "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;", ""));
+        setTimeout(console.warn.bind(console, "%c NCC2-036 %c 调用前置摄像头拍照成功，你现在正处于监控中...", "color:white; background-color:#d9534f;border-radius: 2px;line-height:16px;", ""));
+    });
+</script>
+
+<!-- 双击快捷键：p=公开页 / t=工具页 / f=格式说明 / h=首页，双击上下方向键=滚到顶/底 -->
+<script>
+    const SCROLL_OFFSET = 500;          // 滚到底部时预留的距离
+    const SCROLL_DURATION = 500;        // 滚动动画时长（毫秒）
+    const DOUBLE_CLICK_THRESHOLD = 300; // 双击判定阈值（毫秒）
+
+    // 按键 -> 动作 映射，新增快捷键在这里加一行即可
+    const keyToActionMap = {
+        p: () => window.open("/p", "_blank", "noopener"),
+        t: () => window.open("/tool", "_blank", "noopener"),
+        f: () => window.open("/article/14402966023", "_blank", "noopener"),
+        h: () => window.open("/", "_blank", "noopener"),
+        ArrowDown: scrollToBottom,
+        ArrowUp: scrollToTop,
+    };
+
+    let lastKeyPress = {};
+
+    document.addEventListener("keydown", function(event) {
+        const keyPressed = event.key;
+        const lowerCaseKey = keyPressed.toLowerCase();
+        const currentKey = keyToActionMap.hasOwnProperty(keyPressed) ? keyPressed : lowerCaseKey;
+
+        if (keyToActionMap.hasOwnProperty(currentKey)) {
+            const now = Date.now();
+            const previousTime = lastKeyPress[currentKey] || 0;
+            const timeDifference = now - previousTime;
+
+            if (timeDifference < DOUBLE_CLICK_THRESHOLD && timeDifference > 0) {
+                keyToActionMap[currentKey]();
+                lastKeyPress[currentKey] = 0;
+            } else {
+                lastKeyPress[currentKey] = now;
+            }
+        }
+    });
+
+    function scrollToBottom() {
+        const start = window.scrollY;
+        const end = document.body.scrollHeight - SCROLL_OFFSET;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+            window.scrollTo(0, start + (end - start) * progress);
+            if (progress < 1) window.requestAnimationFrame(scrollStep);
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+
+    function scrollToTop() {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+            const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+            window.scrollTo(0, start * (1 - progress));
+            if (progress < 1) window.requestAnimationFrame(scrollStep);
+        }
+
+        window.requestAnimationFrame(scrollStep);
+    }
+</script>
+
+<!-- MathJax 公式渲染：改行内/块级公式定界符就在这里改 -->
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+    };
+</script>
+<script type="text/javascript" src="/assets/js/mathjax/tex-mml-chtml.js"></script>
+
+<!-- ============ 5. 统计与防镜像 ============ -->
+
+<!--
+  访问统计与搜索引擎收录推送
+  ------------------------------------------------------------------
+  1) 百度统计：站点 id 写死在下面的 hm.js?<id> 里，换号需同步修改
+  2) 百度自动收录：主动把新链接推给百度
+  3) 头条搜索自动收录
+  这三个脚本都会阻塞首屏，如不需要可整段删除；删掉后不影响页面功能。
+-->
+<!-- 百度统计 -->
+<script>
+// 百度统计会绑定 beforeunload，导致浏览器“离开页面”确认弹窗增多；
+// 这里先屏蔽卸载类事件绑定，再加载统计脚本。
+(function () {
+  const originAddEvt = window.addEventListener;
+  window.addEventListener = function (type) {
+    if (type === 'beforeunload' || type === 'unload') return;
+    return originAddEvt.apply(this, arguments);
+  };
+  Object.defineProperty(window, 'onbeforeunload', { set: () => {} });
+})();
+
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f6f6caffb2365e545b75821d5d116c62";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+<!-- 百度自动收录 -->
+<script>
+  (function(){
+      var bp = document.createElement('script');
+      var curProtocol = window.location.protocol.split(':')[0];
+      if (curProtocol === 'https') {
+          bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      } else {
+          bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+      }
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(bp, s);
+  })();
+</script>
+
+<!-- 头条自动收录 -->
+<script>
+  (function(){
+  var el = document.createElement("script");
+  el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?1e00c552c856203cd30ebe459d7b7f2f0fbac7661d05e8193da5880b90f3b4d119d1c501ebd3301f5e2290626f5b53d078c8250527fa0dfd9783a026ff3cf719";
+  el.id = "ttzz";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(el, s);
+  })(window)
+</script>
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>not mirroring</title>
+<style>
+    .alert-message {
+        position: fixed;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 20px;
+        z-index: 10000;
+        opacity: 1;
+        transition: opacity 3s;
+        border-radius: 16px;
+    }
+    .alert-message.fade-out {
+        opacity: 0;
+    }
+</style>
+</head>
+<body>
+
+<script>
+(function () {
+    'use strict';
+
+    // ===== 配置区：合法域名（含端口）与官方落地页 =====
+    var ALLOWED_HOSTS = [
+        'gorpeln.top',
+        'www.gorpeln.top',
+        '127.0.0.1:4000',
+        'blog.202090.xyz',
+        'blog.gorpeln.top'
+    ];
+    var OFFICIAL_URL = 'https://gorpeln.top';
+    var WATERMARK_TEXT = 'gorpeln.top';
+    var ALERT_MESSAGE = '警告：你当前浏览的页面非官方页面，可能存在有害信息！将在5秒后为你跳转至官方页面进行浏览！';
+
+    var ALERT_FADE_DELAY = 3000;   // 弹窗开始淡出（毫秒）
+    var ALERT_REMOVE_DELAY = 200;  // 淡出后移除元素（毫秒）
+    var REDIRECT_DELAY = 5000;     // 跳转官方页延迟（毫秒）
+
+    // 规范化主机名：去首尾空白、转小写，避免大小写/空格误判
+    function normalizeHost(host) {
+        return String(host || '').trim().toLowerCase();
+    }
+
+    var currentHost = normalizeHost(
+        location.hostname + (location.port ? ':' + location.port : '')
+    );
+
+    // 命中合法域名：不做任何处理，直接返回
+    if (ALLOWED_HOSTS.map(normalizeHost).indexOf(currentHost) !== -1) {
+        return;
+    }
+
+    // body 尚未就绪时直接退出，避免空引用
+    if (!document.body) {
+        return;
+    }
+
+    // 平铺全屏水印
+    function createWatermark(text) {
+        try {
+            var watermarkDiv = document.createElement('div');
+            watermarkDiv.style.pointerEvents = 'none';
+            watermarkDiv.style.position = 'fixed';
+            watermarkDiv.style.top = '0';
+            watermarkDiv.style.left = '-5%';
+            watermarkDiv.style.width = '110%';
+            watermarkDiv.style.height = '100%';
+            watermarkDiv.style.zIndex = '9999';
+            watermarkDiv.style.opacity = '0.1';
+            watermarkDiv.style.background = 'transparent';
+            watermarkDiv.style.overflow = 'hidden';
+            watermarkDiv.style.display = 'flex';
+            watermarkDiv.style.justifyContent = 'center';
+            watermarkDiv.style.alignItems = 'center';
+            watermarkDiv.style.flexWrap = 'wrap';
+
+            var tpl = document.createElement('div');
+            tpl.innerText = text;
+            tpl.style.color = 'black';
+            tpl.style.fontSize = '30px';
+            tpl.style.transform = 'rotate(-30deg)';
+            tpl.style.whiteSpace = 'nowrap';
+            tpl.style.margin = '80px';
+
+            for (var i = 0; i < 100; i++) {
+                watermarkDiv.appendChild(tpl.cloneNode(true));
+            }
+            document.body.appendChild(watermarkDiv);
+        } catch (e) {
+            console.warn('[mirroring] 水印生成失败：', e);
+        }
+    }
+
+    // 弹出警告框，超时后跳转官方页
+    function showAlertMessage(message) {
+        try {
+            var alertMessage = document.createElement('div');
+            alertMessage.className = 'alert-message';
+            alertMessage.innerText = message;
+            document.body.appendChild(alertMessage);
+
+            // 3 秒后开始淡出，再等 200ms 移除元素
+            setTimeout(function () {
+                alertMessage.classList.add('fade-out');
+                setTimeout(function () {
+                    if (alertMessage.parentNode) {
+                        alertMessage.parentNode.removeChild(alertMessage);
+                    }
+                }, ALERT_REMOVE_DELAY);
+            }, ALERT_FADE_DELAY);
+
+            // 5 秒后跳转官方页（replace 不留下历史记录，避免回退）
+            setTimeout(function () {
+                window.location.replace(OFFICIAL_URL);
+            }, REDIRECT_DELAY);
+        } catch (e) {
+            console.warn('[mirroring] 警告框生成失败：', e);
+        }
+    }
+
+    createWatermark(WATERMARK_TEXT);
+    showAlertMessage(ALERT_MESSAGE);
+})();
+</script>
+</body>
+</html>
+
+
+<!-- ============ 6. 移动端菜单交互 ============ -->
+<script>
+    $(function () {
+      // 点击菜单项时展开/收起子菜单
+      $(".menuNav>li").click(function () {
+        $(this).children("ul").slideToggle(300);
+      });
+
+      // 点击页面其他区域时收起子菜单
+      $(document).click(function (event) {
+        if (!$(event.target).closest(".menuNav").length) {
+          $(".menuNav ul").slideUp(300);
+        }
+      });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const SCROLL_DURATION = 500;
+
+      function scrollToPosition(end) {
+        const start = window.scrollY;
+        const startTime = performance.now();
+
+        function scrollStep(timestamp) {
+          const progress = Math.min((timestamp - startTime) / SCROLL_DURATION, 1);
+          window.scrollTo(0, start + (end - start) * progress);
+          if (progress < 1) window.requestAnimationFrame(scrollStep);
+        }
+
+        window.requestAnimationFrame(scrollStep);
+      }
+
+      // 移动端：在菜单上上下滑动可快速到顶部/底部
+      const menuNav = document.querySelector(".menuNav");
+      let startY = 0;
+
+      if (menuNav) {
+        menuNav.addEventListener("touchstart", function (event) {
+          startY = event.touches[0].clientY;
+        });
+
+        menuNav.addEventListener("touchend", function (event) {
+          const deltaY = event.changedTouches[0].clientY - startY;
+          if (deltaY < 0) {
+            scrollToPosition(0);
+          } else if (deltaY > 0) {
+            scrollToPosition(document.body.scrollHeight);
+          }
+        });
+      }
+    });
+</script>
+
+<!-- ============ 7. 评论（Waline） ============ -->
+<!-- 只在文章页和下列页面加载，其它页面不加载评论脚本以省流量 -->
+
+
+  <!--
+  Waline 评论组件
+  ------------------------------------------------------------------
+  引入位置：_includes/js_include.html 第 7 段（文章页 + /works /links /about /record）
+  服务端地址与图床上传 token 都在 _config.yml 的 waline 段配置，不要写死在模板里。
+  说明：client 用的是 unpkg CDN 上的 @waline/client v3；如需完全离线可改成本地文件。
+-->
+<script type="module">
+    // 中文文案：想改提示语直接改这里（当前保留默认，需要时把下面 init 里的 locale 解注释）
+    const locale = {
+      placeholder: '快来评论吧~',
+      sofa: '评论区空空如也~喵呜呜呜~',
+      more: '加载更多...',
+      preview: '预览',
+      emoji: '表情',
+      uploadImage: '上传图片',
+      seconds: '秒前',
+      minutes: '分钟前',
+      hours: '小时前',
+      days: '天前',
+      now: '刚刚',
+      uploading: '正在上传',
+      login: '登录(可选)',
+      logout: '退出',
+      admin: '博主',
+      sticky: '置顶',
+      word: '字',
+      wordHint: '评论字数应在 $0 到 $1 字之间！\n当前字数：$2',
+      anonymous: '匿名',
+      level0: '潜水',
+      level1: '冒泡',
+      level2: '吐槽',
+      level3: '活跃',
+      level4: '话痨',
+      level5: '传说',
+      gif: '表情包',
+      gifSearchPlaceholder: '搜索表情包',
+      profile: '个人资料',
+      approved: '通过',
+      waiting: '待审核',
+      spam: '垃圾',
+      unsticky: '取消置顶',
+      oldest: '按倒序',
+      latest: '按正序',
+      hottest: '按热度',
+      reactionTitle: '你认为这篇文章怎么样？',
+    };
+
+    // 本地文件版本（/assets/js/waline.js）已删除，统一走 CDN
+    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+
+    const walineOptions = {
+        el: '#waline',
+        serverURL: 'https://waline.202090.xyz',
+        lang: 'zh-CN',
+        pageview: true,                       // 浏览量统计
+        comment: true,                        // 评论数统计
+        meta: ['nick', 'mail', 'link'],       // 评论者字段
+        requiredMeta: ['nick', 'mail'],       // 必填字段（匿名不允许）
+        pageSize: 10,
+        copyright: true,
+        login: 'enable',                      // enable 可选登录；force 强制登录
+        // locale,                            // 需要自定义文案时解注释
+        reaction: true,                       // 文章评分
+        devtool: false,                       // 关闭 sourcemap
+        avatar: 'gravatar',
+        avatarCDN: 'https://www.gravatar.com/avatar',
+        mathjax: false,                       // 评论里不解析 LaTeX，避免与站内 MathJax 冲突
+        noRss: true,
+    };
+
+    
+
+    init(walineOptions);
+
+    // 评论框 placeholder 定制（组件渲染完成后再改，避免拿不到节点）
+    window.addEventListener('load', function() {
+      const placeholderMap = {
+        'wl-nick': '昵称/QQ号（必填）',
+        'wl-mail': '邮箱（必填）',
+        'wl-link': '网址（可选）'
+      };
+
+      Object.keys(placeholderMap).forEach(function(id) {
+        const input = document.getElementById(id);
+        if (input) input.placeholder = placeholderMap[id];
+      });
+    });
+</script>
+
+
+
+<!-- ============ 8. /record 成长记录页专用 ============ -->
+
+
+
+    <!-- 页面跳转：左侧栏导航统一走这里，避免 pjax 与新窗口混用 -->
+    <script>
+      function pushNew(path) {
+          if (!path) return;
+          if (path === '/') {
+              window.location.href = path;
+          } else {
+              window.open(path, '_blank', 'noopener');
+          }
+      }
+
+      // 随机文章地址池（排除 hidden 文章）
+      const postUrls = [
+          
+            
+              "/article/17959382137",
+            
+          
+            
+              "/article/17923219777",
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              "/article/17818709606",
+            
+          
+            
+          
+            
+              "/ipt/17776331427",
+            
+          
+            
+              "/article/17754788856",
+            
+          
+            
+              "/article/17728808438",
+            
+          
+            
+              "/article/17711167178",
+            
+          
+            
+              "/article/17687280368",
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              "/article/17657167928",
+            
+          
+            
+              "/article/17644183553",
+            
+          
+            
+              "/article/17594958674",
+            
+          
+            
+              "/article/17592227011",
+            
+          
+            
+              "/article/17577220915",
+            
+          
+            
+              "/article/17559116027",
+            
+          
+            
+              "/article/17529840977",
+            
+          
+            
+              "/article/17529840360",
+            
+          
+            
+              "/article/17499800077",
+            
+          
+            
+              "/article/17491980488",
+            
+          
+            
+              "/article/17486910472",
+            
+          
+            
+          
+            
+              "/article/17460739947",
+            
+          
+            
+              "/article/17456663587",
+            
+          
+            
+              "/article/17426995265",
+            
+          
+            
+              "/article/17384679236",
+            
+          
+            
+              "/article/17372028582",
+            
+          
+            
+              "/article/17347677826",
+            
+          
+            
+              "/article/17347663476",
+            
+          
+            
+              "/article/17347655378",
+            
+          
+            
+              "/article/17310530239",
+            
+          
+            
+          
+            
+              "/article/17280983368",
+            
+          
+            
+              "/article/17265361548",
+            
+          
+            
+              "/article/17245056864",
+            
+          
+            
+              "/article/17202356559",
+            
+          
+            
+              "/article/17196724432",
+            
+          
+            
+              "/article/17146497169",
+            
+          
+            
+              "/article/17123887436",
+            
+          
+            
+              "/article/17113627324",
+            
+          
+            
+              "/article/17094338798",
+            
+          
+            
+              "/article/17087779433",
+            
+          
+            
+              "/article/17049566482",
+            
+          
+            
+              "/article/17040105944",
+            
+          
+            
+              "/article/17016025546",
+            
+          
+            
+              "/article/16990919984",
+            
+          
+            
+              "/article/16962230954",
+            
+          
+            
+              "/article/16959932733",
+            
+          
+            
+              "/article/16927632006",
+            
+          
+            
+              "/article/16895899334",
+            
+          
+            
+              "/article/16874238349",
+            
+          
+            
+              "/article/16829158558",
+            
+          
+            
+              "/article/16827504397",
+            
+          
+            
+              "/article/16786112870",
+            
+          
+            
+              "/article/16755875711",
+            
+          
+            
+              "/article/16726547033",
+            
+          
+            
+              "/article/16718726252",
+            
+          
+            
+              "/article/16682372627",
+            
+          
+            
+              "/article/16651247353",
+            
+          
+            
+              "/article/16621400624",
+            
+          
+            
+              "/article/16610720911",
+            
+          
+            
+              "/article/16577323953",
+            
+          
+            
+              "/article/16542416251",
+            
+          
+            
+              "/article/16516610954",
+            
+          
+            
+              "/article/16514594954",
+            
+          
+            
+              "/article/16491590954",
+            
+          
+            
+              "/article/16489862954",
+            
+          
+            
+              "/article/16489790954",
+            
+          
+            
+              "/article/16489168044",
+            
+          
+            
+              "/article/16440529320",
+            
+          
+            
+              "/article/16410066714",
+            
+          
+            
+              "/article/16235525192",
+            
+          
+            
+              "/article/16202019892",
+            
+          
+            
+              "/article/16199142732",
+            
+          
+            
+              "/article/16175510629",
+            
+          
+            
+              "/article/16168523139",
+            
+          
+            
+              "/article/16132790510",
+            
+          
+            
+              "/article/16131808742",
+            
+          
+            
+              "/article/16096373020",
+            
+          
+            
+              "/article/16088892195",
+            
+          
+            
+              "/article/16043955947",
+            
+          
+            
+              "/article/16017022152",
+            
+          
+            
+              "/article/16005868715",
+            
+          
+            
+              "/article/15987505965",
+            
+          
+            
+              "/article/15981552003",
+            
+          
+            
+          
+            
+          
+            
+              "/article/15937625033",
+            
+          
+            
+              "/article/15932337513",
+            
+          
+            
+              "/article/15931534585",
+            
+          
+            
+              "/article/15884027619",
+            
+          
+            
+              "/article/15862323579",
+            
+          
+            
+              "/article/15861494710",
+            
+          
+            
+              "/article/15860813363",
+            
+          
+            
+              "/article/15854795957",
+            
+          
+            
+              "/article/15846874151",
+            
+          
+            
+              "/article/15821713417",
+            
+          
+            
+              "/article/15805392787",
+            
+          
+            
+              "/article/15788283058",
+            
+          
+            
+              "/article/15786589400",
+            
+          
+            
+              "/article/15778684175",
+            
+          
+            
+              "/article/15776115840",
+            
+          
+            
+              "/article/15733745781",
+            
+          
+            
+              "/article/15713829999",
+            
+          
+            
+              "/article/15713825459",
+            
+          
+            
+              "/article/15700906142",
+            
+          
+            
+              "/article/15692409843",
+            
+          
+            
+              "/article/15664680297",
+            
+          
+            
+              "/article/15662012632",
+            
+          
+            
+              "/article/15632033519",
+            
+          
+            
+              "/article/15623480718",
+            
+          
+            
+              "/article/15618778699",
+            
+          
+            
+              "/article/15612663893",
+            
+          
+            
+              "/article/15611722666",
+            
+          
+            
+              "/article/15605697133",
+            
+          
+            
+              "/article/15599710733",
+            
+          
+            
+              "/article/15589479418",
+            
+          
+            
+              "/article/15583474979",
+            
+          
+            
+              "/article/15575387722",
+            
+          
+            
+              "/article/15573877312",
+            
+          
+            
+              "/article/15549830140",
+            
+          
+            
+              "/article/15547100706",
+            
+          
+            
+              "/article/15526269575",
+            
+          
+            
+              "/article/15524857215",
+            
+          
+            
+              "/article/15515973239",
+            
+          
+            
+              "/article/15501213244",
+            
+          
+            
+              "/article/15500354146",
+            
+          
+            
+              "/article/15495225362",
+            
+          
+            
+              "/article/15493658365",
+            
+          
+            
+              "/article/15474431442",
+            
+          
+            
+              "/article/15462756619",
+            
+          
+            
+              "/article/15438182232",
+            
+          
+            
+              "/article/15429884147",
+            
+          
+            
+              "/article/15421638259",
+            
+          
+            
+              "/article/15419058710",
+            
+          
+            
+              "/article/15405204060",
+            
+          
+            
+              "/article/15394160033",
+            
+          
+            
+              "/article/15393512853",
+            
+          
+            
+              "/article/15389885669",
+            
+          
+            
+              "/article/15385436862",
+            
+          
+            
+              "/article/15368306590",
+            
+          
+            
+              "/article/15361983047",
+            
+          
+            
+              "/article/15359479766",
+            
+          
+            
+              "/article/15334663054",
+            
+          
+            
+              "/article/15326844122",
+            
+          
+            
+              "/article/15326844120",
+            
+          
+            
+              "/article/15324985037",
+            
+          
+            
+              "/article/15288656748",
+            
+          
+            
+              "/article/15288536422",
+            
+          
+            
+              "/article/15261978139",
+            
+          
+            
+              "/article/15228363519",
+            
+          
+            
+              "/article/15226027614",
+            
+          
+            
+              "/article/15215990385",
+            
+          
+            
+              "/article/15209452183",
+            
+          
+            
+              "/article/15204862561",
+            
+          
+            
+              "/article/15178011950",
+            
+          
+            
+              "/article/15166860457",
+            
+          
+            
+              "/article/15153005416",
+            
+          
+            
+              "/article/15136989613",
+            
+          
+            
+              "/article/15119562214",
+            
+          
+            
+              "/article/15115957926",
+            
+          
+            
+              "/article/15090326823",
+            
+          
+            
+              "/article/15077042074",
+            
+          
+            
+              "/article/15076490854",
+            
+          
+            
+              "/article/15064370822",
+            
+          
+            
+              "/article/15034734259",
+            
+          
+            
+              "/article/15006512926",
+            
+          
+            
+              "/article/14985344961",
+            
+          
+            
+              "/article/14973389134",
+            
+          
+            
+              "/article/14970863549",
+            
+          
+            
+              "/article/14968977690",
+            
+          
+            
+              "/article/14957851016",
+            
+          
+            
+              "/article/14922464812",
+            
+          
+            
+              "/article/14906012630",
+            
+          
+            
+              "/article/14903507538",
+            
+          
+            
+              "/article/14896376367",
+            
+          
+            
+              "/article/14882587810",
+            
+          
+            
+              "/article/14875801742",
+            
+          
+            
+              "/article/14873067700",
+            
+          
+            
+              "/article/14872573275",
+            
+          
+            
+              "/article/14863391315",
+            
+          
+            
+              "/article/14861973259",
+            
+          
+            
+              "/article/14776665877",
+            
+          
+            
+              "/article/14743559444",
+            
+          
+            
+              "/article/14696000759",
+            
+          
+            
+              "/article/14669248561",
+            
+          
+            
+              "/article/14457584631",
+            
+          
+            
+              "/article/14439563950",
+            
+          
+            
+              "/article/14427478333",
+            
+          
+            
+              "/article/14411221175",
+            
+          
+            
+              "/article/14404771043",
+            
+          
+            
+              "/article/14402966023",
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+      ];
+
+      function pushRandom() {
+          if (!postUrls.length) return;   // 没有可用文章时直接返回，避免打开 undefined
+          const randomIndex = Math.floor(Math.random() * postUrls.length);
+          window.open(postUrls[randomIndex], '_blank', 'noopener');
+      }
+    </script>
+
+    <!-- 文章目录：跟随滚动固定、并按左栏宽度对齐 -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+          const toc = document.getElementById('toc');
+          const siteInfoNav = document.getElementById('siteInfoNav');
+          const aside1 = document.querySelector('.col-md-3.col-lg-3.hidden-xs.hidden-sm.aside1');
+
+          if (!toc || !siteInfoNav || !aside1) return;   // 结构被改动时不报错，直接跳过
+
+          function updateTocWidth() {
+              const aside1Width = aside1.offsetWidth;
+              const style = window.getComputedStyle(aside1);
+              const paddingLeft = parseInt(style.paddingLeft, 10) || 0;
+              const paddingRight = parseInt(style.paddingRight, 10) || 0;
+              toc.style.width = (aside1Width - paddingLeft - paddingRight) + 'px';
+          }
+
+          updateTocWidth();
+
+          // 滚动到“网站资讯”卡片下方时，目录改为固定定位
+          window.addEventListener('scroll', function () {
+              const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+              const marginTop = parseInt(window.getComputedStyle(siteInfoNav).marginTop, 10) || 0;
+              const tocTop = siteInfoNav.offsetTop + siteInfoNav.offsetHeight;
+
+              if (scrollTop >= tocTop + marginTop * 2) {
+                  toc.classList.add('fixed');
+              } else {
+                  toc.classList.remove('fixed');
+              }
+          });
+
+          window.addEventListener('resize', updateTocWidth);
+      });
+    </script>
+    <script>
+      $(document).ready(function() {
+          $("#toc").toc({
+              noBackToTopLinks: true,
+              title: "",
+              minimumHeaders: 3,
+              headers: "h1, h2, h3, h4, h5, h6",
+              listType: "ul",          // 可选 ol / ul
+              showEffect: "fadeIn",    // 可选 show / slideDown / fadeIn / none
+              showSpeed: "0",          // 设为 0 即关闭动画
+              classes: {
+                  list: "",
+                  item: "",
+              },
+              highlightOnScroll: true,
+              highlightOffset: 100,
+          });
+      });
+    </script>
+
+    <!-- 二维码：点击右栏圆点生成当前页二维码 -->
+    <script type="text/javascript" src="/assets/js/qrcode.js"></script>
+    <script>
+      var qrcode = new QRCode(document.getElementById("qrcode"), {
+          width: 150,
+          height: 150
+      });
+
+      function createQrcode(url) {
+          qrcode.makeCode('https://gorpeln.top' + url);
+
+          var qrcodeImg = document.getElementById('qrcode');
+          if (qrcodeImg.style.display === 'block') {
+              qrcodeImg.style.display = 'none';
+              qrcode.clear();
+          } else {
+              qrcodeImg.style.display = 'block';
+          }
+      }
+
+      // 点击正文区域时收起二维码
+      function hiddenQRCode() {
+          var qrcodeImg = document.getElementById('qrcode');
+          if (qrcodeImg.style.display === 'block') {
+              qrcodeImg.style.display = 'none';
+              qrcode.clear();
+          }
+      }
+    </script>
+
+    <!-- 点击 RSS 时播放一声提示音 -->
+    <script>
+      $(document).ready(function() {
+          $(".rss-subscribe").click(function(event) {
+              event.stopPropagation();   // 防止同时触发内部 a 标签的跳转
+              var audio = new Audio("https://img.gorpeln.top/media/cat.mp3");
+              audio.play();
+          });
+      });
+    </script>
+
+    <!-- 左侧栏“已运行时间”：按整年 + 剩余天数计算 -->
+    <script>
+      const startDateStr = "2015-08-23 09:00:00 +0800";
+      const runtimeElement = document.getElementById("runtime");
+
+      function updateRuntime() {
+          const now = new Date();
+          const start = new Date(startDateStr);
+
+          if (isNaN(start.getTime())) {
+              runtimeElement.textContent = "Error";
+              return;
+          }
+
+          let fullYears = now.getFullYear() - start.getFullYear();
+
+          // 构造“今年的纪念日”，还没到就说明整年数要减一
+          const anniversaryThisYear = new Date(start);
+          anniversaryThisYear.setFullYear(now.getFullYear());
+          if (now < anniversaryThisYear) {
+              fullYears--;
+          }
+
+          const targetAnniversary = new Date(start);
+          targetAnniversary.setFullYear(now.getFullYear() + (now >= anniversaryThisYear ? 0 : -1));
+
+          const diffMs = now - targetAnniversary;
+          const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+          runtimeElement.textContent = `${fullYears}年${days}天`;
+      }
+
+      updateRuntime();
+
+      // 每天零点后刷新一次，保证数字不过期
+      setTimeout(() => {
+          updateRuntime();
+          setInterval(updateRuntime, 24 * 60 * 60 * 1000);
+      }, getNextMidnight() - new Date());
+
+      function getNextMidnight() {
+          const nextMidnight = new Date();
+          nextMidnight.setHours(24, 0, 0, 0);
+          return nextMidnight;
+      }
+    </script>
+
+    <!-- 主题切换与节日倒计时 -->
+    <script src="/assets/js/themeToggle.js"></script>
+    <script src="/assets/js/countdown.js"></script>
+
+    
+</body>
+</html>

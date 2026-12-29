@@ -94,7 +94,7 @@
               <div class="site-state">
                 <div class="site-state-item site-state-posts">
                   <a href="/archives" target="_blank">
-                    <span class="site-state-item-count">274</span>
+                    <span class="site-state-item-count">298</span>
                     <span class="site-state-item-name">归档</span>
                   </a>
                 </div>
@@ -106,7 +106,7 @@
                 </div>
                 <div class="site-state-item site-state-tags">
                   <a href="/tags" target="_blank">
-                    <span class="site-state-item-count">731</span>
+                    <span class="site-state-item-count">732</span>
                     <span class="site-state-item-name">标签</span>
                   </a>
                 </div>
@@ -212,7 +212,7 @@
                   
                   <li onclick="pushNew('/categories#学习备考')" class="categoryList">
                     <a name="学习备考" class="default-categoryNav-name">学习备考</a>
-                    <a name="学习备考" class="articleCount">25</a>
+                    <a name="学习备考" class="articleCount">49</a>
                   </li>
                   
                   
@@ -365,11 +365,11 @@
               <ul>
                 <li>
                   <p>文章数目</p>
-                  <p>274</p>
+                  <p>298</p>
                 </li>
                 <li>
                   <p>本站总字数</p>
-                  <p>140.3k</p>
+                  <p>141.5k</p>
                 </li>
                 <li>
                   <p>已运行时间</p>
@@ -378,7 +378,7 @@
                 <li>
                   <p>最近更新时间</p>
                   <!-- 取本次构建时间，构建完成的时间点即站点最后一次更新 -->
-                  <p title="2026-12-26 18:48:53">2026/12/26</p>
+                  <p title="2026-12-29 20:58:59">2026/12/29</p>
                 </li>
               </ul>
             </div>
@@ -632,7 +632,7 @@
                 萌ICP备20240031号
             </a>
             ·
-            <a target="_blank" href="/record" class="footer-item">V4.11.86</a>
+            <a target="_blank" href="/record" class="footer-item">V4.11.87</a>
         </div>
     </div>
 </footer>
@@ -758,7 +758,7 @@
         setTimeout(Log.bind(console, "%c博客链接%c https://gorpeln.top", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
         setTimeout(Log.bind(console, "%c联系方式%c help@gor*eln.top", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
         setTimeout(Log.bind(console, "%c博主寄语%c 趁年轻，做自己想做的！", "line-height:24px;", "color:#6666cc;line-height:22px;font-size:12px;"));
-        setTimeout(Log.bind(console, "%c版本号 %c V4.11.86", "", "color:#6666cc;line-height:22px;font-size:12px;"));
+        setTimeout(Log.bind(console, "%c版本号 %c V4.11.87", "", "color:#6666cc;line-height:22px;font-size:12px;"));
 
         const loadTime = (Math.round(performance.now() * 100) / 100 / 1000).toFixed(2) + "s";
         setTimeout(Log.bind(console, `%c页面加载消耗了: %c${loadTime}`, "", "font-weight: 400;line-height:22px;color:#6666cc;font-size:12px;"));
@@ -906,88 +906,141 @@ var _hmt = _hmt || [];
   })(window)
 </script>
 
-<!--
-  防镜像脚本
-  ------------------------------------------------------------------
-  作用：判断当前访问域名是否属于本站。如果被其他域名整站镜像，
-  会在页面上铺满水印、弹出警告条，并在 5 秒后自动跳到官方域名。
-  维护方式：换域名 / 加临时预览域名时，只需要改下面 ALLOWED_HOSTS 数组。
-  说明：旧版本这里是混淆过的代码，行为相同但无法维护，已重写为可读版本。
--->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>not mirroring</title>
+<style>
+    .alert-message {
+        position: fixed;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 20px;
+        z-index: 10000;
+        opacity: 1;
+        transition: opacity 3s;
+        border-radius: 16px;
+    }
+    .alert-message.fade-out {
+        opacity: 0;
+    }
+</style>
+</head>
+<body>
+
 <script>
 (function () {
-    // 允许正常访问的域名（带端口的要连端口一起写）
+    'use strict';
+
+    // ===== 配置区：合法域名（含端口）与官方落地页 =====
     var ALLOWED_HOSTS = [
         'gorpeln.top',
         'www.gorpeln.top',
-        'blog.gorpeln.top',
+        '127.0.0.1:4000',
         'blog.202090.xyz',
-        '127.0.0.1:4000',   // 本地 jekyll serve
-        'localhost:4000'
+        'blog.gorpeln.top'
     ];
-
     var OFFICIAL_URL = 'https://gorpeln.top';
     var WATERMARK_TEXT = 'gorpeln.top';
-    var REDIRECT_DELAY = 5000;   // 警告后多久跳转（毫秒）
+    var ALERT_MESSAGE = '警告：你当前浏览的页面非官方页面，可能存在有害信息！将在5秒后为你跳转至官方页面进行浏览！';
 
-    var currentHost = location.hostname + (location.port ? ':' + location.port : '');
+    var ALERT_FADE_DELAY = 3000;   // 弹窗开始淡出（毫秒）
+    var ALERT_REMOVE_DELAY = 200;  // 淡出后移除元素（毫秒）
+    var REDIRECT_DELAY = 5000;     // 跳转官方页延迟（毫秒）
 
-    // 域名在名单里，说明是正常访问，什么都不做
-    if (ALLOWED_HOSTS.indexOf(currentHost) !== -1) return;
+    // 规范化主机名：去首尾空白、转小写，避免大小写/空格误判
+    function normalizeHost(host) {
+        return String(host || '').trim().toLowerCase();
+    }
 
-    // 1. 铺一层倾斜水印
-    function drawWatermark(text) {
-        var layer = document.createElement('div');
-        layer.style.cssText = [
-            'position:fixed', 'top:0', 'left:0', 'width:120%', 'height:120%',
-            'overflow:hidden', 'display:flex', 'flex-wrap:wrap',
-            'align-items:center', 'justify-content:center',
-            'transform:rotate(-5deg)', 'z-index:9999',
-            'pointer-events:none', 'opacity:0.1', 'background:transparent'
-        ].join(';');
+    var currentHost = normalizeHost(
+        location.hostname + (location.port ? ':' + location.port : '')
+    );
 
-        var item = document.createElement('div');
-        item.textContent = text;
-        item.style.cssText = [
-            'color:#000', 'font-size:30px', 'white-space:nowrap',
-            'transform:rotate(-30deg)', 'margin:80px'
-        ].join(';');
+    // 命中合法域名：不做任何处理，直接返回
+    if (ALLOWED_HOSTS.map(normalizeHost).indexOf(currentHost) !== -1) {
+        return;
+    }
 
-        for (var i = 0; i < 100; i++) {
-            layer.appendChild(item.cloneNode(true));
+    // body 尚未就绪时直接退出，避免空引用
+    if (!document.body) {
+        return;
+    }
+
+    // 平铺全屏水印
+    function createWatermark(text) {
+        try {
+            var watermarkDiv = document.createElement('div');
+            watermarkDiv.style.pointerEvents = 'none';
+            watermarkDiv.style.position = 'fixed';
+            watermarkDiv.style.top = '0';
+            watermarkDiv.style.left = '-5%';
+            watermarkDiv.style.width = '110%';
+            watermarkDiv.style.height = '100%';
+            watermarkDiv.style.zIndex = '9999';
+            watermarkDiv.style.opacity = '0.1';
+            watermarkDiv.style.background = 'transparent';
+            watermarkDiv.style.overflow = 'hidden';
+            watermarkDiv.style.display = 'flex';
+            watermarkDiv.style.justifyContent = 'center';
+            watermarkDiv.style.alignItems = 'center';
+            watermarkDiv.style.flexWrap = 'wrap';
+
+            var tpl = document.createElement('div');
+            tpl.innerText = text;
+            tpl.style.color = 'black';
+            tpl.style.fontSize = '30px';
+            tpl.style.transform = 'rotate(-30deg)';
+            tpl.style.whiteSpace = 'nowrap';
+            tpl.style.margin = '80px';
+
+            for (var i = 0; i < 100; i++) {
+                watermarkDiv.appendChild(tpl.cloneNode(true));
+            }
+            document.body.appendChild(watermarkDiv);
+        } catch (e) {
+            console.warn('[mirroring] 水印生成失败：', e);
         }
-        document.body.appendChild(layer);
     }
 
-    // 2. 顶部警告条，3 秒后淡出，5 秒后跳回官方域名
-    function showAlert(message) {
-        var bar = document.createElement('div');
-        bar.className = 'alert-message';
-        bar.textContent = message;
-        bar.style.cssText = [
-            'position:fixed', 'top:0', 'left:0', 'width:100%',
-            'padding:10px', 'color:#fff', 'background:#d9534f',
-            'text-align:center', 'z-index:10000', 'font-size:14px'
-        ].join(';');
-        document.body.appendChild(bar);
+    // 弹出警告框，超时后跳转官方页
+    function showAlertMessage(message) {
+        try {
+            var alertMessage = document.createElement('div');
+            alertMessage.className = 'alert-message';
+            alertMessage.innerText = message;
+            document.body.appendChild(alertMessage);
 
-        setTimeout(function () {
-            bar.style.transition = 'opacity .25s';
-            bar.style.opacity = '0';
+            // 3 秒后开始淡出，再等 200ms 移除元素
             setTimeout(function () {
-                if (bar.parentNode) bar.parentNode.removeChild(bar);
-            }, 250);
-        }, 3000);
+                alertMessage.classList.add('fade-out');
+                setTimeout(function () {
+                    if (alertMessage.parentNode) {
+                        alertMessage.parentNode.removeChild(alertMessage);
+                    }
+                }, ALERT_REMOVE_DELAY);
+            }, ALERT_FADE_DELAY);
 
-        setTimeout(function () {
-            location.replace(OFFICIAL_URL);
-        }, REDIRECT_DELAY);
+            // 5 秒后跳转官方页（replace 不留下历史记录，避免回退）
+            setTimeout(function () {
+                window.location.replace(OFFICIAL_URL);
+            }, REDIRECT_DELAY);
+        } catch (e) {
+            console.warn('[mirroring] 警告框生成失败：', e);
+        }
     }
 
-    drawWatermark(WATERMARK_TEXT);
-    showAlert('警告：你当前浏览的页面非官方页面，可能存在有害信息！将在 5 秒后为你跳转至官方页面进行浏览！');
+    createWatermark(WATERMARK_TEXT);
+    showAlertMessage(ALERT_MESSAGE);
 })();
 </script>
+</body>
+</html>
 
 
 <!-- ============ 6. 移动端菜单交互 ============ -->
@@ -1143,6 +1196,54 @@ var _hmt = _hmt || [];
           
             
               "/article/17687280368",
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
